@@ -24,7 +24,7 @@ object Panduan {
     /** Bab pertama sengaja tentang menang dan kalah: itu yang paling dulu ditanyakan pemain baru. */
     val bab: List<Bab> by lazy {
         listOf(
-            menangKalah(), langkahAwal(), kerajaan(), kendali(), layar(), sumberDaya(), bangunan(), pasukan(), kapal(), satuanKhas(),
+            menangKalah(), langkahAwal(), kerajaan(), kendali(), layar(), sumberDaya(), bangunan(), kampung(), pasukan(), kapal(), satuanKhas(),
             zaman(), kehidupanKota(), bertahan(), menyerang(), tingkatLawan(), mainBersama(), kalauBingung(), istilah(),
         )
     }
@@ -266,7 +266,7 @@ object Panduan {
                 "Gajah perang kuat melawan kerumunan dan bangunan.",
                 "Lihat dulu pasukan lawan, lalu latih yang unggul atasnya. Pasukan campuran paling aman.",
             ),
-        ) + Latihan.values().filter { !it.unit.laut && it.unit.khas == null }.map(::satuan) + listOf(
+        ) + Latihan.values().filter { !it.unit.laut && !it.unit.dagang && it.unit.khas == null }.map(::satuan) + listOf(
             Butir(
                 "Naik pangkat",
                 Pangkat.values().filter { it.perlu > 0 }.map {
@@ -278,6 +278,42 @@ object Panduan {
                 "Pasukan pulih perlahan bila beristirahat di dekat candi atau istana, dan lebih cepat di dekat balai tabib.",
                 contoh = Contoh.Gedung(JenisBangunan.BALAI_TABIB),
             ),
+        ),
+    )
+
+    private fun kampung() = Bab(
+        "Kampung dan pedagang", "Mencari sahabat di luar kota",
+        listOf(
+            Butir(
+                "Kampung merdeka",
+                "Di seluruh Nusantara ada ${Nusantara.kampung.size} kampung yang tidak memihak siapa pun. Di peta kecil dan peta besar tandanya belah ketupat putih.",
+                "Kampung yang memihakmu memberi hasil terus-menerus selama permainan: emas, kayu, makanan, atau batu. Beberapa memberi kemudahan, misalnya pasukan gajah lebih murah.",
+                "Ketuk sebuah kampung untuk membaca hasilnya, siapa yang dipihaknya, dan cara merangkulnya.",
+            ),
+            Butir(
+                "Merangkul dengan upeti",
+                "Ketuk kampungnya, lalu Kirim upeti. Utusanmu berjalan ke sana, dan begitu ia tiba kampung itu bersahabat denganmu tanpa perang.",
+                "Upeti pertama ${Kampung.UPETI} emas, dan bertambah ${Kampung.UPETI_TAMBAH} emas untuk tiap kampung yang sudah memihakmu.",
+                "Kampung di seberang laut baru bisa dikirimi upeti sesudah kamu punya dermaga. Bila kerajaan lain mendahuluimu, emasnya kembali.",
+            ),
+            Butir(
+                "Merebut dengan pasukan",
+                "Kampung yang sudah memihak kerajaan lain hanya bisa direbut. Bawa pasukan ke dekat balainya dan bertahan di sana sampai bilahnya penuh.",
+                "${Kampung.REGU} orang perlu sekitar ${Kampung.LAMA_REBUT.roundToInt()} detik. Selama pasukan dua kerajaan ada di sana, tidak ada yang bisa menguasainya.",
+                "Kampung yang merdeka juga boleh direbut begitu saja, tanpa membayar upeti. Penduduknya tidak bisa diserang.",
+                "Pasukanmu tidak harus tinggal di sana sesudahnya, tetapi lawan bisa merebutnya kembali.",
+            ),
+            Butir(
+                "Berdagang",
+                "Latih pedagang di pasar. Ia berjalan sendiri ke kampung yang bersahabat, memuat barang, lalu pulang membawa emas ke pasar.",
+                "Makin jauh kampungnya, makin banyak emasnya. Pilih pedagangnya lalu ketuk sebuah kampung untuk menentukan tujuannya.",
+                "Jalur yang sering dilewati pedagang dijadikan jalan oleh tukang istana, dan di jalan mereka berjalan lebih cepat.",
+                "Pedagang tidak bersenjata. Lawan bisa mencegatnya, jadi jaga jalurnya; dan kamu pun bisa mencegat pedagang lawan.",
+            ),
+        ) + Latihan.values().filter { it.unit.dagang }.map(::satuan) + Butir(
+            "Hasil tiap kampung",
+            Nusantara.kampung.sortedWith(compareBy({ it.sumber?.ordinal ?: Sumber.values().size }, { -it.semenit })).groupBy { it.hasil }
+                .map { (hasil, daftar) -> "• ${besar(hasil)}: ${daftar.joinToString(", ") { it.nama }}" },
         ),
     )
 
@@ -344,7 +380,7 @@ object Panduan {
                 "Lancaran cepat dan unggul atas jung perang serta kapal angkut. Jung perang menang atas bangunan di tepi pantai dan kapal yang bergerombol.",
                 "Pemanah dan menara di pantai bisa mengenai kapal. Prajurit hanya bisa menyerang kapal yang merapat.",
             ),
-        ) + Latihan.values().filter { it.unit.laut && it.unit.khas == null }.map(::satuan),
+        ) + Latihan.values().filter { it.unit.laut && !it.unit.dagang && it.unit.khas == null }.map(::satuan),
     )
 
     private fun zaman() = Bab(
@@ -567,6 +603,7 @@ object Panduan {
                 "Nama tiga zaman di game ini, dari permukiman kecil, pusat kekuasaan seorang datu, sampai kerajaan besar.",
             ),
             Butir("Alun-alun", "Lapangan di depan pusat kota, tempat orang berkumpul."),
+            Butir("Upeti", "Pemberian emas sebagai tanda persahabatan."),
             Butir("Kentongan", "Alat bunyi dari kayu atau bambu yang dipukul sebagai tanda bahaya."),
             Butir("Hulubalang dan Senapati", "Pangkat pasukan yang sudah banyak mengalahkan lawan."),
             Butir("Jung", "Kapal layar besar buatan Nusantara bertiang lebih dari satu, dipakai berdagang dan mengangkut pasukan."),

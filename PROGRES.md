@@ -5,13 +5,15 @@ Terakhir diperbarui: 2026-12-28
 ## Sedang dikerjakan: tahap 22-26, kampung sampai tuah candi (permintaan pemilik 2026-12-28 05:09)
 **Cabang:** `claude/project-thread-c1opn1`, dari `main` sesudah PR #14. Pemilik meminta semuanya dikerjakan berurutan, jadi tidak berhenti di antara tahap. Menyentuh hampir semua `inti/` dan layar permainan; sesi lain jangan mengerjakan bagian yang sama. Rancangan: `RANCANGAN.md`.
 
-- [ ] 22 Kampung merdeka: direbut dengan pasukan atau dirangkul dengan upeti, memberi hasil terus-menerus; pedagang ke kampung bersahabat, darat dan laut
+- [x] 22 Kampung merdeka: direbut dengan pasukan atau dirangkul dengan upeti, memberi hasil terus-menerus; pedagang ke kampung bersahabat, darat dan laut
   - [x] `inti/`: 52 kampung, penguasaan, upeti, berkah, pedagang dan kapal dagang, bot (`Kampung`, `Perantau`), simpanan versi 13, uji
-  - [ ] Gambar, tampilan, bunyi, panduan, README, situs, catatan rilis, pemeriksaan Robolectric
+  - [x] Gambar (`tools/gambar_kampung.py`), tampilan, panduan, README, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
 - [ ] 23 Tambahan kecil: cukai kapal di selat, padewakang Gowa, bot membangun pagar
 - [ ] 24 Kabut perang, berburu rusa, penyergapan dengan obor padam, harimau malam, musim hujan dan kemarau
 - [ ] 25 Cara menang lain: mode Lindungi Datu, grafik dan gelar di layar akhir
 - [ ] 26 Tuah candi 21 kerajaan, dengan hitung mundur yang terlihat semua pemain
+- [ ] Situs diperbarui untuk semua tahap ini
+- [ ] APK dirakit, digabung atas izin pemilik, dan dicoba di HP
 
 Tiap tahap: `inti/` beserta uji, bot ikut memakainya, `app/`, panduan, README, situs, catatan rilis, dan pemeriksaan lewat Robolectric. Ditunda atas permintaan pemilik: bangunan keajaiban, musik tiap kerajaan, tiga pusaka, sumpah setia.
 
@@ -724,6 +726,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-28** (Claude Opus 5.6): Tahap 22, kampung merdeka. Letak dan hasil 52 kampung ada di `Nusantara.GUGUS`; tanah 9×9 petaknya dibersihkan saat peta dibuat dan tidak bisa dibangun siapa pun. Aturannya di `Kampung.kt` (penguasaan, upeti, berkah, pedagang), komputernya di `Perantau.kt`. Pemain berjalan lewat perintah baru `UPETI` dan `BERDAGANG`, jadi berlaku juga di main bersama. `Keadaan.VERSI` menjadi 13; simpanan lama tetap terbuka dengan peta tanpa kampung (`Nusantara.buat(berkampung = false)`), sebab hutannya sudah terlanjur berbeda. Penduduk kampung hanya hiasan di `LukisKampung`, tidak dihitung di `inti/`.
 - **2026-12-28** (Claude Opus 5.6): Jembatan di sungai yang sering direnangi (`Kota.rencanakanJembatan`) dan pemendekan jalan ramai yang sepi (`Kota.pangkas`), diambil dari `bhinneka45`. Ukuran sepinya jejak yang sudah luntur habis (6 menit atau lebih tidak dilewati, menurut seramai apa dulunya), karena jejak ikut tersimpan; di sana memakai jam terakhir yang tidak tersimpan, dan itu akan membuat HP yang baru tersambung kembali berselisih. Riwayat `bhinneka45` ikut digabung sampai `9efd42d2`.
 - **2026-12-28** (Claude Opus 5.6): PR #13 (sinkron dengan `bhinneka45`, berisi juga PR #12) digabung ke `main` atas pilihan pemilik (04:45); build 252 terbit dan situs diperbarui. Cabang untuk pull request ke `bhinneka45` disiapkan.
 - **2026-12-28** (Claude Opus 5.6): Sinkron dengan `bhinneka45`. Riwayatnya digabung dengan isi tetap milik kita (`git merge -s ours`), lalu yang belum ada di sini ditulis ulang di atas kode 21 kerajaan: alun-alun (4×5 petak di samping pusat kota, gambarnya khas tiap kerajaan), pasar, memindahkan dan membongkar bangunan, puing, mengirim warga dari kartu bangunan, menyeret rancangan, kabar warga menganggur, tugas tukang, percakapan penduduk, dan obor. Semua perintahnya lewat `Penyuruh`, jadi berlaku juga di main bersama; HP dengan build lama tidak melihat room build baru. Simpanan menjadi versi 12, versi 8 sampai 11 tetap terbuka (kota lama mendapat alun-alun bila tempatnya kosong). Gambar baru 1.196 berkas dari `tools/gambar_kota.py`. Dua uji lama dibetulkan: `ServerTest` sesekali gagal di komputer sibuk karena tidak menunggu pemain kedua terlihat, dan `KhasTest.komputerMelatihSatuanKhasnya` dulu lulus juga bila kerajaannya kalah; sekarang bahannya dicukupkan dan semua 21 kerajaan harus benar-benar melatih satuan khasnya.

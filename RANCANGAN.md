@@ -82,26 +82,67 @@ Satu satuan khas tiap kerajaan, dilatih sejak zaman Kedatuan. Golongan menentuka
 | Sahulau | Pemburu Alifuru † | pendekar | Di dalam hutan kerusakan yang diterima berkurang 40% dan pulih sendiri | Orang Alifuru di pedalaman Seram |
 | Onin | Pemburu Kasuari † | pemanah | Panahnya 60% lebih kuat pada lawan yang nyawanya tinggal separuh | Pemburu di Semenanjung Onin |
 
-## Usulan: kampung, pasar, dan pusaka
-Memberi alasan keluar kota dan menghidupkan utara Sumatera.
+## Tahap 22: kampung merdeka, upeti, pedagang (dipilih pemilik 2026-12-28)
+Memberi alasan keluar kota (gabungan dagang AoE II dan kilang minyak RA2 yang bisa direbut). Kampung netral memberi hasil terus-menerus kepada kerajaan yang dipihaknya: direbut dengan menempatkan pasukan, atau dirangkul dengan upeti tanpa perang. Pedagang dan kapal dagang membawa pulang emas dari sana; lawan bisa mencegatnya. Angkanya ada di README, bagian "Kampung dan pedagang".
 
-- ★ **Kampung merdeka** (gabungan dagang AoE II dan kilang minyak RA2 yang bisa direbut): kampung netral yang memberi hasil terus-menerus kepada yang memegangnya. Direbut dengan menempatkan pasukan di sana, atau **dirangkul dengan upeti** tanpa perang. Letaknya sudah dicek bisa dicapai lewat darat:
+Nama kampung diambil dari bandar, negeri, dan daerah yang dikenal dalam sejarah atau sampai sekarang, dan barangnya dari hasil daerah itu. Letaknya digeser seperlunya ke tanah lapang. **Besar hasilnya, kemudahannya, dan rupa kampungnya rekaan untuk permainan**, dan tidak semua nama itu sezaman dengan kerajaan-kerajaannya.
 
-| Kampung | Hasil | Jarak dari Sriwijaya / Melayu |
-|---|---|---|
-| Pasemah | gajah lebih murah | 24 / 37 petak |
-| Bengkulu | makanan | 36 / 28 |
-| Muaro Jambi | biksu | 45 / 28 |
-| Kerinci | emas | 60 / 16 |
-| Lampung | gaharu (emas) | 23 / 65 |
-| Muara Takus | pusaka | 94 / 51 |
-| Barus | kapur barus (emas terbanyak) | 139 / 95 |
+| Kampung | Dikenal karena | Hasil | Daerah |
+|---|---|---|---|
+| Haru | kemenyan | 20 emas tiap menit | Sumatera |
+| Barus | kapur barus | 32 emas tiap menit | Sumatera |
+| Tanah Datar | emas urai | 24 emas tiap menit | Sumatera |
+| Muara Takus | bata candi | 28 batu tiap menit | Sumatera |
+| Muaro Jambi | ramuan para biksu | pasukan yang terluka pulih 60% lebih cepat | Sumatera |
+| Bengkulu | padi ladang | 45 makanan tiap menit | Sumatera |
+| Pasemah | pawang gajah | pasukan gajah dan pendobrak 40% lebih murah | Sumatera |
+| Lampung | damar | 20 emas tiap menit | Sumatera |
+| Bangka | timah | 22 emas tiap menit | Sumatera |
+| Kedah | tungku besi | menempa di bengkel 35% lebih murah dan lebih cepat | Sumatera |
+| Tumasik | bandar singgah | 26 emas tiap menit | Sumatera |
+| Banten | lada | 22 emas tiap menit | Jawa |
+| Cirebon | terasi dan ikan asin | 45 makanan tiap menit | Jawa |
+| Jepara | galangan kapal | semua kapal 30% lebih murah | Jawa |
+| Pacitan | batu dan kapak batu | 28 batu tiap menit | Jawa |
+| Madura | garam | 20 emas tiap menit | Jawa |
+| Blambangan | padi | 45 makanan tiap menit | Jawa |
+| Sambas | emas urai | 26 emas tiap menit | Kalimantan |
+| Mentaya | rotan | 45 kayu tiap menit | Kalimantan |
+| Tewah | kayu ulin | 50 kayu tiap menit | Kalimantan |
+| Berau | sarang walet | 26 emas tiap menit | Kalimantan |
+| Brunei | kamper | 28 emas tiap menit | Kalimantan |
+| Belitung | besi | menempa di bengkel 35% lebih murah dan lebih cepat | Sumatera |
+| Jembrana | kerbau | 42 makanan tiap menit | Bali |
+| Bayan | padi bulu | 42 makanan tiap menit | Lombok |
+| Seran | kayu sepang | 24 emas tiap menit | Sumbawa |
+| Dompu | madu hutan | 42 makanan tiap menit | Sumbawa |
+| Manggarai | kayu manis | 22 emas tiap menit | Flores |
+| Ende | tenun dan kelapa | 40 makanan tiap menit | Flores |
+| Lamalera | perahu pemburu paus | semua kapal 30% lebih murah | Flores |
+| Kodi | kayu cendana | 24 emas tiap menit | Sumba |
+| Amanuban | kayu cendana | 28 emas tiap menit | Timor |
+| Lautem | lilin lebah | 22 emas tiap menit | Timor |
+| Toraja | kerbau belang | 45 makanan tiap menit | Sulawesi |
+| Kaili | kelapa | 42 makanan tiap menit | Sulawesi |
+| Gorontalo | emas urai | 24 emas tiap menit | Sulawesi |
+| Minahasa | beras | 45 makanan tiap menit | Maluku |
+| Banggai | besi | menempa di bengkel 35% lebih murah dan lebih cepat | Sulawesi |
+| Buton | pelaut dan pandai kapal | semua kapal 30% lebih murah | Sulawesi |
+| Tidore | cengkih | 28 emas tiap menit | Maluku |
+| Tobelo | sagu | 42 makanan tiap menit | Halmahera |
+| Weda | damar | 45 kayu tiap menit | Halmahera |
+| Bacan | cengkih | 26 emas tiap menit | Halmahera |
+| Buru | minyak kayu putih | pasukan yang terluka pulih 60% lebih cepat | Seram |
+| Ambon | cengkih | 26 emas tiap menit | Seram |
+| Banda | pala | 36 emas tiap menit | Seram |
+| Dore | bulu cenderawasih | 28 emas tiap menit | Papua |
+| Asmat | kayu ukir | 45 kayu tiap menit | Papua |
+| Baliem | ubi | 45 makanan tiap menit | Papua |
+| Sentani | kapak batu | 28 batu tiap menit | Papua |
+| Marind | sagu | 42 makanan tiap menit | Papua |
+| Kepulauan Aru | mutiara | 30 emas tiap menit | Papua |
 
-- **Pasar dan pedagang**: tukar sumber daya dengan harga naik turun. Pedagang berjalan ke kampung yang bersahabat dan membawa pulang emas; lebih cepat bila ada jalan, jadi tukang jalan makin berguna.
-- **Pusaka** (relik AoE II): tiga pusaka di reruntuhan candi. Dibawa ke candi sendiri, menghasilkan emas; memegang ketiganya selama 5 menit berarti menang.
-- ★ **Sumpah setia** (pengganti biksu yang mengubah kubu): dari Prasasti Telaga Batu, tempat air sumpah dialirkan di atas batu lalu diminum. Prajurit lawan yang hampir gugur di dekat biksu bisa menyerah dan bersumpah setia, bukan berpindah kubu begitu saja.
-
-## Usulan: jati diri kerajaan
+## Tahap 26: tuah candi (dipilih pemilik 2026-12-28), dan usulan lama jati diri kerajaan
 
 | | Sriwijaya | Melayu |
 |---|---|---|
@@ -113,7 +154,7 @@ Memberi alasan keluar kota dan menghidupkan utara Sumatera.
 
 Nama dan satuan sengaja dibuat berbeda dari peradaban Malay di AoE II (Karambit Warrior dan Harbor), supaya tetap orisinal.
 
-## Usulan: kabut, malam, dan musim
+## Tahap 24: kabut, malam, dan musim (dipilih pemilik 2026-12-28)
 - **Kabut perang** seperti AoE II: yang belum didatangi gelap, yang sudah ditinggalkan meredup.
 - ★ **Malam mengubah perang**: jarak pandang menyusut dan obor meneranginya. Pasukan bisa **memadamkan obor** untuk menyergap, tetapi berjalan lebih lambat.
 - ★ **Harimau** berkeliaran di hutan pada malam hari dan mengincar warga yang masih di luar. Rusa bisa diburu dan nelayan mencari ikan di sungai.
@@ -121,8 +162,8 @@ Nama dan satuan sengaja dibuat berbeda dari peradaban Malay di AoE II (Karambit 
 
 Dikerjakan sesudah lag zoom out dipastikan beres di HP, karena kabut dan hujan menambah beban gambar.
 
-## Usulan: kisah dan cara menang
-**Kisah Nusantara ditunda atas permintaan pemilik (2026-12-27).** Butir lain di bawah tetap usulan.
+## Tahap 25: cara menang lain (dipilih pemilik 2026-12-28)
+Lindungi Datu dan layar akhir dikerjakan di tahap 25. **Ditunda atas permintaan pemilik:** Kisah Nusantara (2026-12-27) dan Mahligai Agung (2026-12-28).
 
 - **Kisah Nusantara** (kampanye): dipilih dari peta Nusantara yang sekarang baru satu wilayahnya bisa dimainkan. Usulan babak:
   1. *Perjalanan Jaya* (abad ke-7): membawa 1.312 orang (diperkecil) lewat darat dan mendirikan kota, dari Prasasti Kedukan Bukit.
@@ -132,6 +173,11 @@ Dikerjakan sesudah lag zoom out dipastikan beres di HP, karena kabut dan hujan m
 - **Mahligai Agung** (keajaiban dunia AoE II): bangunan raksasa; bertahan 10 menit setelah berdiri berarti menang.
 - **Lindungi Datu** (mode raja AoE II): rajamu turun ke peta sebagai pahlawan yang menyemangati pasukan; bila gugur, kalah.
 - **Layar akhir**: grafik kekuatan sepanjang permainan, hasil kumpul, lawan yang dikalahkan, dan gelar.
+
+## Ditunda atas permintaan pemilik (2026-12-28)
+- **Pusaka** (relik AoE II): tiga pusaka di reruntuhan candi. Dibawa ke candi sendiri, menghasilkan emas; memegang ketiganya selama 5 menit berarti menang.
+- ★ **Sumpah setia** (pengganti biksu yang mengubah kubu): dari Prasasti Telaga Batu, tempat air sumpah dialirkan di atas batu lalu diminum. Prajurit lawan yang hampir gugur di dekat biksu bisa menyerah dan bersumpah setia, bukan berpindah kubu begitu saja.
+- Musik khas tiap kerajaan, dan bangunan keajaiban (Mahligai Agung).
 
 ## Sengaja tidak diambil
 - ~~Main bersama lewat internet~~: diminta pemilik 2026-12-27, dikerjakan di cabang `claude/project-thread-x0rmj8`.

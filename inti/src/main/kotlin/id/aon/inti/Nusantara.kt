@@ -375,17 +375,24 @@ object Nusantara {
         val endapan = HashMap(TataKota.endapan(petak, LEBAR, TINGGI, KERAJAAN) { x, y -> dekatGunung[y * LEBAR + x] })
         for (k in KERAJAAN) cukupkan(petak, endapan, k)
         tebarIkan(petak, nomor, endapan)
-        return Peta(LEBAR, TINGGI, petak, KERAJAAN, benda, endapan, alun, if (berkampung) kampung(petak, endapan) else emptyList())
+        return Peta(LEBAR, TINGGI, petak, KERAJAAN, benda, endapan, alun, if (berkampung) letakkanKampung(petak, endapan) else emptyList())
     }
 
-    /** Kampung di letak sejarahnya, digeser seperlunya ke tanah yang cukup lapang dan jauh dari kota, lalu dibersihkan. */
-    private fun kampung(petak: Array<Medan>, endapan: MutableMap<Int, Sumber>): List<LetakKampung> {
+    /** Semua kampung di letak sejarahnya, sebelum digeser ke tanah yang lapang. */
+    val kampung: List<LetakKampung> by lazy {
+        GUGUS.flatMap { g ->
+            g.kampung.map { LetakKampung(it.kode, it.nama, g.keX(it.bujur).roundToInt(), g.keY(it.lintang).roundToInt(), it.barang, it.sumber, it.semenit, it.berkah, it.rupa) }
+        }
+    }
+
+    /** Tiap kampung digeser seperlunya ke tanah yang cukup lapang dan jauh dari kota, lalu tanahnya dibersihkan. */
+    private fun letakkanKampung(petak: Array<Medan>, endapan: MutableMap<Int, Sumber>): List<LetakKampung> {
         val hasil = ArrayList<LetakKampung>()
         val r = LetakKampung.JARI_TANAH
         val tanah = (-r..r).flatMap { dy -> (-r..r).map { dx -> dy * LEBAR + dx } }
-        for (g in GUGUS) for (k in g.kampung) {
-            val x0 = g.keX(k.bujur).roundToInt()
-            val y0 = g.keY(k.lintang).roundToInt()
+        for (k in kampung) {
+            val x0 = k.x
+            val y0 = k.y
             var terbaik = -1
             var nilai = Float.MAX_VALUE
             for (y in maxOf(r, y0 - GESER_KAMPUNG)..minOf(TINGGI - r - 1, y0 + GESER_KAMPUNG)) for (x in maxOf(r, x0 - GESER_KAMPUNG)..minOf(LEBAR - r - 1, x0 + GESER_KAMPUNG)) {
@@ -401,7 +408,7 @@ object Nusantara {
                 if (petak[terbaik + d] != Medan.PANTAI) petak[terbaik + d] = Medan.DATARAN
                 endapan.remove(terbaik + d)
             }
-            hasil.add(LetakKampung(k.kode, k.nama, terbaik % LEBAR, terbaik / LEBAR, k.barang, k.sumber, k.semenit, k.berkah, k.rupa))
+            hasil.add(k.copy(x = terbaik % LEBAR, y = terbaik / LEBAR))
         }
         return hasil
     }
