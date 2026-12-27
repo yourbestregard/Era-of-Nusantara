@@ -105,8 +105,8 @@ enum class JenisBangunan(val nama: String, val kayu: Int, val batu: Int, val lam
                 PASAR -> listOf(
                     "Menukar kayu, makanan, dan batu dengan emas, tiap ${Dagang.PAKET} satuan",
                     "Harga wajar: jual ${Dagang.JUAL} emas, beli ${Dagang.BELI} emas; berubah mengikuti jual beli",
-                    "Buka siang hari saja",
-                )
+                    "Jual beli hanya di siang hari",
+                ) + satuan
                 else -> listOf(
                     "Hasil: $isi makanan per isi (panen ${"$panen".removeSuffix(".0")}x)",
                     "Habis: diisi ulang warga, gratis, ${lamaIsiUlang.toInt()} detik",

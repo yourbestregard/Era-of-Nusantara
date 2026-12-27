@@ -99,10 +99,11 @@ class Suara(private val konteks: Context) {
         val pengganti = when (b) {
             Bunyi.DEWASA, Bunyi.PANGKAT -> Bunyi.UNIT_JADI
             Bunyi.KERAJAAN_RUNTUH -> Bunyi.ZAMAN
-            Bunyi.TEMPA -> Bunyi.BANGUNAN_SELESAI
+            Bunyi.TEMPA, Bunyi.KAMPUNG_DIRANGKUL, Bunyi.KAMPUNG_DIREBUT -> Bunyi.BANGUNAN_SELESAI
+            Bunyi.KAMPUNG_DISERANG, Bunyi.KAMPUNG_LEPAS -> Bunyi.DISERANG
             else -> null
         }
-        if (pengganti != null) return mainkan(tanda.getValue(kerajaanPemain).getValue(pengganti), keras, 1f, utama = 2)
+        if (pengganti != null) return mainkan(tanda.getValue(kerajaanPemain).getValue(pengganti).takeIf { it.isNotEmpty() } ?: efek.getValue(pengganti), keras, 1f, utama = 2)
         if (khas.isNotEmpty()) mainkan(khas, keras, nada, utama = 2) else mainkan(efek.getValue(b), keras, nada)
     }
 

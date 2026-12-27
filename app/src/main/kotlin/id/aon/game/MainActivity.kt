@@ -11,6 +11,7 @@ import id.aon.inti.DaftarKerajaan
 import id.aon.inti.Kendali
 import id.aon.inti.Nusantara
 import id.aon.inti.Permainan
+import id.aon.inti.Peta
 import id.aon.inti.Persiapan
 import id.aon.inti.Susunan
 import id.aon.inti.jaringan.DuniaPermainan
@@ -80,8 +81,8 @@ class MainActivity : Activity() {
 
     private fun musik(layar: TampilanWilayah) = RupaKerajaan.dari(layar.permainan.kerajaan.kode).rumpun
 
-    private fun buatWilayah(susunan: Susunan) = TampilanWilayah(
-        this, gambar, suara, Permainan(Nusantara.buat(), susunan),
+    private fun buatWilayah(susunan: Susunan, peta: Peta = Nusantara.buat()) = TampilanWilayah(
+        this, gambar, suara, Permainan(peta, susunan),
         menu = { bukaMenu() }, keluar = { bukaNusantara() }, mainLagi = { siapkan() },
     )
 
@@ -89,7 +90,7 @@ class MainActivity : Activity() {
     private fun muatWilayah(): TampilanWilayah? {
         wilayah?.let { return it }
         val isi = simpanan.baca() ?: return null
-        return buatWilayah(isi.susunan).takeIf { it.pulihkan(isi) }.also { wilayah = it }
+        return buatWilayah(isi.susunan, isi.peta()).takeIf { it.pulihkan(isi) }.also { wilayah = it }
     }
 
     /** Permainan yang belum berjalan tidak disimpan; yang sudah tamat dibuang simpanannya. */

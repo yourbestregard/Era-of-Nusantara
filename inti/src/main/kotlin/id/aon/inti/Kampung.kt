@@ -232,6 +232,9 @@ private fun Permainan.terjangkauNiaga(w: Warga, k: Kampung) =
     if (w.jenis.laut) k.pelabuhan >= 0 && perairan.nomorDaratan(k.pelabuhan) == daratan(w)
     else tempatBerdiri(w, k.letak.x, k.letak.y, 1, 1, berbagi = true) != null
 
+/** Pedagang berjenis [jenis] dari kota kerajaan [nomor] bisa sampai ke [k]. */
+fun Permainan.bisaDidatangi(jenis: JenisUnit, k: Kampung, nomor: Int = sudut) = if (jenis.laut) k.pelabuhan >= 0 else lewatDarat(pihak[nomor], k)
+
 /** null bila ada kampung bersahabat yang bisa didatangi [jenis] pedagang ini; selain itu alasannya. */
 fun Permainan.alasanTanpaNiaga(jenis: JenisUnit, nomor: Int = sudut): String? {
     val s = pihak[nomor]

@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.RectF
 import android.os.SystemClock
 import id.aon.inti.JenisBangunan
@@ -13,6 +14,7 @@ import id.aon.inti.KameraIso
 import id.aon.inti.Medan
 import id.aon.inti.Permainan
 import id.aon.inti.Sumber
+import id.aon.inti.kampung
 
 /**
  * Peta kecil daerah di sekitar kamera, searah dengan tampilan utama: medan, sumber daya, bangunan,
@@ -124,6 +126,7 @@ class Minimap(private val permainan: Permainan, private val rupa: List<RupaKeraj
             cat.color = rupa[n].warna
             c.drawRect(px - s + dp, py - s + dp, px + s - dp, py + s - dp, cat)
         }
+        for (k in permainan.kampung) belahKetupat(c, x(k.x, k.y), y(k.x, k.y), 3f * dp, if (k.pemegang < 0) Color.WHITE else rupa[k.pemegang].warna)
         for (n in 0 until permainan.banyakPihak) {
             cat.color = if (n == permainan.sudut) Color.WHITE else Color.rgb(255, 90, 70)
             for (w in permainan.warga(n)) {
@@ -160,6 +163,22 @@ class Minimap(private val permainan: Permainan, private val rupa: List<RupaKeraj
         lukis.tulisan.color = Gaya.TEKS
         c.drawText("Peta", tombolPeta.centerX(), tombolPeta.centerY() + 4.5f * dp, lukis.tulisan)
     }
+
+    /** Tanda kampung: berwarna kerajaan yang dirangkulnya, putih bila merdeka. */
+    private fun belahKetupat(c: Canvas, px: Float, py: Float, r: Float, warna: Int) {
+        if (!kotak.contains(px, py)) return
+        for ((s, w) in listOf(r + 1.2f * dp to Color.BLACK, r to warna)) {
+            cat.color = w
+            jejak.rewind()
+            jejak.moveTo(px, py - s)
+            jejak.lineTo(px + s, py)
+            jejak.lineTo(px, py + s)
+            jejak.lineTo(px - s, py)
+            jejak.close()
+            c.drawPath(jejak, cat)
+        }
+    }
+    private val jejak = Path()
 
     private companion object {
         const val LEBAR = 112f

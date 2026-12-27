@@ -27,7 +27,7 @@ class LukisKapal(
         val r = rupa(w.pihak)
         val deret = r.kapal.getValue(w.jenis)
         val bingkai = when (w.jenis) {
-            JenisUnit.JUNG, JenisUnit.JUNG_PERANG -> if (w.berjalan || w.menyerang) 1 else 0
+            JenisUnit.JUNG, JenisUnit.JUNG_PERANG, JenisUnit.KAPAL_DAGANG -> if (w.berjalan || w.menyerang) 1 else 0
             JenisUnit.PERAHU -> {
                 if (w.bekerja && !w.berjalan) return r.jala[(w.lamaKerja / 0.7f).toInt() % 4][w.arah]
                 if (w.berjalan) 1 + (w.tempuh * 7f).toInt() % 8 else 0
@@ -206,6 +206,7 @@ class LukisKapal(
             JenisUnit.LANCARAN -> 1.15f
             JenisUnit.PELEDANG -> 1.1f
             JenisUnit.JUNG -> 1.25f
+            JenisUnit.KAPAL_DAGANG -> 1.02f
             else -> 1.38f
         }
 
@@ -216,6 +217,7 @@ class LukisKapal(
             JenisUnit.LANCARAN, JenisUnit.PELEDANG -> 1.75f
             JenisUnit.KORA_KORA -> 1.85f
             JenisUnit.JUNG -> 2.2f
+            JenisUnit.KAPAL_DAGANG -> 1.95f
             else -> 2.4f
         }
         fun tengah(j: JenisUnit) = if (j == JenisUnit.PERAHU) 0.2f else 0.55f

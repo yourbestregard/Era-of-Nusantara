@@ -7,6 +7,7 @@ import android.graphics.RectF
 import id.aon.inti.JenisUnit
 import id.aon.inti.KameraIso
 import id.aon.inti.Permainan
+import id.aon.inti.kampung
 
 /**
  * Peta seluruh Nusantara di atas permainan, dengan daftar kerajaan yang ikut bermain. Ketuk tempat di
@@ -50,7 +51,12 @@ class PetaBesar(
         lukis.cat.color = Color.argb(225, 18, 13, 9)
         c.drawRect(0f, 0f, lebar, tinggi, lukis.cat)
         val atas = atasAman + 10 * dp
-        hud.tulis(c, "Peta Nusantara", 14 * dp, atas + 24 * dp, 18f, Gaya.EMAS, Paint.Align.LEFT, tebal = true)
+        hud.tulis(c, "Peta Nusantara", 14 * dp, atas + 17 * dp, 18f, Gaya.EMAS, Paint.Align.LEFT, tebal = true)
+        val sahabat = permainan.kampung.count { it.pemegang == permainan.sudut }
+        if (permainan.kampung.isNotEmpty()) hud.tulis(
+            c, "◆ kampung: putih = merdeka" + if (permainan.penonton) "" else ", bersahabat denganmu $sahabat",
+            14 * dp, atas + 34 * dp, 11f, Gaya.TEKS, Paint.Align.LEFT, lebar - 110 * dp,
+        )
         tutup.set(lebar - 88 * dp, atas, lebar - 10 * dp, atas + 36 * dp)
         hud.gambarTombol(c, tutup, Gaya.UTAMA)
         hud.tulis(c, "Tutup", tutup.centerX(), tutup.centerY() + 5 * dp, 14f, Color.WHITE)
@@ -64,6 +70,15 @@ class PetaBesar(
         c.save()
         c.clipRect(peta.kotak)
         val cat = lukis.cat
+        for (k in permainan.kampung) {
+            val x = peta.keLayarX(k.x)
+            val y = peta.keLayarY(k.y)
+            for ((s, w) in listOf(3.6f * dp to Color.BLACK, 2.6f * dp to if (k.pemegang < 0) Color.WHITE else rupa[k.pemegang].warna)) {
+                cat.color = w
+                lukis.segitiga(c, x - s, y, x + s, y, x, y - s)
+                lukis.segitiga(c, x - s, y, x + s, y, x, y + s)
+            }
+        }
         cat.style = Paint.Style.STROKE
         cat.strokeWidth = 2 * dp
         cat.color = Color.WHITE

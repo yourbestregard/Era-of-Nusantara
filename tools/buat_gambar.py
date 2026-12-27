@@ -268,11 +268,12 @@ ISYARAT += tuple(tuple(tuple(round((a + b) / 2, 3) for a, b in zip(diam, gerak))
                  for t in (1, 2, 3))
 KURAS = (0.3, 0.25, 0.2, 0.34)   # tinggi ember saat menguras sumur
 
-def warga(fase, kerajaan, bawa=None, aksi=None, taruh=None, prajurit=False, serang=None, pukul=None, tongkat=False, halau=None, obor=False, pegawai=False, buku=False, pedang=False, tukang=False, satuan=None, panah=None, isyarat=None, duduk=False, kuras=None, sapu=None):
+def warga(fase, kerajaan, bawa=None, aksi=None, taruh=None, prajurit=False, serang=None, pukul=None, tongkat=False, halau=None, obor=False, pegawai=False, buku=False, pedang=False, tukang=False, satuan=None, panah=None, isyarat=None, duduk=False, kuras=None, sapu=None, pikul=False):
     """fase 0 = diam, 1..8 = melangkah. aksi = pekerjaan (fase 0..7); taruh = 0..2 saat menaruh.
     serang/pukul = saat (0..1) dalam satu tusukan tombak / ayunan kapak.
     isyarat = 0..6 gerak tangan saat bercakap atau menawarkan dagangan; duduk = bersila;
     kuras = 0..3 menaikturunkan ember di atas sumur; sapu = 0..3 mengayun sapu lidi.
+    pikul = tangan kanan menahan pikulan di bahu (pikulannya digambar pemanggil).
     satuan = 'pemanah' (panah = saat 0..1 dalam satu tembakan) atau 'pendekar' (menyerang dengan pukul).
     tongkat = membawa kayu gembala; halau = saat (0..1) mengayunkannya untuk memanggil hewan."""
     m = Model()
@@ -398,6 +399,8 @@ def warga(fase, kerajaan, bawa=None, aksi=None, taruh=None, prajurit=False, sera
         elif sapu is not None:
             g = math.sin(sapu / 4 * math.tau)
             ujung = (0.12 + 0.04 * g, sisi * 0.02 + 0.06 * g, 0.24 + sisi * 0.04)
+        elif pikul and sisi < 0:
+            ujung = (0.13, -0.1, 0.36 + naik)
         elif pedang and sisi < 0 and pukul is None:
             ujung = (0.13, -0.13, 0.27 + naik)
         elif obor and sisi < 0:

@@ -145,8 +145,11 @@ class Gambar(private val aset: AssetManager) {
             Array(8) { ambil("jasad_${nama}_${kerajaan}_$it") },
         )
 
-        /** Kapal: jung 0 = layar digulung, 1 = terkembang; perahu dan lancaran 0 = diam, 1..8 = mendayung. */
-        val kapal = mapOf(JenisUnit.PERAHU to 9, JenisUnit.JUNG to 2, JenisUnit.LANCARAN to 9, JenisUnit.JUNG_PERANG to 2)
+        /** Pedagang berpikulan: bakulnya kosong, lalu penuh; bingkai seperti [warga]. */
+        val pedagang = listOf("pedagang", "pedagang_penuh").map { n -> deret(9) { f, a -> "${n}_${kerajaan}_${f}_$a" } }
+
+        /** Kapal: jung dan kapal dagang 0 = layar digulung, 1 = terkembang; perahu dan lancaran 0 = diam, 1..8 = mendayung. */
+        val kapal = mapOf(JenisUnit.PERAHU to 9, JenisUnit.JUNG to 2, JenisUnit.LANCARAN to 9, JenisUnit.JUNG_PERANG to 2, JenisUnit.KAPAL_DAGANG to 2)
             .mapValues { (j, n) -> deret(n) { f, a -> "${j.name.lowercase()}_${kerajaan}_${f}_$a" } } +
             khas(laut = true) { k, _ -> asli(9) { f, a -> "${k}_${f}_$a" } }
         /** Perahu nelayan menebar lalu menarik jala. */
