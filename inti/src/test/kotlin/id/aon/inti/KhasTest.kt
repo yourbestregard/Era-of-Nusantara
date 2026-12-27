@@ -71,7 +71,7 @@ class KhasTest {
         assertEquals(khas.size, khas.map { it.nama }.toSet().size)
     }
 
-    /** Dari barak, candi, dermaga, dan istana, di kerajaan mana pun dan zaman mana pun. */
+    /** Dari barak, candi, dermaga, pasar, dan istana, di kerajaan mana pun dan zaman mana pun. */
     @Test fun semuaUnitBaruDarahnyaPenuh() {
         for (z in Zaman.values()) {
             val p = Permainan(Nusantara.buat(), Susunan(Nusantara.KERAJAAN.map { Peserta(it.kode, Kendali.PENJAGA) }, 0))
@@ -79,10 +79,11 @@ class KhasTest {
             for (s in p.pihak) {
                 s.zaman = z
                 s.unit.clear()
-                for (tempat in listOf(JenisBangunan.CANDI, JenisBangunan.BARAK, JenisBangunan.DERMAGA)) {
+                for (tempat in listOf(JenisBangunan.CANDI, JenisBangunan.BARAK, JenisBangunan.DERMAGA, JenisBangunan.PASAR)) {
                     val b = when (tempat) {
                         JenisBangunan.CANDI -> s.candi
                         JenisBangunan.DERMAGA -> p.letakDermaga(s.nomor)!!.let { (x, y) -> Bangunan(tempat, x, y, s.nomor).also { p.dirikan(it) } }
+                        JenisBangunan.PASAR -> Bangunan(tempat, s.candi.x - 8, s.candi.y, s.nomor).also { p.dirikan(it) }
                         else -> Bangunan(tempat, s.candi.x + 8, s.candi.y, s.nomor).also { p.dirikan(it) }
                     }
                     b.daftarLatih.addAll(p.latihan(b).filter { it.zaman <= z })

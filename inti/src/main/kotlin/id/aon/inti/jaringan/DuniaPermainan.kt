@@ -12,6 +12,9 @@ import id.aon.inti.Sumber
 import id.aon.inti.Susunan
 import id.aon.inti.beli
 import id.aon.inti.jual
+import id.aon.inti.kampung
+import id.aon.inti.kirimUpeti
+import id.aon.inti.suruhNiaga
 import id.aon.inti.suruhPindah
 import id.aon.inti.tempatkan
 import java.io.EOFException
@@ -136,5 +139,7 @@ internal fun Perintah.jalankan(p: Permainan, nomor: Int): Int {
         Perintah.Jenis.TEMPATKAN -> milik()?.let { p.tempatkan(it, angka[1] != 0).angka() } ?: 0
         Perintah.Jenis.JUAL -> Sumber.values().getOrNull(angka[0])?.let { p.jual(s, it).angka() } ?: 0
         Perintah.Jenis.BELI -> Sumber.values().getOrNull(angka[0])?.let { p.beli(s, it).angka() } ?: 0
+        Perintah.Jenis.UPETI -> p.kampung.getOrNull(angka[0])?.let { p.kirimUpeti(s, it).angka() } ?: 0
+        Perintah.Jenis.NIAGA -> if (angka[0] < 0) p.suruhNiaga(regu, null) else p.kampung.getOrNull(angka[0])?.let { p.suruhNiaga(regu, it) } ?: 0
     }
 }

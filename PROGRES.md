@@ -6,6 +6,8 @@ Terakhir diperbarui: 2026-12-28
 **Cabang:** `claude/project-thread-c1opn1`, dari `main` sesudah PR #14. Pemilik meminta semuanya dikerjakan berurutan, jadi tidak berhenti di antara tahap. Menyentuh hampir semua `inti/` dan layar permainan; sesi lain jangan mengerjakan bagian yang sama. Rancangan: `RANCANGAN.md`.
 
 - [ ] 22 Kampung merdeka: direbut dengan pasukan atau dirangkul dengan upeti, memberi hasil terus-menerus; pedagang ke kampung bersahabat, darat dan laut
+  - [x] `inti/`: 52 kampung, penguasaan, upeti, berkah, pedagang dan kapal dagang, bot (`Kampung`, `Perantau`), simpanan versi 13, uji
+  - [ ] Gambar, tampilan, bunyi, panduan, README, situs, catatan rilis, pemeriksaan Robolectric
 - [ ] 23 Tambahan kecil: cukai kapal di selat, padewakang Gowa, bot membangun pagar
 - [ ] 24 Kabut perang, berburu rusa, penyergapan dengan obor padam, harimau malam, musim hujan dan kemarau
 - [ ] 25 Cara menang lain: mode Lindungi Datu, grafik dan gelar di layar akhir

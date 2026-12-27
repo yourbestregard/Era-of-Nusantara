@@ -31,6 +31,8 @@ class Peta(
     /** Endapan selain kayu (semak, tambang, dan ikan di laut), menurut nomor petak. */
     endapan: Map<Int, Sumber> = emptyMap(),
     alun: List<Alun> = emptyList(),
+    /** Kampung merdeka; tanahnya tidak bisa dibangun. */
+    val kampung: List<LetakKampung> = emptyList(),
 ) {
     // Larik (bukan HashMap/Set) karena diperiksa ribuan kali tiap bingkai.
     private val endapan = arrayOfNulls<Sumber>(lebar * tinggi).also { for ((p, s) in endapan) it[p] = s }
@@ -159,8 +161,12 @@ class Peta(
 
     init {
         for (b in benda) tutup(b.x, b.y, b.setengahX, b.setengahY)
+        for (k in kampung) for (b in k.benda) tutup(b.x, b.y, b.setengahX, b.setengahY)
         aturAlun(alun)
     }
+
+    /** Petak tanah kampung merdeka. */
+    fun diKampung(x: Int, y: Int) = kampung.any { it.berisi(x, y) }
 
     /** Nomor pulau tiap petak menurut medan saat peta dibuat, tanpa menghitung bangunan; -1 = laut atau gunung. */
     private val nomorPulau = IntArray(lebar * tinggi) { -1 }.also { nomor ->

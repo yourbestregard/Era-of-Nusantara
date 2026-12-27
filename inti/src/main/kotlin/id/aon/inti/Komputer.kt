@@ -35,14 +35,17 @@ enum class Kesulitan(
     /** Perahu nelayan, dan kapal perang yang mengawal penyeberangan. */
     val perahu: Int = 0,
     val kapalPerang: Int = 0,
+    /** Kampung yang ingin dirangkulnya, dan pedagang yang dilatihnya. */
+    val kampung: Int = 1,
+    val pedagang: Int = 1,
 ) {
     // Modal dan kecepatan kerja semua tingkat sama dengan pemain; bedanya hanya kecerdasan.
     MUDAH(1, "Mudah", 720f, 3, 6, 9, 2, 1, 1, 2f, 780f, 1500f),
-    SEDANG(0, "Sedang", 420f, 5, 12, 12, 3, 1, 2, 1.5f, 480f, 900f, membela = true, menara = 1, perahu = 1, kapalPerang = 1),
-    SULIT(2, "Sulit", 330f, 5, 18, 18, 4, 2, 3, 0.5f, 360f, 720f, membela = true, imbangi = true, menara = 2, perahu = 2, kapalPerang = 3),
+    SEDANG(0, "Sedang", 420f, 5, 12, 12, 3, 1, 2, 1.5f, 480f, 900f, membela = true, menara = 1, perahu = 1, kapalPerang = 1, kampung = 2, pedagang = 2),
+    SULIT(2, "Sulit", 330f, 5, 18, 18, 4, 2, 3, 0.5f, 360f, 720f, membela = true, imbangi = true, menara = 2, perahu = 2, kapalPerang = 3, kampung = 3, pedagang = 3),
     SANGAT_SULIT(
         3, "Sangat Sulit", 240f, 6, 24, 20, 5, 3, 4, 0.25f, 300f, 600f, tambahGelombang = 4,
-        membela = true, imbangi = true, cerdik = true, menara = 3, perahu = 3, kapalPerang = 5,
+        membela = true, imbangi = true, cerdik = true, menara = 3, perahu = 3, kapalPerang = 5, kampung = 5, pedagang = 4,
     ),
 }
 
@@ -61,6 +64,7 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
     /** Nomor pihak yang sedang diincar; -1 = tidak ada yang bisa didatangi. */
     internal var incaran = -1
     internal val armada = Armada(permainan, s)
+    internal val perantau = Perantau(permainan, s)
 
     fun pikir(detik: Float) {
         jeda -= detik
@@ -79,6 +83,7 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
         val menahan = menabung() || tempa()
         if (!armada.latih(lawan, besarGelombang, hanyaKayu = menahan) && !menahan) latih()
         armada.pikir(lawan)
+        perantau.pikir(menahan, pasukan().filter { !it.menyerbu && !it.mundur && it.incaran == null && it.incaranGedung == null && armada.diRumah(it) && it.naikKe == null })
         serbu()
     }
 
@@ -122,6 +127,9 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
             // Bila lawannya di seberang laut, kayunya dikumpulkan dulu untuk dermaga.
             armada.perluDermaga(lawan) && (armada.butuhKayu(lawan, besarGelombang) || s.stok[Sumber.KAYU.ordinal] >= JenisBangunan.DERMAGA.kayu) -> JenisBangunan.DERMAGA
             berdiri(JenisBangunan.KEBUN) < tingkat.kebun -> JenisBangunan.KEBUN
+            // Kampung sudah bersahabat: pasar untuk para pedagangnya.
+            berdiri(JenisBangunan.PASAR) == 0 && perantau.perluPasar() && s.stok[Sumber.KAYU.ordinal] >= JenisBangunan.PASAR.kayu &&
+                s.stok[Sumber.BATU.ordinal] >= JenisBangunan.PASAR.batu + if (perluBengkel()) JenisBangunan.BENGKEL.batu else 0 -> JenisBangunan.PASAR
             // Kayu menumpuk sedangkan makanan kurang: kayunya dijadikan sawah.
             berdiri(JenisBangunan.SAWAH) < tingkat.sawah && s.stok[Sumber.KAYU.ordinal] >= KAYU_LEBIH &&
                 s.stok[Sumber.MAKANAN.ordinal] < MAKANAN_CUKUP -> JenisBangunan.SAWAH
@@ -334,8 +342,8 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
             }
             return dasar + if (lawan.isEmpty()) 0f else 6f * lawan.count { l.unit.unggul(it.jenis) > 1f } / lawan.size
         }
-        // Kayunya disisihkan untuk kapal selama pasukannya belum bisa menyeberang.
-        val hemat = armada.butuhKayu(this.lawan, besarGelombang)
+        // Kayunya disisihkan untuk kapal selama pasukannya belum bisa menyeberang, atau untuk pasar.
+        val hemat = armada.butuhKayu(this.lawan, besarGelombang) || perantau.menungguPasar()
         fun punya(l: Latihan) = s.unit.count { it.jenis == l.unit } + s.gedung.sumOf { b -> b.daftarLatih.count { it == l } }
         return Latihan.values().filter { it.tempat == JenisBangunan.BARAK && it.milik(s.kerajaan.kode) && s.zaman >= it.zaman && bobot(it) > 0f && !(hemat && it.kayu > 0) }
             .sortedBy { (punya(it) + 1) / bobot(it) }

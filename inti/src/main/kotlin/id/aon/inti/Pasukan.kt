@@ -128,7 +128,13 @@ enum class JenisUnit(
     PEMBURU_KASUARI(
         "pemburu kasuari", 42, 13, 9, 2, jeda = 1.72f, laju = 0.945f, jangkau = 5f, golongan = PEMANAH,
         khas = Khas("onin", "panahnya 60% lebih kuat pada lawan yang nyawanya tinggal separuh", "Pemburu dari hutan Semenanjung Onin.", sekarat = 1.6f),
-    );
+    ),
+
+    // ---------- pedagang ----------
+    /** Memikul barang dari kampung sahabat dan pulang membawa emas; tidak bersenjata. */
+    PEDAGANG("pedagang", 35, 8, 0, 0, jeda = 1f, laju = 1.04f),
+    /** Kapal dagang ke kampung di tepi laut; muatannya lebih banyak, tetapi tidak bersenjata. */
+    KAPAL_DAGANG("kapal dagang", 120, 35, 0, 0, jeda = 1f, laju = 1.12f, tempat = 2, laut = true);
 
     /** Satuan biasa yang paling mirip dengannya; satuan biasa bergolongan dirinya sendiri. */
     val golongan: JenisUnit = golongan ?: this
@@ -137,9 +143,12 @@ enum class JenisUnit(
     /** Perlu ruang lebih dari satu petak. */
     internal val besar get() = golongan == GAJAH || laut && this != PERAHU
     /** Bisa masuk menara. */
-    val muatMenara get() = golongan != GAJAH && !laut && khas?.berkuda != true
+    val muatMenara get() = golongan != GAJAH && !laut && !dagang && khas?.berkuda != true
     /** Untuk berperang; warga, perahu nelayan, dan kapal angkut tidak. */
     val tempur get() = this != WARGA && daya > 0
+
+    /** Pulang pergi ke kampung sahabat membawa emas. */
+    val dagang get() = this == PEDAGANG || this == KAPAL_DAGANG
 
     /** Pengali kerusakan [this] terhadap [lawan]. */
     fun unggul(lawan: JenisUnit): Float = golongan.lawan(lawan.golongan, khas?.tembusLambung == true) * if (lawan.laut) 1f else khas?.keOrang ?: 1f
@@ -187,6 +196,8 @@ enum class JenisUnit(
         JUNG -> "mengangkut $muat orang menyeberang laut (gajah dihitung dua)"
         LANCARAN -> "kapal perang cepat, unggul atas kapal lain"
         JUNG_PERANG -> "lamban, cetbangnya merobohkan bangunan dekat pantai"
+        PEDAGANG -> "berdagang ke kampung sahabat dan pulang membawa emas"
+        KAPAL_DAGANG -> "berdagang ke kampung sahabat di tepi laut"
         else -> khas!!.teks
     }
 
@@ -250,7 +261,10 @@ enum class Latihan(
     KORA_KORA(JenisUnit.KORA_KORA, 0, 45, 26f, kayu = 120),
     KAPITA(JenisUnit.KAPITA, 65, 30),
     PEMBURU_ALIFURU(JenisUnit.PEMBURU_ALIFURU, 65, 30),
-    PEMBURU_KASUARI(JenisUnit.PEMBURU_KASUARI, 0, 30, kayu = 70);
+    PEMBURU_KASUARI(JenisUnit.PEMBURU_KASUARI, 0, 30, kayu = 70),
+
+    PEDAGANG(JenisUnit.PEDAGANG, JenisBangunan.PASAR, 40, 0, 14f, kayu = 40),
+    KAPAL_DAGANG(JenisUnit.KAPAL_DAGANG, JenisBangunan.DERMAGA, 0, 20, 22f, kayu = 110);
 
     /** Satuan khas: sejak zaman Kedatuan, di tempat golongannya. */
     constructor(khas: JenisUnit, makanan: Int, emas: Int, lama: Float = 17f, kayu: Int = 0) :

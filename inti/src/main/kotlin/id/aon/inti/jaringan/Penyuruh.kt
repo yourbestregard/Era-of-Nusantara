@@ -4,6 +4,7 @@ import id.aon.inti.Bangunan
 import id.aon.inti.Ilmu
 import id.aon.inti.JenisBangunan
 import id.aon.inti.JenisUnit
+import id.aon.inti.Kampung
 import id.aon.inti.Latihan
 import id.aon.inti.Permainan
 import id.aon.inti.Sumber
@@ -11,6 +12,8 @@ import id.aon.inti.Warga
 import id.aon.inti.alasanTidakBisaBeli
 import id.aon.inti.alasanTidakBisaJual
 import id.aon.inti.alasanTidakBisaPindah
+import id.aon.inti.alasanTidakBisaUpeti
+import id.aon.inti.bisaBerdagang
 import id.aon.inti.butuhPekerja
 import id.aon.inti.calonPekerja
 import id.aon.inti.puingDekat
@@ -92,13 +95,19 @@ class Penyuruh(private val p: Permainan, private val kirim: ((String) -> Unit)? 
         p.calonPekerja(b, menganggur).isNotEmpty() && suruh(Perintah.Jenis.TEMPATKAN, b.id, if (menganggur) 1 else 0)
     fun jual(jenis: Sumber) = p.alasanTidakBisaJual(jenis) == null && suruh(Perintah.Jenis.JUAL, jenis.ordinal)
     fun beli(jenis: Sumber) = p.alasanTidakBisaBeli(jenis) == null && suruh(Perintah.Jenis.BELI, jenis.ordinal)
+    fun upeti(k: Kampung) = p.alasanTidakBisaUpeti(k) == null && suruh(Perintah.Jenis.UPETI, k.nomor)
+    /** Pedagang terpilih berdagang ke [k]; null = kampung sahabat yang paling cocok. */
+    fun berdagang(k: Kampung?): Int {
+        val regu = terpilih.filter { it.jenis.dagang && (k == null || p.bisaBerdagang(it, k)) }
+        return if (k != null && k.pemegang != p.sudut) 0 else suruh(Perintah.Jenis.NIAGA, regu, k?.nomor ?: -1)
+    }
     fun pintu(b: Bangunan) = milikku(b) && b.kawanan != null && suruh(Perintah.Jenis.PINTU, b.id)
     fun latih(b: Bangunan, l: Latihan) =
         milikku(b) && p.alasanTidakBisaLatih(b, l) == null && suruh(Perintah.Jenis.LATIH, b.id, l.ordinal)
 
     /** Petak bangunan itu sendiri = hapus titik kumpulnya. */
     fun titikKumpul(b: Bangunan, x: Int, y: Int) =
-        milikku(b) && b.latihan.isNotEmpty() && suruh(Perintah.Jenis.TITIK_KUMPUL, b.id, x, y)
+        milikku(b) && b.bisaKumpul && suruh(Perintah.Jenis.TITIK_KUMPUL, b.id, x, y)
 
     fun naikZaman() = p.alasanTidakBisaNaik() == null && suruh(Perintah.Jenis.NAIK_ZAMAN)
     fun tempa(i: Ilmu) = p.alasanTidakBisaTempa(i) == null && suruh(Perintah.Jenis.TEMPA, i.ordinal)

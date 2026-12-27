@@ -15,6 +15,14 @@ object Nusantara {
     /** Kota di petak ini, sedikit digeser dari letak sejarahnya supaya kota yang bertetangga tidak berebut lahan. */
     private class Kota(val kode: String, val bujur: Float, val lintang: Float)
 
+    /** Kampung merdeka; [barang] dan hasilnya diterangkan di [LetakKampung]. */
+    private class Dusun(
+        val kode: String, val nama: String, val bujur: Float, val lintang: Float, val barang: String, val rupa: String,
+        val sumber: Sumber? = null, val semenit: Int = 0, val berkah: Berkah? = null,
+        /** Jari-jari tambahan tanah bagi pulau yang terlalu sempit untuk sebuah kampung. */
+        val pulau: Float = 0f,
+    )
+
     /**
      * Satu pulau atau gugus: petak (x, y) = titik (bujur, lintang) paling barat laut, lalu [sx] dan [sy]
      * petak untuk tiap derajat. [hutan] = persen rumpun hutan.
@@ -34,6 +42,7 @@ object Nusantara {
         val danau: FloatArray = FloatArray(0),
         /** Pulau-pulau kecil: bujur, lintang, setengah lebar, setengah tinggi (petak). */
         val kecil: FloatArray = FloatArray(0),
+        val kampung: List<Dusun> = emptyList(),
     ) {
         fun keX(b: Float) = x + (b - bujur) * sx
         fun keY(l: Float) = y + (lintang - l) * sy
@@ -62,6 +71,17 @@ object Nusantara {
             ),
             listOf(p(95.7f,4.9f, 96.8f,3.6f, 98.4f,2.2f, 100.2f,0.2f, 101.1f,-1.9f, 102.6f,-3.6f, 104.0f,-4.7f, 104.8f,-5.4f)),
             danau = p(98.85f,2.65f, 4.5f,6.5f), // Toba
+            kampung = listOf(
+                Dusun("haru", "Haru", 98.9f, 3.55f, "kemenyan", "pasai", Sumber.EMAS, 20),
+                Dusun("barus", "Barus", 98.45f, 2f, "kapur barus", "pasai", Sumber.EMAS, 32),
+                Dusun("tanahdatar", "Tanah Datar", 100.55f, -0.5f, "emas urai", "melayu", Sumber.EMAS, 24),
+                Dusun("muaratakus", "Muara Takus", 101.6f, 0.05f, "bata candi", "melayu", Sumber.BATU, 28),
+                Dusun("muarojambi", "Muaro Jambi", 104.05f, -1.65f, "ramuan para biksu", "melayu", berkah = Berkah.OBAT),
+                Dusun("bengkulu", "Bengkulu", 102f, -3.6f, "padi ladang", "sriwijaya", Sumber.MAKANAN, 45),
+                Dusun("pasemah", "Pasemah", 103.1f, -4.15f, "pawang gajah", "sriwijaya", berkah = Berkah.GAJAH),
+                Dusun("lampung", "Lampung", 105f, -5.75f, "damar", "sriwijaya", Sumber.EMAS, 20, pulau = 7f),
+                Dusun("bangka", "Bangka", 106.3f, -2.2f, "timah", "sriwijaya", Sumber.EMAS, 22, pulau = 6.5f),
+            ),
         ),
         // Semenanjung Malaya, Bintan, dan Lingga.
         Gugus(10f, 8f, 95f, 6f, 13.5f, 14f, 58,
@@ -70,6 +90,10 @@ object Nusantara {
             ),
             barisan = listOf(p(101.3f,5.9f, 101.6f,4.7f, 102.1f,3.5f)),
             kecil = p(104.65f,0.75f, 3.8f,3.9f, 104.70f,-0.15f, 3.0f,2.4f),
+            kampung = listOf(
+                Dusun("kedah", "Kedah", 100.95f, 5.3f, "tungku besi", "pasai", berkah = Berkah.BESI),
+                Dusun("tumasik", "Tumasik", 103.65f, 1.95f, "bandar singgah", "melayu", Sumber.EMAS, 26),
+            ),
         ),
         // Jawa dan Madura.
         Gugus(160f, 185f, 105.1f, -5.9f, 18f, 27f, 38,
@@ -87,6 +111,14 @@ object Nusantara {
             ),
             gunungApi = p(107.35f,-7.05f,3.2f, 108.5f,-7.2f,2.8f, 109.2f,-7.4f,2.8f, 110.55f,-7.55f,2.6f, 111.2f,-7.9f,3f,
                 112.1f,-8.05f,2.6f, 113.1f,-8.1f,3.4f, 114.0f,-8.15f,2.8f),
+            kampung = listOf(
+                Dusun("banten", "Banten", 105.4f, -6.75f, "lada", "pajajaran", Sumber.EMAS, 22, pulau = 6.5f),
+                Dusun("cirebon", "Cirebon", 108.55f, -6.85f, "terasi dan ikan asin", "pajajaran", Sumber.MAKANAN, 45),
+                Dusun("jepara", "Jepara", 110.85f, -6.6f, "galangan kapal", "mataram", berkah = Berkah.KAPAL),
+                Dusun("pacitan", "Pacitan", 111.1f, -8.2f, "batu dan kapak batu", "majapahit", Sumber.BATU, 28),
+                Dusun("madura", "Madura", 113.5f, -7.05f, "garam", "majapahit", Sumber.EMAS, 20, pulau = 6.5f),
+                Dusun("blambangan", "Blambangan", 114.1f, -8.4f, "padi", "majapahit", Sumber.MAKANAN, 45),
+            ),
         ),
         // Kalimantan, Belitung, Natuna, dan Pulau Laut.
         Gugus(195f, 20f, 108.9f, 7f, 13.4f, 13f, 60,
@@ -106,6 +138,14 @@ object Nusantara {
             listOf(p(111.6f,-0.9f, 113.4f,-0.2f), p(113.6f,1.2f, 114.8f,1.8f, 115.6f,3.0f, 116.0f,4.4f), p(116.0f,-2.3f, 115.95f,-3.4f)),
             gunungApi = p(116.5f,6.0f,3.4f), // Kinabalu
             kecil = p(107.95f,-2.90f, 5.3f,4.4f, 107.90f,3.90f, 4.5f,4.4f, 117.10f,-3.60f, 3.0f,5.8f),
+            kampung = listOf(
+                Dusun("sambas", "Sambas", 109.75f, 1.15f, "emas urai", "tanjungpura", Sumber.EMAS, 26),
+                Dusun("mentaya", "Mentaya", 112.85f, -2.4f, "rotan", "tanjungpura", Sumber.KAYU, 45),
+                Dusun("tewah", "Tewah", 113.7f, -1f, "kayu ulin", "dipa", Sumber.KAYU, 50),
+                Dusun("berau", "Berau", 117.35f, 2.3f, "sarang walet", "kutai", Sumber.EMAS, 26),
+                Dusun("brunei", "Brunei", 114.7f, 4.5f, "kamper", "kutai", Sumber.EMAS, 28),
+                Dusun("belitung", "Belitung", 107.95f, -2.9f, "besi", "sriwijaya", berkah = Berkah.BESI, pulau = 6.5f),
+            ),
         ),
         // Bali dan Nusa Penida.
         Gugus(336f, 215f, 114.45f, -8.07f, 36.8f, 50f, 34,
@@ -117,12 +157,18 @@ object Nusantara {
             gunungApi = p(115.52f,-8.33f,3.4f, 115.0f,-8.3f,2.6f),
             danau = p(115.36f,-8.21f, 2.2f,2.6f), // Batur
             kecil = p(115.65f,-8.78f, 2.9f,3.4f),
+            kampung = listOf(
+                Dusun("jembrana", "Jembrana", 114.55f, -8.3f, "kerbau", "bali", Sumber.MAKANAN, 42, pulau = 6.3f),
+            ),
         ),
         // Lombok.
         Gugus(392f, 215f, 115.85f, -8.2f, 47f, 56f, 30,
             listOf(p(116.05f,-8.42f, 116.2f,-8.23f, 116.5f,-8.22f, 116.72f,-8.36f, 116.7f,-8.7f, 116.6f,-8.92f, 116.1f,-8.95f, 115.86f,-8.8f, 116.05f,-8.7f)),
             listOf(Kota("selaparang", 116.4f, -8.64f)),
             gunungApi = p(116.4f,-8.4f,3.8f), // Rinjani
+            kampung = listOf(
+                Dusun("bayan", "Bayan", 116.2f, -8.2f, "padi bulu", "selaparang", Sumber.MAKANAN, 42, pulau = 6.5f),
+            ),
         ),
         // Sumbawa dan Komodo.
         Gugus(440f, 216f, 116.75f, -8.12f, 27f, 44f, 26,
@@ -133,6 +179,10 @@ object Nusantara {
             listOf(Kota("bima", 118.72f, -8.6f)),
             gunungApi = p(117.92f,-8.3f,3.2f, 117.2f,-8.7f,2.6f), // Tambora
             kecil = p(119.5f,-8.61f, 3f,5f),
+            kampung = listOf(
+                Dusun("seran", "Seran", 117.15f, -8.62f, "kayu sepang", "bima", Sumber.EMAS, 24),
+                Dusun("dompu", "Dompu", 117.95f, -8.7f, "madu hutan", "bima", Sumber.MAKANAN, 42),
+            ),
         ),
         // Flores, Solor, Lembata, dan Alor.
         Gugus(514f, 214f, 119.8f, -8.05f, 24f, 46f, 26,
@@ -143,6 +193,11 @@ object Nusantara {
             listOf(Kota("larantuka", 122.4f, -8.6f)),
             gunungApi = p(121.7f,-8.7f,2.8f, 120.5f,-8.6f,3f, 122.85f,-8.4f,2f),
             kecil = p(123.62f,-8.38f, 7.4f,9.0f, 124.60f,-8.26f, 10.8f,7.2f),
+            kampung = listOf(
+                Dusun("manggarai", "Manggarai", 120.35f, -8.45f, "kayu manis", "larantuka", Sumber.EMAS, 22),
+                Dusun("ende", "Ende", 121.25f, -8.65f, "tenun dan kelapa", "larantuka", Sumber.MAKANAN, 40),
+                Dusun("lamalera", "Lamalera", 123.62f, -8.38f, "perahu pemburu paus", "larantuka", berkah = Berkah.KAPAL),
+            ),
         ),
         // Sumba dan Sabu.
         Gugus(470f, 266f, 118.95f, -9.28f, 26f, 37f, 24,
@@ -152,6 +207,9 @@ object Nusantara {
             listOf(Kota("umalulu", 120.3f, -9.85f)),
             gunungApi = p(119.7f,-9.7f,2.4f),
             kecil = p(121.85f,-10.50f, 4.4f,4.1f),
+            kampung = listOf(
+                Dusun("kodi", "Kodi", 119.25f, -9.6f, "kayu cendana", "umalulu", Sumber.EMAS, 24),
+            ),
         ),
         // Timor, Rote, dan Wetar.
         Gugus(585f, 262f, 123.4f, -8.2f, 20.5f, 20f, 20,
@@ -161,6 +219,10 @@ object Nusantara {
             listOf(Kota("wehali", 125.0f, -9.4f)),
             gunungApi = p(125.7f,-8.9f,3f, 124.2f,-9.7f,2.6f),
             kecil = p(123.00f,-10.53f, 5.7f,5.0f, 126.40f,-7.62f, 9.2f,3.9f),
+            kampung = listOf(
+                Dusun("amanuban", "Amanuban", 123.95f, -9.75f, "kayu cendana", "wehali", Sumber.EMAS, 28),
+                Dusun("lautem", "Lautem", 126.65f, -8.6f, "lilin lebah", "wehali", Sumber.EMAS, 22),
+            ),
         ),
         // Sulawesi, Buton, Selayar, Banggai, dan Sangihe.
         Gugus(352f, 55f, 118.8f, 1.9f, 16f, 16f, 46,
@@ -176,6 +238,14 @@ object Nusantara {
             gunungApi = p(120.35f,-5.3f,2.6f, 124.8f,1.3f,2.6f, 122.6f,0.7f,2f),
             danau = p(121.55f,-2.6f, 4f,3.4f), // Towuti
             kecil = p(123.60f,-5.05f, 5.4f,9.9f, 120.15f,-6.50f, 2.7f,5.4f, 123.75f,-1.95f, 6.3f,4.5f, 125.55f,2.75f, 2.7f,4.5f),
+            kampung = listOf(
+                Dusun("toraja", "Toraja", 119.4f, -3f, "kerbau belang", "luwu", Sumber.MAKANAN, 45),
+                Dusun("kaili", "Kaili", 119.75f, -0.6f, "kelapa", "luwu", Sumber.MAKANAN, 42),
+                Dusun("gorontalo", "Gorontalo", 122.7f, 0.75f, "emas urai", "luwu", Sumber.EMAS, 24),
+                Dusun("minahasa", "Minahasa", 124.5f, 1.2f, "beras", "ternate", Sumber.MAKANAN, 45),
+                Dusun("banggai", "Banggai", 122.9f, -0.95f, "besi", "luwu", berkah = Berkah.BESI),
+                Dusun("buton", "Buton", 123.6f, -5.05f, "pelaut dan pandai kapal", "gowa", berkah = Berkah.KAPAL),
+            ),
         ),
         // Ternate dan pulau-pulau kecil di selatannya: jauh lebih besar dari aslinya.
         Gugus(468f, 68f, 127.2f, 0.95f, 160f, 160f, 34,
@@ -185,6 +255,9 @@ object Nusantara {
             listOf(Kota("ternate", 127.355f, 0.80f)),
             gunungApi = p(127.275f,0.865f,3.4f, 127.395f,0.62f,2f), // Gamalama dan Kiematubu
             kecil = p(127.39f,0.62f, 8.1f,9.0f, 127.32f,0.49f, 4.5f,5.4f),
+            kampung = listOf(
+                Dusun("tidore", "Tidore", 127.39f, 0.6f, "cengkih", "ternate", Sumber.EMAS, 28),
+            ),
         ),
         // Halmahera, Bacan, Obi, dan Morotai.
         Gugus(516f, 45f, 127.4f, 2.2f, 40f, 26f, 48,
@@ -195,6 +268,11 @@ object Nusantara {
             listOf(Kota("jailolo", 127.87f, 0.9f)),
             gunungApi = p(127.8f,1.65f,3f, 128.55f,1.15f,2.4f, 128.1f,0.1f,2f),
             kecil = p(127.58f,-0.68f, 7.8f,8.0f, 127.80f,-1.50f, 13.4f,5.8f, 128.50f,2.30f, 6.7f,8.7f),
+            kampung = listOf(
+                Dusun("tobelo", "Tobelo", 128f, 1.75f, "sagu", "jailolo", Sumber.MAKANAN, 42),
+                Dusun("weda", "Weda", 128.1f, -0.45f, "damar", "jailolo", Sumber.KAYU, 45),
+                Dusun("bacan", "Bacan", 127.58f, -0.68f, "cengkih", "jailolo", Sumber.EMAS, 26),
+            ),
         ),
         // Buru, Seram, Ambon, dan Banda.
         Gugus(478f, 148f, 125.95f, -2.8f, 25f, 36f, 46,
@@ -206,6 +284,11 @@ object Nusantara {
             barisan = listOf(p(129.7f,-3.15f, 130.4f,-3.4f)),
             gunungApi = p(126.6f,-3.4f,3f),
             kecil = p(128.20f,-3.92f, 5.6f,5.0f, 129.82f,-4.50f, 3.5f,4.0f),
+            kampung = listOf(
+                Dusun("buru", "Buru", 126.6f, -3.5f, "minyak kayu putih", "sahulau", berkah = Berkah.OBAT),
+                Dusun("ambon", "Ambon", 128.2f, -3.92f, "cengkih", "sahulau", Sumber.EMAS, 26, pulau = 6.5f),
+                Dusun("banda", "Banda", 129.82f, -4.5f, "pala", "sahulau", Sumber.EMAS, 36, pulau = 7.6f),
+            ),
         ),
         // Papua, Waigeo, Misool, Biak, Yapen, Kei, Aru, dan Tanimbar.
         Gugus(625f, 92f, 130.9f, -0.1f, 12.3f, 13.6f, 62,
@@ -223,6 +306,14 @@ object Nusantara {
             listOf(p(135.4f,-3.85f, 137.0f,-4.0f, 138.5f,-4.2f, 140.0f,-4.6f, 141.0f,-5.0f), p(132.6f,-0.95f, 133.6f,-1.15f)),
             kecil = p(131.27f,0.07f, 4.5f,3.4f, 130.50f,-1.95f, 4.1f,3.0f, 135.95f,-0.92f, 4.8f,3.4f, 135.90f,-1.80f, 6.9f,2.4f,
                 132.80f,-5.70f, 2.8f,4.6f, 134.50f,-6.25f, 4.1f,9.9f, 131.35f,-7.55f, 4.8f,8.4f),
+            kampung = listOf(
+                Dusun("dore", "Dore", 133.9f, -1.6f, "bulu cenderawasih", "onin", Sumber.EMAS, 28),
+                Dusun("asmat", "Asmat", 138.75f, -5.6f, "kayu ukir", "onin", Sumber.KAYU, 45),
+                Dusun("baliem", "Baliem", 138.9f, -3.6f, "ubi", "onin", Sumber.MAKANAN, 45),
+                Dusun("sentani", "Sentani", 140.4f, -3f, "kapak batu", "onin", Sumber.BATU, 28),
+                Dusun("marind", "Marind", 140.2f, -7.6f, "sagu", "onin", Sumber.MAKANAN, 42),
+                Dusun("aru", "Kepulauan Aru", 134.5f, -6.25f, "mutiara", "onin", Sumber.EMAS, 30, pulau = 6.5f),
+            ),
         ),
     )
 
@@ -230,7 +321,8 @@ object Nusantara {
         g.kota.map { k -> Kerajaan(DaftarKerajaan.nama(k.kode), g.keX(k.bujur).roundToInt().toFloat(), g.keY(k.lintang).roundToInt().toFloat(), k.kode) }
     }.sortedBy { k -> DaftarKerajaan.semua.indexOfFirst { it.kode == k.kode } }
 
-    fun buat(): Peta {
+    /** [berkampung] = false hanya untuk membuka simpanan dari sebelum ada kampung merdeka. */
+    fun buat(berkampung: Boolean = true): Peta {
         val petak = Array(LEBAR * TINGGI) { Medan.LAUT }
         val dekatGunung = BooleanArray(LEBAR * TINGGI)
         val nomor = IntArray(LEBAR * TINGGI) { -1 }
@@ -242,6 +334,8 @@ object Nusantara {
             }
             for (i in 0 until g.kecil.size / 4)
                 Peta.isiPoligon(darat, LEBAR, TINGGI, bulat(g.keX(g.kecil[i * 4]), g.keY(g.kecil[i * 4 + 1]), g.kecil[i * 4 + 2], g.kecil[i * 4 + 3]), { it }, { it })
+            if (berkampung) for (k in g.kampung) if (k.pulau > 0f)
+                Peta.isiPoligon(darat, LEBAR, TINGGI, bulat(g.keX(k.bujur), g.keY(k.lintang), k.pulau, k.pulau), { it }, { it })
             for (i in darat.indices) if (darat[i] && nomor[i] < 0) nomor[i] = n
         }
         fun laut(x: Int, y: Int) = x in 0 until LEBAR && y in 0 until TINGGI && !darat[y * LEBAR + x]
@@ -281,7 +375,35 @@ object Nusantara {
         val endapan = HashMap(TataKota.endapan(petak, LEBAR, TINGGI, KERAJAAN) { x, y -> dekatGunung[y * LEBAR + x] })
         for (k in KERAJAAN) cukupkan(petak, endapan, k)
         tebarIkan(petak, nomor, endapan)
-        return Peta(LEBAR, TINGGI, petak, KERAJAAN, benda, endapan, alun)
+        return Peta(LEBAR, TINGGI, petak, KERAJAAN, benda, endapan, alun, if (berkampung) kampung(petak, endapan) else emptyList())
+    }
+
+    /** Kampung di letak sejarahnya, digeser seperlunya ke tanah yang cukup lapang dan jauh dari kota, lalu dibersihkan. */
+    private fun kampung(petak: Array<Medan>, endapan: MutableMap<Int, Sumber>): List<LetakKampung> {
+        val hasil = ArrayList<LetakKampung>()
+        val r = LetakKampung.JARI_TANAH
+        val tanah = (-r..r).flatMap { dy -> (-r..r).map { dx -> dy * LEBAR + dx } }
+        for (g in GUGUS) for (k in g.kampung) {
+            val x0 = g.keX(k.bujur).roundToInt()
+            val y0 = g.keY(k.lintang).roundToInt()
+            var terbaik = -1
+            var nilai = Float.MAX_VALUE
+            for (y in maxOf(r, y0 - GESER_KAMPUNG)..minOf(TINGGI - r - 1, y0 + GESER_KAMPUNG)) for (x in maxOf(r, x0 - GESER_KAMPUNG)..minOf(LEBAR - r - 1, x0 + GESER_KAMPUNG)) {
+                val i = y * LEBAR + x
+                val geser = hypot((x - x0).toFloat(), (y - y0).toFloat())
+                if (geser >= nilai || tanah.any { petak[i + it] == Medan.LAUT || petak[i + it] == Medan.SUNGAI }) continue
+                if (KERAJAAN.any { hypot(it.x - x, it.y - y) < JAUH_KOTA } || hasil.any { hypot((it.x - x).toFloat(), (it.y - y).toFloat()) < JAUH_KAMPUNG }) continue
+                val n = geser + tanah.count { petak[i + it] == Medan.GUNUNG } * 0.4f
+                if (n < nilai) { nilai = n; terbaik = i }
+            }
+            check(terbaik >= 0) { "Tidak ada tempat untuk kampung ${k.nama}" }
+            for (d in tanah) {
+                if (petak[terbaik + d] != Medan.PANTAI) petak[terbaik + d] = Medan.DATARAN
+                endapan.remove(terbaik + d)
+            }
+            hasil.add(LetakKampung(k.kode, k.nama, terbaik % LEBAR, terbaik / LEBAR, k.barang, k.sumber, k.semenit, k.berkah, k.rupa))
+        }
+        return hasil
     }
 
     /**
@@ -428,6 +550,10 @@ object Nusantara {
     private const val JARI_IKAN = 30
     private const val PETAK_IKAN = 14
     private const val JARI_CUKUP = 18
+    /** Kampung paling dekat sejauh ini dari kota dan dari kampung lain, dan paling jauh digeser sekian petak. */
+    private const val JAUH_KOTA = 23f
+    private const val JAUH_KAMPUNG = 13f
+    private const val GESER_KAMPUNG = 14
     private const val PANJANG_RUAS = 4.5f
     private const val LEKUK = 1.6f
 }

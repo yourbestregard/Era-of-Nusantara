@@ -188,6 +188,8 @@ class Bangunan(
     /** Satuan yang bisa dilatih di sini, termasuk yang zamannya belum tiba. */
     /** Yang bisa dilatih di sini oleh semua kerajaan; lihat juga [Permainan.latihan]. */
     val latihan get() = Latihan.values().filter { it.tempat == jenis && it.unit.khas == null }
+    /** Punya titik kumpul; pedagang langsung berangkat berdagang. */
+    val bisaKumpul get() = latihan.any { !it.unit.dagang }
 }
 
 /** Zaman diteliti di candi; tiap naik, warga bekerja lebih cepat dan unit lebih kuat. */
@@ -210,7 +212,7 @@ enum class Zaman(val nama: String, val makanan: Int, val emas: Int, val lama: Fl
 }
 
 /** Hal yang baru terjadi dan perlu terdengar. */
-enum class Bunyi { TEBANG, TAMBANG, PETIK, TERNAK, TERNAK_AYAM, TERNAK_DOMBA, BANGUN, PUKUL, GUGUR, ROBOH, BANGUNAN_SELESAI, UNIT_JADI, DISERANG, ZAMAN, MENANG, KALAH, KOKOK, DEWASA, PANAH, PANGKAT, TEMPA, KENTONGAN, KENTONGAN_AMAN, KERAJAAN_RUNTUH, CETBANG, KARAM, JARING }
+enum class Bunyi { TEBANG, TAMBANG, PETIK, TERNAK, TERNAK_AYAM, TERNAK_DOMBA, BANGUN, PUKUL, GUGUR, ROBOH, BANGUNAN_SELESAI, UNIT_JADI, DISERANG, ZAMAN, MENANG, KALAH, KOKOK, DEWASA, PANAH, PANGKAT, TEMPA, KENTONGAN, KENTONGAN_AMAN, KERAJAAN_RUNTUH, CETBANG, KARAM, JARING, KAMPUNG_DIRANGKUL, KAMPUNG_DIREBUT, KAMPUNG_DISERANG, KAMPUNG_LEPAS }
 
 class Kejadian(val bunyi: Bunyi, val x: Float, val y: Float, val pihak: Int)
 
@@ -449,6 +451,9 @@ class Warga(
         internal set
     internal var sasaran = 0
     internal var mengantar = false
+    /** Nomor kampung yang didatangi pedagang ini; -1 = memilih sendiri, [Niaga.ISTIRAHAT] = menunggu perintah. */
+    var niaga = -1
+        internal set
 
     private companion object {
         /** Pegawai istana berpedang: sigap berpatroli, sedikit lebih lemah daripada prajurit. */
@@ -556,6 +561,7 @@ class Permainan(
     private val pertahanan = Pertahanan(this)
     internal val perairan = Perairan(peta, ruang)
     internal val pelayaran = Pelayaran(this)
+    internal val perkampungan: Perkampungan
     internal val acakPintu = Acak(17)
 
     internal val kota: Kota
@@ -582,6 +588,7 @@ class Permainan(
         perairan.hitung()
         pencari = pihak.map { Jalur(peta, it.nomor, daratan, ruang) }
         kota = Kota(peta, pencari, daratan)
+        perkampungan = Perkampungan(this)
         for (s in pihak) {
             // Bangunan pusat lebih dulu, lalu rumah yang sudah berdiri sejak awal.
             for (b in peta.benda.filter { milik(it, s.kerajaan) }.sortedBy { !it.gambar.startsWith("candi") }) {
@@ -874,6 +881,7 @@ class Permainan(
             // Ternak terus bergerak.
             saya.gedung.any { it.jenis.ternak != null && it.selesai && !it.runtuh && !it.kosong } ||
             saya.unit.any { it.berjalan || it.tugas != null || it.proyek != null || it.bertempur } ||
+            kampung.any { it.pemegang >= 0 || it.perebut >= 0 || it.utusan.any { u -> u >= 0f } } ||
             pihak.any { s -> s !== saya && s.unit.any { it.berjalan || it.bertempur } } || saya.gedung.any { it.antrean > 0 })
 
     private val Warga.bertempur get() = incaran != null || incaranGedung != null
@@ -959,7 +967,7 @@ class Permainan(
      */
     fun bisaBangun(jenis: JenisBangunan, x: Int, y: Int, nomor: Int = sudut, kecuali: Bangunan? = null): Boolean {
         if (!tanah.muat(pihak[nomor], jenis, x, y, kecuali) || kecuali != null && x == kecuali.x && y == kecuali.y) return false
-        if (peta.diAlun(x, y)) return false
+        if (peta.diAlun(x, y) || peta.diKampung(x, y)) return false
         if (jenis.pesisir) return pelayaran.bisaDermaga(x, y, nomor)
         if (jenis.pertahanan) return !peta.adaBangunan(x, y) && !peta.depanPintuPagar(x, y) && bisaDitimpa(x, y) &&
             peta.medan(x, y).let { it == Medan.DATARAN || it == Medan.PANTAI }
@@ -972,7 +980,7 @@ class Permainan(
             if (peta.adaBangunan(tx, ty) && !(tepi && peta.adaPertahanan(tx, ty))) return false
             if (tepi) continue
             val m = peta.medan(tx, ty)
-            if (m != Medan.DATARAN && m != Medan.PANTAI || !bisaDitimpa(tx, ty) || peta.diAlun(tx, ty)) return false
+            if (m != Medan.DATARAN && m != Medan.PANTAI || !bisaDitimpa(tx, ty) || peta.diAlun(tx, ty) || peta.diKampung(tx, ty)) return false
         }
         // Pintu pagar harus menghadap petak yang bisa dilalui.
         if (jenis.berpagar && !peta.bisaDilalui(x + r + 1, y) && kecuali?.menempati(x + r + 1, y) != true) return false
@@ -1090,11 +1098,7 @@ class Permainan(
     internal fun suruhBongkar(s: Pihak, b: Bangunan): Boolean {
         if (b.pihak != s.nomor || b.runtuh || b.jenis == JenisBangunan.CANDI) return false
         // Yang masih menunggu dilatih di sini dikembalikan biayanya.
-        for (l in b.daftarLatih) {
-            bayar(s, Sumber.MAKANAN, -l.makanan)
-            bayar(s, Sumber.KAYU, -l.kayu)
-            bayar(s, Sumber.EMAS, -l.emas)
-        }
+        for (l in b.daftarLatih) for ((jenis, n) in biayaLatih(l, s.nomor)) bayar(s, jenis, -n)
         val (kayu, batu) = hasilBongkar(b)
         s.stok[Sumber.KAYU.ordinal] += kayu
         s.stok[Sumber.BATU.ordinal] += batu
@@ -1311,6 +1315,7 @@ class Permainan(
         tujuanSergap = -1
         masukKe = null
         lindung = false
+        if (jenis.dagang) niaga = Niaga.ISTIRAHAT
         naikKe = null
         mendarat = -1
         // Kapalnya mendapat perintah lain: yang hendak naik tidak menunggu lagi.
@@ -1608,19 +1613,24 @@ class Permainan(
             b.runtuh -> "Sudah runtuh"
             s.zaman < l.zaman -> "Perlu Zaman ${l.zaman.nama}"
             s.terisi + l.unit.tempat > s.kapasitas -> "Penduduk penuh, bangun rumah"
-            punya(s, Sumber.MAKANAN) < l.makanan -> "Makanan kurang (perlu ${l.makanan})"
-            punya(s, Sumber.KAYU) < l.kayu -> "Kayu kurang (perlu ${l.kayu})"
-            punya(s, Sumber.EMAS) < l.emas -> "Emas kurang (perlu ${l.emas})"
-            else -> null
+            else -> biayaLatih(l, s.nomor).firstOrNull { (jenis, n) -> punya(s, jenis) < n }?.let { (jenis, n) -> "${jenis.nama} kurang (perlu $n)" }
         }
+    }
+
+    /** Biaya melatih satu [l] bagi pihak [nomor], sesudah potongan dari kampung sahabatnya. */
+    fun biayaLatih(l: Latihan, nomor: Int = sudut): List<Pair<Sumber, Int>> {
+        val potongan = when {
+            l.unit.golongan == JenisUnit.GAJAH && berkah(pihak[nomor], Berkah.GAJAH) -> Kampung.HARGA_GAJAH
+            l.unit.laut && berkah(pihak[nomor], Berkah.KAPAL) -> Kampung.HARGA_KAPAL
+            else -> return l.biaya
+        }
+        return l.biaya.map { (jenis, n) -> jenis to (n * potongan).roundToInt() }
     }
 
     fun latih(b: Bangunan, l: Latihan? = b.latihan.firstOrNull()): Boolean {
         if (l == null || alasanTidakBisaLatih(b, l) != null) return false
         val s = pihak[b.pihak]
-        bayar(s, Sumber.MAKANAN, l.makanan)
-        bayar(s, Sumber.KAYU, l.kayu)
-        bayar(s, Sumber.EMAS, l.emas)
+        for ((jenis, n) in biayaLatih(l, s.nomor)) bayar(s, jenis, n)
         b.daftarLatih.add(l)
         return true
     }
@@ -1644,7 +1654,7 @@ class Permainan(
             b.daftarLatih.removeFirst()
             b.lamaLatih = 0f
             catat(Bunyi.UNIT_JADI, b.x.toFloat(), b.y.toFloat(), s.nomor)
-            if (w.jenis == JenisUnit.PERAHU && b.kumpul < 0) melaut(w) else keTitikKumpul(w, b)
+            if (w.jenis == JenisUnit.PERAHU && b.kumpul < 0) melaut(w) else if (!w.jenis.dagang) keTitikKumpul(w, b)
         }
     }
 
@@ -1653,7 +1663,7 @@ class Permainan(
      * mengerjakannya. Petak bangunan itu sendiri = hapus titik kumpul. false bila tidak terjangkau.
      */
     fun aturKumpul(b: Bangunan, x: Int, y: Int): Boolean {
-        if (b.runtuh || b.latihan.isEmpty()) return false
+        if (b.runtuh || !b.bisaKumpul) return false
         if (b.menempati(x, y)) { b.kumpul = -1; return true }
         val keluar = petakKeluar(b, b.latihan.first().unit) ?: return false
         if (x !in 0 until peta.lebar || y !in 0 until peta.tinggi) return false
@@ -2279,7 +2289,7 @@ class Permainan(
 
     /** Berjalan ke [t] bila bisa dicapai dan belum di sana. */
     internal fun pergiKe(w: Warga, t: Int): Boolean {
-        if (t == petak(w) || pencari[w.pihak].nomorDaratan(t) != daratan(w)) return false
+        if (t == petak(w) || cari(w).nomorDaratan(t) != daratan(w)) return false
         tuju(w, t)
         return w.jalur.isNotEmpty()
     }
@@ -2538,6 +2548,7 @@ class Permainan(
     /** Langkah berikut untuk warga yang sedang diam tetapi punya tugas. */
     private fun kerjakan(w: Warga, detik: Float) {
         if (w.pegawai) return tugasPegawai(w, detik)
+        if (w.jenis.dagang) return berdagang(w, detik)
         if (w.urusPintu != null) return urusPintuKandang(w)
         if (usaiBekerja(w)) {
             // Muatan disetor dulu, berapa pun isinya, lalu langsung mengambil obor.
@@ -2695,6 +2706,7 @@ class Permainan(
         pertahanan.majukanMenara(detik)
         terbangkanPanah(detik)
         pulihkanPasukan(detik)
+        perkampungan.majukan(detik)
         for (s in pihak) {
             // Pegawai yang gugur baru diganti sesudah jeda panjang.
             if (s.unit.any { it.pegawai && !it.tukang && it.nyawa <= 0 }) s.jedaPegawai = DETIK_GANTI_PEGAWAI
@@ -2785,7 +2797,7 @@ class Permainan(
         }
         lewatPintu(w, dari)
         // Jejak warga menjadi bahan tukang memilih jalan baru.
-        if (!w.prajurit && !w.pegawai) petak(w).let { if (it != dari) kota.injak(w.pihak, it) }
+        if ((!w.prajurit || w.jenis == JenisUnit.PEDAGANG) && !w.pegawai) petak(w).let { if (it != dari) kota.injak(w.pihak, it) }
     }
 
     /** Petak tempatnya berdiri baru saja ditutup pagar: melangkah ke petak terbuka terdekat, sisi dalam kota lebih dulu. */
@@ -3240,6 +3252,8 @@ class Permainan(
 
     /** [w] baru saja menumbangkan [korban]. */
     private fun menang(w: Warga, korban: Warga) {
+        // Bawaan pedagang yang dicegat menjadi rampasan.
+        if (korban.jenis.dagang && korban.jenisMuatan == Sumber.EMAS) pihak[w.pihak].stok[Sumber.EMAS.ordinal] += korban.muatan
         if (!korban.tempur && (!korban.pegawai || korban.tukang)) return
         naikkanPangkat(w)
         val k = w.jenis.khas ?: return
@@ -3324,6 +3338,7 @@ class Permainan(
             if (s.gedung.isEmpty()) continue
             val tabib = s.gedung.filter { it.jenis == JenisBangunan.BALAI_TABIB && it.selesai && !it.runtuh }
             val dermaga = s.gedung.filter { it.jenis.pesisir && it.selesai && !it.runtuh }
+            val laju = s.kelebihan.pulih * if (berkah(s, Berkah.OBAT)) Kampung.LAJU_PULIH else 1f
             for (w in s.unit) {
                 w.pulih = false
                 w.lamaTenang = if (w.menyerang) 0f else w.lamaTenang + detik
@@ -3336,7 +3351,7 @@ class Permainan(
                     s.istana?.let { jarakKe(w, it) <= JARI_PULIH } == true)
                 if (!diobati && !dekat && w.pangkat != Pangkat.SENAPATI) continue
                 w.pulih = true
-                w.sisaPulih += detik * w.nyawaPenuh * s.kelebihan.pulih * (if (diobati) PULIH_TABIB else if (dekat) PULIH_DEKAT else PULIH_SENAPATI)
+                w.sisaPulih += detik * w.nyawaPenuh * laju * (if (diobati) PULIH_TABIB else if (dekat) PULIH_DEKAT else PULIH_SENAPATI)
                 val n = w.sisaPulih.toInt()
                 w.sisaPulih -= n
                 w.nyawa = minOf(w.nyawaPenuh, w.nyawa + n)
@@ -3397,10 +3412,10 @@ class Permainan(
     }
 
     /** Biaya dan lama menempa tingkat berikutnya bagi pihak [nomor]. */
-    fun biayaTempa(i: Ilmu, nomor: Int = sudut) = pihak[nomor].let { s ->
-        i.biaya(s.ilmu[i.ordinal] + 1).map { (jenis, n) -> jenis to (n * s.kelebihan.tempa).roundToInt() }
-    }
-    fun lamaTempa(i: Ilmu, nomor: Int = sudut) = pihak[nomor].let { i.lama(it.ilmu[i.ordinal] + 1) * it.kelebihan.tempa }
+    fun biayaTempa(i: Ilmu, nomor: Int = sudut) =
+        i.biaya(pihak[nomor].ilmu[i.ordinal] + 1).map { (jenis, n) -> jenis to (n * hematTempa(pihak[nomor])).roundToInt() }
+    fun lamaTempa(i: Ilmu, nomor: Int = sudut) = i.lama(pihak[nomor].ilmu[i.ordinal] + 1) * hematTempa(pihak[nomor])
+    private fun hematTempa(s: Pihak) = s.kelebihan.tempa * if (berkah(s, Berkah.BESI)) Kampung.HARGA_TEMPA else 1f
 
     fun tempa(i: Ilmu): Boolean = tempa(saya, i)
 
@@ -3470,6 +3485,7 @@ class Permainan(
             singkirkan(b)
         }
         for (w in s.unit) w.nyawa = 0
+        perkampungan.lepaskan(s.nomor)
         kota.bubar(s)
         val x = s.candi.x.toFloat()
         val y = s.candi.y.toFloat()
