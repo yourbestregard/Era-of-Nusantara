@@ -2,7 +2,7 @@
 
 Terakhir diperbarui: 2026-12-28
 
-## Selesai, menunggu digabung: sinkron dengan repositori asal `bhinneka45` (permintaan pemilik 2026-12-28 00:55)
+## Di `main` (PR #13, build 252), menunggu dicoba di HP: sinkron dengan repositori asal `bhinneka45` (permintaan pemilik 2026-12-28 00:55)
 **Cabang:** `claude/project-thread-96rwhu`, dari `main` sesudah PR #11. Menyentuh `Kota`, `Permainan` (bangunan, pekerjaan warga, pegawai istana), `TataKota`, `Keadaan`, `Perintah`/`Penyuruh`, `Panduan`, `TampilanWilayah`, dan `tools/buat_gambar.py`. Sudah berisi PR #12 (pesan chat saat bermain dan darah unit baru), supaya keduanya tidak bentrok dan urutan penggabungannya bebas.
 
 Repositori asal menambah 97 commit sejak fork (`06ba90b`), termasuk PR #37 dari sini yang sudah digabungnya. Riwayatnya digabung ke sini supaya fork tidak lagi tertinggal, tetapi isinya dipilih satu per satu.
@@ -22,14 +22,19 @@ Diambil dan disesuaikan (21 kerajaan, main bersama, simpanan):
 - [x] Obor: dinyalakan saat mulai gelap, tidak menimpa gambar bangunan, apinya tidak tembus di depan pohon dan bangunan
 - [x] Panduan, README, situs, catatan rilis
 - [x] Dijalankan dan dipotret lewat Robolectric, portrait dan landscape
-- [ ] APK dirakit di PR
+- [x] APK dirakit (66 MB)
 - [ ] Dicoba di HP
 
 Tidak diambil karena di sini sudah ada dengan cara lain: jembatan lengkung, jalan sampai pintu, dan penataan ulang jalan; titik kumpul; memilih semua yang sejenis; tulisan anak dewasa; gambar WebP; kunci rilis di workflow; pesan yang tidak tertutup minimap; darah warga baru (cabang `claude/project-thread-iwgrlp`). Bangunan rapat tanpa jarak juga tidak diambil: pemilik meminta tetap ada ruang antar bangunan (2026-12-27). Pemecahan `Permainan.kt` tidak diambil supaya tidak bentrok dengan cabang yang sedang berjalan.
 
-Sesudah itu: pull request ke `bhinneka45` dari cabang tersendiri, dengan tautan dan tempat rilis repositori asal tetap seperti semula.
+Pull request ke `bhinneka45`:
+- [x] Cabang `claude/project-thread-96rwhu` disiapkan: isi `main`, ditambah satu commit yang mempertahankan tautan, tempat rilis, nomor build, `PERMINTAAN.md`, dan `PROGRES.md` milik repositori asal. Jangan diubah sampai PR-nya selesai
+- [ ] Diajukan pemilik lewat tautan yang sudah terisi (Claude tidak punya izin menulis di sana)
 
-## Selesai di PR #12, menunggu digabung: pesan chat tampil jelas di layar saat bermain (permintaan pemilik 2026-12-28 00:46)
+Menyusul (commit `efce9f13` di cabang itu, belum di `main`): sungai yang sering direnangi diberi jembatan dan jalan yang lama sepi dibongkar, diambil dari enam commit baru repositori asal sampai `9efd42d2`. 359 uji lulus.
+- [ ] Masuk ke `main` lewat PR tersendiri, menunggu izin pemilik
+
+## Di `main` (PR #12, build 252), menunggu dicoba di HP: pesan chat tampil jelas di layar saat bermain (permintaan pemilik 2026-12-28 00:46)
 **Cabang:** `claude/project-thread-x0rmj8`, dari `main` sesudah PR #11. Terbit dalam satu PR dan satu build dengan darah unit baru dari `claude/project-thread-iwgrlp`. Server tidak berubah.
 
 Sejak build 243 pesan yang datang sudah melayang 8 detik di kiri atas, tetapi hurufnya kecil dan rupanya sama dengan pesan permainan biasa, tertutup peta besar, dan yang datang selagi sambungan terputus sebentar tidak ditampilkan. Rencana:
@@ -38,7 +43,7 @@ Sejak build 243 pesan yang datang sudah melayang 8 detik di kiri atas, tetapi hu
 - [x] Aplikasi asli dijalankan lewat Robolectric dengan server dan dua pemain lain: pemain (portrait) dan penonton (landscape), pesan panjang, peta besar, dan sambungan yang terputus 40 detik
 - [ ] Dicoba di HP
 
-## Selesai di PR #12, menunggu digabung: darah unit penuh saat baru dibuat (permintaan pemilik 2026-12-28 00:46)
+## Di `main` (PR #12, build 252), menunggu dicoba di HP: darah unit penuh saat baru dibuat (permintaan pemilik 2026-12-28 00:46)
 **Cabang:** `claude/project-thread-iwgrlp`. Hanya menyentuh `Permainan.daftarkan` dan ujinya; pesan chat yang tampil saat bermain dikerjakan di cabang `claude/project-thread-x0rmj8`, supaya terbit dalam satu build.
 
 Penyebab: sejak zaman Kedatuan, unit baru langsung diberi tingkat zamannya, tetapi nyawanya masih nyawa zaman Wanua. Kini tingkat dan nyawanya diatur di satu tempat, `Permainan.daftarkan`.
@@ -704,6 +709,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-28** (Claude Opus 5.6): PR #13 (sinkron dengan `bhinneka45`, berisi juga PR #12) digabung ke `main` atas pilihan pemilik (04:45); build 252 terbit dan situs diperbarui. Cabang untuk pull request ke `bhinneka45` disiapkan.
 - **2026-12-28** (Claude Opus 5.6): Sinkron dengan `bhinneka45`. Riwayatnya digabung dengan isi tetap milik kita (`git merge -s ours`), lalu yang belum ada di sini ditulis ulang di atas kode 21 kerajaan: alun-alun (4×5 petak di samping pusat kota, gambarnya khas tiap kerajaan), pasar, memindahkan dan membongkar bangunan, puing, mengirim warga dari kartu bangunan, menyeret rancangan, kabar warga menganggur, tugas tukang, percakapan penduduk, dan obor. Semua perintahnya lewat `Penyuruh`, jadi berlaku juga di main bersama; HP dengan build lama tidak melihat room build baru. Simpanan menjadi versi 12, versi 8 sampai 11 tetap terbuka (kota lama mendapat alun-alun bila tempatnya kosong). Gambar baru 1.196 berkas dari `tools/gambar_kota.py`. Dua uji lama dibetulkan: `ServerTest` sesekali gagal di komputer sibuk karena tidak menunggu pemain kedua terlihat, dan `KhasTest.komputerMelatihSatuanKhasnya` dulu lulus juga bila kerajaannya kalah; sekarang bahannya dicukupkan dan semua 21 kerajaan harus benar-benar melatih satuan khasnya.
 - **2026-12-28** (Claude Opus 5.6): Pesan yang datang selama bermain bersama tampil besar di kiri atas (`Hud.gambarUcapan`): nama pengirim, isi utuh sampai beberapa baris, bingkai emas, masuk dari tepi kiri, di atas semua yang lain; selagi peta besar terbuka letaknya di kiri bawah. Paling tinggi 240 dp supaya kotanya tetap terlihat. Lamanya `Obrolan.lamaTampil` (8 detik ditambah 1 detik tiap 20 huruf). Yang datang selagi terputus ikut tampil begitu tersambung lagi (`Obrolan.ganti`). Server tidak berubah. Darah unit baru yang penuh dari cabang `claude/project-thread-iwgrlp` digabung ke cabang ini.
 - **2026-12-28** (Claude Opus 5.6): Darah unit baru. `samakanTingkat` hanya menambah nyawa bila tingkat unit berbeda dari zaman kerajaannya, sedangkan unit baru sudah diberi tingkat zaman tanpa tambahan nyawanya. Karena itu unit yang dibuat sejak Kedatuan lahir kurang darah, di semua kerajaan termasuk komputer. Uji barunya melatih semua satuan di 21 kerajaan pada tiga zaman; gagal sebelum perbaikan, lulus sesudahnya. Bentuk simpanan tidak berubah. Belum dicoba di HP.
