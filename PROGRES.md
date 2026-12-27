@@ -29,7 +29,8 @@ Tidak diambil karena di sini sudah ada dengan cara lain: jembatan lengkung, jala
 
 Pull request ke `bhinneka45`:
 - [x] Cabang `claude/project-thread-96rwhu` disiapkan: isi `main`, ditambah satu commit yang mempertahankan tautan, tempat rilis, nomor build, `PERMINTAAN.md`, dan `PROGRES.md` milik repositori asal. Jangan diubah sampai PR-nya selesai
-- [ ] Diajukan pemilik lewat tautan yang sudah terisi (Claude tidak punya izin menulis di sana)
+- [x] Diajukan pemilik 2026-12-28 05:00 sebagai PR #48 di sana (Claude tidak punya izin menulis di sana)
+- [ ] Diputuskan pemilik `bhinneka45`
 
 Di `main` (PR #14, build 254): sungai yang sering direnangi diberi jembatan dan jalan yang lama sepi dibongkar, diambil dari enam commit baru repositori asal sampai `9efd42d2`. 359 uji lulus.
 - [x] Digabung atas pilihan pemilik (2026-12-28 04:51), APK 66 MB terbit
