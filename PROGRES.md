@@ -31,8 +31,8 @@ Pull request ke `bhinneka45`:
 - [x] Cabang `claude/project-thread-96rwhu` disiapkan: isi `main`, ditambah satu commit yang mempertahankan tautan, tempat rilis, nomor build, `PERMINTAAN.md`, dan `PROGRES.md` milik repositori asal. Jangan diubah sampai PR-nya selesai
 - [ ] Diajukan pemilik lewat tautan yang sudah terisi (Claude tidak punya izin menulis di sana)
 
-Menyusul (cabang `claude/jembatan-jalur-renang`, commit `efce9f13`): sungai yang sering direnangi diberi jembatan dan jalan yang lama sepi dibongkar, diambil dari enam commit baru repositori asal sampai `9efd42d2`. 359 uji lulus.
-- [x] Masuk ke `main` lewat PR tersendiri, atas pilihan pemilik (2026-12-28 04:51)
+Di `main` (PR #14, build 254): sungai yang sering direnangi diberi jembatan dan jalan yang lama sepi dibongkar, diambil dari enam commit baru repositori asal sampai `9efd42d2`. 359 uji lulus.
+- [x] Digabung atas pilihan pemilik (2026-12-28 04:51), APK 66 MB terbit
 - [ ] Dicoba di HP
 
 ## Di `main` (PR #12, build 252), menunggu dicoba di HP: pesan chat tampil jelas di layar saat bermain (permintaan pemilik 2026-12-28 00:46)
