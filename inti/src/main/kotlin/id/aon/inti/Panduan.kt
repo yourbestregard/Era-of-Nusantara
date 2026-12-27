@@ -310,7 +310,7 @@ object Panduan {
                 "Jalur yang sering dilewati pedagang dijadikan jalan oleh tukang istana, dan di jalan mereka berjalan lebih cepat.",
                 "Pedagang tidak bersenjata. Lawan bisa mencegatnya, jadi jaga jalurnya; dan kamu pun bisa mencegat pedagang lawan.",
             ),
-        ) + Latihan.values().filter { it.unit.dagang }.map(::satuan) + Butir(
+        ) + Latihan.values().filter { it.unit.dagang && it.unit.khas == null }.map(::satuan) + Butir(
             "Hasil tiap kampung",
             Nusantara.kampung.sortedWith(compareBy({ it.sumber?.ordinal ?: Sumber.values().size }, { -it.semenit })).groupBy { it.hasil }
                 .map { (hasil, daftar) -> "• ${besar(hasil)}: ${daftar.joinToString(", ") { it.nama }}" },
@@ -327,7 +327,7 @@ object Panduan {
                 "Kelebihan kerajaanmu untuk suatu golongan berlaku juga bagi satuan khasnya.",
                 "Kemampuan yang berpengaruh pada orang di dekatnya berlaku sejauh ${Khas.JARI_PENGARUH.toInt()} petak dan tidak bertumpuk, jadi sebarkan mereka di antara pasukanmu.",
             ),
-        ) + DaftarKerajaan.semua.mapNotNull { k -> Latihan.khas(k.kode)?.let { satuan(it, k.nama) } },
+        ) + DaftarKerajaan.semua.flatMap { k -> Latihan.semuaKhas(k.kode).map { satuan(it, k.nama) } },
     )
 
     /** [kerajaan] = nama pemiliknya bila khas. */

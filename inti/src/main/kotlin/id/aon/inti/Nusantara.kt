@@ -321,6 +321,32 @@ object Nusantara {
         g.kota.map { k -> Kerajaan(DaftarKerajaan.nama(k.kode), g.keX(k.bujur).roundToInt().toFloat(), g.keY(k.lintang).roundToInt().toFloat(), k.kode) }
     }.sortedBy { k -> DaftarKerajaan.semua.indexOfFirst { it.kode == k.kode } }
 
+    private val SELAT = listOf(
+        Selat("Selat Malaka", 75, 30), Selat("Selat Malaka", 110, 64), Selat("Selat Riau", 140, 88), Selat("Selat Berhala", 137, 101),
+        Selat("Selat Bangka", 149, 121), Selat("Selat Sunda", 161, 185), Selat("Selat Karimata", 200, 144), Selat("Selat Laut", 297, 151),
+        Selat("Selat Madura", 299, 219), Selat("Selat Bali", 330, 231), Selat("Selat Lombok", 389, 247), Selat("Selat Alas", 436, 240),
+        Selat("Selat Sape", 509, 236), Selat("Selat Sumba", 488, 261), Selat("Selat Solor", 596, 229), Selat("Selat Alor", 617, 223),
+        Selat("Selat Ombai", 648, 258), Selat("Selat Rote", 584, 303), Selat("Selat Makassar", 332, 120), Selat("Selat Makassar", 344, 94),
+        Selat("Selat Selayar", 372, 181), Selat("Selat Buton", 423, 159), Selat("Selat Peleng", 427, 110), Selat("Selat Ternate", 512, 84),
+        Selat("Selat Bacan", 529, 113), Selat("Selat Obi", 537, 131), Selat("Selat Manipa", 519, 166), Selat("Selat Haruku", 535, 180),
+        Selat("Selat Raja Ampat", 627, 94), Selat("Selat Sele", 625, 111), Selat("Selat Yapen", 687, 109),
+    )
+
+    /** Jalur kapal saudagar asing; rutenya di antara dua titik mengikuti laut. */
+    private val JALUR_DAGANG = listOf(
+        // Dari Benggala lewat Selat Malaka dan Bangka, keluar lewat Selat Sunda.
+        intArrayOf(4, 3, 75, 30, 110, 64, 140, 88, 137, 101, 149, 121, 172, 165, 161, 185, 120, 215, 60, 190),
+        // Dari Tiongkok lewat Karimata ke Jawa dan Bali, lalu pulang lewat Selat Makassar.
+        intArrayOf(180, 3, 200, 144, 250, 185, 299, 219, 330, 231, 345, 262, 389, 247, 392, 200, 372, 181, 297, 151, 332, 120, 344, 94, 345, 10),
+        // Jalur rempah: dari Jawa ke Buton, Ternate, Ambon, dan Banda.
+        intArrayOf(161, 185, 250, 182, 345, 200, 372, 181, 423, 159, 427, 110, 470, 60, 512, 84, 529, 113, 537, 131, 519, 166, 535, 180, 600, 195),
+        // Jalur cendana: dari Lombok ke Timor.
+        intArrayOf(389, 247, 392, 200, 436, 240, 440, 262, 488, 261, 509, 236, 520, 212, 596, 229, 617, 223, 648, 258, 584, 303, 480, 312),
+        // Jalur ke Papua.
+        intArrayOf(512, 84, 505, 20, 590, 60, 627, 94, 625, 111, 610, 150, 600, 195),
+        intArrayOf(627, 94, 670, 80, 687, 109, 745, 95),
+    )
+
     /** [berkampung] = false hanya untuk membuka simpanan dari sebelum ada kampung merdeka. */
     fun buat(berkampung: Boolean = true): Peta {
         val petak = Array(LEBAR * TINGGI) { Medan.LAUT }
@@ -375,7 +401,7 @@ object Nusantara {
         val endapan = HashMap(TataKota.endapan(petak, LEBAR, TINGGI, KERAJAAN) { x, y -> dekatGunung[y * LEBAR + x] })
         for (k in KERAJAAN) cukupkan(petak, endapan, k)
         tebarIkan(petak, nomor, endapan)
-        return Peta(LEBAR, TINGGI, petak, KERAJAAN, benda, endapan, alun, if (berkampung) letakkanKampung(petak, endapan) else emptyList())
+        return Peta(LEBAR, TINGGI, petak, KERAJAAN, benda, endapan, alun, if (berkampung) letakkanKampung(petak, endapan) else emptyList(), SELAT, JALUR_DAGANG)
     }
 
     /** Semua kampung di letak sejarahnya, sebelum digeser ke tanah yang lapang. */

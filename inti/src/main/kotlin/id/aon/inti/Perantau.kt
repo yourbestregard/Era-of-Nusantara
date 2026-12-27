@@ -57,12 +57,14 @@ internal class Perantau(private val permainan: Permainan, private val s: Pihak) 
 
     private fun latih() {
         latih(JenisBangunan.PASAR, Latihan.PEDAGANG, minOf(tingkat.pedagang, 2 * niagaDarat()))
-        latih(JenisBangunan.DERMAGA, Latihan.KAPAL_DAGANG, minOf((tingkat.pedagang + 1) / 2, niagaLaut()))
+        // Kapal dagang yang khas kerajaannya didahulukan begitu zamannya tiba.
+        val kapal = Latihan.semuaKhas(s.kerajaan.kode).firstOrNull { it.unit.dagang && s.zaman >= it.zaman } ?: Latihan.KAPAL_DAGANG
+        latih(JenisBangunan.DERMAGA, kapal, minOf((tingkat.pedagang + 1) / 2, niagaLaut()))
     }
 
     private fun latih(tempat: JenisBangunan, l: Latihan, perlu: Int) {
         val b = s.gedung.firstOrNull { it.jenis == tempat && it.selesai && !it.runtuh && it.antrean == 0 } ?: return
-        if (s.unit.count { it.jenis == l.unit } >= perlu) return
+        if (s.unit.count { it.jenis.golongan == l.unit.golongan } >= perlu) return
         if (permainan.biayaLatih(l, s.nomor).any { (jenis, n) -> permainan.punya(s, jenis) < n + SISA_BAHAN }) return
         permainan.latih(b, l)
     }

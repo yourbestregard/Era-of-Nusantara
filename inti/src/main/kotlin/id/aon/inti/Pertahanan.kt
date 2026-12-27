@@ -19,6 +19,9 @@ class RencanaPagar internal constructor(
     val kayu get() = ruas.sumOf { it.jenis.kayu }
     val batu get() = ruas.sumOf { it.jenis.batu }
     val gerbang get() = ruas.count { it.jenis.gerbang }
+
+    /** Hanya [n] ruas pertamanya. */
+    internal fun sebagian(n: Int) = RencanaPagar(jenis, ruas.take(n), sebabTerpotong)
 }
 
 /** Pagar, gerbang, menara jaga, dan kentongan kedua pihak. */
@@ -28,8 +31,9 @@ internal class Pertahanan(private val p: Permainan) {
     /**
      * Petak sepanjang garis dari (x0, y0) ke (x1, y1). Ruas yang memotong jalan menjadi gerbang,
      * yang terhalang bangunan atau alam dilewati. Benteng bata boleh menggantikan pagar kayu.
+     * [selangGerbang] > 0 = selain di jalan, ada gerbang lagi tiap sekian petak.
      */
-    fun rencana(s: Pihak, jenis: JenisBangunan, x0: Int, y0: Int, x1: Int, y1: Int): RencanaPagar {
+    fun rencana(s: Pihak, jenis: JenisBangunan, x0: Int, y0: Int, x1: Int, y1: Int, selangGerbang: Int = 0): RencanaPagar {
         val ruas = ArrayList<RencanaPagar.Ruas>()
         val cari = p.pencari[s.nomor]
         // Celah buntu di hutan atau gunung tidak bisa didatangi tukang, dan tidak perlu dipagari.
@@ -39,7 +43,9 @@ internal class Pertahanan(private val p: Permainan) {
         } }
         var tadiGerbang = false
         var terpotong: String? = null
+        var sejakGerbang = selangGerbang / 2
         for ((x, y) in garis(x0, y0, x1, y1)) {
+            sejakGerbang++
             // Pagar yang sudah telanjur berdiri di luar kawasan masih boleh ditingkatkan.
             val sebab = p.tanah.alasan(s, jenis, x, y)
             if (sebab != null && s.gedung.none { !it.runtuh && it.x == x && it.y == y && it.jenis.dinding }) {
@@ -47,12 +53,14 @@ internal class Pertahanan(private val p: Permainan) {
                 continue
             }
             val lama = s.gedung.firstOrNull { !it.runtuh && it.x == x && it.y == y && it.jenis.dinding }
-            val gerbang = lama?.jenis?.gerbang ?: (y * peta.lebar + x in p.jalanTanah && !tadiGerbang)
+            val gerbang = lama?.jenis?.gerbang ?: (!tadiGerbang && (y * peta.lebar + x in p.jalanTanah || selangGerbang in 1..sejakGerbang))
+            if (lama?.jenis?.gerbang == true) sejakGerbang = 0
             tadiGerbang = false
             val pasang = if (gerbang) jenis.versiGerbang else jenis
             if (!bisaPagar(s, pasang, x, y) || !terjangkau(x, y)) continue
             ruas.add(RencanaPagar.Ruas(x, y, pasang))
             tadiGerbang = gerbang
+            if (gerbang) sejakGerbang = 0
         }
         return RencanaPagar(jenis, ruas, terpotong)
     }

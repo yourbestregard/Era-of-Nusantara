@@ -251,7 +251,7 @@ fun Permainan.alasanTanpaNiaga(jenis: JenisUnit, nomor: Int = sudut): String? {
 /** Emas sekali jalan dari bangunan [asal] ke [k]; makin jauh makin banyak. */
 fun hasilNiaga(jenis: JenisUnit, asalX: Int, asalY: Int, k: Kampung): Int {
     val jarak = hypot(asalX + 0.5f - k.x, asalY + 0.5f - k.y)
-    return if (jenis.laut) (Niaga.POKOK_LAUT + jarak * Niaga.LAUT_SEPETAK).roundToInt() else (Niaga.POKOK + jarak * Niaga.SEPETAK).roundToInt()
+    return if (jenis.laut) ((Niaga.POKOK_LAUT + jarak * Niaga.LAUT_SEPETAK) * (jenis.khas?.muatan ?: 1f)).roundToInt() else (Niaga.POKOK + jarak * Niaga.SEPETAK).roundToInt()
 }
 
 /** Para pedagang di [regu] berdagang ke [k], atau memilih sendiri bila null. */

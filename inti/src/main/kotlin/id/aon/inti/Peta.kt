@@ -33,6 +33,9 @@ class Peta(
     alun: List<Alun> = emptyList(),
     /** Kampung merdeka; tanahnya tidak bisa dibangun. */
     val kampung: List<LetakKampung> = emptyList(),
+    val selat: List<Selat> = emptyList(),
+    /** Jalur kapal saudagar: tiap jalur berisi x dan y titik singgahnya berselang-seling. */
+    val jalurDagang: List<IntArray> = emptyList(),
 ) {
     // Larik (bukan HashMap/Set) karena diperiksa ribuan kali tiap bingkai.
     private val endapan = arrayOfNulls<Sumber>(lebar * tinggi).also { for ((p, s) in endapan) it[p] = s }

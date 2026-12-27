@@ -6,7 +6,8 @@ import kotlin.test.assertTrue
 
 /** Satuan khas tiap kerajaan: pemiliknya, kemampuannya, dan keseimbangannya. */
 class KhasTest {
-    private val khas = JenisUnit.values().filter { it.khas != null }
+    /** Yang untuk berperang; padewakang, kapal dagang, diuji tersendiri. */
+    private val khas = JenisUnit.values().filter { it.khas != null && !it.dagang }
 
     /**
      * Lapangan buatan tanpa siapa pun: tanah datar dengan hutan di utara, sungai di timur, dan laut di
@@ -122,6 +123,30 @@ class KhasTest {
     }
 
     /** Lebih mahal daripada golongannya, tetapi tidak jauh, dan lebih baik satu lawan satu. */
+    @Test fun padewakangMengungguliKapalDagang() {
+        val j = JenisUnit.PADEWAKANG
+        assertEquals(listOf(JenisUnit.TUBARANI, j), JenisUnit.semuaKhas("gowa"))
+        assertEquals(1, JenisUnit.values().count { it.khas != null && it.dagang })
+        val k = Permainan(Nusantara.buat(), Susunan(listOf(Peserta("gowa", Kendali.MANUSIA)))).kampung.first { it.pelabuhan >= 0 }
+        val biasa = hasilNiaga(JenisUnit.KAPAL_DAGANG, 300, 180, k)
+        kira(biasa * 1.5f, hasilNiaga(j, 300, 180, k), "emas padewakang")
+
+        val p = arena(j, JenisUnit.LANCARAN)
+        val b = Bangunan(JenisBangunan.DERMAGA, 6, LAUT + 1, 0)
+        p.dirikan(b)
+        p.pihak[0].stok.fill(5000)
+        assertTrue(p.latih(b, latihan(j)))
+        assertTrue(!j.tempur && !j.muatMenara)
+        // Meriamnya menembak yang mendekat sementara kapalnya terus berlayar.
+        val w = taruh(p, j, 20, LAUT + 8)
+        val musuh = taruh(p, JenisUnit.LANCARAN, 26, LAUT + 11, 1)
+        p.berangkatkan(listOf(w), 50, LAUT + 8)
+        maju(p, 3f)
+        assertTrue(luka(musuh) > 0, "tidak menembak")
+        assertTrue(w.x > 23f && w.berjalan, "berhenti untuk bertempur: ${w.x}")
+        assertEquals(null, w.incaran)
+    }
+
     @Test fun setaraDenganHarganya() {
         for (j in khas) if (j != JenisUnit.PENDOBRAK) {
             val g = j.golongan

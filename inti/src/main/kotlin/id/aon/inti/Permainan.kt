@@ -183,6 +183,13 @@ class Bangunan(
     /** Yang sedang berada di dalamnya: berlindung, atau mengisi menara. */
     internal val orangDalam = ArrayList<Warga>()
     val penghuni get() = orangDalam.size
+    /** Cukai yang sudah dipungut dermaga ini, dan yang terakhir diterimanya. */
+    var cukai = 0
+        internal set
+    var cukaiTerakhir = 0
+        internal set
+    /** Kapal yang sedang lewat dan sudah membayar: nomor unitnya, atau -1, -2, dan seterusnya untuk kapal saudagar. */
+    internal val sudahBayar = ArrayList<Int>()
     /** Waktu sejak menara terakhir memanah. */
     internal var lamaTembak = 0f
     /** Satuan yang bisa dilatih di sini, termasuk yang zamannya belum tiba. */
@@ -212,7 +219,7 @@ enum class Zaman(val nama: String, val makanan: Int, val emas: Int, val lama: Fl
 }
 
 /** Hal yang baru terjadi dan perlu terdengar. */
-enum class Bunyi { TEBANG, TAMBANG, PETIK, TERNAK, TERNAK_AYAM, TERNAK_DOMBA, BANGUN, PUKUL, GUGUR, ROBOH, BANGUNAN_SELESAI, UNIT_JADI, DISERANG, ZAMAN, MENANG, KALAH, KOKOK, DEWASA, PANAH, PANGKAT, TEMPA, KENTONGAN, KENTONGAN_AMAN, KERAJAAN_RUNTUH, CETBANG, KARAM, JARING, KAMPUNG_DIRANGKUL, KAMPUNG_DIREBUT, KAMPUNG_DISERANG, KAMPUNG_LEPAS }
+enum class Bunyi { TEBANG, TAMBANG, PETIK, TERNAK, TERNAK_AYAM, TERNAK_DOMBA, BANGUN, PUKUL, GUGUR, ROBOH, BANGUNAN_SELESAI, UNIT_JADI, DISERANG, ZAMAN, MENANG, KALAH, KOKOK, DEWASA, PANAH, PANGKAT, TEMPA, KENTONGAN, KENTONGAN_AMAN, KERAJAAN_RUNTUH, CETBANG, KARAM, JARING, KAMPUNG_DIRANGKUL, KAMPUNG_DIREBUT, KAMPUNG_DISERANG, KAMPUNG_LEPAS, CUKAI, CUKAI_DIBAYAR }
 
 class Kejadian(val bunyi: Bunyi, val x: Float, val y: Float, val pihak: Int)
 
@@ -558,10 +565,11 @@ class Permainan(
     internal var idBerikut = 1
     private val kisi = Kisi(peta)
     private val kerapatan = Kerapatan(peta)
-    private val pertahanan = Pertahanan(this)
+    internal val pertahanan = Pertahanan(this)
     internal val perairan = Perairan(peta, ruang)
     internal val pelayaran = Pelayaran(this)
     internal val perkampungan: Perkampungan
+    internal val cukai: Cukai
     internal val acakPintu = Acak(17)
 
     internal val kota: Kota
@@ -589,6 +597,7 @@ class Permainan(
         pencari = pihak.map { Jalur(peta, it.nomor, daratan, ruang) }
         kota = Kota(peta, pencari, daratan)
         perkampungan = Perkampungan(this)
+        cukai = Cukai(this)
         for (s in pihak) {
             // Bangunan pusat lebih dulu, lalu rumah yang sudah berdiri sejak awal.
             for (b in peta.benda.filter { milik(it, s.kerajaan) }.sortedBy { !it.gambar.startsWith("candi") }) {
@@ -1600,8 +1609,7 @@ class Permainan(
     }
 
     /** Semua yang bisa dilatih di [b]; satuan khas kerajaannya paling belakang. */
-    fun latihan(b: Bangunan): List<Latihan> =
-        b.latihan + listOfNotNull(Latihan.khas(pihak[b.pihak].kerajaan.kode)?.takeIf { it.tempat == b.jenis })
+    fun latihan(b: Bangunan): List<Latihan> = b.latihan + Latihan.semuaKhas(pihak[b.pihak].kerajaan.kode).filter { it.tempat == b.jenis }
 
     /** null bila [b] bisa melatih satu lagi [l]; selain itu alasannya. */
     fun alasanTidakBisaLatih(b: Bangunan, l: Latihan? = b.latihan.firstOrNull()): String? {
@@ -1765,15 +1773,15 @@ class Permainan(
 
     internal fun suruhTurun(regu: List<Warga>) = regu.count { it.jenis.muat > 0 && pelayaran.turun(it) }
 
-    /** Letak dermaga yang sah, terdekat dengan pusat kota pihak [nomor]; null bila tidak ada. */
-    fun letakDermaga(nomor: Int = sudut): Pair<Int, Int>? {
+    /** Letak dermaga yang sah, terdekat dengan pusat kota pihak [nomor], atau yang terdekat di tepi selat; null bila tidak ada. */
+    fun letakDermaga(nomor: Int = sudut, diSelat: Boolean = false): Pair<Int, Int>? {
         val c = pihak[nomor].candi
         val r = (JARI_KAWASAN + LEBIH_PAGAR).toInt()
         var hasil: Pair<Int, Int>? = null
         var jauh = Float.MAX_VALUE
         for (dy in -r..r) for (dx in -r..r) {
             val j = hypot(dx + 0f, dy + 0f)
-            if (j < jauh && peta.medan(c.x + dx, c.y + dy) == Medan.LAUT && bisaBangun(JenisBangunan.DERMAGA, c.x + dx, c.y + dy, nomor)) {
+            if (j < jauh && peta.medan(c.x + dx, c.y + dy) == Medan.LAUT && (!diSelat || selatDi(c.x + dx, c.y + dy) != null) && bisaBangun(JenisBangunan.DERMAGA, c.x + dx, c.y + dy, nomor)) {
                 jauh = j
                 hasil = c.x + dx to c.y + dy
             }
@@ -2707,6 +2715,7 @@ class Permainan(
         terbangkanPanah(detik)
         pulihkanPasukan(detik)
         perkampungan.majukan(detik)
+        cukai.majukan(detik)
         for (s in pihak) {
             // Pegawai yang gugur baru diganti sesudah jeda panjang.
             if (s.unit.any { it.pegawai && !it.tukang && it.nyawa <= 0 }) s.jedaPegawai = DETIK_GANTI_PEGAWAI
@@ -2758,6 +2767,7 @@ class Permainan(
         if (w.racun > 0f) { keracunan(w, detik); if (w.nyawa <= 0) return }
         if (w.pulihSerang > 0f) w.pulihSerang = maxOf(0f, w.pulihSerang - detik)
         if (w.didalam != null) return
+        if (w.jenis.dagang && w.jenis.daya > 0) tembakSambilJalan(w)
         w.diKapal?.let { w.x = it.x; w.y = it.y; w.arah = it.arah; return }
         if (w.jalur.isEmpty() && !w.lelap && daratan(w) < 0) keluarDariPagar(w)
         if (w.masukKe != null || w.lindung && !w.lelap) {
@@ -3133,7 +3143,7 @@ class Permainan(
     }
 
     /** Bisakah [w] melukai [o] sekarang atau sesudah mendekat; kapal di lepas pantai hanya bisa dipanah. */
-    internal fun bisaMelawan(w: Warga, o: Warga) = w.jenis.daya > 0 && (terjangkau(w, o) || terpanah(w, o) || terbidik(w, o))
+    internal fun bisaMelawan(w: Warga, o: Warga) = w.jenis.daya > 0 && !w.jenis.dagang && (terjangkau(w, o) || terpanah(w, o) || terbidik(w, o))
 
     internal fun panahMenara(b: Bangunan, u: Warga, nomor: Int) {
         val x = b.x + 0.5f
@@ -3149,8 +3159,16 @@ class Permainan(
         val u = if (sasaran != null && akanGugur(sasaran)) lawanSejangkau(w, sasaran) ?: sasaran else sasaran
         val x = u?.x ?: (g!!.x + 0.5f)
         val y = u?.y ?: (g!!.y + 0.5f)
-        catat(if (w.jenis == JenisUnit.JUNG_PERANG) Bunyi.CETBANG else Bunyi.PANAH, w.x, w.y, w.pihak)
+        catat(if (w.jenis == JenisUnit.JUNG_PERANG || w.jenis.dagang) Bunyi.CETBANG else Bunyi.PANAH, w.x, w.y, w.pihak)
         terbang.add(Panah(w.x, w.y, w, u, g, x, y).also { it.lama = maxOf(0.12f, hypot(x - w.x, y - w.y) / LAJU_PANAH) })
+    }
+
+    /** Kapal dagang bermeriam menembak lawan bersenjata yang mendekat, tanpa berhenti berlayar. */
+    private fun tembakSambilJalan(w: Warga) {
+        if (w.pulihSerang > 0f) return
+        val o = lawanSejangkau(w)?.takeIf { it.tempur } ?: return
+        lepasPanah(w, o, null)
+        w.pulihSerang = w.jenis.jeda
     }
 
     private fun lukaPanah(p: Panah, korban: Warga) =
@@ -3189,7 +3207,7 @@ class Permainan(
             p.sasaran?.let { p.x1 = it.x; p.y1 = it.y }
             p.terbang += detik
             if (p.terbang < p.lama) continue
-            if (p.peluru) percik(p)
+            if (p.pecah) percik(p)
             if (p.sasaran == null) {
                 gempur(p.gedung!!, p.penyerang!!)
                 continue

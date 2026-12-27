@@ -134,7 +134,12 @@ enum class JenisUnit(
     /** Memikul barang dari kampung sahabat dan pulang membawa emas; tidak bersenjata. */
     PEDAGANG("pedagang", 35, 8, 0, 0, jeda = 1f, laju = 1.04f),
     /** Kapal dagang ke kampung di tepi laut; muatannya lebih banyak, tetapi tidak bersenjata. */
-    KAPAL_DAGANG("kapal dagang", 120, 35, 0, 0, jeda = 1f, laju = 1.12f, tempat = 2, laut = true);
+    KAPAL_DAGANG("kapal dagang", 120, 35, 0, 0, jeda = 1f, laju = 1.12f, tempat = 2, laut = true),
+    /** Satuan khas kedua Gowa: mengungguli kapal dagang biasa dan bisa menjaga dirinya sendiri. */
+    PADEWAKANG(
+        "padewakang", 170, 45, 10, 3, jeda = 2.4f, laju = 1.2f, jangkau = 5f, tempat = 2, laut = true, golongan = KAPAL_DAGANG,
+        khas = Khas("gowa", "membawa 50% lebih banyak emas, dan meriamnya menembak sambil berlayar", "Kapal layar orang Makassar dan Bugis, pendahulu pinisi, yang berdagang sampai ke pantai utara Australia.", muatan = 1.5f),
+    );
 
     /** Satuan biasa yang paling mirip dengannya; satuan biasa bergolongan dirinya sendiri. */
     val golongan: JenisUnit = golongan ?: this
@@ -145,10 +150,10 @@ enum class JenisUnit(
     /** Bisa masuk menara. */
     val muatMenara get() = golongan != GAJAH && !laut && !dagang && khas?.berkuda != true
     /** Untuk berperang; warga, perahu nelayan, dan kapal angkut tidak. */
-    val tempur get() = this != WARGA && daya > 0
+    val tempur get() = this != WARGA && daya > 0 && !dagang
 
     /** Pulang pergi ke kampung sahabat membawa emas. */
-    val dagang get() = this == PEDAGANG || this == KAPAL_DAGANG
+    val dagang get() = this == PEDAGANG || golongan == KAPAL_DAGANG
 
     /** Pengali kerusakan [this] terhadap [lawan]. */
     fun unggul(lawan: JenisUnit): Float = golongan.lawan(lawan.golongan, khas?.tembusLambung == true) * if (lawan.laut) 1f else khas?.keOrang ?: 1f
@@ -202,8 +207,10 @@ enum class JenisUnit(
     }
 
     companion object {
-        /** Satuan khas kerajaan [kode]. */
-        fun khas(kode: String): JenisUnit? = values().firstOrNull { it.khas?.kerajaan == kode }
+        /** Satuan khas kerajaan [kode] untuk berperang. */
+        fun khas(kode: String): JenisUnit? = values().firstOrNull { it.khas?.kerajaan == kode && !it.dagang }
+        /** Semua satuan khas kerajaan [kode]; selain yang untuk berperang ada yang untuk berdagang. */
+        fun semuaKhas(kode: String): List<JenisUnit> = values().filter { it.khas?.kerajaan == kode }
 
         /** Terjangan gajah: sasarannya terluka penuh, lawan lain sejauh ini darinya ikut terkena. */
         const val JARI_INJAK = 1.5f
@@ -264,7 +271,8 @@ enum class Latihan(
     PEMBURU_KASUARI(JenisUnit.PEMBURU_KASUARI, 0, 30, kayu = 70),
 
     PEDAGANG(JenisUnit.PEDAGANG, JenisBangunan.PASAR, 40, 0, 14f, kayu = 40),
-    KAPAL_DAGANG(JenisUnit.KAPAL_DAGANG, JenisBangunan.DERMAGA, 0, 20, 22f, kayu = 110);
+    KAPAL_DAGANG(JenisUnit.KAPAL_DAGANG, JenisBangunan.DERMAGA, 0, 20, 22f, kayu = 110),
+    PADEWAKANG(JenisUnit.PADEWAKANG, 0, 45, 26f, kayu = 130);
 
     /** Satuan khas: sejak zaman Kedatuan, di tempat golongannya. */
     constructor(khas: JenisUnit, makanan: Int, emas: Int, lama: Float = 17f, kayu: Int = 0) :
@@ -276,8 +284,9 @@ enum class Latihan(
     val biaya get() = listOf(Sumber.MAKANAN to makanan, Sumber.KAYU to kayu, Sumber.EMAS to emas).filter { it.second > 0 }
 
     companion object {
-        /** Satuan khas kerajaan [kode]. */
-        fun khas(kode: String): Latihan? = values().firstOrNull { it.unit.khas?.kerajaan == kode }
+        /** Satuan khas kerajaan [kode] untuk berperang. */
+        fun khas(kode: String): Latihan? = semuaKhas(kode).firstOrNull { !it.unit.dagang }
+        fun semuaKhas(kode: String): List<Latihan> = values().filter { it.unit.khas?.kerajaan == kode }
     }
 }
 
@@ -323,8 +332,9 @@ class Panah internal constructor(
     var terbang = 0f
         internal set
     internal var lama = 0.1f
-    /** Peluru cetbang, bukan anak panah. */
-    val peluru get() = penyerang?.jenis == JenisUnit.JUNG_PERANG
+    /** Peluru meriam, bukan anak panah; hanya peluru cetbang yang pecahannya melukai sekitarnya. */
+    val peluru get() = pecah || penyerang?.jenis == JenisUnit.PADEWAKANG
+    internal val pecah get() = penyerang?.jenis == JenisUnit.JUNG_PERANG
     /** Satuan yang melepasnya; null = menara. */
     val dari get() = penyerang?.jenis
     /** Panah beruntun dari menara menunggu gilirannya. */

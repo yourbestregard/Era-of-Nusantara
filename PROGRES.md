@@ -9,6 +9,8 @@ Terakhir diperbarui: 2026-12-28
   - [x] `inti/`: 52 kampung, penguasaan, upeti, berkah, pedagang dan kapal dagang, bot (`Kampung`, `Perantau`), simpanan versi 13, uji
   - [x] Gambar (`tools/gambar_kampung.py`), tampilan, panduan, README, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
 - [ ] 23 Tambahan kecil: cukai kapal di selat, padewakang Gowa, bot membangun pagar
+  - [x] `inti/`: 31 selat dan kapal saudagar (`Cukai`), padewakang, komputer mendirikan dermaga di selat dan memagari kotanya (`JuruPagar`), simpanan, uji
+  - [ ] Gambar, tampilan, panduan, README, catatan rilis
 - [ ] 24 Kabut perang, berburu rusa, penyergapan dengan obor padam, harimau malam, musim hujan dan kemarau
 - [ ] 25 Cara menang lain: mode Lindungi Datu, grafik dan gelar di layar akhir
 - [ ] 26 Tuah candi 21 kerajaan, dengan hitung mundur yang terlihat semua pemain
@@ -726,6 +728,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-28** (Claude Opus 5.6): Tahap 23, logikanya. Letak kapal saudagar hanya fungsi waktu (`Saudagar.letak`), jadi tidak ikut simpanan dan selalu sama di semua HP; yang disimpan hanya kapal kerajaan mana yang sudah membayar di tiap dermaga. Komputer memagari kotak inti kotanya sedikit demi sedikit menurut kayu yang ada, tidak sekaligus; menara keduanya menunggu bengkel, sebab pagar memakai kayu yang sama. `JenisUnit.khas(kode)` hanya mengembalikan satuan untuk berperang; `semuaKhas(kode)` termasuk kapal dagang khas.
 - **2026-12-28** (Claude Opus 5.6): Tahap 22, kampung merdeka. Letak dan hasil 52 kampung ada di `Nusantara.GUGUS`; tanah 9×9 petaknya dibersihkan saat peta dibuat dan tidak bisa dibangun siapa pun. Aturannya di `Kampung.kt` (penguasaan, upeti, berkah, pedagang), komputernya di `Perantau.kt`. Pemain berjalan lewat perintah baru `UPETI` dan `BERDAGANG`, jadi berlaku juga di main bersama. `Keadaan.VERSI` menjadi 13; simpanan lama tetap terbuka dengan peta tanpa kampung (`Nusantara.buat(berkampung = false)`), sebab hutannya sudah terlanjur berbeda. Penduduk kampung hanya hiasan di `LukisKampung`, tidak dihitung di `inti/`.
 - **2026-12-28** (Claude Opus 5.6): Jembatan di sungai yang sering direnangi (`Kota.rencanakanJembatan`) dan pemendekan jalan ramai yang sepi (`Kota.pangkas`), diambil dari `bhinneka45`. Ukuran sepinya jejak yang sudah luntur habis (6 menit atau lebih tidak dilewati, menurut seramai apa dulunya), karena jejak ikut tersimpan; di sana memakai jam terakhir yang tidak tersimpan, dan itu akan membuat HP yang baru tersambung kembali berselisih. Riwayat `bhinneka45` ikut digabung sampai `9efd42d2`.
 - **2026-12-28** (Claude Opus 5.6): PR #13 (sinkron dengan `bhinneka45`, berisi juga PR #12) digabung ke `main` atas pilihan pemilik (04:45); build 252 terbit dan situs diperbarui. Cabang untuk pull request ke `bhinneka45` disiapkan.
