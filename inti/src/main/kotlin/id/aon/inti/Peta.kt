@@ -1,5 +1,7 @@
 package id.aon.inti
 
+import kotlin.math.abs
+
 enum class Medan { LAUT, PANTAI, DATARAN, HUTAN, GUNUNG, SUNGAI }
 
 /** Sumber daya; [isi] = jumlah awal di satu petak, [tumbuh] = detik untuk tumbuh lagi (0 = tidak). */
@@ -56,6 +58,22 @@ class Peta(
     internal fun bersihkan(p: Int) {
         if (tunas.remove(p) != null) dibersihkan.add(p)
     }
+
+    /** Sisa daging hewan buruan di petaknya; tidak menghalangi jalan. */
+    private val daging = LinkedHashMap<Int, Int>()
+    fun bangkaiDi(x: Int, y: Int) = daging.isNotEmpty() && x in 0 until lebar && y in 0 until tinggi && y * lebar + x in daging
+    /** Petak semua bangkai, untuk digambar. */
+    val bangkai: Set<Int> get() = daging.keys
+
+    internal fun taruhBangkai(p: Int, isi: Int) { daging[p] = (daging[p] ?: 0) + isi }
+
+    /** Petak bangkai yang terdekat dengan (x, y), paling jauh [jari] petak. */
+    internal fun bangkaiTerdekat(x: Int, y: Int, jari: Int): Int? = daging.keys
+        .filter { maxOf(abs(it % lebar - x), abs(it / lebar - y)) <= jari && sumberDi(it % lebar, it / lebar) == Sumber.MAKANAN }
+        .minWithOrNull(compareBy<Int> { hypot(it % lebar - x + 0f, it / lebar - y + 0f) }.thenBy { it })
+
+    /** Musim hujan: sungai terlalu deras untuk direnangi dengan aman. */
+    internal var sungaiMeluap = false
 
     private val tertutup = BooleanArray(lebar * tinggi)
     /** Petak jalan tanah: langkah di atasnya lebih cepat. */
@@ -249,6 +267,7 @@ class Peta(
         if (x !in 0 until lebar || y !in 0 until tinggi) return null
         endapan[y * lebar + x]?.let { return it }
         if (tertutup[y * lebar + x]) return null
+        if (bangkaiDi(x, y)) return Sumber.MAKANAN
         return when {
             medan(x, y) == Medan.GUNUNG -> if (gunungEmas(x, y)) Sumber.EMAS else Sumber.BATU
             adaPohon(x, y) -> Sumber.KAYU
@@ -259,6 +278,7 @@ class Peta(
     fun sisaDi(x: Int, y: Int): Int {
         val s = sumberDi(x, y) ?: return 0
         val i = y * lebar + x
+        if (endapan[i] == null) daging[i]?.let { return it }
         // Urat di gunung jauh lebih banyak isinya daripada tambang di tanah datar.
         return sisa[i] ?: if (petak[i] == Medan.GUNUNG && endapan[i] == null) ISI_GUNUNG else s.isi
     }
@@ -270,7 +290,9 @@ class Peta(
     fun ambil(x: Int, y: Int): Boolean {
         val n = sisaDi(x, y)
         if (n <= 0) return false
-        aturSisa(y * lebar + x, n - 1)
+        val i = y * lebar + x
+        if (endapan[i] == null && i in daging) { if (n > 1) daging[i] = n - 1 else daging.remove(i) }
+        else aturSisa(i, n - 1)
         return true
     }
 
@@ -345,10 +367,12 @@ class Peta(
         for (p in pintu) k.bulat(p)
         k.bulat(alun.size)
         for (a in alun) k.teks(a.kode)
+        k.bulat(daging.size)
+        for ((p, n) in daging) { k.bulat(p); k.bulat(n) }
     }
 
-    /** Hanya untuk peta yang baru dibuat. [adaAlun] = simpanannya mencatat alun-alun. */
-    internal fun baca(k: Pembaca, adaAlun: Boolean) {
+    /** Hanya untuk peta yang baru dibuat. [adaAlun] dan [adaBangkai] = simpanannya mencatat alun-alun dan hewan buruan. */
+    internal fun baca(k: Pembaca, adaAlun: Boolean, adaBangkai: Boolean) {
         repeat(k.bulat()) { val p = k.bulat(); aturSisa(p, k.bulat()) }
         // Yang sudah tumbuh lagi tidak punya sisa; tunas yang tersisa memakai waktu simpanannya.
         val waktu = LinkedHashMap<Int, Float>()
@@ -377,6 +401,8 @@ class Peta(
             val kode = List(k.bulat()) { k.teks() }
             aturAlun(alun.filter { it.kode in kode })
         }
+        daging.clear()
+        if (adaBangkai) repeat(k.bulat()) { val p = k.bulat(); daging[p] = k.bulat() }
         berubah.clear()
     }
 

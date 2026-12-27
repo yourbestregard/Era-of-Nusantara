@@ -14,9 +14,11 @@ import id.aon.inti.alasanTidakBisaJual
 import id.aon.inti.alasanTidakBisaPindah
 import id.aon.inti.alasanTidakBisaUpeti
 import id.aon.inti.bisaBerdagang
+import id.aon.inti.bisaPadamkanObor
 import id.aon.inti.butuhPekerja
 import id.aon.inti.calonPekerja
 import id.aon.inti.puingDekat
+import id.aon.inti.tampak
 
 /**
  * Semua yang bisa disuruh pemain dari layar, untuk unit yang sedang dipilihnya. Saat bermain
@@ -42,8 +44,11 @@ class Penyuruh(private val p: Permainan, private val kirim: ((String) -> Unit)? 
 
     fun jalan(x: Int, y: Int) = suruh(Perintah.Jenis.JALAN, terpilih, x, y)
     /** Yang tidak bersenjata, atau kapal yang tidak bisa mencapai sasarannya, tidak ikut. */
-    fun serang(w: Warga) = if (w.pihak == p.sudut || w.tidur) 0
+    fun serang(w: Warga) = if (w.pihak == p.sudut || w.tidur || !p.tampak(w)) 0
     else suruh(Perintah.Jenis.SERANG_UNIT, terpilih.filter { it.jenis.daya > 0 && (it.jenis.laut == w.jenis.laut || p.bisaMelawan(it, w)) }, w.id)
+    /** Pasukan terpilih memadamkan obornya, atau menyalakannya lagi bila semuanya sudah padam. Mengembalikan banyaknya. */
+    fun obor(padam: Boolean) = if (!p.bisaPadamkanObor) 0
+    else suruh(Perintah.Jenis.OBOR, terpilih.filter { it.tempur && it.padam != padam }, if (padam) 1 else 0)
     fun serang(b: Bangunan) = if (b.pihak == p.sudut || b.runtuh) 0
     else suruh(Perintah.Jenis.SERANG_GEDUNG, terpilih.filter { it.jenis.daya > 0 && (!it.jenis.laut || p.bisaDiserbu(it, b)) }, b.id)
     fun kumpulkan(x: Int, y: Int) = when {

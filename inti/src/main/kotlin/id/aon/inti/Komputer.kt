@@ -86,8 +86,14 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
         val menahan = menabung() || tempa()
         if (!armada.latih(lawan, besarGelombang, hanyaKayu = menahan) && !menahan) latih()
         armada.pikir(lawan)
+        if (tingkat.imbangi && permainan.bisaPadamkanObor) mengendap()
         perantau.pikir(menahan, pasukan().filter { !it.menyerbu && !it.mundur && it.incaran == null && it.incaranGedung == null && armada.diRumah(it) && it.naikKe == null })
         serbu()
+    }
+
+    /** Penyerbu yang berjalan di malam hari memadamkan obornya, supaya lawannya terlambat bersiap. */
+    private fun mengendap() {
+        permainan.padamkan(s.unit.filter { it.menyerbu && !it.padam && it.incaran == null && it.incaranGedung == null }, true)
     }
 
     private val lawan get() = if (incaran < 0) null else permainan.pihak[incaran]
@@ -252,10 +258,19 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
             }
             for (j in urut) {
                 if (lebih(j)) continue
+                if (j == Sumber.MAKANAN && berburu(w)) break
                 val (x, y) = permainan.cariSumber(s, j) ?: continue
                 if (permainan.suruhKumpul(listOf(w), x, y) > 0) break
             }
         }
+    }
+
+    /** Beberapa warga berburu selama ada rusa di dekat kotanya; dagingnya lebih cepat didapat daripada buah semak. */
+    private fun berburu(w: Warga): Boolean {
+        if (s.unit.count { it.berburu } >= PEMBURU) return false
+        val c = s.candi
+        val rusa = permainan.rimba.rusaDekat(w, c.x + 0.5f, c.y + 0.5f, JARI_BERBURU) ?: return false
+        return permainan.suruhSerang(listOf(w), rusa, null) > 0
     }
 
     private fun lebih(j: Sumber) = s.stok[j.ordinal] >= if (j == Sumber.MAKANAN) MAKANAN_LEBIH else STOK_LEBIH
@@ -340,7 +355,8 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
      * mengimbangi memperbanyak satuan yang unggul atas pasukan lawannya.
      */
     private fun urutanSatuan(): List<Latihan> {
-        val lawan = if (tingkat.imbangi) prajuritLawan() else emptyList()
+        // Hanya pasukan yang pernah dilihatnya yang bisa ditirunya.
+        val lawan = if (tingkat.imbangi) prajuritLawan().filter { it.dikenal and (1 shl s.nomor) != 0 } else emptyList()
         fun bobot(l: Latihan): Float {
             val dasar = when {
                 l == Latihan.PRAJURIT -> 3f
@@ -351,10 +367,11 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
             }
             return dasar + if (lawan.isEmpty()) 0f else 6f * lawan.count { l.unit.unggul(it.jenis) > 1f } / lawan.size
         }
-        // Kayunya disisihkan untuk kapal selama pasukannya belum bisa menyeberang, atau untuk pasar.
+        // Kayunya disisihkan untuk kapal selama pasukannya belum bisa menyeberang, untuk pasar, atau untuk bengkel.
         val hemat = armada.butuhKayu(this.lawan, besarGelombang) || perantau.menungguPasar()
+        val sisih = if (perluBengkel()) JenisBangunan.BENGKEL.kayu else 0
         fun punya(l: Latihan) = s.unit.count { it.jenis == l.unit } + s.gedung.sumOf { b -> b.daftarLatih.count { it == l } }
-        return Latihan.values().filter { it.tempat == JenisBangunan.BARAK && it.milik(s.kerajaan.kode) && s.zaman >= it.zaman && bobot(it) > 0f && !(hemat && it.kayu > 0) }
+        return Latihan.values().filter { it.tempat == JenisBangunan.BARAK && it.milik(s.kerajaan.kode) && s.zaman >= it.zaman && bobot(it) > 0f && !(it.kayu > 0 && (hemat || sisih > 0 && s.stok[Sumber.KAYU.ordinal] < sisih + it.kayu)) }
             .sortedBy { (punya(it) + 1) / bobot(it) }
     }
 
@@ -505,6 +522,9 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
         const val SERBUAN_KECIL = 4
         /** Sejauh ini dari candi lahan bangunan dicari. */
         const val JARI_LAHAN = 32
+        /** Warga yang berburu sekaligus, dan sejauh mana dari candi. */
+        private const val PEMBURU = 2
+        private const val JARI_BERBURU = 18f
         const val JARI_BELA = 12f
         const val JARI_HITUNG = 6f
         const val JARAK_MENARA = 7f

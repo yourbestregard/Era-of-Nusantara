@@ -6,6 +6,12 @@ enum class Kendali { MANUSIA, KOMPUTER, PENJAGA }
 /** Satu kerajaan yang ikut bermain. [kerajaan] = kode di [DaftarKerajaan]; [kesulitan] hanya untuk komputer. */
 data class Peserta(val kerajaan: String, val kendali: Kendali, val kesulitan: Kesulitan = Kesulitan.SEDANG)
 
+/** Pilihan permainan yang bisa dinyalakan atau dimatikan sebelum mulai. */
+data class Aturan(
+    /** Tanah yang belum didatangi gelap, dan lawan hanya tampak bila sedang terlihat. */
+    val kabut: Boolean = true,
+)
+
 /**
  * Siapa saja yang bermain. Nomor pihak = urutan di [peserta]. [saya] = pihak yang dimainkan di HP
  * ini, -1 bila hanya menonton; nilainya tidak boleh memengaruhi hitungan permainan.
@@ -15,6 +21,7 @@ class Susunan(
     val saya: Int = 0,
     /** Warga manusia yang lama menganggur bekerja sendiri. */
     val bantuOtomatis: Boolean = true,
+    val aturan: Aturan = Aturan(),
 ) {
     init {
         require(peserta.isNotEmpty()) { "Tidak ada peserta" }

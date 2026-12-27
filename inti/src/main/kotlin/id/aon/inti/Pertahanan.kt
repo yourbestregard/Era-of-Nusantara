@@ -133,7 +133,7 @@ internal class Pertahanan(private val p: Permainan) {
             p.lawanSekitar(s.nomor, cx, cy, jangkau) { o, _ -> sasaran.add(o) }
             // Yang bersenjata lebih dulu, lalu yang terdekat.
             sasaran.sortWith(compareBy<Warga> { hypot(it.x - cx, it.y - cy) + if (it.tempur) 0f else jangkau }.thenBy { it.id })
-            if (sasaran.isEmpty()) continue
+            if (sasaran.isEmpty()) sasaran.add(p.rimba.harimauDekat(cx, cy, jangkau) ?: continue)
             b.lamaTembak = 0f
             // Yang sudah pasti tumbang oleh panah yang masih melayang tidak dibidik lagi.
             for (i in 0..b.orangDalam.size) {

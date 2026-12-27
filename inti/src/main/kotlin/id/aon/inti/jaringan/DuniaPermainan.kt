@@ -14,6 +14,7 @@ import id.aon.inti.beli
 import id.aon.inti.jual
 import id.aon.inti.kampung
 import id.aon.inti.kirimUpeti
+import id.aon.inti.padamkan
 import id.aon.inti.suruhNiaga
 import id.aon.inti.suruhPindah
 import id.aon.inti.tempatkan
@@ -97,8 +98,8 @@ internal fun Perintah.jalankan(p: Permainan, nomor: Int): Int {
     return when (jenis) {
         Perintah.Jenis.JALAN -> if (diPeta(0)) p.berangkatkan(regu, angka[0], angka[1]) else 0
         Perintah.Jenis.SERANG_UNIT -> {
-            val lawan = p.pihak.firstNotNullOfOrNull { l -> if (l === s) null else p.wargaBerId(l.nomor, angka[0]) }
-            if (lawan == null || lawan.tidur || lawan.nyawa <= 0) 0 else p.suruhSerang(regu, lawan, null)
+            val lawan = p.pihak.firstNotNullOfOrNull { l -> if (l === s) null else p.wargaBerId(l.nomor, angka[0]) } ?: p.rimba.berId(angka[0])
+            if (lawan == null || lawan.tidur || lawan.nyawa <= 0 || lawan.tersembunyi(nomor)) 0 else p.suruhSerang(regu, lawan, null)
         }
         Perintah.Jenis.SERANG_GEDUNG -> {
             val lawan = p.pihak.firstNotNullOfOrNull { l -> if (l === s) null else p.bangunanBerId(l.nomor, angka[0]) }
@@ -141,5 +142,6 @@ internal fun Perintah.jalankan(p: Permainan, nomor: Int): Int {
         Perintah.Jenis.BELI -> Sumber.values().getOrNull(angka[0])?.let { p.beli(s, it).angka() } ?: 0
         Perintah.Jenis.UPETI -> p.kampung.getOrNull(angka[0])?.let { p.kirimUpeti(s, it).angka() } ?: 0
         Perintah.Jenis.NIAGA -> if (angka[0] < 0) p.suruhNiaga(regu, null) else p.kampung.getOrNull(angka[0])?.let { p.suruhNiaga(regu, it) } ?: 0
+        Perintah.Jenis.OBOR -> p.padamkan(regu, angka[0] != 0)
     }
 }

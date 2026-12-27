@@ -12,12 +12,26 @@ internal class JuruPagar(private val permainan: Permainan, private val s: Pihak)
     var berikut = 0f
     /** Tepi kotak yang dipagari: kiri, atas, kanan, bawah. Ditetapkan sekali, saat mulai memagari. */
     var kotak: List<Int> = emptyList()
+    /** Petak yang terkepung pohon dan pagar: tidak bisa didatangi tukang, dan memang tidak perlu dipagari. */
+    val terkepung = LinkedHashSet<Int>()
 
     /** Fondasi pagar yang terbengkalai dikerjakan lagi, oleh satu regu saja. */
     fun lanjutkan(tukang: (Int, Int) -> List<Warga>) {
         val sisa = s.gedung.filter { it.jenis.dinding && !it.selesai && !it.runtuh }
         if (sisa.isEmpty() || s.unit.any { it.proyek?.jenis?.dinding == true }) return
-        for (b in sisa.take(PERCOBAAN)) if (permainan.suruhLanjutkan(tukang(b.x, b.y), b) > 0) return
+        for (b in sisa.take(PERCOBAAN)) {
+            if (permainan.suruhLanjutkan(tukang(b.x, b.y), b) > 0) return
+            if (terbuka(b)) continue
+            terkepung.add(b.y * permainan.peta.lebar + b.x)
+            permainan.suruhBongkar(s, b)
+        }
+    }
+
+    /** Ada petak di sebelah [b] yang tersambung dengan kotanya. */
+    private fun terbuka(b: Bangunan): Boolean {
+        val cari = permainan.pencari[s.nomor]
+        val kota = permainan.kota.pintu(s.candi)?.let(cari::nomorDaratan) ?: return true
+        return (-1..1).any { dy -> (-1..1).any { dx -> (dx != 0 || dy != 0) && cari.bisa(b.x + dx, b.y + dy) && cari.nomorDaratan((b.y + dy) * permainan.peta.lebar + b.x + dx) == kota } }
     }
 
     /** true = ada pagar yang baru dirancang. [hemat] = kayunya sedang dikumpulkan untuk hal lain. */
@@ -31,6 +45,7 @@ internal class JuruPagar(private val permainan: Permainan, private val s: Pihak)
         for (jenis in listOfNotNull(JenisBangunan.PAGAR, JenisBangunan.BENTENG.takeIf { bata })) for (sisi in urutan(lawan)) {
             val (x0, y0, x1, y1) = garis(sisi)
             val semua = permainan.pertahanan.rencana(s, jenis, x0, y0, x1, y1, SELANG_GERBANG)
+                .let { r -> if (terkepung.isEmpty()) r else RencanaPagar(r.jenis, r.ruas.filter { it.y * permainan.peta.lebar + it.x !in terkepung }) }
             if (semua.ruas.isEmpty()) continue
             val r = terbeli(semua) ?: return false
             val awal = r.ruas.first()

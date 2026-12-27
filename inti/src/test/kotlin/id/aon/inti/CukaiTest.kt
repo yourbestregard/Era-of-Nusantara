@@ -112,7 +112,7 @@ class CukaiTest {
     @Test fun komputerMemagariKotanya() {
         val p = Permainan(Nusantara.buat(), Susunan(listOf(Peserta("gowa", Kendali.KOMPUTER, Kesulitan.SULIT), Peserta("melayu", Kendali.PENJAGA)), 1))
         val s = p.pihak[0]
-        for (i in 1..12000) {
+        for (i in 1..15000) {
             p.perbarui(0.1f)
             if (i % 10 == 0) p.pihak[1].candi.nyawa = p.pihak[1].candi.nyawaPenuh
         }

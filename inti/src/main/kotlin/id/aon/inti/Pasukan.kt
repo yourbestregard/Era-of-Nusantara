@@ -139,7 +139,13 @@ enum class JenisUnit(
     PADEWAKANG(
         "padewakang", 170, 45, 10, 3, jeda = 2.4f, laju = 1.2f, jangkau = 5f, tempat = 2, laut = true, golongan = KAPAL_DAGANG,
         khas = Khas("gowa", "membawa 50% lebih banyak emas, dan meriamnya menembak sambil berlayar", "Kapal layar orang Makassar dan Bugis, pendahulu pinisi, yang berdagang sampai ke pantai utara Australia.", muatan = 1.5f),
-    );
+    ),
+
+    // ---------- hewan liar ----------
+    /** Diburu warga untuk dagingnya; lari bila terluka. */
+    RUSA("rusa", 14, 0, 0, 0, jeda = 1f, laju = 1f),
+    /** Keluar dari hutan di malam hari, mengincar yang tidak bersenjata dan jauh dari api. */
+    HARIMAU("harimau", 90, 20, 11, 2, jeda = 1.3f, laju = 1f);
 
     /** Satuan biasa yang paling mirip dengannya; satuan biasa bergolongan dirinya sendiri. */
     val golongan: JenisUnit = golongan ?: this
@@ -148,9 +154,11 @@ enum class JenisUnit(
     /** Perlu ruang lebih dari satu petak. */
     internal val besar get() = golongan == GAJAH || laut && this != PERAHU
     /** Bisa masuk menara. */
-    val muatMenara get() = golongan != GAJAH && !laut && !dagang && khas?.berkuda != true
+    val muatMenara get() = golongan != GAJAH && !laut && !dagang && !liar && khas?.berkuda != true
     /** Untuk berperang; warga, perahu nelayan, dan kapal angkut tidak. */
     val tempur get() = this != WARGA && daya > 0 && !dagang
+    /** Hewan liar, bukan milik siapa pun. */
+    val liar get() = this == RUSA || this == HARIMAU
 
     /** Pulang pergi ke kampung sahabat membawa emas. */
     val dagang get() = this == PEDAGANG || golongan == KAPAL_DAGANG
@@ -203,6 +211,8 @@ enum class JenisUnit(
         JUNG_PERANG -> "lamban, cetbangnya merobohkan bangunan dekat pantai"
         PEDAGANG -> "berdagang ke kampung sahabat dan pulang membawa emas"
         KAPAL_DAGANG -> "berdagang ke kampung sahabat di tepi laut"
+        RUSA -> "sekali berburu ${Rimba.DAGING} makanan"
+        HARIMAU -> "keluar malam hari, takut api dan pasukan"
         else -> khas!!.teks
     }
 

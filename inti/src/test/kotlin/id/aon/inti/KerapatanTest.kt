@@ -113,7 +113,7 @@ class KerapatanTest {
     @Test fun sepanjangPermainanTidakAdaYangMenumpukLama() {
         val p = Permainan(Sumatera.buat(), cerdas = true, kesulitan = Kesulitan.SULIT, bantuOtomatis = true)
         p.pihak[PEMAIN].stok.fill(3000)
-        for (j in JenisUnit.values().drop(1)) p.tambahPasukan(j, 5)
+        for (j in JenisUnit.values().drop(1)) if (!j.liar) p.tambahPasukan(j, 5)
         val lama = HashMap<Pair<Warga, Warga>, Int>()
         repeat(9 * 60 * 2) {
             repeat(10) { p.perbarui(0.05f) }
