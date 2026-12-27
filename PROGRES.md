@@ -31,8 +31,9 @@ Pull request ke `bhinneka45`:
 - [x] Cabang `claude/project-thread-96rwhu` disiapkan: isi `main`, ditambah satu commit yang mempertahankan tautan, tempat rilis, nomor build, `PERMINTAAN.md`, dan `PROGRES.md` milik repositori asal. Jangan diubah sampai PR-nya selesai
 - [ ] Diajukan pemilik lewat tautan yang sudah terisi (Claude tidak punya izin menulis di sana)
 
-Menyusul (commit `efce9f13` di cabang itu, belum di `main`): sungai yang sering direnangi diberi jembatan dan jalan yang lama sepi dibongkar, diambil dari enam commit baru repositori asal sampai `9efd42d2`. 359 uji lulus.
-- [ ] Masuk ke `main` lewat PR tersendiri, menunggu izin pemilik
+Menyusul (cabang `claude/jembatan-jalur-renang`, commit `efce9f13`): sungai yang sering direnangi diberi jembatan dan jalan yang lama sepi dibongkar, diambil dari enam commit baru repositori asal sampai `9efd42d2`. 359 uji lulus.
+- [x] Masuk ke `main` lewat PR tersendiri, atas pilihan pemilik (2026-12-28 04:51)
+- [ ] Dicoba di HP
 
 ## Di `main` (PR #12, build 252), menunggu dicoba di HP: pesan chat tampil jelas di layar saat bermain (permintaan pemilik 2026-12-28 00:46)
 **Cabang:** `claude/project-thread-x0rmj8`, dari `main` sesudah PR #11. Terbit dalam satu PR dan satu build dengan darah unit baru dari `claude/project-thread-iwgrlp`. Server tidak berubah.
@@ -709,6 +710,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-28** (Claude Opus 5.6): Jembatan di sungai yang sering direnangi (`Kota.rencanakanJembatan`) dan pemendekan jalan ramai yang sepi (`Kota.pangkas`), diambil dari `bhinneka45`. Ukuran sepinya jejak yang sudah luntur habis (6 menit atau lebih tidak dilewati, menurut seramai apa dulunya), karena jejak ikut tersimpan; di sana memakai jam terakhir yang tidak tersimpan, dan itu akan membuat HP yang baru tersambung kembali berselisih. Riwayat `bhinneka45` ikut digabung sampai `9efd42d2`.
 - **2026-12-28** (Claude Opus 5.6): PR #13 (sinkron dengan `bhinneka45`, berisi juga PR #12) digabung ke `main` atas pilihan pemilik (04:45); build 252 terbit dan situs diperbarui. Cabang untuk pull request ke `bhinneka45` disiapkan.
 - **2026-12-28** (Claude Opus 5.6): Sinkron dengan `bhinneka45`. Riwayatnya digabung dengan isi tetap milik kita (`git merge -s ours`), lalu yang belum ada di sini ditulis ulang di atas kode 21 kerajaan: alun-alun (4×5 petak di samping pusat kota, gambarnya khas tiap kerajaan), pasar, memindahkan dan membongkar bangunan, puing, mengirim warga dari kartu bangunan, menyeret rancangan, kabar warga menganggur, tugas tukang, percakapan penduduk, dan obor. Semua perintahnya lewat `Penyuruh`, jadi berlaku juga di main bersama; HP dengan build lama tidak melihat room build baru. Simpanan menjadi versi 12, versi 8 sampai 11 tetap terbuka (kota lama mendapat alun-alun bila tempatnya kosong). Gambar baru 1.196 berkas dari `tools/gambar_kota.py`. Dua uji lama dibetulkan: `ServerTest` sesekali gagal di komputer sibuk karena tidak menunggu pemain kedua terlihat, dan `KhasTest.komputerMelatihSatuanKhasnya` dulu lulus juga bila kerajaannya kalah; sekarang bahannya dicukupkan dan semua 21 kerajaan harus benar-benar melatih satuan khasnya.
 - **2026-12-28** (Claude Opus 5.6): Pesan yang datang selama bermain bersama tampil besar di kiri atas (`Hud.gambarUcapan`): nama pengirim, isi utuh sampai beberapa baris, bingkai emas, masuk dari tepi kiri, di atas semua yang lain; selagi peta besar terbuka letaknya di kiri bawah. Paling tinggi 240 dp supaya kotanya tetap terlihat. Lamanya `Obrolan.lamaTampil` (8 detik ditambah 1 detik tiap 20 huruf). Yang datang selagi terputus ikut tampil begitu tersambung lagi (`Obrolan.ganti`). Server tidak berubah. Darah unit baru yang penuh dari cabang `claude/project-thread-iwgrlp` digabung ke cabang ini.
