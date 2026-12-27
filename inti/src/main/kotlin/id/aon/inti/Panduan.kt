@@ -325,6 +325,7 @@ object Panduan {
                 "Sejak Zaman ${Zaman.KEDATUAN.nama} tiap kerajaan bisa melatih satu satuan yang tidak dimiliki kerajaan lain, di barak atau di dermaga. Tombolnya bertanda bintang.",
                 "Tiap satuan khas termasuk satu golongan. Yang bergolongan pendekar, misalnya, unggul atas prajurit dan kalah oleh pemanah seperti pendekar biasa.",
                 "Kelebihan kerajaanmu untuk suatu golongan berlaku juga bagi satuan khasnya.",
+                "Gowa punya dua: selain tubarani di barak, dermaganya membuat padewakang, kapal dagang yang bersenjata.",
                 "Kemampuan yang berpengaruh pada orang di dekatnya berlaku sejauh ${Khas.JARI_PENGARUH.toInt()} petak dan tidak bertumpuk, jadi sebarkan mereka di antara pasukanmu.",
             ),
         ) + DaftarKerajaan.semua.flatMap { k -> Latihan.semuaKhas(k.kode).map { satuan(it, k.nama) } },
@@ -379,6 +380,17 @@ object Panduan {
                 "Perang laut",
                 "Lancaran cepat dan unggul atas jung perang serta kapal angkut. Jung perang menang atas bangunan di tepi pantai dan kapal yang bergerombol.",
                 "Pemanah dan menara di pantai bisa mengenai kapal. Prajurit hanya bisa menyerang kapal yang merapat.",
+            ),
+            Butir(
+                "Cukai di selat",
+                "Kapal saudagar dari Cina dan Teluk Persia hilir mudik lewat selat-selat Nusantara. Mereka tidak memihak siapa pun dan tidak bisa diserang.",
+                "Dermaga yang jaraknya paling jauh ${Cukai.JARI.toInt()} petak dari tengah selat memungut ${Cukai.SAUDAGAR} emas dari tiap kapal saudagar yang lewat, dan ${Cukai.KAPAL} emas dari kapal kerajaan lain.",
+                "Saat memilih letak dermaga, selat di dekatnya bergaris biru, dan kartunya menyebut nama selatnya. Di peta besar selat bertanda ≈.",
+                "Kapalmu juga membayar di selat yang dijaga lawan. Robohkan dermaganya bila ingin bebas lewat.",
+            ),
+            Butir(
+                "Nama selatnya",
+                Nusantara.SELAT.map { it.nama.removePrefix("Selat ") }.distinct().chunked(10).map { "• ${it.joinToString(", ")}" },
             ),
         ) + Latihan.values().filter { it.unit.laut && !it.unit.dagang && it.unit.khas == null }.map(::satuan),
     )
@@ -512,6 +524,7 @@ object Panduan {
                     "Serangan pertama paling cepat ${menit(k.seranganPertama)} menit sesudah mulai, dengan ${k.gelombangPertama} orang.",
                     "Tiap serangan membesar, sampai ${k.gelombangTerbesar} orang.",
                     "Pasukannya pulang membela kotanya bila diserang.".takeIf { k.membela },
+                    "Memagari kotanya sedikit demi sedikit, dengan gerbang di jalan-jalannya.".takeIf { k.pagar > 0f },
                     "Menyesuaikan jumlah dan jenis pasukannya dengan pasukanmu.".takeIf { k.imbangi },
                     "Langsung mengincar candimu, menyerang saat kamu lengah, dan mundur bila kalah jumlah.".takeIf { k.cerdik },
                 ),

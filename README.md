@@ -24,7 +24,7 @@ Seluruh antarmuka dan teks dalam gim berbahasa Indonesia, serta dirancang untuk 
 - **Peta Seluruh Nusantara (756 × 320 petak)** — Dari Aceh sampai Papua dalam tampilan isometrik 2× tajam, dengan gunung, danau, dan sungai besar tiap pulau. Peta kecil menampilkan sekitar kamera; tombol *Peta* membuka seluruh kepulauan dan daftar kerajaannya.
 - **Layar Sebelum Bermain** — Pilih kerajaan sendiri di peta, kerajaan mana saja yang menjadi lawan (sepulau, semua, atau satu per satu), dan tingkat tiap lawan. Pilihan terakhir diingat.
 - **Main Bersama Lewat Internet** — Buat room dan beri nama, atau masuk ke room yang tersedia untuk bermain atau menonton. Pemilik room mengatur slot pemain, kerajaan yang boleh dipilih, serta bot dan tingkatnya; pemain lain memilih kerajaannya sendiri. Ada obrolan di room dan di dalam permainan. Pemain yang terputus bisa kembali ke kerajaannya, dan selama itu komputer menggantikannya.
-- **Lawan Komputer Cerdas** — Empat tingkat (*Mudah*, *Sedang*, *Sulit*, *Sangat Sulit*) dengan modal dan kecepatan kerja yang sama dengan pemain; bedanya hanya kecerdasan. Komputer mengumpulkan sumber daya, membangun, bertani, naik zaman, dan menyerang bergelombang, juga terhadap sesama komputer. Bisa juga bermain tanpa lawan.
+- **Lawan Komputer Cerdas** — Empat tingkat (*Mudah*, *Sedang*, *Sulit*, *Sangat Sulit*) dengan modal dan kecepatan kerja yang sama dengan pemain; bedanya hanya kecerdasan. Komputer mengumpulkan sumber daya, membangun, bertani, memagari kotanya, naik zaman, dan menyerang bergelombang, juga terhadap sesama komputer. Bisa juga bermain tanpa lawan.
 - **Siklus Alam & Pangan Hidup** — Pohon dan semak buah tumbuh kembali setelah 7 menit; gunung berisi emas/batu (2.500 per petak). Ladang meliputi Kebun, Sawah, Kandang Kerbau, Kandang Ayam, dan Kandang Domba dengan pintu pagar yang dibuka-tutup warga serta hewan yang bergerak dan beranimasi.
 - **Alun-alun & Pasar** — Tiap kota punya alun-alun dengan tugu, balai, dan hiasan khas kerajaannya yang berganti tiap zaman; warga baru berkumpul di sana. Di pasar, kayu, makanan, dan batu ditukar dengan emas dengan harga yang naik turun mengikuti jual beli. Penduduk berbelanja di siang hari, dan malamnya pasar tutup.
 - **Kampung Merdeka, Upeti & Pedagang** — 52 kampung di letak sejarahnya, dari Haru sampai Marind, memberi hasil terus-menerus kepada kerajaan yang dipihaknya. Rangkul dengan upeti atau rebut dengan pasukan, lalu kirim pedagang dan kapal dagang untuk membawa pulang emas. Komputer ikut memperebutkannya.
@@ -38,6 +38,7 @@ Seluruh antarmuka dan teks dalam gim berbahasa Indonesia, serta dirancang untuk 
 - **Pertahanan Kota** — Menara jaga yang memanah dan bisa diisi orang, pagar kayu dan benteng bata yang ditarik dengan jari, serta gerbang yang terbuka sendiri untuk kawan. Pukul *kentongan*, dan semua warga berlindung; ketuk lagi, semua kembali bekerja. Balai tabib menyembuhkan yang terluka.
 - **Satuan Khas** — Tiap kerajaan punya satu satuan yang tidak dimiliki kerajaan lain, seperti Bhayangkara Majapahit, penunggang jara Bima, penyumpit Tanjungpura, dan kora-kora Ternate, masing-masing dengan satu kemampuan sendiri.
 - **Kapal & Perang Laut** — Dermaga di tepi pantai membuat perahu nelayan, jung pengangkut pasukan, lancaran yang cepat, dan jung perang bercetbang. Seberangkan pasukan ke pulau mana pun; komputer juga berlayar, mendarat, mengawal kapalnya, dan menjemput pasukannya.
+- **Selat, Saudagar & Cukai** — Jung Cina dan dhow Teluk Persia hilir mudik lewat 29 selat, dari Selat Malaka sampai Selat Sele. Dermaga di tepi selat memungut emas dari tiap kapal yang lewat, juga dari kapal kerajaan lain.
 - **Kendali Pasukan** — Tiga regu, titik kumpul, tombol warga menganggur beserta kabar sebab mereka berhenti bekerja, dan serang sambil jalan.
 - **Kawasan Kota yang Meluas** — Tanah kota terbentang 20 petak dari candi, dan setiap bangunan yang sudah jadi (selain pagar dan menara) menambah 10 petak di sekelilingnya. Pagar dan menara boleh 2 petak di luar batasnya. Tanah kerajaan lain tidak bisa dibangun selama kerajaannya masih berdiri. Batasnya tampak di peta saat memilih letak, dan aturan yang sama berlaku bagi lawan.
 - **Pembangunan & Pertempuran** — Pembangunan tampil dalam 3 tahap; pertempuran mendukung pilihan satuan, blok banyak unit, animasi tempur mulus, unit gugur, dan peringatan serangan.
@@ -126,6 +127,7 @@ Memindahkan bangunan memakan 70% biayanya dan ia dibangun ulang di tempat baru; 
 | --- | --- | --- | --- | --- | --- |
 | **Pedagang** | Pasar | 40 makanan, 40 kayu | 14 detik | 35 | 12, ditambah 0,75 tiap petak jaraknya |
 | **Kapal dagang** | Dermaga | 110 kayu, 20 emas | 22 detik | 120 | 15, ditambah 0,9 tiap petak jaraknya |
+| **Padewakang** (khas Gowa, sejak Kedatuan) | Dermaga | 130 kayu, 45 emas | 26 detik | 170 | 1,5 kali kapal dagang; cetbangnya (daya 10, jangkauan 5 petak) menembak sambil berlayar |
 
 ### Kapal
 
@@ -138,6 +140,7 @@ Semua dibuat di dermaga dan hanya berlayar di laut, tidak di danau dan sungai.
 | **Lancaran** | Kedatuan | 90 kayu, 35 emas | 20 detik | 130 / 12 (+35 / +3), jangkauan 5,5 petak | 1,5× | Pemburu di laut: 1,6× terhadap jung perang, 1,25× terhadap kapal lain; memakan 2 tempat tinggal |
 | **Jung perang** | Kemaharajaan | 180 kayu, 110 emas | 38 detik | 270 / 38 (+70 / +9), jangkauan 8 petak | 0,85× | Cetbangnya merobohkan bangunan dekat pantai dan melukai yang bergerombol; memakan 3 tempat tinggal |
 
+- **Cukai selat:** dermaga paling jauh 20 petak dari tengah sebuah selat memungut 20 emas dari tiap kapal saudagar asing yang lewat dan 8 emas dari kapal kerajaan lain, sekali tiap lewat.
 - Orang di darat hanya 0,6× terhadap kapal, dan selain pemanah harus menunggu kapalnya merapat.
 - Jung yang karam di dekat pantai: penumpangnya berenang ke darat dengan separuh nyawa. Di laut lepas mereka ikut tenggelam.
 
@@ -149,7 +152,7 @@ Laju dibandingkan dengan warga (1×, jeda serang 1,4 detik); pegawai istana 1,1�
 
 ### Satuan khas
 
-Sejak Kedatuan tiap kerajaan bisa melatih satu satuan yang tidak dimiliki kerajaan lain, di barak atau di dermaga (peledang dan kora-kora). Golongannya menentukan untung-ruginya: yang bergolongan pendekar unggul atas prajurit dan kalah oleh pemanah, seperti pendekar biasa. Dasar sejarah dan mana yang rekaan ada di [`RANCANGAN.md`](RANCANGAN.md), tahap 21.
+Sejak Kedatuan tiap kerajaan bisa melatih satu satuan yang tidak dimiliki kerajaan lain, di barak atau di dermaga (peledang dan kora-kora). Gowa punya satu lagi, kapal dagang padewakang di bagian "Kampung dan pedagang". Golongannya menentukan untung-ruginya: yang bergolongan pendekar unggul atas prajurit dan kalah oleh pemanah, seperti pendekar biasa. Dasar sejarah dan mana yang rekaan ada di [`RANCANGAN.md`](RANCANGAN.md), tahap 21.
 
 | Kerajaan | Satuan | Golongan | Biaya | Nyawa / Daya di Wanua | Laju | Kemampuan |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -195,8 +198,8 @@ Modal awal dan kecepatan kerja semua tingkat sama dengan pemain. Tiap lawan bole
 | Tingkat | Serangan Pertama | Gelombang Awal → Maks | Target Warga | Kecerdasan Tambahan | Jeda Pikir |
 | --- | --- | --- | --- | --- | --- |
 | **Mudah** | Menit ke-12 | 3 → 6 prajurit | 9 | — | 2,0 detik |
-| **Sedang** | Menit ke-7 | 5 → 12 prajurit | 12 | Membela kotanya, memakai bengkel, menara, dan kentongan | 1,5 detik |
-| **Sulit** | Menit ke-5,5 | 5 → 18 prajurit | 18 | + mengimbangi jumlah dan jenis pasukan pemain, dua menara, balai tabib | 0,5 detik |
+| **Sedang** | Menit ke-7 | 5 → 12 prajurit | 12 | Membela kotanya, memagarinya, memakai bengkel, menara, dan kentongan | 1,5 detik |
+| **Sulit** | Menit ke-5,5 | 5 → 18 prajurit | 18 | + mengimbangi jumlah dan jenis pasukan pemain, dua menara, balai tabib, benteng bata | 0,5 detik |
 | **Sangat Sulit** | Menit ke-4 | 6 → 24 prajurit | 20 | + menyerbu candi, menyerang saat lengah, mundur saat kalah jumlah, tiga menara | 0,25 detik |
 
 ---

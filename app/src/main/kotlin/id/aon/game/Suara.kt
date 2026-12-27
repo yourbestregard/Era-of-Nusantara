@@ -88,6 +88,7 @@ class Suara(private val konteks: Context) {
             Bunyi.PUKUL, Bunyi.GUGUR, Bunyi.UNIT_JADI, Bunyi.DEWASA, Bunyi.PANGKAT -> 0.7f
             Bunyi.PANAH -> 0.6f
             Bunyi.JARING -> 0.45f
+            Bunyi.CUKAI, Bunyi.CUKAI_DIBAYAR -> 0.5f
             Bunyi.CETBANG -> 0.9f
             Bunyi.KENTONGAN, Bunyi.KENTONGAN_AMAN -> 0.9f
             else -> 1f
@@ -101,6 +102,7 @@ class Suara(private val konteks: Context) {
             Bunyi.KERAJAAN_RUNTUH -> Bunyi.ZAMAN
             Bunyi.TEMPA, Bunyi.KAMPUNG_DIRANGKUL, Bunyi.KAMPUNG_DIREBUT -> Bunyi.BANGUNAN_SELESAI
             Bunyi.KAMPUNG_DISERANG, Bunyi.KAMPUNG_LEPAS -> Bunyi.DISERANG
+            Bunyi.CUKAI_DIBAYAR -> Bunyi.CUKAI
             else -> null
         }
         if (pengganti != null) return mainkan(tanda.getValue(kerajaanPemain).getValue(pengganti).takeIf { it.isNotEmpty() } ?: efek.getValue(pengganti), keras, 1f, utama = 2)
@@ -117,7 +119,7 @@ class Suara(private val konteks: Context) {
         Bunyi.TERNAK, Bunyi.TERNAK_AYAM, Bunyi.TERNAK_DOMBA -> 4000L
         Bunyi.PUKUL, Bunyi.PANAH -> 140L
         Bunyi.GUGUR, Bunyi.ROBOH, Bunyi.KARAM, Bunyi.CETBANG -> 250L
-        Bunyi.JARING -> 1500L
+        Bunyi.JARING, Bunyi.CUKAI, Bunyi.CUKAI_DIBAYAR -> 1500L
         else -> 0L
     }
 

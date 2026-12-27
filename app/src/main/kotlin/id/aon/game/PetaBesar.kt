@@ -8,6 +8,7 @@ import id.aon.inti.JenisUnit
 import id.aon.inti.KameraIso
 import id.aon.inti.Permainan
 import id.aon.inti.kampung
+import id.aon.inti.saudagar
 
 /**
  * Peta seluruh Nusantara di atas permainan, dengan daftar kerajaan yang ikut bermain. Ketuk tempat di
@@ -57,12 +58,13 @@ class PetaBesar(
             c, "◆ kampung: putih = merdeka" + if (permainan.penonton) "" else ", bersahabat denganmu $sahabat",
             14 * dp, atas + 34 * dp, 11f, Gaya.TEKS, Paint.Align.LEFT, lebar - 110 * dp,
         )
+        hud.tulis(c, "≈ selat bercukai · titik emas = kapal saudagar", 14 * dp, atas + 49 * dp, 11f, Gaya.TEKS, Paint.Align.LEFT, lebar - 28 * dp)
         tutup.set(lebar - 88 * dp, atas, lebar - 10 * dp, atas + 36 * dp)
         hud.gambarTombol(c, tutup, Gaya.UTAMA)
         hud.tulis(c, "Tutup", tutup.centerX(), tutup.centerY() + 5 * dp, 14f, Color.WHITE)
 
         val mendatar = lebar > tinggi
-        val isi = atas + 46 * dp
+        val isi = atas + 58 * dp
         // Tegak: daftar di bawah peta. Mendatar: di sebelah kanannya.
         if (mendatar) peta.atur(10 * dp, isi, lebar * 0.62f, tinggi - 14 * dp)
         else peta.atur(6 * dp, isi, lebar - 6 * dp, isi + lebar * 0.5f)
@@ -70,6 +72,13 @@ class PetaBesar(
         c.save()
         c.clipRect(peta.kotak)
         val cat = lukis.cat
+        for (s in permainan.peta.selat) hud.tulis(c, "≈", peta.keLayarX(s.x + 0.5f), peta.keLayarY(s.y + 0.5f) + 4 * dp, 12f, SELAT, tebal = true)
+        for (s in permainan.saudagar) s.letak(permainan.waktu).let {
+            cat.color = Color.BLACK
+            c.drawCircle(peta.keLayarX(it.x), peta.keLayarY(it.y), 2.2f * dp, cat)
+            cat.color = Gaya.EMAS
+            c.drawCircle(peta.keLayarX(it.x), peta.keLayarY(it.y), 1.4f * dp, cat)
+        }
         for (k in permainan.kampung) {
             val x = peta.keLayarX(k.x)
             val y = peta.keLayarY(k.y)
@@ -127,5 +136,9 @@ class PetaBesar(
             val ket = if (runtuh) "runtuh" else "${permainan.zaman(n).nama} · kekuatan ${permainan.kekuatan(n)}"
             if (muatDua) hud.tulis(c, ket, r.left + 25 * dp, r.centerY() + 12 * dp, 10f, Gaya.REDUP, Paint.Align.LEFT, ruang)
         }
+    }
+
+    private companion object {
+        val SELAT = Color.rgb(170, 224, 244)
     }
 }

@@ -142,6 +142,12 @@ Nama kampung diambil dari bandar, negeri, dan daerah yang dikenal dalam sejarah 
 | Marind | sagu | 42 makanan tiap menit | Papua |
 | Kepulauan Aru | mutiara | 30 emas tiap menit | Papua |
 
+## Tahap 23: selat, padewakang, dan pagar komputer (dipilih pemilik 2026-12-28)
+- **Cukai selat.** Sriwijaya menjadi besar karena menguasai Selat Malaka dan Selat Sunda serta memungut cukai dari kapal yang lewat. Di game, 29 selat yang dikenal namanya dilewati enam jalur dagang; 22 kapal saudagar asing (jung Cina dan dhow Teluk Persia) hilir mudik di sana. Dermaga di dalam 20 petak dari tengah selat memungut 20 emas dari tiap saudagar dan 8 emas dari kapal kerajaan lain, sekitar 20 emas tiap menit. Jalurnya, banyaknya kapal, dan besar cukainya rekaan.
+- **Padewakang** (Gowa): kapal layar Makassar dan Bugis sebelum pinisi, yang berlayar sampai ke pantai utara Australia mencari teripang. Di game ia kapal dagang yang membawa 50% lebih banyak dan cetbangnya menembak sambil berlayar. Meriam di sisinya tercatat dipakai melawan perompak; angkanya rekaan.
+- **Pagar komputer.** Sejak tingkat Sedang komputer memagari inti kotanya beberapa petak sekali, dengan gerbang di jalan dan tiap 11 petak; sejak Sulit pagarnya diganti benteng bata di Zaman Kedatuan.
+- **Ditunda atas permintaan pemilik:** musik khas tiap kerajaan.
+
 ## Tahap 26: tuah candi (dipilih pemilik 2026-12-28), dan usulan lama jati diri kerajaan
 
 | | Sriwijaya | Melayu |

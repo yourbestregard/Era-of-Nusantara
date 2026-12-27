@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Satuan khas tiap kerajaan: 17 pejalan kaki, 2 penunggang kuda, regu pendobrak, dan 2 kapal.
+"""Satuan khas tiap kerajaan: 17 pejalan kaki, 2 penunggang kuda, regu pendobrak, dan 3 kapal.
 
 Pakaian dan senjatanya diilhami catatan dan peninggalan daerahnya (lihat RANCANGAN.md, tahap 21);
 susunan dan hiasannya rekaan. Berbeda dengan satuan biasa, kainnya langsung berwarna kerajaannya
 (dibaca dari RupaKerajaan.kt), jadi game tidak perlu mewarnainya lagi.
-Dari akar repositori: python3 tools/gambar_khas.py [kode kerajaan ...], sekitar lima menit untuk semuanya
+Dari akar repositori: python3 tools/gambar_khas.py [kode kerajaan atau awal nama ...], sekitar lima menit untuk semuanya
 """
 import math, multiprocessing, os, re, sys
 import numpy as np
@@ -12,7 +12,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import buat_gambar
 from buat_gambar import GEMPUR, JALAN, MEMANAH, PUKUL, R, REBAH, TEMPUR, TUSUK, Model, busur, kurva, render, warnai
-from gambar_kapal import DAYUNG, MUDA, TALI, TUA, Lambung, alas, kemudi, panji, pendayung, tanja
+from gambar_kapal import DAYUNG, MUDA, TALI, TUA, Lambung, alas, cetbang, kemudi, panji, pendayung, rumah_geladak, tanja
 
 EMAS, PERAK, BESI, TEMBAGA = (236, 188, 70), (214, 214, 224), (206, 210, 220), (190, 122, 62)
 HITAM, PUTIH, GADING, KULIT = (34, 28, 26), (240, 236, 224), (240, 232, 208), (188, 128, 88)
@@ -639,6 +639,43 @@ def peledang(kode, fase=0):
     panji(m, -0.96, 0, l.tepi(0.06), 0.46, kain, EMAS, 0.85)
     return m, l
 
+def padewakang(kode, fase=1):
+    """Kapal dagang Makassar: lambung gemuk berburitan tinggi, dua tiang layar tanja, dan cetbang di sisinya. fase 0 = layar digulung."""
+    m = Model()
+    kain, logam = WARNA[kode], EMAS
+    l = Lambung(2.4, 0.84, 0.36, 0.24, 0.46, 0.5)
+    l.gambar(m, (158, 110, 66), 20, 6, 0.7)
+    for s in (-1, 1):       # lajur putih dan warna kerajaan, seperti perahu Makassar
+        for i in range(1, 19):
+            p, q = l.titik(i / 20, s, 0.66), l.titik((i + 1) / 20, s, 0.66)
+            r, t = l.titik(i / 20, s, 0.8), l.titik((i + 1) / 20, s, 0.8)
+            v, u = l.titik(i / 20, s, 0.95), l.titik((i + 1) / 20, s, 0.95)
+            d = np.array((0, s * 0.006, 0))
+            m.segiempat(p + d, q + d, t + d, r + d, PUTIH); m.segiempat(r + d, t + d, u + d, v + d, kain)
+        e = l.titik(0.91, s, 0.55); m.bola(*e, 0.034, 0.018, 0.034, PUTIH, 8, 6); m.bola(e[0] + 0.006, e[1] + s * 0.012, e[2], 0.017, 0.012, 0.017, HITAM, 6, 5)
+    # linggi haluan bertakuk dengan cucur bambu; galeri menggantung di buritan
+    p = l.titik(1, 0, 1)
+    m.batang(p, p + np.array((0.1, 0, 0.1)), 0.036, TUA, 7); m.batang(p + np.array((-0.2, 0, 0.02)), p + np.array((0.42, 0, 0.15)), 0.022, MUDA, 6)
+    m.bola(*(p + np.array((0.11, 0, 0.13))), 0.034, 0.034, 0.04, logam, 8, 6)
+    z = l.tepi(0.04)
+    m.kotak(-1.34, -0.2, z - 0.16, -1.02, 0.2, z + 0.05, (142, 98, 58))
+    for y in (-0.12, 0, 0.12): m.kotak(-1.35, y - 0.035, z - 0.1, -1.338, y + 0.035, z - 0.01, HITAM)
+    for s in (-1, 1): m.batang((-1.34, s * 0.2, z + 0.13), (-0.98, s * 0.22, z + 0.13), 0.013, logam, 5)
+    kemudi(m, l)
+    rumah_geladak(m, -0.92, -0.4, 0.26, l.z(-0.68), 0.22, (196, 158, 100), (122, 96, 62), True, logam)
+    tanja(m, 0.36, l.z(0.36), 1.86, 1.42, 0.92, kain, fase, tiang=0.03)
+    tanja(m, -0.34, l.z(-0.34), 1.5, 1.02, 0.66, kain, fase, tiang=0.025, isi=0.12)
+    # muatan: teripang kering, lada, dan guci dari seberang
+    for x, y, r, w in ((0.08, 0.2, 0.085, (212, 188, 130)), (0.0, -0.18, 0.09, (96, 70, 52)), (0.16, -0.05, 0.08, (214, 196, 150)), (0.7, 0.13, 0.07, (84, 130, 160)), (0.72, -0.12, 0.075, (156, 92, 60))):
+        zz = l.z(x)
+        if x < 0.5: m.bola(x, y, zz + 0.065, r, r * 0.9, 0.085, w, 8, 6)
+        else: m.kerucut(x, y, zz, r * 0.65, r, 0.09, w, 9); m.kerucut(x, y, zz + 0.09, r, r * 0.45, 0.05, w, 9)
+    for s in (-1, 1): cetbang(m, 0.52, s * 0.3, l.z(0.52) + 0.04, s * math.pi / 2)
+    g = dict(bawah='celana', atas='telanjang', kepala='pasapu', senjata='tanpa', gerak='pukul', logam=EMAS, kain=kain, kulit=KULIT)
+    awak(m, 0.5, 0.02, l.z(0.5), g, 0.7, 0.5); awak(m, -1.1, 0, z + 0.05, dict(g, atas='baju'), 0.7)
+    panji(m, -1.24, 0, z + 0.05, 0.62, kain, logam, 1.05)
+    return m, l
+
 
 # ---------- keluaran ----------
 POSE = dict(lebar=92, tinggi=92, ax=46, ay=76, bayang=0.28, derau=0)
@@ -647,12 +684,14 @@ BERKUDA = dict(lebar=150, tinggi=146, ax=75, ay=112, bayang=0.5, derau=0)
 REGU = dict(lebar=164, tinggi=128, ax=82, ay=86, bayang=0.72, derau=0)
 LAUT = dict(lebar=300, tinggi=250, ax=150, ay=168)
 BURU = dict(LAUT, lebar=350, ax=175)      # anjungan dan tempulingnya jauh ke depan
+NIAGA = dict(LAUT, tinggi=280, ay=198)
 KAPAL = {'ternate': 'kora_kora', 'larantuka': 'peledang'}
 
 def daftar(kode):
     """(nama, pembuat, argumen, arah, ukuran) semua gambar satuan khas [kode]."""
     t = []
     for a in range(8):
+        if kode == 'gowa': t += [(f'padewakang_{f}_{a}', 'padewakang', dict(kode=kode, fase=f), a, NIAGA) for f in range(2)]
         if kode in KAPAL:
             t += [(f'khas_{kode}_{f}_{a}', KAPAL[kode], dict(kode=kode, fase=f), a, LAUT if kode == 'ternate' else BURU) for f in range(DAYUNG + 1)]
             continue
@@ -675,7 +714,7 @@ def _satu(t):
     nama, buat, argumen, hadap, u = t
     m = globals()[buat](**argumen)
     l = None
-    if buat in KAPAL.values(): m, l = m
+    if buat in KAPAL.values() or buat == 'padewakang': m, l = m
     m.putar(hadap * math.pi / 4)
     gambar = render(m, **dict(u, derau=0))
     if l:
@@ -688,8 +727,8 @@ def _satu(t):
 
 def main():
     semua = [k for k in WARNA if k in ORANG or k in PENUNGGANG or k in KAPAL or k == 'dipa']
-    kode = sys.argv[1:] or semua
-    tugas = [t for k in kode for t in daftar(k)]
+    minta = sys.argv[1:] or semua
+    tugas = [t for k in semua for t in daftar(k) if k in minta or t[0].startswith(tuple(minta))]
     with multiprocessing.Pool() as kolam:
         baris = kolam.map(_satu, tugas, chunksize=6)
     berkas = f'{buat_gambar.KELUAR}/jangkar.txt'

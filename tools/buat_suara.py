@@ -8,7 +8,7 @@ Rekaman mentah tidak disimpan di repositori. Ambil dulu ke satu folder:
   git clone --depth 1 https://github.com/karolpiczak/ESC-50 esc   (hanya klip berlisensi CC0)
 lalu, dari akar repositori (perlu numpy dan ffmpeg):
   python3 tools/buat_suara.py FOLDER
-Bunyi panah, kentongan, dan laut dibuat sendiri tanpa rekaman: python3 tools/buat_suara.py panah (atau kentongan, laut)
+Bunyi panah, kentongan, laut, dan uang dibuat sendiri tanpa rekaman: python3 tools/buat_suara.py panah (atau kentongan, laut, uang)
 """
 import functools, glob, os, subprocess, sys
 import numpy as np
@@ -208,6 +208,25 @@ def laut():
         b = [(0, derak(210 + 40 * i), 0.7), (0.32, derak(160), 0.8), (0.75, derak(250), 0.45), (0.35, cebur(1.8, 3600), 0.9), (1.0, cebur(1.5, 2400), 0.55)]
         b += [(0.9 + acak.uniform(0, 1.5), tetes(acak.uniform(160, 520), 0.14), acak.uniform(0.15, 0.4)) for _ in range(22)]
         simpan(f'karam_{i}', potong(campur(b), 2.7, 0.8), 0.85)
+
+
+def uang():
+    """Cukai diterima: beberapa keping emas jatuh berdenting ke dalam peti kayu."""
+    acak = np.random.default_rng(90)
+    def keping(nada):
+        t = np.arange(int(R * 0.45)) / R
+        s = np.zeros(len(t))
+        # Getar cakram logam tipis: perbandingan nadanya tidak bulat, yang tinggi cepat padam.
+        for kali, kuat, padam in ((1, 1, 15), (1.72, 0.7, 19), (2.41, 0.5, 26), (3.6, 0.32, 38), (5.2, 0.16, 60)):
+            s += kuat * np.sin(2 * np.pi * nada * kali * t + acak.uniform(0, 6)) * np.exp(-t * padam)
+        s[:20] *= np.linspace(0, 1, 20)
+        return s / np.abs(s).max()
+    for i in range(2):
+        isi, mulai = [], 0.0
+        for k in range(5):
+            isi.append((mulai, keping(2050 * 1.19 ** acak.integers(-2, 3)), 0.9 - 0.12 * k))
+            mulai += acak.uniform(0.05, 0.11)
+        simpan(f'cukai_{i}', potong(campur(isi), 0.8, 0.3), 0.45)
 
 
 # ---------- musik ----------
@@ -463,12 +482,13 @@ def tanda_melayu():
 
 if __name__ == '__main__':
     os.makedirs(KELUAR, exist_ok=True)
-    if SUMBER in ('panah', 'kentongan', 'laut'):
+    if SUMBER in ('panah', 'kentongan', 'laut', 'uang'):
         globals()[SUMBER]()
         raise SystemExit
     panah()
     kentongan()
     laut()
+    uang()
     efek()
     tanda_sriwijaya()
     tanda_melayu()

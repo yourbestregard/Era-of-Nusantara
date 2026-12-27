@@ -97,6 +97,9 @@ class Gambar(private val aset: AssetManager) {
     fun gedung(jenis: JenisBangunan, rupa: RupaKerajaan, ragam: Int = 0) =
         rupa.gedung(jenis, ragam).let { if (rupa.warnaGedung(jenis) == null) this[it] else berwarna(it, rupa) }
 
+    /** Kapal saudagar asing: jung dari Cina dan dhow, menurut arah hadapnya. */
+    val saudagar by lazy { deret(2) { i, a -> "saudagar_${i}_$a" } }
+
     /** Gerak satu satuan tempur. Indeks luar = bingkai (jalan: 0 = diam), dalam = arah hadap. */
     class Pasukan(
         val jalan: Array<Array<Sprite>>, val serang: Array<Array<Sprite>>,
@@ -151,7 +154,8 @@ class Gambar(private val aset: AssetManager) {
         /** Kapal: jung dan kapal dagang 0 = layar digulung, 1 = terkembang; perahu dan lancaran 0 = diam, 1..8 = mendayung. */
         val kapal = mapOf(JenisUnit.PERAHU to 9, JenisUnit.JUNG to 2, JenisUnit.LANCARAN to 9, JenisUnit.JUNG_PERANG to 2, JenisUnit.KAPAL_DAGANG to 2)
             .mapValues { (j, n) -> deret(n) { f, a -> "${j.name.lowercase()}_${kerajaan}_${f}_$a" } } +
-            khas(laut = true) { k, _ -> asli(9) { f, a -> "${k}_${f}_$a" } }
+            khas(laut = true) { k, _ -> asli(9) { f, a -> "${k}_${f}_$a" } } +
+            JenisUnit.semuaKhas(rupa.kode).filter { it.golongan == JenisUnit.KAPAL_DAGANG }.associateWith { j -> asli(2) { f, a -> "${j.name.lowercase()}_${f}_$a" } }
         /** Perahu nelayan menebar lalu menarik jala. */
         val jala = deret(4) { f, a -> "jala_${kerajaan}_${f}_$a" }
 

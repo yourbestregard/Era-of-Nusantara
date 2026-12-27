@@ -8,9 +8,9 @@ Terakhir diperbarui: 2026-12-28
 - [x] 22 Kampung merdeka: direbut dengan pasukan atau dirangkul dengan upeti, memberi hasil terus-menerus; pedagang ke kampung bersahabat, darat dan laut
   - [x] `inti/`: 52 kampung, penguasaan, upeti, berkah, pedagang dan kapal dagang, bot (`Kampung`, `Perantau`), simpanan versi 13, uji
   - [x] Gambar (`tools/gambar_kampung.py`), tampilan, panduan, README, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
-- [ ] 23 Tambahan kecil: cukai kapal di selat, padewakang Gowa, bot membangun pagar
-  - [x] `inti/`: 31 selat dan kapal saudagar (`Cukai`), padewakang, komputer mendirikan dermaga di selat dan memagari kotanya (`JuruPagar`), simpanan, uji
-  - [ ] Gambar, tampilan, panduan, README, catatan rilis
+- [x] 23 Tambahan kecil: cukai kapal di selat, padewakang Gowa, bot membangun pagar
+  - [x] `inti/`: 29 selat dan kapal saudagar (`Cukai`), padewakang, komputer mendirikan dermaga di selat dan memagari kotanya (`JuruPagar`), simpanan, uji
+  - [x] Gambar padewakang dan kapal saudagar, bunyi cukai, tampilan, panduan, README, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
 - [ ] 24 Kabut perang, berburu rusa, penyergapan dengan obor padam, harimau malam, musim hujan dan kemarau
 - [ ] 25 Cara menang lain: mode Lindungi Datu, grafik dan gelar di layar akhir
 - [ ] 26 Tuah candi 21 kerajaan, dengan hitung mundur yang terlihat semua pemain

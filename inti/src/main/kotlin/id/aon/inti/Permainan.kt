@@ -337,7 +337,8 @@ class Warga(
     var lamaSerang = 0f
         internal set
     /** Sisa waktu sebelum boleh menyerang lagi, supaya berganti sasaran tidak mempercepat serangan. */
-    internal var pulihSerang = 0f
+    var pulihSerang = 0f
+        internal set
     /**
      * Tahap gerak menyerang untuk tampilan: 0 = saat menghantam, mendekati 1 = ayunan berikutnya.
      * Yang serangannya lambat bersiap sejenak di tengahnya, bukan bergerak seperti diperlambat.

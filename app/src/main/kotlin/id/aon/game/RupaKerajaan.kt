@@ -37,7 +37,7 @@ class RupaKerajaan private constructor(val kode: String, val rumpun: String, val
     fun warnaGedung(jenis: JenisBangunan) = pewarna.takeIf { jenis in BERSAMA }
 
     /** Gambar orang yang sedang diam menghadap pemain. */
-    fun orang(jenis: JenisUnit) = jenis.khas?.let { "khas_${it.kerajaan}_0_${Postur.arahIkon(jenis)}" } ?: when (jenis) {
+    fun orang(jenis: JenisUnit) = if (jenis == JenisUnit.PADEWAKANG) "padewakang_1_7" else jenis.khas?.let { "khas_${it.kerajaan}_0_${Postur.arahIkon(jenis)}" } ?: when (jenis) {
         JenisUnit.WARGA -> "warga_${rumpun}_1_0"
         JenisUnit.PRAJURIT -> "prajurit${if (rumpun == "sriwijaya") "" else "_$rumpun"}_0_1"
         JenisUnit.PEDAGANG -> "pedagang_penuh_${rumpun}_0_1"

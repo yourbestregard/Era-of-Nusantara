@@ -321,7 +321,7 @@ object Nusantara {
         g.kota.map { k -> Kerajaan(DaftarKerajaan.nama(k.kode), g.keX(k.bujur).roundToInt().toFloat(), g.keY(k.lintang).roundToInt().toFloat(), k.kode) }
     }.sortedBy { k -> DaftarKerajaan.semua.indexOfFirst { it.kode == k.kode } }
 
-    private val SELAT = listOf(
+    internal val SELAT = listOf(
         Selat("Selat Malaka", 75, 30), Selat("Selat Malaka", 110, 64), Selat("Selat Riau", 140, 88), Selat("Selat Berhala", 137, 101),
         Selat("Selat Bangka", 149, 121), Selat("Selat Sunda", 161, 185), Selat("Selat Karimata", 200, 144), Selat("Selat Laut", 297, 151),
         Selat("Selat Madura", 299, 219), Selat("Selat Bali", 330, 231), Selat("Selat Lombok", 389, 247), Selat("Selat Alas", 436, 240),
