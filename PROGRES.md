@@ -2,6 +2,17 @@
 
 Terakhir diperbarui: 2026-12-28
 
+## Sedang dikerjakan: tahap 22-26, kampung sampai tuah candi (permintaan pemilik 2026-12-28 05:09)
+**Cabang:** `claude/project-thread-c1opn1`, dari `main` sesudah PR #14. Pemilik meminta semuanya dikerjakan berurutan, jadi tidak berhenti di antara tahap. Menyentuh hampir semua `inti/` dan layar permainan; sesi lain jangan mengerjakan bagian yang sama. Rancangan: `RANCANGAN.md`.
+
+- [ ] 22 Kampung merdeka: direbut dengan pasukan atau dirangkul dengan upeti, memberi hasil terus-menerus; pedagang ke kampung bersahabat, darat dan laut
+- [ ] 23 Tambahan kecil: cukai kapal di selat, padewakang Gowa, bot membangun pagar
+- [ ] 24 Kabut perang, berburu rusa, penyergapan dengan obor padam, harimau malam, musim hujan dan kemarau
+- [ ] 25 Cara menang lain: mode Lindungi Datu, grafik dan gelar di layar akhir
+- [ ] 26 Tuah candi 21 kerajaan, dengan hitung mundur yang terlihat semua pemain
+
+Tiap tahap: `inti/` beserta uji, bot ikut memakainya, `app/`, panduan, README, situs, catatan rilis, dan pemeriksaan lewat Robolectric. Ditunda atas permintaan pemilik: bangunan keajaiban, musik tiap kerajaan, tiga pusaka, sumpah setia.
+
 ## Di `main` (PR #13, build 252), menunggu dicoba di HP: sinkron dengan repositori asal `bhinneka45` (permintaan pemilik 2026-12-28 00:55)
 **Cabang:** `claude/project-thread-96rwhu`, dari `main` sesudah PR #11. Menyentuh `Kota`, `Permainan` (bangunan, pekerjaan warga, pegawai istana), `TataKota`, `Keadaan`, `Perintah`/`Penyuruh`, `Panduan`, `TampilanWilayah`, dan `tools/buat_gambar.py`. Sudah berisi PR #12 (pesan chat saat bermain dan darah unit baru), supaya keduanya tidak bentrok dan urutan penggabungannya bebas.
 
