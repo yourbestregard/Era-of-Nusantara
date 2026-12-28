@@ -14,13 +14,14 @@ import id.aon.inti.Sumber
 import id.aon.inti.Warga
 import id.aon.inti.curiga
 import id.aon.inti.diintip
+import id.aon.inti.hampirBebas
 import id.aon.inti.stokMilik
 import id.aon.inti.tampak
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.sin
 
-/** Tanda telik sandi, cahaya mantra dukun, dan kabar hasil mengintip. */
+/** Tanda telik sandi, cahaya mantra dukun, orang yang sedang dibebaskan tabib, dan kabar hasil mengintip. */
 internal class LukisSandi(
     private val permainan: Permainan, private val kamera: KameraIso, private val lukis: Lukis, private val hud: Hud, private val dp: Float,
 ) {
@@ -91,6 +92,23 @@ internal class LukisSandi(
             kotak.set(x - r, y - r * 0.5f, x + r, y + r * 0.5f)
             cahaya.strokeWidth = 2.5f * dp
             cahaya.color = Color.argb(230, 120, 240, 170)
+            c.drawArc(kotak, -90f, 360f * maju, false, cahaya)
+        }
+    }
+
+    /** Lingkaran keemasan di kaki orang yang sedang dibebaskan tabibnya; penuh begitu ia lepas dari dukunnya. */
+    fun dibebaskan(c: Canvas, terlihat: (Float, Float) -> Boolean) {
+        for (n in 0 until permainan.banyakPihak) for (w in permainan.warga(n)) {
+            val maju = permainan.hampirBebas(w)
+            if (maju <= 0f || w.nyawa <= 0 || !permainan.tampak(w) || !terlihat(w.x, w.y)) continue
+            val r = kamera.skala * Postur.dari(w.jenis).lebar * 1.4f
+            val x = kamera.keLayarX(w.x, w.y)
+            val y = kamera.keLayarY(w.x, w.y)
+            kotak.set(x - r, y - r * 0.5f, x + r, y + r * 0.5f)
+            cahaya.strokeWidth = 3f * dp
+            cahaya.color = Color.argb(110, 60, 44, 16)
+            c.drawOval(kotak, cahaya)
+            cahaya.color = Color.rgb(255, 226, 128)
             c.drawArc(kotak, -90f, 360f * maju, false, cahaya)
         }
     }

@@ -35,7 +35,7 @@ Seluruh antarmuka dan teks dalam gim berbahasa Indonesia, serta dirancang untuk 
 - **Statistik Permainan** — Satu tombol menampilkan zaman, tempat unit, pasukan, kekuatan, tim, dan hubungan semua kerajaan selama permainan berjalan.
 - **Lindungi Datu** — Pilihan sebelum bermain: penguasa tiap kerajaan, bermahkota dan berpayung kebesaran, turun ke medan dan menyemangati pasukan di dekatnya. Bila ia gugur, kerajaannya runtuh. Komputer pun menjaga datunya sendiri dan mengincar datumu.
 - **Tuah Candi** — Kekuatan pamungkas tiap kerajaan sejak Kemaharajaan, dari *Kutukan Telaga Batu* Sriwijaya, amukan gajah rimba Melayu, sampai badai Ternate. Terisi dalam 6 menit dengan hitung mundur yang terlihat semua pemain, lalu diarahkan ke tempat pilihanmu. Komputer pun memakainya dan menyingkir darinya. Bisa dimatikan sebelum bermain.
-- **Telik Sandi, Anjing Penjaga & Dukun** — Telik sandi menyamar sebagai prajurit lawan, lalu menyusup untuk mencuri emas, menghentikan barak, atau mengintip kota. Anjing penjaga mengendusnya dan menggonggong saat ada penyergap. Dukun mengendalikan satu orang lawan selama ia hidup. Korbannya selalu diberi tahu, dan komputer pun memakai serta menangkal ketiganya.
+- **Telik Sandi, Anjing Penjaga, Dukun & Tabib** — Telik sandi menyamar sebagai prajurit lawan, lalu menyusup untuk mencuri emas, menghentikan barak, atau mengintip kota. Anjing penjaga mengendusnya dan menggonggong saat ada penyergap. Dukun mengendalikan satu orang lawan selama ia hidup, sedangkan tabib melindungi pasukan dari mantranya dan merawat yang terluka. Korbannya selalu diberi tahu, dan komputer pun memakai serta menangkal ketiganya.
 - **Layar Akhir Bergrafik** — Sesudah permainan selesai tampil grafik kekuatan tiap kerajaan dari waktu ke waktu, hasil bumi, lawan yang dikalahkan, dan gelar menurut cara bermainmu.
 - **Menata Kota** — Bangunan bisa dipindahkan atau dibongkar, puingnya bisa dibersihkan, dan rancangan bangunan baru bisa diseret dengan kotak hijau dan merah sebagai penunjuk letak. Warga bisa dikirim ke sebuah bangunan langsung dari kartunya.
 - **Istana & Pegawai Kerajaan** — Istana mempercepat kerja dan menambah penduduk. Pegawainya menarik pajak dari rumah ke rumah, menyalakan obor, berpatroli, memperbaiki bangunan, dan ikut bertahan.
@@ -134,20 +134,22 @@ Memindahkan bangunan memakan 70% biayanya dan ia dibangun ulang di tempat baru; 
 | **Pendekar** | Kedatuan | 60 makanan, 25 emas | 15 detik | 50 / 6 (+18 / +2) | 1,3× | 0,7 detik | Prajurit | Pemanah, Gajah perang |
 | **Gajah perang** | Kemaharajaan | 160 makanan, 90 emas | 35 detik | 210 / 23 (+55 / +6), memakan 2 tempat tinggal | 0,75× | 2,2 detik | Pemanah, Pendekar | Prajurit |
 
-### Telik sandi, anjing penjaga, dan dukun
+### Telik sandi, anjing penjaga, dukun, dan tabib
 
-Ketiganya bertugas sendiri-sendiri: tidak ikut terpilih dengan tombol *Pasukan*, tidak merebut kampung, dan tidak masuk menara.
+Keempatnya tidak merebut kampung dan tidak masuk menara. Tombol *Pasukan* hanya mengikutkan tabib; yang lain dipilih dengan mengetuknya.
 
 | Satuan | Sejak | Dilatih di | Biaya | Lama | Nyawa di Wanua (tambahan tiap zaman) | Laju | Paling banyak |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Telik sandi** | Kedatuan | Barak | 60 makanan, 40 emas | 22 detik | 30 (+8) | 1,08× | 3 |
 | **Anjing penjaga** | Wanua | Barak | 50 makanan | 12 detik | 20 (+6), daya 4 (+1) | 1,6× | 5 |
 | **Dukun** | Kemaharajaan | Balai tabib | 80 makanan, 90 emas | 32 detik | 44 (+12) | 0,85× | 3 |
+| **Tabib** | Kedatuan | Balai tabib | 60 makanan, 70 emas | 26 detik | 40 (+11) | 0,88× | 3 |
 
 - **Telik sandi** tampak seperti prajurit kerajaan yang didekatinya dan tidak bisa bertarung. Sekali menyusup ia tidak kembali: dari pusat kota, lumbung, atau pasar ia mencuri 15% emas (paling banyak 250); barak, dermaga, bengkel, balai tabib, atau menara berhenti bekerja 45 detik; dari rumah atau istana kota lawan dan isi gudangnya tampak selama 60 detik.
 - **Menangkalnya:** anjing penjaga menciumnya dari 6 petak, menara membongkarnya sesudah 3 detik dalam jarak 5 petak, dan pasukan yang disuruh mendatanginya mengenalinya dari 4 petak. Pagar yang rapat menahannya.
 - **Anjing penjaga** menggigit telik sandi sampai mati sekali terkam dan membatalkan mantra dukun, tetapi kalah melawan prajurit dan tidak bisa merusak bangunan atau kapal. Ia menjaga satu tempat dan kembali ke posnya.
-- **Dukun** merapal 3,6 detik dari jarak 4,5 petak. Yang terkena berpindah pihak selama dukunnya hidup, dan cahaya hijau menunjukkan letak dukun itu. Tidak mempan pada datu, sesama dukun, bangunan, kapal, dan orang sejauh 6 petak dari balai tabib kerajaannya sendiri. Pemanah dan menara menjangkaunya lebih jauh.
+- **Dukun** merapal 3,6 detik dari jarak 4,5 petak. Yang terkena berpindah pihak selama dukunnya hidup, dan cahaya hijau menunjukkan letak dukun itu. Tidak mempan pada datu, sesama dukun, bangunan, kapal, orang sejauh 6 petak dari balai tabib kerajaannya sendiri, dan orang sejauh 4 petak dari tabibnya. Pemanah dan menara menjangkaunya lebih jauh.
+- **Tabib** tidak bersenjata dan mengiringi pasukannya dari belakang. Orang sejauh 4 petak darinya kebal dari mantra; selama ia berhenti, yang terluka pulih 1,5% nyawanya tiap detik sesudah pertempuran reda. Orang sendiri yang dikendalikan dukun bebas sesudah 5 detik didampinginya, dan selama itu mereka tidak saling menyerang.
 
 ### Kampung dan pedagang
 
@@ -234,7 +236,7 @@ Diteliti di **Candi** untuk meningkatkan efisiensi kerja dan kekuatan seluruh un
 | Zaman | Biaya Penelitian | Lama | Laju Kerja | Nyawa / Daya Warga | Nyawa / Daya Prajurit | Yang Terbuka |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Wanua** | *(Awal)* | — | 1,0× | 25 / 2 | 60 / 9 | Prajurit, Anjing penjaga |
-| **Kedatuan** | 300 makanan, 100 emas | 40 detik | 1,2× | 30 / 3 | 80 / 12 | Pemanah, Pendekar, Telik sandi, Bengkel (tempaan tingkat 1), Benteng bata, Balai tabib |
+| **Kedatuan** | 300 makanan, 100 emas | 40 detik | 1,2× | 30 / 3 | 80 / 12 | Pemanah, Pendekar, Telik sandi, Bengkel (tempaan tingkat 1), Benteng bata, Balai tabib, Tabib |
 | **Kemaharajaan** | 600 makanan, 300 emas | 60 detik | 1,4× | 35 / 4 | 100 / 15 | Gajah perang, Dukun, tempaan tingkat 2, tuah candi |
 
 ### Tingkat Kesulitan Lawan AI
@@ -245,7 +247,7 @@ Modal awal dan kecepatan kerja semua tingkat sama dengan pemain. Tiap lawan bole
 | --- | --- | --- | --- | --- | --- |
 | **Mudah** | Menit ke-12 | 3 → 6 prajurit | 9 | — | 2,0 detik |
 | **Sedang** | Menit ke-7 | 5 → 12 prajurit | 12 | Membela kotanya, memagarinya, memakai bengkel, menara, kentongan, seekor anjing penjaga, dan telik sandi | 1,5 detik |
-| **Sulit** | Menit ke-5,5 | 5 → 18 prajurit | 18 | + mengimbangi jumlah dan jenis pasukan pemain, dua menara, balai tabib, benteng bata, dukun, dan mencurigai penyamar | 0,5 detik |
+| **Sulit** | Menit ke-5,5 | 5 → 18 prajurit | 18 | + mengimbangi jumlah dan jenis pasukan pemain, dua menara, balai tabib, benteng bata, dukun, tabib, dan mencurigai penyamar | 0,5 detik |
 | **Sangat Sulit** | Menit ke-4 | 6 → 24 prajurit | 20 | + menyerbu candi, menyerang saat lengah, mundur saat kalah jumlah, tiga menara | 0,25 detik |
 
 ---
@@ -297,6 +299,7 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 - **Ketuk lambang tuah** *(tepi kanan)* — Membidik tuah candi yang sudah siap: ketuk atau seret ke tempatnya, lalu tekan *Lepaskan*. Lambang kerajaan lain di kiri atas menyebutkan nama tuahnya.
 - **Menyusup** — Pilih telik sandi lalu ketuk bangunan lawan. Ketuk prajurit yang mencurigakan dengan pasukan terpilih untuk memeriksanya.
 - **Menyihir** — Pilih dukun lalu ketuk orang lawan; ketuk orang lain untuk berganti.
+- **Membebaskan** — Pilih tabib lalu ketuk orang sendiri yang disihir.
 - **Ketuk kampung** — Membaca hasilnya, mengirim upeti, atau memilih pedagang. Dengan pasukan terpilih: datang merebutnya. Dengan pedagang terpilih: berdagang ke sana.
 - **Ketuk bangunan** — Melihat kartu keterangan (biaya, lama bangun, hasil), melatih unit, meneliti zaman, berdagang di pasar, atau mengatur pintu kandang. Tombol *Pindah*, *Bongkar*, *Kirim warga*, dan *Alihkan warga* juga ada di sini.
 - **Memilih letak bangunan** — Seret rancangannya atau ketuk tanah, lalu tekan *Letakkan*. Kotak hijau boleh menjadi tengah bangunan, yang merah tidak.
@@ -308,7 +311,7 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 
 ```text
 Era-of-Nusantara/
-├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 498 uji unit
+├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 508 uji unit
 ├── app/                     # Aplikasi Android (tampilan isometrik, sentuhan, suara, pembaruan)
 │   └── src/main/assets/     # Sprite WebP (2×), suara OGG, logo, dan catatan_rilis.txt
 ├── situs/                   # Website statis resmi (diterbitkan otomatis ke GitHub Pages)
@@ -321,7 +324,7 @@ Era-of-Nusantara/
 │   ├── gambar_datu.py       # Penguasa 21 kerajaan dan payung kebesarannya
 │   ├── gambar_tuah.py       # Lambang tuah 21 kerajaan, kawanan gajah dan kuda liar
 │   ├── gambar_satwa.py      # Rusa, harimau, dan warga yang berburu
-│   ├── gambar_sandi.py      # Telik sandi, anjing penjaga, dan dukun
+│   ├── gambar_sandi.py      # Telik sandi, anjing penjaga, dukun, dan tabib
 │   ├── gambar_khas.py       # Satuan khas tiap kerajaan
 │   ├── buat_suara.py        # Perakit seluruh efek & musik CC0 (memerlukan numpy & ffmpeg)
 │   ├── buat_logo.py         # Generator logo Jung Sriwijaya & ikon adaptif Android

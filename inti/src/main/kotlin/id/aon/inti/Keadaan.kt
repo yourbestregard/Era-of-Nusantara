@@ -54,7 +54,7 @@ internal class Keadaan(private val p: Permainan) {
             k.bulat(s.unit.size)
             for (w in s.unit) unit(k, w, layar)
             k.daftar(s.pajakHariIni.map { it.id })
-            s.komputer?.let { c -> k.pecahan(c.jeda); k.pecahan(c.saatKentongan); k.bulat(c.besarGelombang); k.bulat(c.incaran); k.bulat(c.armada.tahap.ordinal); k.pecahan(c.armada.sejak); k.bulat(c.armada.tujuan); k.pecahan(c.perantau.berikut); k.bulat(c.perantau.tujuan); k.pecahan(c.juruPagar.berikut); k.daftar(c.juruPagar.kotak); k.daftar(c.juruPagar.terkepung); k.pecahan(c.pengawal.saatTerancam); k.bulat(c.himpun); k.pecahan(c.sejakHimpun); juruTuah(k, c.juruTuah); k.pecahan(c.juruDamai.berikut); k.bulat(c.juruDamai.dibantu); k.pecahan(c.juruSandi.berikut); k.bulat(c.juruSandi.dikirim) }
+            s.komputer?.let { c -> k.pecahan(c.jeda); k.pecahan(c.saatKentongan); k.bulat(c.besarGelombang); k.bulat(c.incaran); k.bulat(c.armada.tahap.ordinal); k.pecahan(c.armada.sejak); k.bulat(c.armada.tujuan); k.pecahan(c.perantau.berikut); k.bulat(c.perantau.tujuan); k.pecahan(c.juruPagar.berikut); k.daftar(c.juruPagar.kotak); k.daftar(c.juruPagar.terkepung); k.pecahan(c.pengawal.saatTerancam); k.bulat(c.himpun); k.pecahan(c.sejakHimpun); juruTuah(k, c.juruTuah); k.pecahan(c.juruDamai.berikut); k.bulat(c.juruDamai.dibantu); k.pecahan(c.juruSandi.berikut); k.bulat(c.juruSandi.dikirim); k.benar(c.juruSandi.waspada) }
         }
         k.bulat(gedungLain.size)
         for (b in gedungLain.values) gedung(k, b, layar)
@@ -188,7 +188,7 @@ internal class Keadaan(private val p: Permainan) {
         if (w.jenis.laut) { k.bulat(w.mendarat); k.bulat(w.titikDarat); k.pecahan(w.lamaTurun) }
         if (w.jenis.dagang) k.bulat(w.niaga)
         k.pecahan(w.racun); k.bulat(w.dayaRacun); k.pecahan(w.tertahan); k.pecahan(w.lari); k.bulat(w.tabuh); k.bulat(w.tangkisan)
-        k.benar(w.padam); k.pecahan(w.ketahuan); k.pecahan(w.tersorot); k.bulat(w.tampakOleh); k.bulat(w.dikenal); k.benar(w.berburu); k.bulat(w.asal); k.pecahan(w.jedaGonggong)
+        k.benar(w.padam); k.pecahan(w.ketahuan); k.pecahan(w.tersorot); k.bulat(w.tampakOleh); k.bulat(w.dikenal); k.benar(w.berburu); k.bulat(w.asal); k.pecahan(w.jedaGonggong); k.pecahan(w.bebas)
     }
 
     private fun unit(k: Pembaca): Warga {
@@ -223,7 +223,7 @@ internal class Keadaan(private val p: Permainan) {
         if (versi >= KHAS) { w.racun = k.pecahan(); w.dayaRacun = k.bulat(); w.tertahan = k.pecahan(); w.lari = k.pecahan(); w.tabuh = k.bulat(); w.tangkisan = k.bulat() }
         if (versi >= KAMPUNG) { w.padam = k.benar(); w.ketahuan = k.pecahan(); w.tersorot = k.pecahan(); w.tampakOleh = k.bulat(); w.dikenal = k.bulat(); w.berburu = k.benar() }
         else w.dikenal = 1 shl nomor
-        if (versi >= SANDI) { w.asal = k.bulat(); w.jedaGonggong = k.pecahan() }
+        if (versi >= SANDI) { w.asal = k.bulat(); w.jedaGonggong = k.pecahan(); w.bebas = k.pecahan() }
         if (w.asal >= 0) w.sifat = p.pihak[w.asal].kelebihan
         return w
     }
@@ -277,7 +277,7 @@ internal class Keadaan(private val p: Permainan) {
                 if (versi >= KAPAL) { c.armada.tahap = Armada.Tahap.values()[k.bulat()]; c.armada.sejak = k.pecahan(); c.armada.tujuan = k.bulat() }
                 if (versi >= KAMPUNG) { c.perantau.berikut = k.pecahan(); c.perantau.tujuan = k.bulat(); c.juruPagar.berikut = k.pecahan(); c.juruPagar.kotak = k.daftar(); c.juruPagar.terkepung.addAll(k.daftar()); c.pengawal.saatTerancam = k.pecahan(); c.himpun = k.bulat(); c.sejakHimpun = k.pecahan(); juruTuah(k, c.juruTuah) }
                 if (versi >= TIM) { c.juruDamai.berikut = k.pecahan(); c.juruDamai.dibantu = k.bulat() }
-                if (versi >= SANDI) { c.juruSandi.berikut = k.pecahan(); c.juruSandi.dikirim = k.bulat() }
+                if (versi >= SANDI) { c.juruSandi.berikut = k.pecahan(); c.juruSandi.dikirim = k.bulat(); c.juruSandi.waspada = k.benar() }
             }
         }
         repeat(k.bulat()) { bacaGedung() }

@@ -268,8 +268,13 @@ class Warga(
     var kendalian: Warga? = null
         internal set
         get() = field?.takeIf { it.nyawa > 0 }
-    /** Prajurit mencurigakan yang sedang didatanginya untuk diperiksa, lihat [Sandi]. */
+    /** Prajurit mencurigakan yang sedang didatanginya untuk diperiksa, lihat [Sandi]; bagi tabib, orang yang hendak dibebaskannya. */
     internal var memeriksa: Warga? = null
+    /** Berapa detik ia sudah didampingi tabib kerajaannya selama dikendalikan dukun, lihat [Pengobatan]. */
+    internal var bebas = 0f
+    /** Tabib yang sedang merawat seseorang; dihitung ulang tiap langkah, tidak disimpan. */
+    var merawat = false
+        internal set
     /** Sisa detik sebelum anjing ini menggonggong lagi. */
     internal var jedaGonggong = 0f
     /** Telik sandi yang sudah menyusup: tidak dihitung gugur. Tidak disimpan. */
@@ -646,6 +651,7 @@ class Permainan(
     internal val kesaktian = Kesaktian(this)
     internal val sandi = Sandi(this)
     internal val sihir = Sihir(this)
+    internal val pengobatan = Pengobatan(this)
     internal val hubungan: Hubungan
     /** Ada yang setim, atau bisa menjadi setim: tanpa itu semua kerajaan bermusuhan sampai akhir. */
     internal val berpihak = susunan.aturan.gantiTim || susunan.peserta.any { it.tim != Tim.NETRAL }
@@ -1709,9 +1715,10 @@ class Permainan(
     internal fun bisaDidatangi(w: Warga, b: Bangunan) =
         bersebelahan(w, b) || tempatBerdiri(w, b.x, b.y, b.setengahX, b.setengahY) != null
 
-    /** [w] bisa disuruh menyerang [o]; dukun menyihirnya, telik sandi tidak bisa apa-apa. */
+    /** [w] bisa disuruh menyerang [o]; dukun menyihirnya, tabib membebaskannya, telik sandi tidak bisa apa-apa. */
     internal fun bisaDisuruh(w: Warga, o: Warga) = when {
         w.jenis == JenisUnit.DUKUN || w.jenis == JenisUnit.ANJING -> bisaMelawan(w, o)
+        w.jenis == JenisUnit.TABIB -> pengobatan.bisaMembebaskan(w, o)
         else -> w.jenis.daya > 0 && (w.jenis.laut == o.jenis.laut || bisaMelawan(w, o))
     }
 
@@ -1732,7 +1739,11 @@ class Permainan(
         // Anjing dan dukun tidak bisa merusak bangunan: mereka hanya mengiringi pasukannya ke sana.
         if (gedung != null && regu.any { it.jenis != JenisUnit.TELIK_SANDI })
             calon.filter { it.jenis == JenisUnit.ANJING || it.jenis == JenisUnit.DUKUN }.let { if (it.isNotEmpty()) berangkatkan(it, gedung.x, gedung.y) }
-        for (w in regu) {
+        // Tabib tidak menyerang: ia membebaskan orangnya yang dikendalikan, atau berjalan di belakang pasukannya.
+        val (tabib, penyerang) = regu.partition { it.jenis == JenisUnit.TABIB }
+        if (unit != null) for (w in tabib) pengobatan.datangi(w, unit)
+        if (penyerang.any { it.tempur }) calon.filter { it.jenis == JenisUnit.TABIB && it !in tabib }.let { pengobatan.iringi(it, unit?.x ?: gedung!!.x + 0.5f, unit?.y ?: gedung!!.y + 0.5f) }
+        for (w in penyerang) {
             w.berhenti()
             w.jalur.clear()
             w.incaran = unit
@@ -2876,7 +2887,7 @@ class Permainan(
         cukai.majukan(detik)
         kesaktian.majukan(detik)
         sandi.majukan(detik)
-        sihir.majukan()
+        sihir.majukan(detik)
         for (s in pihak) {
             // Pegawai yang gugur baru diganti sesudah jeda panjang.
             if (s.unit.any { it.pegawai && !it.tukang && it.nyawa <= 0 }) s.jedaPegawai = DETIK_GANTI_PEGAWAI
@@ -3392,8 +3403,8 @@ class Permainan(
     /** Bisakah [w] melukai [o] sekarang atau sesudah mendekat; kapal di lepas pantai hanya bisa dipanah. */
     internal fun bisaMelawan(w: Warga, o: Warga) = (w.jenis.daya > 0 || w.jenis == JenisUnit.DUKUN) && !w.jenis.dagang && cocok(w, o) && (terjangkau(w, o) || terpanah(w, o) || terbidik(w, o))
 
-    /** [o] termasuk yang bisa dilawan [w]: dukun hanya menyihir yang bisa disihir, anjing tidak melawan kapal dan harimau. */
-    private fun cocok(w: Warga, o: Warga) = when (w.jenis) {
+    /** [o] termasuk yang bisa dilawan [w]: dukun hanya menyihir yang bisa disihir, anjing tidak melawan kapal dan harimau, dan yang sedang dibebaskan tabib dibiarkan. */
+    private fun cocok(w: Warga, o: Warga) = !pengobatan.gencatan(w, o) && when (w.jenis) {
         JenisUnit.DUKUN -> sihir.bisa(w, o)
         JenisUnit.ANJING -> !o.jenis.laut && !o.jenis.liar
         else -> true
@@ -3656,7 +3667,8 @@ class Permainan(
 
     /**
      * Yang terluka pulih di dekat candi atau istananya sendiri sesudah beberapa saat tidak
-     * bertarung, dan lebih cepat di dekat balai tabib; Senapati pulih di mana saja.
+     * bertarung, dan lebih cepat di dekat balai tabib; di tempat lain lebih lambat, asalkan ada
+     * tabib yang sedang berhenti di dekatnya. Senapati pulih di mana saja.
      */
     private fun pulihkanPasukan(detik: Float) {
         for (s in pihak) {
@@ -3664,6 +3676,7 @@ class Permainan(
             val tabib = s.gedung.filter { it.jenis == JenisBangunan.BALAI_TABIB && it.selesai && !it.runtuh && it.kacau <= 0f }
             val dermaga = s.gedung.filter { it.jenis.pesisir && it.selesai && !it.runtuh }
             val laju = s.kelebihan.pulih * if (berkah(s, Berkah.OBAT)) Kampung.LAJU_PULIH else 1f
+            for (w in s.unit) w.merawat = false
             for (w in s.unit) {
                 w.pulih = false
                 w.lamaTenang = if (w.menyerang) 0f else w.lamaTenang + detik
@@ -3674,9 +3687,10 @@ class Permainan(
                 if (!diobati && w.lamaTenang < DETIK_TENANG) continue
                 val dekat = w.didalam != null || w.jenis.khas?.tahanHutan.let { it != null && it != 1f } && diHutan(w) || !w.jenis.laut && (!s.candi.runtuh && jarakKe(w, s.candi) <= JARI_PULIH ||
                     s.istana?.let { jarakKe(w, it) <= JARI_PULIH } == true)
-                if (!diobati && !dekat && w.pangkat != Pangkat.SENAPATI) continue
+                val dirawat = !diobati && !dekat && !w.jenis.laut && pengobatan.rawat(w)
+                if (!diobati && !dekat && !dirawat && w.pangkat != Pangkat.SENAPATI) continue
                 w.pulih = true
-                w.sisaPulih += detik * w.nyawaPenuh * laju * (if (diobati) PULIH_TABIB else if (dekat) PULIH_DEKAT else PULIH_SENAPATI)
+                w.sisaPulih += detik * w.nyawaPenuh * laju * (if (diobati) PULIH_TABIB else if (dekat) PULIH_DEKAT else if (dirawat) Pengobatan.PULIH else PULIH_SENAPATI)
                 val n = w.sisaPulih.toInt()
                 w.sisaPulih -= n
                 w.nyawa = minOf(w.nyawaPenuh, w.nyawa + n)

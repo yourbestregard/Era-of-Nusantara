@@ -157,7 +157,9 @@ enum class JenisUnit(
     /** Mengendus telik sandi dan yang mengendap-endap; cepat, tetapi gigitannya ringan. Lihat [Sandi]. */
     ANJING("anjing penjaga", 20, 6, 4, 1, jeda = 0.8f, laju = 1.6f),
     /** Mengendalikan satu orang lawan selama ia hidup; [jeda] = lama mantranya. Lihat [Sihir]. */
-    DUKUN("dukun", 44, 12, 0, 0, jeda = 3.6f, laju = 0.85f, jangkau = 4.5f);
+    DUKUN("dukun", 44, 12, 0, 0, jeda = 3.6f, laju = 0.85f, jangkau = 4.5f),
+    /** Melindungi yang di dekatnya dari dukun, merawat yang terluka, dan membebaskan yang dikendalikan; tidak bersenjata. Lihat [Pengobatan]. */
+    TABIB("tabib", 40, 11, 0, 0, jeda = 2.05f, laju = 0.88f);
 
     /** Satuan biasa yang paling mirip dengannya; satuan biasa bergolongan dirinya sendiri. */
     val golongan: JenisUnit = golongan ?: this
@@ -167,10 +169,10 @@ enum class JenisUnit(
     internal val besar get() = golongan == GAJAH || laut && this != PERAHU
     /** Bisa masuk menara. */
     val muatMenara get() = golongan != GAJAH && !laut && !dagang && !liar && !khusus && khas?.berkuda != true
-    /** Untuk berperang; warga, perahu nelayan, kapal angkut, dan telik sandi tidak. */
+    /** Untuk berperang; warga, perahu nelayan, kapal angkut, telik sandi, dan tabib tidak. */
     val tempur get() = this != WARGA && daya > 0 && !dagang || this == DUKUN
     /** Bertugas sendiri, bukan bagian dari barisan pasukan: tidak merebut kampung dan tidak naik pangkat. */
-    val khusus get() = this == TELIK_SANDI || this == ANJING || this == DUKUN
+    val khusus get() = this == TELIK_SANDI || this == ANJING || this == DUKUN || this == TABIB
     /** Hewan liar, bukan milik siapa pun. */
     val liar get() = this == RUSA || this == HARIMAU
 
@@ -235,6 +237,7 @@ enum class JenisUnit(
         TELIK_SANDI -> "menyamar lalu menyusup ke bangunan lawan; sekali pakai"
         ANJING -> "mengendus telik sandi dan penyergap; menjaga satu tempat"
         DUKUN -> "mengendalikan satu orang lawan selama ia sendiri hidup"
+        TABIB -> "melindungi dari mantra dukun, merawat yang terluka; tidak bersenjata"
         DATU -> "pasukan sejauh ${Datu.JARI.toInt()} petak darinya menyerang lebih kuat; bila ia gugur, kerajaannya runtuh"
         else -> khas!!.teks
     }
@@ -309,7 +312,8 @@ enum class Latihan(
 
     TELIK_SANDI(JenisUnit.TELIK_SANDI, JenisBangunan.BARAK, 60, 40, 22f, zaman = Zaman.KEDATUAN, batas = 3),
     ANJING(JenisUnit.ANJING, JenisBangunan.BARAK, 50, 0, 12f, batas = 5),
-    DUKUN(JenisUnit.DUKUN, JenisBangunan.BALAI_TABIB, 80, 90, 32f, zaman = Zaman.KEMAHARAJAAN, batas = 3);
+    DUKUN(JenisUnit.DUKUN, JenisBangunan.BALAI_TABIB, 80, 90, 32f, zaman = Zaman.KEMAHARAJAAN, batas = 3),
+    TABIB(JenisUnit.TABIB, JenisBangunan.BALAI_TABIB, 60, 70, 26f, zaman = Zaman.KEDATUAN, batas = 3);
 
     /** Satuan khas: sejak zaman Kedatuan, di tempat golongannya. */
     constructor(khas: JenisUnit, makanan: Int, emas: Int, lama: Float = 17f, kayu: Int = 0) :
