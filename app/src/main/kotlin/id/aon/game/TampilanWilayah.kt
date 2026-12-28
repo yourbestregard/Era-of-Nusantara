@@ -1,5 +1,6 @@
 package id.aon.game
 
+import android.app.Activity
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -39,6 +40,7 @@ import id.aon.inti.Musim
 import id.aon.inti.Pintu
 import id.aon.inti.Kampung
 import id.aon.inti.Ternak
+import id.aon.inti.Tim
 import id.aon.inti.Tuah
 import id.aon.inti.TuahAktif
 import id.aon.inti.Latihan
@@ -61,6 +63,7 @@ import id.aon.inti.alasanTanpaNiaga
 import id.aon.inti.alasanTidakBisaPindah
 import id.aon.inti.alasanTidakBisaTuah
 import id.aon.inti.alasanTidakBisaUpeti
+import id.aon.inti.bermusuhan
 import id.aon.inti.biayaPindah
 import id.aon.inti.bisaDidatangi
 import id.aon.inti.bisaPadamkanObor
@@ -77,6 +80,8 @@ import id.aon.inti.jaringan.Obrolan
 import id.aon.inti.jaringan.Penyuruh
 import id.aon.inti.kampungDi
 import id.aon.inti.lamaUtusan
+import id.aon.inti.lawanDari
+import id.aon.inti.menang
 import id.aon.inti.musim
 import id.aon.inti.pasarBuka
 import id.aon.inti.pekerjaDi
@@ -88,7 +93,9 @@ import id.aon.inti.saudagar
 import id.aon.inti.selatDi
 import id.aon.inti.sisaTuah
 import id.aon.inti.tampak
+import id.aon.inti.tawaranDamai
 import id.aon.inti.terlihat
+import id.aon.inti.tim
 import id.aon.inti.tuah
 import id.aon.inti.tuahAktif
 import kotlin.math.roundToInt
@@ -403,7 +410,7 @@ class TampilanWilayah(
             }
             Bunyi.KERAJAAN_RUNTUH -> {
                 suara.bunyikan(k.bunyi)
-                val sisa = (0 until permainan.banyakPihak).filter { it != saya && !permainan.kalah(it) }
+                val sisa = permainan.lawanDari()
                 pesan = (if (permainan.datuGugur(k.pihak)) "${permainan.sebutanDatu(k.pihak)} gugur, kerajaannya runtuh"
                 else "Kerajaan ${permainan.kerajaanDari(k.pihak).nama} telah runtuh") + when {
                     permainan.kalah(saya) || sisa.isEmpty() -> ""
@@ -448,10 +455,37 @@ class TampilanWilayah(
             } else pesan = "${permainan.kerajaanDari(k.pihak).nama} siap melepas ${permainan.tuah(k.pihak)?.nama}"
             Bunyi.TUAH_DILEPAS -> {
                 suara.bunyikan(k.bunyi)
-                val mengarah = !milikku && mengancam(k.pihak)
+                val mengarah = permainan.bermusuhan(k.pihak, saya) && mengancam(k.pihak)
                 if (mengarah) minimap.diserang(k.x, k.y)
                 pesan = if (milikku) "${permainan.tuah()?.nama} dilepas!"
                 else "${permainan.kerajaanDari(k.pihak).nama} melepas ${permainan.tuah(k.pihak)?.nama}" + if (mengarah) " ke arahmu! Keluar dari daerahnya" else ""
+            }
+            Bunyi.DAMAI_DIAJUKAN -> if (k.ke == saya) {
+                suara.bunyikan(k.bunyi)
+                pesan = "${namaPihak(k.pihak)} menawarkan damai"
+            } else if (milikku) pesan = "Tawaran damai dikirim ke ${namaPihak(k.ke)}, tunggu jawabannya"
+            Bunyi.DAMAI_DITOLAK -> if (k.ke == saya && !permainan.penonton) {
+                suara.bunyikan(k.bunyi)
+                pesan = "${namaPihak(k.pihak)} ${k.sebab?.teks ?: "tidak menerima tawaran damaimu"}"
+            }
+            Bunyi.DAMAI -> {
+                val lain = lainDari(k)
+                if (lain >= 0) suara.bunyikan(k.bunyi)
+                pesan = if (lain < 0) "${namaPihak(k.pihak)} dan ${namaPihak(k.ke)} berdamai"
+                else "Kamu dan ${namaPihak(lain)} berdamai: gerbang dan pandangan dibagi" + if (permainan.tim() != Tim.NETRAL && permainan.tim() == permainan.tim(lain)) ", kalian ${Tim.nama(permainan.tim())}" else ""
+            }
+            Bunyi.DAMAI_RETAK -> {
+                if (lainDari(k) >= 0) suara.bunyikan(k.bunyi)
+                pesan = when (saya.takeIf { !permainan.penonton }) {
+                    k.ke -> "${namaPihak(k.pihak)} menyatakan bermusuhan denganmu! Berlaku 30 detik lagi"
+                    k.pihak -> "Kamu menyatakan bermusuhan dengan ${namaPihak(k.ke)}, berlaku 30 detik lagi"
+                    else -> "${namaPihak(k.pihak)} menyatakan bermusuhan dengan ${namaPihak(k.ke)}"
+                }
+            }
+            Bunyi.BERMUSUHAN -> {
+                val lain = lainDari(k)
+                if (lain >= 0) suara.bunyikan(k.bunyi)
+                pesan = if (lain < 0) "${namaPihak(k.pihak)} dan ${namaPihak(k.ke)} kini bermusuhan" else "Kamu dan ${namaPihak(lain)} kini bermusuhan"
             }
             Bunyi.HARIMAU -> if (milikku) {
                 suara.bunyikan(k.bunyi)
@@ -461,6 +495,11 @@ class TampilanWilayah(
             else -> if (tampak(k)) suara.bunyikan(k.bunyi)
         }
     }
+
+    private fun namaPihak(n: Int) = permainan.kerajaanDari(n).nama
+
+    /** Kerajaan lain di kabar [k] yang menyangkut kerajaan pemain; -1 = kabar antara dua kerajaan lain. */
+    private fun lainDari(k: Kejadian) = if (permainan.penonton) -1 else if (k.pihak == saya) k.ke else if (k.ke == saya) k.pihak else -1
 
     /** Tulisan yang naik lalu memudar di atas (x, y). */
     private class Naik(val x: Float, val y: Float, val isi: String, val warna: Int, val sejak: Long)
@@ -521,6 +560,8 @@ class TampilanWilayah(
 
     override fun onDetachedFromWindow() {
         hentikanGerak()
+        // Permainannya bisa diganti saat dimuat ulang dari server; panelnya masih menunjuk yang lama.
+        statistik?.tutup()
         super.onDetachedFromWindow()
     }
 
@@ -581,7 +622,6 @@ class TampilanWilayah(
         menonton = lama.menonton
         if (!permainan.penonton) return
         permainan.sudut = lama.permainan.sudut
-        sepulau = permainan.lawanSedaratan()
     }
 
     /** false bila isinya tidak cocok dengan permainan ini. */
@@ -648,7 +688,7 @@ class TampilanWilayah(
             MotionEvent.ACTION_DOWN -> {
                 petunjuk.disentuh()
                 awalX = e.x; awalY = e.y; kiniX = e.x; kiniY = e.y
-                val t = if (hud.tombolMenu.contains(e.x, e.y) || hud.tombolObrolan.contains(e.x, e.y) || hud.tombolKecepatan.any { it.contains(e.x, e.y) }) namaTombol.size
+                val t = if (hud.tombolMenu.contains(e.x, e.y) || hud.tombolObrolan.contains(e.x, e.y) || hud.tombolStatistik.contains(e.x, e.y) || hud.tombolKecepatan.any { it.contains(e.x, e.y) }) namaTombol.size
                 else tombol.indexOfFirst { it.contains(e.x, e.y) }
                 aksiDitekan = aksi.firstOrNull { it.kotak.contains(e.x, e.y) }
                 sampingDitekan = if (t >= 0 || aksiDitekan != null) -1 else tombolSamping.indexOfFirst { it.contains(e.x, e.y) }
@@ -741,6 +781,8 @@ class TampilanWilayah(
                     menu()
                 } else if (hud.tombolObrolan.contains(x, y) && hud.tombolObrolan.contains(awalX, awalY)) {
                     obrolan()
+                } else if (hud.tombolStatistik.contains(x, y) && hud.tombolStatistik.contains(awalX, awalY)) {
+                    bukaStatistik()
                 } else if (hud.tombolKecepatan.any { it.contains(x, y) && it.contains(awalX, awalY) }) {
                     val k = hud.tombolKecepatan.indexOfFirst { it.contains(x, y) && it.contains(awalX, awalY) }
                     kecepatan = k
@@ -968,8 +1010,9 @@ class TampilanWilayah(
     /** Siapa yang akan terkena bila dilepas ke bidikan sekarang; hanya yang tampak yang dihitung. */
     private fun perkiraanTuah(t: TuahAktif): String {
         val merugikan = t.jenis.merugikanLawan
-        val orang = if (merugikan) permainan.musuh.count { !it.tidur && permainan.tampak(it) && t.mencakup(it.x, it.y) } else permainan.warga.count { !it.tidur && t.mencakup(it.x, it.y) }
-        val gedung = if (t.jenis == JenisTuah.KUTUKAN || t.jenis == JenisTuah.PEMULIHAN) 0 else (0 until permainan.banyakPihak).filter { (it != saya) == merugikan }
+        val orang = (if (merugikan) permainan.musuh else permainan.musuh + permainan.warga)
+            .count { permainan.bermusuhan(it.pihak, saya) == merugikan && !it.tidur && permainan.tampak(it) && t.mencakup(it.x, it.y) }
+        val gedung = if (t.jenis == JenisTuah.KUTUKAN || t.jenis == JenisTuah.PEMULIHAN) 0 else (0 until permainan.banyakPihak).filter { permainan.bermusuhan(it, saya) == merugikan }
             .sumOf { n -> permainan.bangunan(n).count { !it.runtuh && permainan.tampak(it) && t.mencakup(it.x + 0.5f, it.y + 0.5f) } }
         val siapa = if (merugikan) "lawan" else "orangmu"
         return if (orang + gedung == 0) (if (merugikan) "tidak ada lawan tampak" else "tidak ada orangmu") else listOfNotNull("$orang $siapa".takeIf { orang > 0 }, "$gedung bangunan".takeIf { gedung > 0 }).joinToString(", ")
@@ -977,7 +1020,7 @@ class TampilanWilayah(
 
     /** Ada tuah [dari] (null = lawan mana pun) yang merugikan dan mengenai milik kita. */
     private fun mengancam(dari: Int? = null) = !hanyaLihat && permainan.tuahAktif.any { t ->
-        t.pihak != saya && (dari == null || t.pihak == dari) && t.jenis.merugikanLawan &&
+        permainan.bermusuhan(t.pihak, saya) && (dari == null || t.pihak == dari) && t.jenis.merugikanLawan &&
             (permainan.warga.any { !it.tidur && t.mencakup(it.x, it.y, 1f) } || permainan.bangunan.any { !it.runtuh && t.mencakup(it.x + 0.5f, it.y + 0.5f, 1f) })
     }
 
@@ -1056,8 +1099,15 @@ class TampilanWilayah(
         val w = musuhDi(x, y)
         if (w == null && buruDi(x, y)) return true
         val b = if (w == null) gedungKena(x, y, ::gedungMusuh) else null
-        val nama = permainan.kerajaanDari(w?.pihak ?: b?.pihak ?: return false).nama
+        val pihaknya = w?.pihak ?: b?.pihak ?: return false
+        val nama = namaPihak(pihaknya)
+        val sekutu = !hanyaLihat && !permainan.bermusuhan(pihaknya, saya)
         gedungPilihan = null
+        // Mendatangi sekutu berarti membantunya, bukan menyerangnya.
+        if (sekutu && permainan.jumlahTerpilih > 0) {
+            jalan(x, y)
+            return true
+        }
         val n = if (hanyaLihat) 0 else if (w != null) suruh.serang(w) else suruh.serang(b!!)
         if (n == 0 && !hanyaLihat) {
             // Jung tidak bersenjata: penumpangnya didaratkan di dekat sasaran.
@@ -1075,7 +1125,7 @@ class TampilanWilayah(
             else -> "${w.jenis.nama.replaceFirstChar(Char::uppercase)} $nama"
         }
         pesan = if (n > 0) "${sebut(n)} menyerang: $sasaran"
-        else "$sasaran: ${w?.nyawa ?: b!!.nyawa}/${w?.nyawaPenuh ?: b!!.nyawaPenuh}"
+        else "$sasaran${if (sekutu) " (sekutumu)" else ""}: ${w?.nyawa ?: b!!.nyawa}/${w?.nyawaPenuh ?: b!!.nyawaPenuh}"
         return true
     }
 
@@ -1101,6 +1151,7 @@ class TampilanWilayah(
             petunjuk.ketuk(x, y)?.let { pesan = it }
             return
         }
+        if (kotakTawaran.contains(x, y)) return jawabTawaran(x, y)
         lukisTuah.hitungan.firstOrNull { it.first.contains(x, y) }?.let {
             pesan = lukisTuah.kabar(it.second)
             return
@@ -1215,6 +1266,7 @@ class TampilanWilayah(
         k.perebut >= 0 -> "sedang dikuasai ${if (k.perebut == saya) "pasukanmu" else permainan.kerajaanDari(k.perebut).nama}, ${(k.kemajuan * 100).toInt()}%"
         k.pemegang < 0 -> "masih merdeka"
         k.pemegang == saya && !permainan.penonton -> "bersahabat denganmu"
+        !permainan.penonton && !permainan.bermusuhan(k.pemegang, saya) -> "bersahabat dengan sekutumu, ${namaPihak(k.pemegang)}"
         else -> "memihak ${permainan.kerajaanDari(k.pemegang).nama}"
     }
 
@@ -1235,7 +1287,7 @@ class TampilanWilayah(
         if (terpilih.isNotEmpty()) {
             jalan(x, y)
             val tempur = terpilih.count { it.tempur && !it.jenis.laut }
-            if (tempur > 0 && k.pemegang != saya) pesan = "$tempur orang menuju $nama: bertahan di sana sampai kampungnya memihakmu"
+            if (tempur > 0 && (k.pemegang < 0 || permainan.bermusuhan(k.pemegang, saya))) pesan = "$tempur orang menuju $nama: bertahan di sana sampai kampungnya memihakmu"
             return
         }
         gedungPilihan = null
@@ -1250,7 +1302,8 @@ class TampilanWilayah(
         "Kampung ini ${statusKampung(k)}",
         when {
             k.pemegang < 0 -> "Kirim upeti, atau tempatkan ${Kampung.REGU} prajurit di dekat balainya selama ${Kampung.LAMA_REBUT.toInt()} detik"
-            k.pemegang != saya -> "Tempatkan pasukan di dekat balainya untuk merebutnya"
+            permainan.bermusuhan(k.pemegang, saya) -> "Tempatkan pasukan di dekat balainya untuk merebutnya"
+            k.pemegang != saya -> "Kampung sekutu tidak bisa direbut selama kalian berdamai"
             else -> niagaKampung(k)
         },
         k.sisaUtusan(saya)?.let { "Utusanmu tiba ${it.toInt() + 1} detik lagi" },
@@ -1859,7 +1912,7 @@ class TampilanWilayah(
         gambarAtas(c)
         val pemenang = permainan.hasil
         if (tamat) {
-            gambarHasil(c, pemenang == saya)
+            gambarHasil(c, pemenang != null && permainan.menang(saya))
             return
         }
         // Di layar lebar minimap muat di samping bar; selain itu di bawah deret kecepatan dan pesan.
@@ -1868,7 +1921,7 @@ class TampilanWilayah(
         minimap.gambar(c, kamera, width, height)
         val atasTombol = aksi.minOfOrNull { it.kotak.top } ?: tombol[0].top.takeIf { !hanyaLihat } ?: height.toFloat()
         if (petunjuk.gambar(c, kamera, atasAman, minimap.kotak.left, atasTombol)) postInvalidateOnAnimation()
-        var atasKabar = maxOf(bawahPesan, petunjuk.bawah) + 6 * dp
+        var atasKabar = gambarTawaran(c, maxOf(bawahPesan, petunjuk.bawah) + 6 * dp)
         atasKabar = lukisTuah.hitungMundur(c, 6 * dp, minimap.kotak.left - 6 * dp, atasKabar, SystemClock.uptimeMillis())
         if (permainan.tuahAktif.isNotEmpty() && mengancam()) {
             gambarKabar(c, "Terkena tuah lawan!", Color.argb(225, 120, 40, 140), atasKabar)
@@ -1895,6 +1948,49 @@ class TampilanWilayah(
         petaBesar.gambar(c, kamera, minimap, atasAman)
         // Paling atas, supaya ucapan teman tetap terbaca selagi peta besar terbuka; di sana letaknya di bawah petanya.
         if (petaBesar.terbuka) ucapanBaru(c, height - 14 * dp, dariBawah = true) else ucapanBaru(c, atasKabar)
+    }
+
+    private var statistik: PanelStatistik? = null
+
+    private fun bukaStatistik() {
+        if (statistik != null) return
+        statistik = PanelStatistik(context as Activity, permainan, suruh, ::pemain, { !hanyaLihat }) { statistik = null; invalidate() }.also { it.tampilkan() }
+    }
+
+    /** Tawaran damai yang menunggu jawaban pemain, dan tempat kartunya di layar. */
+    private val kotakTawaran = RectF()
+    private val tombolTerima = RectF()
+    private val tombolTolak = RectF()
+    private var penawar = -1
+
+    /** Yang paling lama menunggu; -1 = tidak ada. */
+    private fun penawarDamai() = if (hanyaLihat) -1 else (0 until permainan.banyakPihak).filter { permainan.tawaranDamai(it, saya) > 0f }.minByOrNull { permainan.tawaranDamai(it, saya) } ?: -1
+
+    /** Kartu tawaran damai di kiri atas; mengembalikan tepi bawahnya. */
+    private fun gambarTawaran(c: Canvas, atas: Float): Float {
+        kotakTawaran.setEmpty()
+        penawar = penawarDamai()
+        if (penawar < 0) return atas
+        val lebar = minOf(minimap.kotak.left - 12 * dp, 290 * dp)
+        kotakTawaran.set(6 * dp, atas, 6 * dp + lebar, atas + 72 * dp)
+        Gaya.panel(c, lukis.cat, kotakTawaran, 10 * dp, 1.5f * dp, Gaya.DASAR, Gaya.EMAS)
+        lukis.cat.color = rupa[penawar].warna
+        c.drawCircle(kotakTawaran.left + 15 * dp, atas + 15.5f * dp, 5.5f * dp, lukis.cat)
+        hud.tulis(c, "${namaPihak(penawar)} menawarkan damai", kotakTawaran.left + 27 * dp, atas + 20 * dp, 13.5f, Gaya.EMAS, Paint.Align.LEFT, lebar - 37 * dp, tebal = true)
+        val tengah = kotakTawaran.left + lebar * 0.6f
+        tombolTerima.set(kotakTawaran.left + 8 * dp, atas + 29 * dp, tengah - 3 * dp, atas + 64 * dp)
+        tombolTolak.set(tengah + 3 * dp, atas + 29 * dp, kotakTawaran.right - 8 * dp, atas + 64 * dp)
+        hud.gambarTombol(c, tombolTerima, Perabot.SIAP)
+        hud.gambarTombol(c, tombolTolak, Gaya.TOMBOL)
+        hud.tulis(c, "Terima (${permainan.tawaranDamai(penawar, saya).toInt() + 1})", tombolTerima.centerX(), tombolTerima.centerY() + 5 * dp, 14f, Gaya.TEKS, lebar = tombolTerima.width() - 8 * dp, tebal = true)
+        hud.tulis(c, "Tolak", tombolTolak.centerX(), tombolTolak.centerY() + 5 * dp, 14f, Gaya.TEKS, lebar = tombolTolak.width() - 8 * dp)
+        return kotakTawaran.bottom + 6 * dp
+    }
+
+    private fun jawabTawaran(x: Float, y: Float) {
+        if (penawar < 0) return
+        if (tombolTerima.contains(x, y)) PanelStatistik.damai(context as Activity, permainan, suruh, penawar)
+        else if (tombolTolak.contains(x, y) && suruh.jawabDamai(penawar, false)) pesan = "Tawaran damai ${namaPihak(penawar)} ditolak"
     }
 
     /** Ucapan pemain lain tampil sebentar di kiri atas; selengkapnya di tombol obrolan. */
@@ -2007,16 +2103,26 @@ class TampilanWilayah(
         fun runtuh(n: Int) = if (permainan.datuGugur(n)) "${permainan.sebutanDatu(n)} telah gugur"
             else "${permainan.namaBangunan(JenisBangunan.CANDI, n)} ${permainan.kerajaanDari(n).nama} telah roboh"
         val pemenang = permainan.hasil
+        val juara = (0 until permainan.banyakPihak).filter { permainan.menang(it) }
+        val berdiri = juara.filter { !permainan.kalah(it) }
+        val teman = juara.filter { it != saya }
+        // Kerajaannya runtuh, tetapi timnya masih bertarung.
+        val harapan = pemenang == null && !permainan.penonton && permainan.tim() != Tim.NETRAL && (0 until permainan.banyakPihak).any { !permainan.kalah(it) && permainan.tim(it) == permainan.tim() }
+        fun sebut(siapa: List<Int>) = if (siapa.size <= 3) siapa.joinToString(" dan ") { peserta(it) } else "${siapa.size} kerajaan"
+        val runtuhSemua = (0 until permainan.banyakPihak).count { permainan.kalah(it) }
         val kabar = when {
-            permainan.penonton -> "${peserta(pemenang!!)} menang"
+            permainan.penonton -> "${sebut(berdiri)} menang"
             !menang -> runtuh(saya)
+            permainan.kalah(saya) -> "Timmu menang walau kerajaanmu runtuh"
+            teman.isNotEmpty() -> "Menang bersama ${sebut(teman)}"
             permainan.banyakPihak == 2 -> runtuh(1 - saya)
             else -> "Semua kerajaan lain telah runtuh"
         }
         val sebab = when {
-            permainan.penonton -> "Semua kerajaan lain telah runtuh."
+            permainan.penonton || menang && berdiri.size > 1 -> if (runtuhSemua == 0) "Semua kerajaan sudah berdamai." else if (berdiri.size > 1) "Tidak ada lagi yang bermusuhan." else "Semua kerajaan lain telah runtuh."
+            harapan -> "${Tim.nama(permainan.tim())} masih bertarung: tonton sampai selesai, kamu bisa ikut menang."
             menang -> if (permainan.susunan.aturan.datu) "Menang dengan merobohkan pusat lawan atau mengalahkan datunya." else "Bangunan pusat lawan roboh adalah cara menang."
-            bersama != null && pemenang != null -> "Pemenangnya ${peserta(pemenang)}."
+            pemenang != null && (bersama != null || berdiri.size > 1) -> "Pemenangnya ${sebut(berdiri)}."
             else -> "Kiat bertahan ada di menu Cara bermain."
         }
         val pilihan = ArrayList<Pair<RectF, String>>()
@@ -2029,8 +2135,8 @@ class TampilanWilayah(
         pilihan.add(tombolKePeta to if (bersama == null) "Ke peta" else if (pemenang == null) "Keluar room" else "Kembali ke room")
         val atas = if (bersama != null) hud.bawahKecepatan + 6 * dp else atasAman + 8 * dp
         layarAkhir.gambar(c, width.toFloat(), height.toFloat(), atas, LayarAkhir.Isi(
-            if (permainan.penonton) "SELESAI" else if (menang) "MENANG!" else "KALAH", if (menang || permainan.penonton) Gaya.EMAS else Color.rgb(235, 80, 60),
-            "$kabar · ${lamaMain(if (menang || permainan.penonton) permainan.waktu else permainan.catatan(saya).runtuh)}", sebab, if (permainan.penonton) pemenang!! else saya, permainan.penonton,
+            if (permainan.penonton) "SELESAI" else if (menang) "MENANG!" else if (harapan) "RUNTUH" else "KALAH", if (menang || permainan.penonton) Gaya.EMAS else Color.rgb(235, 80, 60),
+            "$kabar · ${lamaMain(if (pemenang != null && (menang || permainan.penonton)) permainan.waktu else permainan.catatan(saya).runtuh)}", sebab, if (permainan.penonton) pemenang!! else saya, permainan.penonton,
             { bersama?.namaPemain(it)?.let { n -> "$n (${permainan.kerajaanDari(it).nama})" } ?: permainan.kerajaanDari(it).nama }, pilihan,
         ))
         if (bersama == null) return
@@ -2505,9 +2611,10 @@ class TampilanWilayah(
         // Bilah nyawa: unit yang terluka atau terpilih, dan bangunan yang rusak.
         val hijau = Color.rgb(120, 220, 90)
         val merahLawan = Color.rgb(235, 80, 60)
+        fun warna(pihak: Int) = if (pihak == saya) hijau else if (permainan.bermusuhan(pihak, saya)) merahLawan else BIRU_SEKUTU
         for (w in urutanUnit) if (!w.tidur && (w.nyawa < w.nyawaPenuh || w.terpilih)) {
             bilah(c, layarX(w), kamera.keLayarY(w.x, w.y) - sk * tinggiBadan(w) - 12 * dp,
-                w.nyawa.toFloat() / w.nyawaPenuh, if (w.pihak == saya) hijau else merahLawan, 11 * dp)
+                w.nyawa.toFloat() / w.nyawaPenuh, warna(w.pihak), 11 * dp)
         }
         for (w in urutanUnit) if (!w.tidur) tandaUnit(c, w)
         for (h in satwaTampak) h.badan.let { w ->
@@ -2516,7 +2623,7 @@ class TampilanWilayah(
         for (b in semuaGedung) if (!b.runtuh && b.nyawa < b.nyawaPenuh && (b.pihak == saya || permainan.terlihat(b.x + 0.5f, b.y + 0.5f))) {
             val tinggi = when (b.jenis) { JenisBangunan.CANDI -> 3.2f; JenisBangunan.ISTANA -> 2.8f; JenisBangunan.MENARA -> 3.2f; else -> if (b.jenis.dinding) 1.1f else 1.8f }
             bilah(c, kamera.keLayarX(b.x + 0.5f, b.y + 0.5f), kamera.keLayarY(b.x + 0.5f, b.y + 0.5f) - sk * tinggi,
-                b.nyawa.toFloat() / b.nyawaPenuh, if (b.pihak == saya) hijau else merahLawan, (if (b.jenis.dinding) 11 else 24) * dp)
+                b.nyawa.toFloat() / b.nyawaPenuh, warna(b.pihak), (if (b.jenis.dinding) 11 else 24) * dp)
         }
 
         // Tulisan hasil yang naik saat muatan ditaruh.
@@ -2604,7 +2711,7 @@ class TampilanWilayah(
                 c.drawLine(x, dasar - 4 * dp, x + 6 * dp, dasar, lukis.cat)
             }
         }
-        if (w.jenis == JenisUnit.DATU) lukisDatu.mahkota(c, x, y - 1 * dp, 7 * dp, if (w.pihak == saya) Gaya.EMAS else Color.rgb(255, 128, 104))
+        if (w.jenis == JenisUnit.DATU) lukisDatu.mahkota(c, x, y - 1 * dp, 7 * dp, if (w.pihak == saya) Gaya.EMAS else if (permainan.bermusuhan(w.pihak, saya)) Color.rgb(255, 128, 104) else BIRU_SEKUTU)
         else if (w.pihak == saya && permainan.disemangati(w)) {
             // Percik emas kecil di samping kepala: ia sedang disemangati datunya.
             lukis.cat.color = Color.argb((150 + 90 * kotlin.math.sin(SystemClock.uptimeMillis() / 260.0 + w.id)).toInt(), 255, 208, 72)
@@ -3006,18 +3113,16 @@ class TampilanWilayah(
         c.drawBitmap(bitmap, isi, kotak, catGambar)
     }
 
-    private fun lawanHidup() = (0 until permainan.banyakPihak).filter { it != saya && !permainan.kalah(it) }
+    private fun lawanHidup() = permainan.lawanDari()
 
     /** Lawan terkuat yang sepulau; bila tidak ada, yang terkuat di mana pun. -1 = tanpa lawan. */
     private fun lawanUtama(hidup: List<Int>) =
-        (hidup.filter { it in sepulau }.ifEmpty { hidup }).maxByOrNull(permainan::kekuatan) ?: -1
-    private var sepulau = permainan.lawanSedaratan()
+        (permainan.lawanSedaratan().filter { it in hidup }.ifEmpty { hidup }).maxByOrNull(permainan::kekuatan) ?: -1
 
     /** Penonton melihat keadaan kerajaan berikutnya. */
     private fun gantiTontonan() {
         val hidup = (0 until permainan.banyakPihak).filter { !permainan.kalah(it) }
         permainan.sudut = hidup.firstOrNull { it > saya } ?: hidup.firstOrNull() ?: return
-        sepulau = permainan.lawanSedaratan()
         lawanDipilih = -1
         val k = permainan.kerajaan
         kamera.atur(k.x, k.y + 1f, kamera.skala)
@@ -3055,6 +3160,7 @@ class TampilanWilayah(
         )
         if (bersama == null) hud.gambarKecepatan(c, kecepatan, lamaMain(permainan.waktu))
         else hud.gambarStatus(c, statusBersama(bersama), lamaMain(permainan.waktu), bersama.belumDibaca)
+        hud.gambarTombolStatistik(c, penawarDamai() >= 0)
         // Pesan memudar sesudah beberapa detik, kecuali selagi menaruh bangunan.
         val umur = SystemClock.uptimeMillis() - pesanSejak
         val pekat = if (rencana != null || bidikan != null) 1f else ((4500 - umur) / 500f).coerceIn(0f, 1f)
@@ -3173,6 +3279,7 @@ class TampilanWilayah(
     }
 
     private companion object {
+        val BIRU_SEKUTU = Color.rgb(96, 190, 245)
         /** Lama kabar di kiri atas tampak, dalam milidetik. */
         const val LAMA_KABAR = 6000L
         const val LAMA_NAIK = 1800L

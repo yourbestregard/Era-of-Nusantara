@@ -14,6 +14,7 @@ import id.aon.inti.Permainan
 import id.aon.inti.Peta
 import id.aon.inti.Persiapan
 import id.aon.inti.Susunan
+import id.aon.inti.Tim
 import id.aon.inti.jaringan.DuniaPermainan
 
 class MainActivity : Activity() {
@@ -300,8 +301,9 @@ class MainActivity : Activity() {
 
     private fun keterangan(s: Susunan, detik: Float): String {
         val saya = s.peserta[s.saya.coerceAtLeast(0)]
-        val lawan = s.peserta.filter { it !== saya }
-        val siapa = when (lawan.size) {
+        val sekutu = s.peserta.count { it !== saya && it.tim != Tim.NETRAL && it.tim == saya.tim }
+        val lawan = s.peserta.filter { it !== saya && (it.tim == Tim.NETRAL || it.tim != saya.tim) }
+        val siapa = (if (sekutu > 0) "bersama $sekutu sekutu " else "") + when (lawan.size) {
             0 -> "tanpa lawan"
             1 -> "melawan ${DaftarKerajaan.nama(lawan[0].kerajaan)}" + if (lawan[0].kendali == Kendali.KOMPUTER) " (${lawan[0].kesulitan.nama})" else ""
             else -> "melawan ${lawan.size} kerajaan"

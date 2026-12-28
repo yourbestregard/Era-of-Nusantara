@@ -54,7 +54,7 @@ internal class Hubungan(private val p: Permainan) {
         damai(a, b) && retakAntara(a, b) <= 0f -> "Sudah berdamai"
         tawaran[a * n + b] > 0f -> "Menunggu jawabannya"
         // Yang sudah ditawari tinggal menyetujuinya.
-        tawaran[b * n + a] <= 0f && jeda[a * n + b] > 0f -> "Baru bisa diajukan lagi ${lamaMain(jeda[a * n + b] + 1f)} lagi"
+        tawaran[b * n + a] <= 0f && jeda[a * n + b] > 0f -> "Bisa diajukan lagi dalam ${lamaMain(jeda[a * n + b] + 1f)}"
         else -> null
     }
 

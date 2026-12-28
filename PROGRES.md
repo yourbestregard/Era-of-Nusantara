@@ -31,9 +31,9 @@ Rancangan:
 - Di room, tim diatur pemilik room lewat pilihan permainan yang sudah diteruskan server, jadi modul server di Altare tidak perlu dipasang ulang.
 - [x] 29a `inti/`: tim, hubungan antar kerajaan, kemenangan bersama, damai dan bermusuhan, simpanan, uji
 - [x] 29b Komputer: membela sekutu, tidak mengincarnya, dan memutuskan damai
-- [ ] 29c Memilih tim di main sendiri dan di room
-- [ ] 29d Tombol dan layar statistik, tawaran damai di layar, layar akhir per tim
-- [ ] 29e Panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
+- [x] 29c Memilih tim di main sendiri dan di room
+- [x] 29d Tombol dan layar statistik, tawaran damai di layar, layar akhir per tim
+- [x] 29e Panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
 - [ ] APK dirakit di PR
 - [ ] Dicoba di HP
 
@@ -804,6 +804,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-28** (Claude Opus 5.6): Tahap 29, tampilannya. Tim dipilih lewat tombol berwarna di daftar kerajaan dan di kartunya (`RupaTim`), dengan pilihan sekaligus: Semua netral, Dua tim, Semua melawanku, dan di room Pemain lawan bot. Tombol statistik ada di sebelah lama bermain dan membuka `PanelStatistik`, yang diperbarui terus selama permainan berjalan; layar lebar memakai dua kolom. Tawaran damai tampil sebagai kartu di kiri atas (`TampilanWilayah.gambarTawaran`). Bila damai akan mengakhiri permainan, pemain ditanya dulu. Garis nyawa sekutu biru, mengetuk sekutu tidak lagi menyerangnya, dan baris atas hanya menampilkan lawan. Yang kerajaannya runtuh tetapi timnya masih bertarung melihat "Runtuh", bukan "Kalah", dan ikut menang bila timnya menang. Dipotret lewat Robolectric di layar tegak dan mendatar; belum dicoba di HP, dan tim di room belum dicoba dengan dua HP.
 - **2026-12-28** (Claude Opus 5.6): Tahap 29, logikanya. Kebenarannya ada di `Hubungan.kawan` (satu bit tiap kerajaan yang berdamai, dua arah); tim hanya sebutannya. Semua yang dulu bertanya "bukan milikku?" kini bertanya `Permainan.bermusuhan(a, b)`: sasaran, gerbang (`Peta.dibukakan`), kabut (pandangan dibagi dengan menulis bit sekutu), tuah, kampung, cukai, dan syarat menang. Permusuhan yang dinyatakan baru berlaku 30 detik kemudian; tawaran damai hangus sesudah 60 detik dan yang ditolak menunggu 90 detik. Komputernya di `JuruDamai` (menjawab, mengajukan, mengingkari, membantu sekutu). Simpanan versi 14; versi 13 sudah dicoba terbuka dan berlanjut. Di room, tim dititipkan di pilihan yang sudah diteruskan server (`TimRoom`), jadi server tidak perlu dipasang ulang. Prajurit penjaga komputer yang hanya lewat tidak lagi memindahkan pos jaganya saat berdesakan (`Permainan.menepi`).
 - **2026-12-28** (Claude Opus 5.6): Usulan gaya tampilan, nama, dan ikon baru selesai dibuat sebagai gambar contoh, menunggu pilihan pemilik. Hanya catatan yang berubah; kode, nama, dan tautan belum disentuh.
 - **2026-12-28** (Claude Opus 5.6): Situs mengikuti tahap 22 sampai 26, diperiksa di lebar 1280 dan 390 piksel tanpa gambar rusak atau geser ke samping. `/health` modul server kini memuat `"aturan":true`, jadi bisa dilihat apakah server sudah meneruskan pilihan permainan; 32 uji server lulus. Modulnya disiapkan untuk dipasang pemilik di Altare. APK sekarang 88 MB (dari 66 MB), terutama karena gambar datu, kampung, dan kawanan liar.

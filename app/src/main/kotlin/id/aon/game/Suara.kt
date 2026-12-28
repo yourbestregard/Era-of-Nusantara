@@ -102,7 +102,9 @@ class Suara(private val konteks: Context) {
             Bunyi.DEWASA, Bunyi.PANGKAT -> Bunyi.UNIT_JADI
             Bunyi.KERAJAAN_RUNTUH -> Bunyi.ZAMAN
             Bunyi.TEMPA, Bunyi.KAMPUNG_DIRANGKUL, Bunyi.KAMPUNG_DIREBUT -> Bunyi.BANGUNAN_SELESAI
-            Bunyi.KAMPUNG_DISERANG, Bunyi.KAMPUNG_LEPAS -> Bunyi.DISERANG
+            Bunyi.KAMPUNG_DISERANG, Bunyi.KAMPUNG_LEPAS, Bunyi.DAMAI_RETAK, Bunyi.BERMUSUHAN -> Bunyi.DISERANG
+            Bunyi.DAMAI_DIAJUKAN, Bunyi.DAMAI_DITOLAK -> Bunyi.UNIT_JADI
+            Bunyi.DAMAI -> Bunyi.ZAMAN
             Bunyi.CUKAI_DIBAYAR -> Bunyi.CUKAI
             else -> null
         }
