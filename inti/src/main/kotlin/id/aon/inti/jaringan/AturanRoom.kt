@@ -3,6 +3,7 @@ package id.aon.inti.jaringan
 import id.aon.inti.DaftarKerajaan
 import id.aon.inti.Kesulitan
 import id.aon.inti.Persiapan
+import id.aon.inti.Peta
 
 /** Yang ditentukan pemilik room untuk satu kerajaan. [kode] dipakai dalam pesan ke server. */
 enum class Izin(val kode: String, val nama: String) {
@@ -54,6 +55,16 @@ object AturanRoom {
             k == null || !k.bot && k.orang == 0 && p.kode !in tetap
         }.map { Ubahan(it.kode, Izin.BOT, tingkat.kode) }
     }
+
+    /** Bot di titik muncul yang tersisa: sebanyak [titik] dikurangi [slot] pemain. Kerajaan yang masih terbuka dipakai. */
+    fun penuhiTitik(kursi: List<Kursi>, slot: Int, titik: Int, tingkat: Kesulitan): List<Ubahan> {
+        val pakai = kursi.filter { it.bot || it.orang != 0 }.map { it.kerajaan }
+        val kurang = titik - maxOf(slot, kursi.count { it.orang != 0 }) - kursi.count { it.bot }
+        return DaftarKerajaan.semua.filter { it.kode !in pakai }.diacak(pakai.size).take(maxOf(0, kurang)).map { Ubahan(it.kode, Izin.BOT, tingkat.kode) }
+    }
+
+    /** Diacak dengan cara yang sama untuk [benih] yang sama, supaya lawannya tidak selalu kerajaan pertama di daftar. */
+    private fun <T> List<T>.diacak(benih: Int) = withIndex().sortedBy { Peta.acak(it.index, benih) }.map { it.value }
 
     fun tanpaBot(kursi: List<Kursi>): List<Ubahan> = kursi.filter { it.bot }.map { Ubahan(it.kerajaan, Izin.TUTUP) }
 

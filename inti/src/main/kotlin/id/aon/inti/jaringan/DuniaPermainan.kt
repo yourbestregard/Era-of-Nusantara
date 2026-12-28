@@ -6,6 +6,7 @@ import id.aon.inti.Kendali
 import id.aon.inti.Kesulitan
 import id.aon.inti.Latihan
 import id.aon.inti.Peta
+import id.aon.inti.PetaBuatan
 import id.aon.inti.Permainan
 import id.aon.inti.Peserta
 import id.aon.inti.Sumber
@@ -38,12 +39,23 @@ class DuniaPermainan(val permainan: Permainan) : Dunia {
     override val pemenang get() = permainan.hasil
 
     companion object {
-        fun susunan(m: Pesan.Mulai) = Susunan(
+        /**
+         * Seperti [buat] di bawah, dengan peta yang disebut [m]. [cariPeta] mengambil isi peta buatan menurut
+         * kodenya; null bila tidak bisa didapat, jadi permainannya tidak bisa dimuat.
+         */
+        fun buat(m: Pesan.Mulai, potret: ByteArray?, cariPeta: (String) -> PetaBuatan?): DuniaPermainan? {
+            val buatan = m.peta?.let { cariPeta(it.kode) ?: return null }
+            if (buatan != null && m.peserta.size > buatan.titik.size) return null
+            return buat(m, potret, susunan(m, buatan).buatPeta(), buatan)
+        }
+
+        /** [buatan] = isi peta yang disebut [m], bila bukan Nusantara. */
+        fun susunan(m: Pesan.Mulai, buatan: PetaBuatan? = null) = Susunan(
             m.peserta.map { o ->
-                Peserta(o.kerajaan, if (o.bot) Kendali.KOMPUTER else Kendali.MANUSIA, tingkat(o.tingkat))
+                Peserta(o.kerajaan, if (o.bot) Kendali.KOMPUTER else Kendali.MANUSIA, tingkat(o.tingkat), o.titik)
             },
             m.saya,
-            aturan = m.aturan,
+            aturan = m.aturan, petaBuatan = buatan,
         )
 
         private fun tingkat(kode: Int) = Kesulitan.values().firstOrNull { it.kode == kode } ?: Kesulitan.SEDANG
@@ -52,8 +64,8 @@ class DuniaPermainan(val permainan: Permainan) : Dunia {
          * Permainan baru di [peta] yang baru dibuat, atau lanjutan dari [potret] HP lain. Lama
          * dihitung, jadi jangan di utas layar. null bila potretnya rusak atau tidak cocok.
          */
-        fun buat(m: Pesan.Mulai, potret: ByteArray?, peta: Peta): DuniaPermainan? {
-            val p = Permainan(peta, susunan(m))
+        fun buat(m: Pesan.Mulai, potret: ByteArray?, peta: Peta, buatan: PetaBuatan? = null): DuniaPermainan? {
+            val p = Permainan(peta, susunan(m, buatan))
             if (potret == null) return DuniaPermainan(p)
             // Isinya datang dari HP lain: yang rusak tidak boleh menutup game ini.
             val pulih = try {

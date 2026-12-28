@@ -13,7 +13,7 @@ Rancangan:
 
 - [x] 28a `inti/`: `PetaBuatan`, pemeriksa, pelengkap, pembangkit, titik muncul di susunan permainan, simpanan, uji
 - [x] 28b Beberapa peta bawaan buatan Claude, terinspirasi gaya peta Age of Empires 2, diuji dengan bot
-- [ ] 28c Server dan jaringan: menyimpan, mendaftar, mengunduh, memperbarui, dan menghapus peta; peta dan titik di room; uji
+- [x] 28c Server dan jaringan: menyimpan, mendaftar, mengunduh, memperbarui, dan menghapus peta; peta dan titik di room; uji
 - [ ] 28d Layar editor: kuas, cermin, urungkan, periksa, coba main, simpan, kirim
 - [ ] 28e Memilih peta dan titik muncul di main sendiri dan di room
 - [ ] 28f Panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape

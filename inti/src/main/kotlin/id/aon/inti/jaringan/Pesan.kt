@@ -3,6 +3,8 @@ package id.aon.inti.jaringan
 import id.aon.inti.Aturan
 import id.aon.inti.DaftarKerajaan
 import id.aon.inti.Persiapan
+import id.aon.inti.PetaBuatan
+import id.aon.inti.Susunan
 
 /** Satu baris di daftar room. */
 class RingkasRuang(
@@ -10,10 +12,20 @@ class RingkasRuang(
     val kursi: Int, val pemain: Int, val terbuka: Int, val bot: Int, val penonton: Int, val menit: Int,
     /** Banyaknya slot pemain; [terbuka] di antaranya masih kosong. */
     val slot: Int = pemain + terbuka,
+    /** Judul petanya; kosong bila peta Nusantara. */
+    val peta: String = "",
 )
 
-/** Kerajaan yang ikut di room: dibuka untuk pemain atau dimainkan bot. [orang] = id pemain yang memilihnya, 0 bila belum ada. */
-data class Kursi(val kerajaan: String, val bot: Boolean = false, val tingkat: Int = 0, val orang: Int = 0)
+/** Keterangan sebuah peta buatan tanpa isinya, seperti di daftar peta komunitas. [milik] = dikirim dari HP ini. */
+class RingkasPeta(
+    val kode: String, val judul: String, val pembuat: String, val titik: Int,
+    val lebar: Int = 0, val tinggi: Int = 0, val dimainkan: Int = 0, val milik: Boolean = false,
+) {
+    constructor(p: PetaBuatan) : this(p.kode, p.judul, p.pembuat, p.titik.size, p.lebar, p.tinggi)
+}
+
+/** Kerajaan yang ikut di room: dibuka untuk pemain atau dimainkan bot. [orang] = id pemain yang memilihnya, 0 bila belum ada; [titik] = titik munculnya di peta buatan, -1 bila belum dipilih. */
+data class Kursi(val kerajaan: String, val bot: Boolean = false, val tingkat: Int = 0, val orang: Int = 0, val titik: Int = -1)
 
 class Orang(val id: Int, val nama: String, val penonton: Boolean, val siap: Boolean, val hadir: Boolean)
 
@@ -23,6 +35,10 @@ class IsiRuang(
     val kursi: List<Kursi>, val orang: List<Orang>, val slot: Int = 0,
     /** Pilihan permainannya; null bila servernya belum mengenalnya, jadi berlaku bawaannya. */
     val aturan: Aturan? = null,
+    /** Peta yang dipilih pemilik room; null = Nusantara. */
+    val peta: RingkasPeta? = null,
+    /** Servernya sudah mengenal peta buatan. */
+    val kenalPeta: Boolean = false,
 ) {
     val pemain get() = orang.filter { !it.penonton }
     val penonton get() = orang.filter { it.penonton }
@@ -32,6 +48,14 @@ class IsiRuang(
     val kursiku get() = kursi.firstOrNull { it.orang == saya }
     fun orangDi(k: Kursi) = orang.firstOrNull { it.id == k.orang }
     fun kursiDari(o: Orang) = kursi.firstOrNull { it.orang == o.id }
+    /** Kerajaan yang menempati titik muncul [n]. */
+    fun kursiDiTitik(n: Int) = kursi.firstOrNull { it.titik == n && (it.bot || it.orang != 0) }
+    /** Yang masih harus dipilih pemain di HP ini sebelum siap, atau null. */
+    val belumMemilih get() = when {
+        kursiku == null -> "Pilih kerajaanmu dulu"
+        peta != null && kursiku!!.titik < 0 -> "Ketuk titik di peta untuk memilih tempat munculmu"
+        else -> null
+    }
 
     /** null bila permainan bisa dimulai; selain itu alasannya. Aturannya sama dengan di server. */
     fun alasanTidakBisaMulai(): String? {
@@ -39,19 +63,31 @@ class IsiRuang(
         val bermain = kursi.filter { orangDi(it)?.hadir == true }
         return when {
             !akuTuan -> "Menunggu pemilik room memulai"
-            aku?.penonton == false && kursiku == null -> "Pilih kerajaanmu dulu"
+            aku?.penonton == false && belumMemilih != null -> belumMemilih
             bermain.isEmpty() -> "Belum ada pemain yang memilih kerajaan"
             bermain.size + kursi.count { it.bot } < 2 -> "Tunggu pemain lain atau tambahkan bot"
+            peta != null && bermain.size + kursi.count { it.bot } > peta.titik -> "Peta ini hanya punya ${peta.titik} titik muncul. Kurangi botnya"
             belum.isNotEmpty() -> "Menunggu siap: ${belum.joinToString { it.nama }}"
             else -> null
         }
     }
 }
 
-/** Yang perlu diketahui sebelum mulai: kerajaan yang hanya bisa mendatangi lawan lewat laut. null bila tidak ada. */
-fun IsiRuang.peringatan(): String? {
-    val ikut = kursi.filter { it.bot || it.orang != 0 }.map { it.kerajaan }
-    val sendirian = ikut.filter { k -> Persiapan.sepulau(k).none { it in ikut } }
+/**
+ * Yang perlu diketahui sebelum mulai: kerajaan yang hanya bisa mendatangi lawan lewat laut. null bila
+ * tidak ada. [buatan] = isi [IsiRuang.peta] bila sudah diunduh.
+ */
+fun IsiRuang.peringatan(buatan: PetaBuatan? = null): String? {
+    val peserta = kursi.filter { it.bot || it.orang != 0 }
+    val ikut = peserta.map { it.kerajaan }
+    val sendirian = when {
+        peta == null -> ikut.filter { k -> Persiapan.sepulau(k).none { it in ikut } }
+        buatan == null || peserta.any { !it.bot && it.titik < 0 } || peserta.size > buatan.titik.size -> return null
+        else -> {
+            val letak = Susunan.bagikan(buatan, peserta.map { it.kerajaan to it.titik })
+            ikut.filter { k -> ikut.none { it != k && buatan.sedaratan(letak.getValue(k), letak.getValue(it)) } }
+        }
+    }
     return when {
         ikut.size < 2 || sendirian.isEmpty() -> null
         sendirian.size == ikut.size -> "Semua kerajaan berada di pulau berbeda. Untuk saling menyerang perlu dermaga dan jung."
@@ -60,7 +96,7 @@ fun IsiRuang.peringatan(): String? {
 }
 
 /** Peserta permainan menurut urutan nomor pihaknya; [nama] kosong untuk bot. */
-class PesertaRuang(val kerajaan: String, val bot: Boolean, val tingkat: Int, val nama: String)
+class PesertaRuang(val kerajaan: String, val bot: Boolean, val tingkat: Int, val nama: String, val titik: Int = -1)
 
 /** Perintah semua pemain dan pergantian kendali yang berlaku di giliran [n]. */
 class IsiGiliran(val n: Int, val perintah: List<Pair<Int, String>>, val kendali: List<Pair<Int, Boolean>>)
@@ -83,6 +119,8 @@ sealed class Pesan {
     class Mulai(
         val sesi: Int, val benih: Int, val peserta: List<PesertaRuang>, val saya: Int,
         val selang: Int, val langkah: Int, val selangCap: Int, val potret: Int, val aturan: Aturan = Aturan(),
+        /** Peta tempat bermain; null = Nusantara. Isinya diambil dari HP ini atau dari server. */
+        val peta: RingkasPeta? = null,
     ) : Pesan()
     class Potret(val n: Int, val sesi: Int, val data: ByteArray) : Pesan()
     /** Semua giliran sampai [n] yang belum diterima; yang tidak disebut di [isi] kosong. */
@@ -109,9 +147,9 @@ sealed class Pesan {
                 "galat" -> Galat(p.teks("pesan"))
                 "mulai" -> Mulai(
                     p.angka("s"), p.angka("benih"),
-                    p.objek("peserta").map { PesertaRuang(it.teks("kerajaan"), it.ya("bot"), it.angka("tingkat"), it.teks("nama")) },
+                    p.objek("peserta").map { PesertaRuang(it.teks("kerajaan"), it.ya("bot"), it.angka("tingkat"), it.teks("nama"), it.angka("titik", -1)) },
                     p.angka("saya", -1), p.angka("selang", 100), p.angka("langkah", 6), p.angka("cap", 50), p.angka("potret"),
-                    aturan(p) ?: Aturan(),
+                    aturan(p) ?: Aturan(), (p["peta"] as? Map<*, *>)?.let(::peta),
                 )
                 "susul" -> Susul(p.angka("n"), p.larik("isi").filterIsInstance<List<*>>().map {
                     giliran((it[0] as Number).toInt(), it[1] as List<*>, it[2] as List<*>)
@@ -134,16 +172,20 @@ sealed class Pesan {
 
         private fun ringkas(p: Map<*, *>) = RingkasRuang(
             p.teks("kode"), p.teks("nama"), p.teks("status") == "bermain", p.angka("versi"), p.teks("tuan"),
-            p.angka("kursi"), p.angka("pemain"), p.angka("terbuka"), p.angka("bot"), p.angka("penonton"), p.angka("menit"), p.angka("slot"),
+            p.angka("kursi"), p.angka("pemain"), p.angka("terbuka"), p.angka("bot"), p.angka("penonton"), p.angka("menit"), p.angka("slot"), p.teks("peta"),
         )
 
         private fun ucapan(p: Map<*, *>) = Ucapan(p.angka("no"), p.angka("dari"), p.teks("nama"), p.ya("penonton"), p.teks("kerajaan"), p.teks("isi"))
 
         private fun ruang(p: Map<*, *>) = IsiRuang(
             p.teks("kode"), p.teks("nama"), p.teks("status") == "bermain", p.angka("versi"), p.angka("tuan"), p.angka("saya"),
-            p.objek("kursi").map { Kursi(it.teks("kerajaan"), it.ya("bot"), it.angka("tingkat"), it.angka("orang")) },
+            p.objek("kursi").map { Kursi(it.teks("kerajaan"), it.ya("bot"), it.angka("tingkat"), it.angka("orang"), it.angka("titik", -1)) },
             p.objek("orang").map { Orang(it.angka("id"), it.teks("nama"), it.teks("peran") == "penonton", it.ya("siap"), it.ya("hadir")) },
-            p.angka("slot"), aturan(p),
+            p.angka("slot"), aturan(p), (p["peta"] as? Map<*, *>)?.let(::peta), "peta" in p,
+        )
+
+        internal fun peta(p: Map<*, *>) = RingkasPeta(
+            p.teks("kode"), p.teks("judul"), p.teks("pembuat"), p.angka("titik"), p.angka("lebar"), p.angka("tinggi"), p.angka("dimainkan"), p.ya("milik"),
         )
 
         private fun aturan(p: Map<*, *>) = (p["aturan"] as? Map<*, *>)?.let { a -> Aturan.dari { a[it] as? Boolean } }

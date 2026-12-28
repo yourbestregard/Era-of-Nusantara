@@ -2,6 +2,7 @@ package id.aon.inti.jaringan
 
 import id.aon.inti.DaftarKerajaan
 import id.aon.inti.Kesulitan
+import id.aon.inti.PetaBawaan
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -55,6 +56,28 @@ class RoomTest {
         val penuh = tiga.dengan(AturanRoom.sisanyaBot(tiga, slot = 1, acuan = "majapahit", tingkat = Kesulitan.SULIT))
         assertEquals(listOf("majapahit"), penuh.yang(Izin.TERBUKA))
         assertTrue(AturanRoom.sisanyaBot(penuh, slot = 1, acuan = "majapahit", tingkat = Kesulitan.SULIT).isEmpty())
+    }
+
+    @Test fun botMengisiTitikYangTersisa() {
+        val semua = DaftarKerajaan.semua.map { Kursi(it.kode, orang = if (it.kode == "majapahit") 1 else 0) }
+        val baru = semua.dengan(AturanRoom.penuhiTitik(semua, slot = 2, titik = 6, tingkat = Kesulitan.SULIT))
+        assertEquals(4, baru.yang(Izin.BOT).size)
+        assertEquals(1, baru.first { it.kerajaan == "majapahit" }.orang)
+        assertTrue(AturanRoom.penuhiTitik(baru, slot = 2, titik = 6, tingkat = Kesulitan.SULIT).isEmpty())
+        assertTrue(AturanRoom.penuhiTitik(baru, slot = 5, titik = 6, tingkat = Kesulitan.SULIT).isEmpty())
+    }
+
+    @Test fun titikMunculWajibDipilihDiPetaBuatan() {
+        val orang = listOf(Orang(1, "Ayu", false, false, true))
+        fun ruang(vararg k: Kursi) = IsiRuang("A", "A", false, 1, 1, 1, k.toList(), orang, 2, peta = RingkasPeta("k", "Padang", "Ayu", 2), kenalPeta = true)
+        val bot = Kursi("bali", bot = true)
+        assertTrue("kerajaanmu" in ruang(Kursi("gowa"), bot).alasanTidakBisaMulai()!!)
+        assertTrue("titik di peta" in ruang(Kursi("gowa", orang = 1), bot).alasanTidakBisaMulai()!!)
+        assertEquals(null, ruang(Kursi("gowa", orang = 1, titik = 1), bot).alasanTidakBisaMulai())
+        assertTrue("2 titik" in ruang(Kursi("gowa", orang = 1, titik = 1), bot, Kursi("luwu", bot = true)).alasanTidakBisaMulai()!!)
+        val pulau = PetaBawaan.dari("bawaan-gugus")!!
+        assertTrue("jung" in ruang(Kursi("gowa", orang = 1, titik = 1), bot).peringatan(pulau)!!)
+        assertEquals(null, ruang(Kursi("gowa", orang = 1), bot).peringatan(pulau))
     }
 
     private fun ucapan(no: Int, dari: Int) = Ucapan(no, dari, "O$dari", false, "", "ke-$no")

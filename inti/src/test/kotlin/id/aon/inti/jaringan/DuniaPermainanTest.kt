@@ -8,6 +8,7 @@ import id.aon.inti.Kendali
 import id.aon.inti.Latihan
 import id.aon.inti.Permainan
 import id.aon.inti.Peta
+import id.aon.inti.PetaBawaan
 import id.aon.inti.Sumatera
 import id.aon.inti.Sumber
 import id.aon.inti.Warga
@@ -54,6 +55,27 @@ class DuniaPermainanTest {
             else -> listOf(gedung())
         }
         return Perintah(jenis, unit, *angka.toIntArray()).tulis()
+    }
+
+    @Test fun petaBuatanSamaDiSemuaHp() {
+        fun m(saya: Int) = Pesan.Mulai(
+            1, 9, listOf(PesertaRuang("gowa", false, 0, "Ayu", 1), PesertaRuang("pasai", true, 3, ""), PesertaRuang("bali", true, 2, "", 0)), saya, 100, 6, 50, 0,
+            peta = RingkasPeta("k1", "Padang", "Ayu", 4),
+        )
+        val peta = PetaBawaan.dari("bawaan-sabana")
+        assertEquals(null, DuniaPermainan.buat(m(0), null) { null })
+        val a = DuniaPermainan.buat(m(0), null) { peta }!!
+        val b = DuniaPermainan.buat(m(-1), null) { peta }!!
+        assertEquals(1, a.permainan.susunan.letak["gowa"])
+        for (menit in 1..4) {
+            a.jalan(60)
+            b.jalan(60)
+            assertEquals(a.cap(), b.cap(), "menit $menit")
+        }
+        val c = DuniaPermainan.buat(m(-1), a.potret()) { peta }!!
+        a.jalan(60)
+        c.jalan(60)
+        assertEquals(a.cap(), c.cap())
     }
 
     @Test fun perintahSembarangSamaDiSemuaHp() {

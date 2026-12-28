@@ -65,9 +65,17 @@ class Sambungan(
     fun pilihKerajaan(kode: String) = kirim("kerajaan", "kerajaan" to kode)
     /** Hanya pemilik room: mana yang boleh dipilih pemain, mana yang dimainkan bot, dan mana yang tidak ikut. */
     fun ubah(kerajaan: List<Ubahan>) {
-        if (kerajaan.isNotEmpty()) kirim("ubah", "kerajaan" to kerajaan.map { mapOf("kerajaan" to it.kerajaan, "izin" to it.izin.kode, "tingkat" to it.tingkat) })
+        if (kerajaan.isNotEmpty()) kirim("ubah", "kerajaan" to kerajaan.map(::ubahan))
     }
+    private fun ubahan(u: Ubahan) = mapOf("kerajaan" to u.kerajaan, "izin" to u.izin.kode, "tingkat" to u.tingkat)
     fun aturPilihan(p: Pilihan, nyala: Boolean) = kirim("ubah", "aturan" to mapOf(p.kode to nyala))
+    /** Ganti peta room ([peta] null = Nusantara), sekaligus kerajaan yang ikut. */
+    fun aturPeta(peta: RingkasPeta?, kerajaan: List<Ubahan>) = kirim(
+        "ubah", "peta" to peta?.let { mapOf("kode" to it.kode, "judul" to it.judul, "pembuat" to it.pembuat, "titik" to it.titik) }, "kerajaan" to kerajaan.map(::ubahan),
+    )
+    /** Titik muncul untuk kerajaan sendiri, atau untuk bot [kerajaan] bila pemilik room. */
+    fun pilihTitik(titik: Int, kerajaan: String? = null) =
+        if (kerajaan == null) kirim("titik", "titik" to titik) else kirim("titik", "titik" to titik, "kerajaan" to kerajaan)
     fun aturSlot(slot: Int) = kirim("ubah", "slot" to slot)
     fun keluarkan(orang: Int) = kirim("keluarkan", "id" to orang)
     fun siap(siap: Boolean) = kirim("siap", "siap" to siap)
