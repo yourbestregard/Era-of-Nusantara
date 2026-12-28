@@ -1,6 +1,6 @@
 # Progres pengembangan
 
-Terakhir diperbarui: 2026-12-28
+Terakhir diperbarui: 2026-12-29
 
 ## Dikerjakan: tahap 28, editor peta dan peta komunitas (permintaan pemilik 2026-12-28 18:14)
 **Cabang:** `claude/project-thread-wp5avb`, dari `main` sesudah PR #15. Berjalan bersamaan dengan tahap 27 (unit baru), tim dan diplomasi, dan usulan tampilan. Menyentuh `Peta`, `Susunan`, `Persiapan`, `Simpanan`, `jaringan/`, `server/`, layar sebelum bermain, dan layar room. `Keadaan.VERSI` tidak dinaikkan: petanya ditulis di kepala simpanan.
@@ -43,10 +43,18 @@ Rancangan:
 - [ ] 27a `inti/`: aturan telik sandi (menyamar, menyusup), anjing penjaga (mencium, menerkam, paling banyak 5), dukun (merapal, mengendalikan satu orang), penangkalnya, simpanan, uji
 - [ ] 27b Komputer memakai dan melawan ketiganya menurut tingkatnya; angka diseimbangkan lewat simulasi
 - [ ] 27c Gambar, bunyi, tampilan (samaran, garis sihir, pemberitahuan), panduan, README, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
+- [ ] 27e **Tabib** (permintaan pemilik 2026-12-29 05:30), dilatih di balai tabib, paling banyak 3, tidak bisa menyerang:
+  - orang sendiri sejauh 4 petak darinya kebal dari mantra dukun, juga jauh dari kota
+  - selama ia berhenti, yang terluka di sekitarnya pulih sesudah pertempuran reda, lebih lambat daripada di balai tabib
+  - berdiri beberapa detik di dekat orang sendiri yang dikendalikan dukun membebaskannya
+  - bot melatih dan memakainya; angkanya diseimbangkan lewat simulasi supaya dukun tetap berguna
+  - gambar, tampilan, panduan, README, situs, catatan rilis; dipotret lewat Robolectric
 - [ ] APK dirakit di PR
 - [ ] Dicoba di HP
 ## Tahap 30: gaya Lontar (dipilih pemilik 2026-12-28 18:45)
 **Cabang:** `claude/project-thread-szxhhv`, di PR 16 bersama nama dan ikon baru; pemilik memilih menunggu gaya ini selesai sebelum PR-nya digabung (19:03). Contohnya di kanvas usulan (tautannya di bagian berikut) dan `/mnt/project-files/usulan-gaya/gaya-lontar.jpg`. Tahap 27, 28, dan 29 dikerjakan thread lain; layar barunya ikut berganti rupa sendiri selama memakai `Gaya`, `Perabot`, dan `Panel`.
+
+**2026-12-29 05:31:** pemilik memilih PR 16 (nama, ikon, dan gaya Lontar) digabung paling akhir, sesudah PR 17, 18 (termasuk Tabib), dan 19. Isinya sudah selesai di cabangnya; sekarang cabang itu digabungkan dengan `claude/project-thread-wp5avb` (sudah berisi PR 17 dan 18) dan semua layar barunya disesuaikan di sana, jadi cabang lain tidak perlu mengubah warnanya sendiri.
 
 - [x] Ikon baru, terbit bersama nama baru
 - [x] 30a Dasar bersama: warna di `Gaya`, ubin daun lontar, huruf Yatra One dan Mukta (OFL, catat di `ASET.md`), `Perabot`, `Panel`, dan semua dialog
