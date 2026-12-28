@@ -48,7 +48,7 @@
 
   // Formatting helpers
   function formatMB(bytes) {
-    if (!bytes || isNaN(bytes)) return "±36 MB";
+    if (!bytes || isNaN(bytes)) return "±79 MB";
     return (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") + " MB";
   }
 
