@@ -1,13 +1,15 @@
 package id.aon.inti
 
 /**
- * Komputer memakai telik sandi, anjing penjaga, dan dukun, serta melawan dukun lawannya. Ia hanya
- * memakai yang dilihatnya sendiri: bangunan yang pernah tampak, dan orang yang sedang tampak.
+ * Komputer memakai telik sandi, anjing penjaga, dukun, dan tabib, serta melawan dukun lawannya. Ia
+ * hanya memakai yang dilihatnya sendiri: bangunan yang pernah tampak, dan orang yang sedang tampak.
  */
 internal class JuruSandi(private val permainan: Permainan, private val s: Pihak) {
     /** Kapan telik sandi berikutnya boleh dilatih, dalam detik permainan, dan banyaknya yang sudah dikirim. */
     var berikut = 0f
     var dikirim = 0
+    /** Ia pernah melihat dukun lawan, atau orangnya pernah dikendalikan: sejak itu ia melatih tabib. */
+    var waspada = false
 
     private val tingkat get() = s.kesulitan
 
@@ -16,6 +18,7 @@ internal class JuruSandi(private val permainan: Permainan, private val s: Pihak)
         if (tingkat.anjing == 0) return
         if (tingkat.imbangi) incarDukun()
         aturDukun()
+        aturTabib()
         for (w in s.unit) if (w.jenis == JenisUnit.TELIK_SANDI && w.nyawa > 0 && w.asal < 0) kirim(w, lawan)
         tempatkanAnjing()
         if (!hemat && permainan.waktu >= tingkat.seranganPertama) latih(lawan)
@@ -27,6 +30,7 @@ internal class JuruSandi(private val permainan: Permainan, private val s: Pihak)
         fun kurang(l: Latihan, banyak: Int) = permainan.dimiliki(s, l) < banyak
         if (kurang(Latihan.ANJING, tingkat.anjing)) gedung(JenisBangunan.BARAK)?.let { if (it.antrean < 3 && permainan.latih(it, Latihan.ANJING)) return }
         if (kurang(Latihan.DUKUN, tingkat.dukun)) gedung(JenisBangunan.BALAI_TABIB)?.let { if (permainan.latih(it, Latihan.DUKUN)) return }
+        if (waspada && kurang(Latihan.TABIB, tingkat.tabib)) gedung(JenisBangunan.BALAI_TABIB)?.let { if (permainan.latih(it, Latihan.TABIB)) return }
         if (lawan == null || permainan.waktu < berikut || !permainan.sedaratan(s, lawan) || !kurang(Latihan.TELIK_SANDI, 1) || sasaran(lawan, null) == null) return
         gedung(JenisBangunan.BARAK)?.let { if (it.antrean < 3 && permainan.latih(it, Latihan.TELIK_SANDI)) berikut = permainan.waktu + tingkat.telik }
     }
@@ -86,8 +90,7 @@ internal class JuruSandi(private val permainan: Permainan, private val s: Pihak)
                 val korban = calonKorban(d)
                 if (korban != null && permainan.suruhSerang(listOf(d), korban, null) > 0) continue
             }
-            val depan = s.unit.filter { it.menyerbu && it.berbaris && it.nyawa > 0 && it.diKapal == null && it.asal < 0 && permainan.daratan(it) == permainan.daratan(d) }
-                .minWithOrNull(compareBy<Warga> { hypot(it.x - d.x, it.y - d.y) }.thenBy { it.id })
+            val depan = penyerbuDekat(d)
             d.menyerbu = depan != null
             if (depan == null || d.berjalan || hypot(depan.x - d.x, depan.y - d.y) <= JARAK_IRING) continue
             permainan.berangkatkan(listOf(d), depan.x.toInt(), depan.y.toInt())
@@ -96,6 +99,10 @@ internal class JuruSandi(private val permainan: Permainan, private val s: Pihak)
         // Yang dikendalikan ikut ke mana pun dukunnya pergi.
         for (w in s.unit) w.pengendali?.let { w.menyerbu = it.menyerbu; if (!it.menyerbu) { w.posX = it.posX; w.posY = it.posY } }
     }
+
+    /** Penyerbu sedaratan yang paling dekat dengan [w]. */
+    private fun penyerbuDekat(w: Warga) = s.unit.filter { it.menyerbu && it.berbaris && it.nyawa > 0 && it.diKapal == null && it.asal < 0 && permainan.daratan(it) == permainan.daratan(w) }
+        .minWithOrNull(compareBy<Warga> { hypot(it.x - w.x, it.y - w.y) }.thenBy { it.id })
 
     /** Orang lawan yang paling berharga di sekitar dukun [d]. */
     private fun calonKorban(d: Warga): Warga? {
@@ -110,12 +117,33 @@ internal class JuruSandi(private val permainan: Permainan, private val s: Pihak)
         return hasil
     }
 
+    // ---------- tabib ----------
+
+    /** Tabibnya membebaskan yang dikendalikan di sekitarnya, mengiringi gelombang, atau menunggu di depan pusat kotanya. */
+    private fun aturTabib() {
+        val tabib = s.unit.filter { it.jenis == JenisUnit.TABIB && it.nyawa > 0 && it.diKapal == null }
+        if (tabib.isEmpty()) return
+        val korban = permainan.pihak.flatMap { o -> o.unit.filter { it.asal == s.nomor && it.nyawa > 0 } }
+        for (w in tabib) {
+            if (w.memeriksa != null) continue
+            val o = korban.filter { hypot(it.x - w.x, it.y - w.y) <= JARI_TOLONG && permainan.daratan(it) == permainan.daratan(w) }
+                .minWithOrNull(compareBy<Warga> { hypot(it.x - w.x, it.y - w.y) }.thenBy { it.id })
+            if (o != null && permainan.suruhSerang(listOf(w), o, null) > 0) continue
+            val depan = penyerbuDekat(w)
+            val x = depan?.x ?: s.candi.x + 0.5f
+            val y = depan?.y ?: s.candi.y + s.candi.setengahY + 2.5f
+            if (!w.berjalan && hypot(x - w.x, y - w.y) > if (depan != null) JARAK_TABIB else GESER_POS) permainan.berangkatkan(listOf(w), x.toInt(), y.toInt())
+        }
+    }
+
     /** Dukun lawan yang tampak didahulukan: orang yang dikendalikannya kembali begitu ia gugur. */
     private fun incarDukun() {
         for (o in permainan.pihak) {
             if (o.kalah || !permainan.bermusuhan(s.nomor, o.nomor)) continue
             for (d in o.unit) {
+                if (d.asal == s.nomor) waspada = true
                 if (d.jenis != JenisUnit.DUKUN || d.nyawa <= 0 || d.tidur || d.tersembunyi(s.nomor) || !permainan.tampak(d, s.nomor)) continue
+                waspada = true
                 if (s.unit.count { it.incaran === d } >= PEMBURU_DUKUN) continue
                 val w = s.unit.filter {
                     it.berbaris && it.nyawa > 0 && !it.tidur && !it.mundur && it.naikKe == null && it.incaran?.jenis != JenisUnit.DUKUN &&
@@ -135,6 +163,9 @@ internal class JuruSandi(private val permainan: Permainan, private val s: Pihak)
         const val JARI_KORBAN = 9f
         /** Dukun berjalan sejauh ini di belakang pasukannya. */
         const val JARAK_IRING = 5f
+        /** Tabib tidak lebih jauh dari ini di belakang gelombangnya, dan menolong yang dikendalikan sejauh [JARI_TOLONG]. */
+        const val JARAK_TABIB = 3f
+        const val JARI_TOLONG = 12f
         const val PEMBURU_DUKUN = 4
         const val JARI_BURU = 12f
     }

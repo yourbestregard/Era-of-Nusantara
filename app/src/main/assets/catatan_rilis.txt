@@ -1,5 +1,8 @@
 YANG BARU
 
+29 Desember 2026
+- Baru: tabib, sejak Zaman Kedatuan, dilatih di balai tabib. Pasukan di dekatnya tidak mempan disihir dukun, dan yang terluka pulih perlahan selama ia berhenti. Orangmu telanjur disihir? Pilih tabib, lalu ketuk orang itu: dalam 5 detik ia bebas.
+
 28 Desember 2026
 - Baru: telik sandi, sejak Zaman Kedatuan. Ia menyamar sebagai prajurit lawan, lalu menyusup sekali jalan: mencuri emas dari pusat kota, lumbung, atau pasar, menghentikan barak 45 detik, atau mengintip kota dari rumahnya. Curigai prajurit yang berjalan sendirian ke lumbungmu.
 - Baru: anjing penjaga. Ia mengendus telik sandi dan pasukan yang memadamkan obornya, menggonggong, dan menerkam telik sandi dengan sekali gigit. Dilatih di barak, paling banyak lima.

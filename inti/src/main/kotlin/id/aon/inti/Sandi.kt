@@ -28,7 +28,7 @@ internal class Sandi(private val p: Permainan) {
         }
         for (s in p.pihak) for (w in s.unit) if (w.jenis == JenisUnit.TELIK_SANDI && w.nyawa > 0 && !w.tidur) awasi(w, detik)
         val sedetik = floor(p.waktu) != floor(p.waktu - detik)
-        for (s in p.pihak) for (w in s.unit) w.memeriksa?.let { datangi(w, it, sedetik) }
+        for (s in p.pihak) for (w in s.unit) w.memeriksa?.let { if (w.jenis == JenisUnit.TABIB) p.pengobatan.ikuti(w, it, sedetik) else datangi(w, it, sedetik) }
     }
 
     /** [w] mendatangi [o] yang mencurigakan, mengikutinya bila ia berjalan, lalu menyerangnya begitu dikenali. */

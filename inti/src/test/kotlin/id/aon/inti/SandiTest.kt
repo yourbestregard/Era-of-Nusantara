@@ -5,7 +5,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Telik sandi, anjing penjaga, dan dukun. */
+/** Telik sandi, anjing penjaga, dukun, dan tabib. */
 class SandiTest {
     /** Tanah datar tanpa siapa pun; kota pihak 0 di barat, pihak 1 di timur, dan [banyak] - 2 lagi di utara. */
     private fun arena(banyak: Int = 2, kendali: Kendali = Kendali.MANUSIA, tingkat: Kesulitan = Kesulitan.SANGAT_SULIT, tim: List<Int> = emptyList(), ganti: Boolean = false): Permainan {
@@ -502,7 +502,7 @@ class SandiTest {
         val p = arena()
         p.pihak[0].stok.fill(5000)
         repeat(6) { dirikan(p, JenisBangunan.RUMAH, 14 + 5 * it, 45, 0) }
-        for ((l, tempat) in listOf(Latihan.ANJING to JenisBangunan.BARAK, Latihan.TELIK_SANDI to JenisBangunan.BARAK, Latihan.DUKUN to JenisBangunan.BALAI_TABIB)) {
+        for ((l, tempat) in listOf(Latihan.ANJING to JenisBangunan.BARAK, Latihan.TELIK_SANDI to JenisBangunan.BARAK, Latihan.DUKUN to JenisBangunan.BALAI_TABIB, Latihan.TABIB to JenisBangunan.BALAI_TABIB)) {
             val b = dirikan(p, tempat, 14 + 6 * l.ordinal % 30, 38, 0)
             assertTrue(l in p.latihan(b))
             taruh(p, l.unit, 20, 20)
@@ -590,6 +590,158 @@ class SandiTest {
         assertTrue(JenisUnit.DUKUN.jangkau < JenisUnit.PEMANAH.jangkau && JenisUnit.DUKUN.jangkau < Pertahanan.JANGKAU_MENARA)
     }
 
+    // ---------- tabib ----------
+
+    @Test fun tabibMelindungiDariMantra() {
+        val p = arena()
+        val d = taruh(p, JenisUnit.DUKUN, 30, 20, 1)
+        // Warga, supaya ia tidak mengejar dukunnya keluar dari lingkaran tabib.
+        val o = taruh(p, JenisUnit.WARGA, 34, 20)
+        val tabib = taruh(p, JenisUnit.TABIB, 37, 20)
+        assertTrue(p.kebalSihir(o) && !p.sihir.bisa(d, o))
+        assertTrue(!p.sihir.bisa(d, tabib), "tabib sendiri kebal")
+        assertEquals(0, p.suruhSerang(listOf(d), o, null))
+        // Di luar lingkarannya, atau di dekat tabib lawan, tidak ada yang melindunginya.
+        tabib.x = 39.5f
+        maju(p, 0.05f)
+        taruh(p, JenisUnit.TABIB, 36, 20, 1)
+        assertTrue(!p.kebalSihir(o) && p.sihir.bisa(d, o))
+        // Mantra yang sedang dibaca batal begitu tabibnya datang.
+        o.nyawa = 900
+        assertEquals(1, p.suruhSerang(listOf(d), o, null))
+        maju(p, 2f)
+        assertEquals(o, d.incaran)
+        tabib.x = 36.5f
+        assertTrue(maju(p, 5f).none { it.bunyi == Bunyi.SIHIR })
+        assertEquals(0, o.pihak)
+    }
+
+    /** Dukun kerajaan 1 mengendalikan [jenis] milik kerajaan 0 yang jauh dari kotanya. */
+    private fun disihirLawan(p: Permainan, jenis: JenisUnit): Pair<Warga, Warga> {
+        val d = taruh(p, JenisUnit.DUKUN, 30, 20, 1)
+        val o = taruh(p, jenis, 33, 20)
+        o.nyawa = 900
+        assertEquals(1, p.suruhSerang(listOf(d), o, null))
+        repeat(200) { if (o.pihak == 0) maju(p, 0.05f) }
+        assertEquals(listOf(1, 0), listOf(o.pihak, o.asal))
+        return d to o
+    }
+
+    @Test fun tabibMembebaskanYangDikendalikan() {
+        val p = arena()
+        val (d, o) = disihirLawan(p, JenisUnit.GAJAH)
+        val tabib = taruh(p, JenisUnit.TABIB, 33, 32)
+        // Tabib tidak menyerang siapa pun, tetapi mendatangi orangnya sendiri.
+        assertEquals(0, p.suruhSerang(listOf(tabib), d, null))
+        assertEquals(0, p.suruhSerang(listOf(tabib), null, p.pihak[1].candi))
+        // Pasukan yang ikut terpilih tidak disuruh melukai orangnya sendiri.
+        val kawan = taruh(p, JenisUnit.PRAJURIT, 33, 34)
+        p.pilihYang { it === tabib || it === kawan }
+        assertEquals(1, Penyuruh(p).serang(o))
+        assertTrue(tabib.memeriksa === o && kawan.incaran == null)
+        kawan.nyawa = 0
+        var lama = 0f
+        var merawat = false
+        while (o.pihak == 1 && lama < 40f) { maju(p, 0.05f); lama += 0.05f; merawat = merawat || tabib.merawat; if (p.hampirBebas(o) > 0f && p.hampirBebas(o) < 0.1f) lama = 0f }
+        assertTrue(merawat)
+        assertTrue(lama in Pengobatan.LAMA_BEBAS * 0.8f..Pengobatan.LAMA_BEBAS + 0.5f, "bebas sesudah $lama")
+        assertEquals(listOf(0, -1), listOf(o.pihak, o.asal))
+        maju(p, 0.1f)
+        assertTrue(d.kendalian == null && tabib.memeriksa == null && p.hampirBebas(o) == 0f)
+        assertEquals(tabib.nyawaPenuh, tabib.nyawa, "yang sedang dibebaskan tidak menyerang tabibnya")
+        // Selama tabibnya di sana ia tidak bisa disihir lagi.
+        maju(p, 6f)
+        assertEquals(0, o.pihak)
+    }
+
+    @Test fun yangSedangDibebaskanTidakSalingMenyerang() {
+        val p = arena()
+        val (d, o) = disihirLawan(p, JenisUnit.PRAJURIT)
+        val kawan = List(3) { taruh(p, JenisUnit.PRAJURIT, 36, 19 + it) }
+        val nyawa = o.nyawa
+        // Tanpa tabib mereka saling memukul.
+        assertTrue(p.bisaMelawan(kawan[0], o) && p.bisaMelawan(o, kawan[0]))
+        taruh(p, JenisUnit.TABIB, 35, 22)
+        maju(p, 0.2f)
+        val sebelum = kawan.map { it.nyawa }
+        assertTrue(!p.bisaMelawan(kawan[0], o) && !p.bisaMelawan(o, kawan[0]) && p.bisaMelawan(kawan[0], d))
+        val k = maju(p, Pengobatan.LAMA_BEBAS + 0.3f)
+        // Dilepas tabib, atau karena dukunnya sudah dikejar kawan-kawannya.
+        assertTrue(k.any { it.bunyi == Bunyi.SIHIR_LEPAS })
+        assertTrue(o.pihak == 0 && o.nyawa >= nyawa - 60 && kawan.map { it.nyawa } == sebelum)
+    }
+
+    @Test fun kabarMenyebutTabib() {
+        for (olehTabib in listOf(true, false)) {
+            val p = arena()
+            val (d, o) = disihirLawan(p, JenisUnit.GAJAH)
+            if (olehTabib) taruh(p, JenisUnit.TABIB, 34, 22) else d.nyawa = 0
+            val k = maju(p, Pengobatan.LAMA_BEBAS + 1f).single { it.bunyi == Bunyi.SIHIR_LEPAS }
+            assertEquals(listOf(0, 1, if (olehTabib) 1 else 0), listOf(k.pihak, k.oleh, k.jumlah))
+            assertEquals(o.jenis, k.satuan)
+        }
+    }
+
+    @Test fun tabibMemulihkanPerlahanSelamaIaBerhenti() {
+        fun pulih(siapkan: (Permainan) -> Unit): Int {
+            val p = arena()
+            siapkan(p)
+            val o = taruh(p, JenisUnit.PRAJURIT, 34, 20)
+            o.nyawa = 10
+            maju(p, 25f)
+            return o.nyawa - 10
+        }
+        assertEquals(0, pulih {})
+        val rawat = pulih { taruh(it, JenisUnit.TABIB, 36, 20) }
+        assertTrue(rawat in 20..35, "$rawat")
+        assertEquals(rawat, pulih { p -> repeat(2) { taruh(p, JenisUnit.TABIB, 36, 20 + it) } }, "dua tabib tidak menumpuk")
+        assertTrue(pulih { dirikan(it, JenisBangunan.BALAI_TABIB, 36, 20, 0) } > rawat * 2)
+        assertEquals(0, pulih { taruh(it, JenisUnit.TABIB, 36, 20, 1) }, "tabib lawan")
+        // Sambil berjalan ia tidak merawat siapa pun.
+        val p = arena()
+        val o = taruh(p, JenisUnit.PRAJURIT, 34, 20)
+        val tabib = taruh(p, JenisUnit.TABIB, 34, 22)
+        o.nyawa = 10
+        maju(p, 7f)
+        assertTrue(tabib.merawat && o.pulih)
+        p.berangkatkan(listOf(tabib), 36, 23)
+        maju(p, 0.1f)
+        assertTrue(tabib.berjalan && !tabib.merawat && !o.pulih)
+    }
+
+    @Test fun tabibMengiringiDariBelakang() {
+        val p = arena()
+        val regu = List(3) { taruh(p, JenisUnit.PRAJURIT, 40, 29 + it) } + taruh(p, JenisUnit.TABIB, 38, 30)
+        regu.forEach { it.terpilih = true }
+        p.pihak[1].candi.nyawa = 9000
+        assertEquals(3, Penyuruh(p).serang(p.pihak[1].candi))
+        maju(p, 30f)
+        val c = p.pihak[1].candi
+        val jarak = regu.map { hypot(it.x - c.x - 0.5f, it.y - c.y - 0.5f) }
+        assertTrue(jarak.last() in 3f..6.5f && jarak.take(3).all { it < jarak.last() }, "$jarak")
+        // Berlaku juga saat menyerang orang.
+        val o = taruh(p, JenisUnit.WARGA, 58, 36, 1).also { it.nyawa = 9000 }
+        maju(p, 0.6f)
+        assertEquals(3, Penyuruh(p).serang(o))
+        maju(p, 14f)
+        assertTrue(hypot(regu[3].x - o.x, regu[3].y - o.y) in 2.5f..7f, "${regu[3].x}, ${regu[3].y} lawan ${o.x}, ${o.y}")
+    }
+
+    @Test fun pembebasanIkutTersimpan() {
+        val p = arena()
+        val (_, o) = disihirLawan(p, JenisUnit.GAJAH)
+        val tabib = taruh(p, JenisUnit.TABIB, 33, 26)
+        assertEquals(1, p.suruhSerang(listOf(tabib), o, null))
+        repeat(400) { if (o.bebas < 2f) maju(p, 0.05f) }
+        val b = arena().also { assertTrue(it.pulihkan(p.simpan())) }
+        assertEquals(p.cap(), b.cap())
+        val ob = b.pihak[1].unit.first { it.id == o.id }
+        assertEquals(o.bebas, ob.bebas)
+        maju(p, 4f); maju(b, 4f)
+        assertEquals(listOf(0, 0), listOf(o.pihak, ob.pihak))
+        assertEquals(p.cap(), b.cap())
+    }
+
     // ---------- komputer ----------
 
     /** Kota komputer yang sudah jadi, dengan pasukan dan persediaan; pemainnya punya lumbung yang sudah pernah dilihat. */
@@ -653,6 +805,40 @@ class SandiTest {
         for (w in p.pihak[1].unit) if (w.berbaris) w.menyerbu = true
         val k = maju(p, 60f)
         assertTrue(k.any { it.bunyi == Bunyi.SIHIR && it.oleh == 1 && it.satuan == JenisUnit.GAJAH }, "dukunnya di ${d.x}, ${d.y}")
+    }
+
+    @Test fun komputerMelatihTabibSesudahMengenalDukun() {
+        val p = kotaKomputer(Kesulitan.SULIT)
+        val k = p.pihak[1].komputer!!
+        k.besarGelombang = 99
+        maju(p, 60f)
+        assertTrue(!k.juruSandi.waspada && p.pihak[1].unit.none { it.jenis == JenisUnit.TABIB }, "belum ada dukun lawan yang tampak")
+        taruh(p, JenisUnit.DUKUN, 50, 34).also { it.nyawa = 2000 }
+        maju(p, 45f)
+        assertTrue(k.juruSandi.waspada)
+        assertEquals(Kesulitan.SULIT.tabib, p.pihak[1].unit.count { it.jenis == JenisUnit.TABIB })
+    }
+
+    @Test fun tabibKomputerMembebaskanOrangnya() {
+        val p = arena(kendali = Kendali.KOMPUTER, tingkat = Kesulitan.SULIT)
+        val d = taruh(p, JenisUnit.DUKUN, 40, 20).also { it.nyawa = 2000 }
+        val o = taruh(p, JenisUnit.GAJAH, 43, 20, 1)
+        assertEquals(1, p.suruhSerang(listOf(d), o, null))
+        repeat(200) { if (o.pihak == 1) maju(p, 0.05f) }
+        assertEquals(0, o.pihak)
+        val tabib = taruh(p, JenisUnit.TABIB, 52, 20, 1)
+        val k = maju(p, 25f)
+        assertEquals(listOf(1), k.filter { it.bunyi == Bunyi.SIHIR_LEPAS }.map { it.jumlah }, "tabibnya di ${tabib.x}, ${tabib.y}")
+        assertEquals(1, o.pihak)
+    }
+
+    @Test fun tabibKomputerMengiringiGelombangnya() {
+        val p = kotaKomputer(Kesulitan.SULIT)
+        val tabib = taruh(p, JenisUnit.TABIB, 60, 38, 1)
+        for (w in p.pihak[1].unit) if (w.berbaris) w.menyerbu = true
+        maju(p, 25f)
+        val depan = p.pihak[1].unit.filter { it.berbaris && it.menyerbu && it.nyawa > 0 }
+        assertTrue(depan.isNotEmpty() && depan.minOf { hypot(it.x - tabib.x, it.y - tabib.y) } < 7f && tabib.x < 50f, "tabibnya di ${tabib.x}, ${tabib.y}")
     }
 
     companion object {

@@ -19,7 +19,8 @@ Rancangan:
 - [x] 28f Panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
 - [x] 28g Disatukan dengan tahap 27 dan 29: tim dan titik muncul dipilih bersama, diingat, dan disimpan; 516 uji lulus
 - [x] APK gabungan dirakit di PR #19 (85 MB), bersama tahap 27 dan 29
-- [ ] Satukan sekali lagi begitu unit tabib (27e) selesai di PR #18
+- [x] Disatukan sekali lagi sesudah unit tabib (27e) selesai di PR #18; 526 uji lulus
+- [ ] APK dengan unit tabib dirakit di PR #19
 - [ ] Modul server baru dipasang di Altare (`nusantara-server-versi2-peta.zip`)
 - [ ] Dicoba di HP
 
@@ -39,24 +40,26 @@ Rancangan:
 - [x] APK dirakit di PR #17 (84 MB), 454 uji lulus. Pemilik memilih menunggu unit baru (tahap 27) dan editor peta (tahap 28), lalu ketiganya terbit bersama (2026-12-28 19:00)
 - [ ] Dicoba di HP
 
-## Dikerjakan: tahap 27, telik sandi, anjing penjaga, dan dukun (permintaan pemilik 2026-12-28 18:14)
+## Dikerjakan: tahap 27, telik sandi, anjing penjaga, dukun, dan tabib (permintaan pemilik 2026-12-28 18:14)
 **Cabang:** `claude/project-thread-livhfg`, PR #18, dari `main` sesudah PR #15 dan **sudah berisi cabang tim dan perdamaian (PR #17)**. Urutan menggabungkan: PR #17, PR #18, lalu editor peta (tahap 28), supaya ketiganya terbit bersama. Simpanan versi 15.
 
 - [x] 27a `inti/`: aturan telik sandi (menyamar, menyusup), anjing penjaga (mencium, menerkam, paling banyak 5), dukun (merapal, mengendalikan satu orang), penangkalnya, simpanan, uji
 - [x] 27b Komputer memakai dan melawan ketiganya menurut tingkatnya; angka diseimbangkan lewat simulasi
 - [x] 27c Gambar, bunyi, tampilan (samaran, garis sihir, pemberitahuan), panduan, README, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
 - [x] 27d Disatukan dengan tahap 29: sekutu mengenali telik sandi, tidak bisa disusupi atau disihir, dan berbagi penciuman anjing serta hasil mengintip; 498 uji lulus
-- [ ] 27e **Tabib** (permintaan pemilik 2026-12-29 05:30), dilatih di balai tabib, paling banyak 3, tidak bisa menyerang:
+- [x] 27e **Tabib** (permintaan pemilik 2026-12-29 05:30), dilatih di balai tabib, paling banyak 3, tidak bisa menyerang:
   - orang sendiri sejauh 4 petak darinya kebal dari mantra dukun, juga jauh dari kota
   - selama ia berhenti, yang terluka di sekitarnya pulih sesudah pertempuran reda, lebih lambat daripada di balai tabib
   - berdiri beberapa detik di dekat orang sendiri yang dikendalikan dukun membebaskannya
   - bot melatih dan memakainya; angkanya diseimbangkan lewat simulasi supaya dukun tetap berguna
-  - gambar, tampilan, panduan, README, situs, catatan rilis; dipotret lewat Robolectric
-- [x] APK dirakit di PR #18 (85 MB), bersama tahap 29. Menunggu editor peta (tahap 28), lalu ketiganya terbit bersama
+  - gambar, tampilan, panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape; 508 uji lulus
+- [ ] APK dirakit lagi di PR #18, bersama tahap 29. Menunggu editor peta (tahap 28), lalu semuanya terbit bersama
 - [ ] Dicoba di HP
 
 ## Tahap 30: gaya Lontar (dipilih pemilik 2026-12-28 18:45)
 **Cabang:** `claude/project-thread-szxhhv`, dimulai sesudah nama baru digabung. Contohnya di kanvas usulan (tautannya di bagian berikut) dan `/mnt/project-files/usulan-gaya/gaya-lontar.jpg`. Tahap 27, 28, dan 29 dikerjakan thread lain; layar barunya ikut berganti rupa sendiri selama memakai `Gaya`, `Perabot`, dan `Panel`.
+
+**2026-12-29 05:31:** pemilik memilih PR 16 (nama, ikon, dan gaya Lontar) digabung paling akhir, sesudah PR 17, 18 (termasuk Tabib), dan 19. Isinya sudah selesai di cabangnya; sekarang cabang itu digabungkan dengan `claude/project-thread-wp5avb` (sudah berisi PR 17 dan 18) dan semua layar barunya disesuaikan di sana, jadi cabang lain tidak perlu mengubah warnanya sendiri.
 
 - [ ] 30a Dasar bersama: warna di `Gaya`, ubin daun lontar, huruf Yatra One dan Mukta (OFL, catat di `ASET.md`), `Perabot`, `Panel`, dan semua dialog
 - [ ] 30b Layar awal, persiapan, dan main bersama
@@ -825,6 +828,8 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): Unit tabib (PR #18) disatukan ke cabang editor peta; hanya catatan yang bentrok. Komputer tingkat Sulit memainkan lagi kesembilan peta dengan tabib: tujuh selesai dalam 13 sampai 38 menit permainan, Simpang Sungai dan Gugus Pulau belum selesai di menit ke-50 walau sudah ada kerajaan yang runtuh. Layar persiapan, simpan dan lanjutkan, serta room dua pemain diperiksa lagi lewat Robolectric, portrait dan landscape, tanpa selisih. 526 uji `inti/` lulus. Belum dicoba di HP.
+- **2026-12-29** (Claude Opus 5.6): Tahap 27e, tabib. Aturannya di `Pengobatan.kt`: kekebalan ditanyakan `Sihir.kebal`, lama didampingi disimpan di `Warga.bebas` (masih simpanan versi 15), dan lepasnya memakai `Kejadian` yang sudah ada (`SIHIR_LEPAS` dengan `jumlah = 1`), jadi tidak ada `Perintah` atau bunyi baru. Selama didampingi, orang yang dikendalikan dan kerajaannya sendiri tidak bisa saling melawan (`gencatan`), termasuk menara. Bila pasukan dan tabib terpilih bersama lalu orang yang disihir diketuk, hanya tabib yang berangkat. Tombol Pasukan mengikutkan tabib, dan saat menyerang ia berhenti 4,5 petak di belakang sasaran. Komputer Sulit ke atas baru melatihnya sesudah mengenal dukun lawan (`JuruSandi.waspada`). Pertarungan percobaan (168 kali): tabib menghapus keuntungan dukun dengan biaya kira-kira sama dan sedikit merugikan bila lawan tidak punya dukun; angkanya di `RANCANGAN.md`. Tujuh perang antarkomputer berakhir seperti sebelumnya, satu di antaranya tetap belum selesai sesudah dua jam. Belum dicoba di HP.
 - **2026-12-28** (Claude Opus 5.6): Tahap 28 disatukan dengan tahap 27 dan 29 (cabang PR #18, yang berisi PR #17). Simpanan tetap versi 15. `Peserta` kini menyimpan `tim` dan `titik`; peringatan lawan yang harus diseberangi laut menghitung daratan peta buatannya dan melewati yang setim. Satu kesalahan ditemukan dan dibetulkan: `Susunan.bagikan` menyusun kerajaan menurut urutan ditempatkan, bukan urutan peserta, sehingga permainan yang dimuat dari simpanan berbeda sidik jarinya bila bot di tengah daftar ditempatkan game. Baris kerajaan di layar persiapan kini menyebut titik yang akan dipilihkan game ("Titik 1, otomatis"), sama dengan yang tampak di peta. Komputer tingkat Sulit memainkan lagi kesembilan peta dengan satuan baru, delapan di antaranya dalam dua tim: tujuh selesai dalam 13 sampai 37 menit permainan; Simpang Sungai dan Gugus Pulau belum selesai di menit ke-50. Layar persiapan, room, editor, dan permainannya dipotret ulang lewat Robolectric, portrait dan landscape. 516 uji `inti/` lulus; server tidak berubah sejak 42 ujinya lulus. Belum dicoba di HP.
 - **2026-12-28** (Claude Opus 5.6): Tahap 27 disatukan dengan tahap 29 (cabang PR #17). Simpanan menjadi versi 15 (14 = tim, 15 = telik sandi dan dukun); versi 8 sampai 14 tetap terbaca (simpanan 13 dan 14 sungguhan sudah dicoba terbuka dan berlanjut). Terhadap sekutu: samaran hanya menipu yang bermusuhan, penciuman anjing dan hasil mengintip ikut dibagi, penyusupan batal bila keduanya sudah berdamai, dan orang yang disihir kembali begitu berdamai. Dua kesalahan ditemukan dan dibetulkan. Pertama, dukun yang korbannya lepas karena berdamai mengira masih memegangnya (`Sihir.lepaskan`). Kedua, penjaga komputer yang bertemu lawan jauh dari posnya mengincarnya lalu melepasnya lagi di setiap langkah, sehingga kedua pihak diam berhadapan dan kotanya dianggap terkepung terus; kini penjaga hanya mengincar yang boleh dikejarnya atau yang sudah dalam jangkauannya (`Permainan.diLuarPos`), selain itu pulang. Uji barunya gagal pada kode lama. 498 uji `inti/` lulus; layarnya dipotret ulang lewat Robolectric, portrait dan landscape. Belum dicoba di HP.
 - **2026-12-28** (Claude Opus 5.6): Tahap 27, tampilannya. Ketiga satuan digambar sekali untuk semua kerajaan (`tools/gambar_sandi.py`, 448 gambar, 1,2 MB), kain merahnya diwarnai `RupaKerajaan.pewarnaMerah`. Siapa yang tampak sebagai siapa selalu ditanyakan ke `Permainan.pemilikTampak`, juga oleh minimap; penonton dan yang sudah kalah melihat yang sebenarnya. Tanda samaran, cahaya mantra, tulisan bangunan yang dikacaukan, dan panel mengintip ada di `LukisSandi`. Pasukan yang disuruh memeriksa prajurit mencurigakan kini mengikutinya bila ia berjalan (`Warga.memeriksa`) dan langsung menyerang begitu dikenali. Bunyinya dibuat tanpa rekaman (`tools/buat_suara.py sandi`). 469 uji `inti/` lulus; dipotret lewat Robolectric, portrait dan landscape. Belum dicoba di HP.
