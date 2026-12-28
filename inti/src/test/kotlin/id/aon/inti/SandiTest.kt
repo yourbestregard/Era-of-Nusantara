@@ -161,12 +161,45 @@ class SandiTest {
         assertEquals(1, p.suruhSerang(listOf(o), w, null))
         assertEquals(null, o.incaran)
         assertTrue(w.tersamar(1))
-        maju(p, 14f)
-        assertTrue(hypot(o.x - w.x, o.y - w.y) < Sandi.JARAK_PERIKSA && w.tersamar(1))
-        assertEquals(1, p.suruhSerang(listOf(o), w, null))
-        assertTrue(w.terbongkar)
-        maju(p, 6f)
+        // Begitu dekat ia langsung dikenali dan diserang, tanpa perintah kedua.
+        val k = maju(p, 14f)
+        assertEquals(listOf(0 to 1), k.filter { it.bunyi == Bunyi.TELIK_TERBONGKAR }.map { it.pihak to it.oleh })
         assertTrue(w.nyawa <= 0)
+        assertEquals(null, o.memeriksa)
+    }
+
+    @Test fun yangMemeriksaMengikutiSasaranYangBerjalan() {
+        val p = arena()
+        val w = taruh(p, JenisUnit.TELIK_SANDI, 40, 20)
+        val o = taruh(p, JenisUnit.PENDEKAR, 52, 20, 1)
+        assertEquals(1, p.suruhSerang(listOf(o), w, null))
+        assertEquals(1, p.berangkatkan(listOf(w), 40, 32))
+        maju(p, 25f)
+        assertTrue(w.nyawa <= 0)
+        // Perintah lain membatalkannya.
+        val lain = taruh(p, JenisUnit.TELIK_SANDI, 30, 20)
+        p.suruhSerang(listOf(o), lain, null)
+        p.berangkatkan(listOf(o), 55, 32)
+        maju(p, 12f)
+        assertTrue(lain.tersamar(1) && o.memeriksa == null)
+    }
+
+    @Test fun pemilikYangTampakMenurutSiapaYangMelihat() {
+        val p = arena(3)
+        val w = taruh(p, JenisUnit.TELIK_SANDI, 52, 30)
+        assertEquals(listOf(0, 1, 1), List(3) { p.pemilikTampak(w, it) })
+        assertEquals(0f, p.curiga(w))
+        assertTrue(p.bisaMenyusup(w, p.pihak[1].candi) && !p.bisaMenyusup(w, p.pihak[0].candi))
+        dirikan(p, JenisBangunan.MENARA, 52, 28)
+        maju(p, 1.5f)
+        assertTrue(p.curiga(w) in 0.4f..0.6f)
+        p.sandi.bongkar(w, 1)
+        assertEquals(listOf(0, 0, 0), List(3) { p.pemilikTampak(w, it) })
+        // Yang sudah kalah tinggal menonton, jadi melihat yang sebenarnya.
+        maju(p, 0.1f)
+        w.ketahuan = 0f
+        p.pihak[2].kalah = true
+        assertEquals(listOf(1, 0), listOf(p.pemilikTampak(w, 1), p.pemilikTampak(w, 2)))
     }
 
     // ---------- anjing penjaga ----------

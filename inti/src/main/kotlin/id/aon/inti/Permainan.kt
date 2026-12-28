@@ -266,6 +266,8 @@ class Warga(
     var kendalian: Warga? = null
         internal set
         get() = field?.takeIf { it.nyawa > 0 }
+    /** Prajurit mencurigakan yang sedang didatanginya untuk diperiksa, lihat [Sandi]. */
+    internal var memeriksa: Warga? = null
     /** Sisa detik sebelum anjing ini menggonggong lagi. */
     internal var jedaGonggong = 0f
     /** Telik sandi yang sudah menyusup: tidak dihitung gugur. Tidak disimpan. */
@@ -1411,6 +1413,7 @@ class Permainan(
     }
 
     private fun Warga.berhenti() {
+        memeriksa = null
         baru = false
         berburu = false
         alasanDiam = AlasanDiam.SUDAH_SAMPAI
@@ -1713,7 +1716,9 @@ class Permainan(
     internal fun suruhSerang(calon: List<Warga>, unit: Warga?, gedung: Bangunan?): Int {
         // Prajurit yang mencurigakan didatangi dulu; penyamarannya terbongkar begitu diperiksa dari dekat.
         if (unit != null && calon.isNotEmpty() && unit.tersamar(calon[0].pihak) && !sandi.periksa(calon, unit))
-            return berangkatkan(calon.filter { it.tempur && !it.jenis.laut }, floor(unit.x).toInt(), floor(unit.y).toInt())
+            return calon.filter { it.tempur && !it.jenis.laut }.let { regu ->
+                berangkatkan(regu, floor(unit.x).toInt(), floor(unit.y).toInt()).also { for (w in regu) w.memeriksa = unit }
+            }
         val regu = calon.filter { if (unit != null) bisaDisuruh(it, unit) else bisaDisuruh(it, gedung!!) }
         // Anjing dan dukun tidak bisa merusak bangunan: mereka hanya mengiringi pasukannya ke sana.
         if (gedung != null && regu.any { it.jenis != JenisUnit.TELIK_SANDI })

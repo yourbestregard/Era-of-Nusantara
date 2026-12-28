@@ -165,6 +165,21 @@ Kejadiannya rekaan, namanya punya dasar: Prasasti Telaga Batu dan ketujuh kepala
 
 **Komputer** memakai tuahnya di semua tingkat (Mudah lebih jarang menimbang dan menunggu gerombolan yang lebih besar): menyerang gerombolan atau kota yang sedang diserbunya, melindungi kota atau penyerbunya, atau memulihkan yang banyak terluka. Bila perang sudah berlarut, tuahnya disimpan untuk menembus kota lawan. Tingkat Sulit ke atas menyingkirkan pasukannya selama aba-aba.
 
+## Tahap 27: telik sandi, anjing penjaga, dan dukun (dipilih pemilik 2026-12-28)
+Diilhami mata-mata, anjing, dan Yuri di Red Alert 2, dengan nama dan aturan sendiri. Ketiganya saling mengunci: anjing menangkap telik sandi dan mengganggu dukun, sedangkan prajurit biasa mengalahkan anjing. Korbannya selalu diberi tahu, jadi tidak ada kerugian yang tidak jelas sebabnya.
+
+| Satuan | Gunanya | Penangkalnya |
+|---|---|---|
+| ★ **Telik sandi** (barak, Kedatuan, paling banyak 3) | Tampak sebagai prajurit kerajaan yang didekatinya. Sekali pakai: mencuri 15% emas (paling banyak 250), menghentikan barak, dermaga, bengkel, balai tabib, atau menara 45 detik, atau mengintip kota 60 detik | Anjing (6 petak, seketika), menara (5 petak, 3 detik), pasukan yang disuruh memeriksanya (4 petak), pagar yang rapat |
+| ★ **Anjing penjaga** (barak, Wanua, paling banyak 5) | Menerkam telik sandi, menggonggong bila ada penyergap yang obornya padam, membatalkan mantra | Semua pasukan; ia tidak mengejar lebih dari 10 petak dari posnya dan tidak bisa merusak bangunan atau kapal |
+| ★ **Dukun** (balai tabib, Kemaharajaan, paling banyak 3) | Sesudah merapal 3,6 detik dari 4,5 petak, satu orang lawan berpindah pihak selama dukunnya hidup | Pemanah dan menara (jangkauannya lebih jauh), didatangi beberapa orang sekaligus, anjing, dan balai tabib: orang sejauh 6 petak dari balai tabib sendiri kebal |
+
+- Datu, sesama dukun, bangunan, kapal, dan orang yang sudah dikendalikan tidak bisa disihir. Rancangan awalnya menyebut biksu sebagai penangkal; karena game ini belum punya biksu, tugas itu diberikan kepada balai tabib.
+- Yang membela diri dari penyamar punya satu petunjuk: prajurit yang berjalan sendirian ke lumbung dan tidak menurut saat diketuk.
+- **Keseimbangan** (pertarungan percobaan antarkelompok kecil): dukun menguntungkan melawan gajah dan pemanah, seimbang di kelompok kecil, dan rugi melawan prajurit yang banyak. Anjing di garis depan merugikan pemiliknya.
+- **Komputer:** Mudah tidak memakai ketiganya. Sedang memelihara seekor anjing dan sesekali mengirim telik sandi. Sulit dan Sangat Sulit menambah anjing, memakai dukun, mengincar dukun lawan, dan mencurigai prajurit asing yang berlama-lama di dekat pasukannya.
+- Telik sandi (juga *telik*) adalah sebutan Jawa untuk mata-mata. Angka dan kejadiannya rekaan.
+
 ## Tahap 24: kabut, malam, dan musim (dipilih pemilik 2026-12-28)
 - **Kabut perang** seperti AoE II: yang belum didatangi gelap, yang sudah ditinggalkan meredup dengan bangunan yang pernah dilihat. Letak semua kerajaan dan kampung tetap tertulis di peta besar, sebab pemain memilih lawannya sendiri dari sana. Komputer memakai kabut yang sama: ia hanya menyerang yang pernah dilihatnya. Bisa dimatikan sebelum bermain.
 - ★ **Malam mengubah perang**: jarak pandang menyusut menjadi 65%, dan pasukan berobor terlihat dari jauh. Pasukan bisa **memadamkan obor** untuk menyergap: baru ketahuan dalam 3 petak atau di dekat obor dan menara lawan, serangan pertamanya 50% lebih kuat, tetapi berjalan 20% lebih lambat. Komputer Sulit ke atas ikut memakainya.

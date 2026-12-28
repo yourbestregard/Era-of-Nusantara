@@ -24,7 +24,7 @@ object Panduan {
     /** Bab pertama sengaja tentang menang dan kalah: itu yang paling dulu ditanyakan pemain baru. */
     val bab: List<Bab> by lazy {
         listOf(
-            menangKalah(), langkahAwal(), kerajaan(), kendali(), layar(), sumberDaya(), bangunan(), kampung(), pasukan(), kapal(), satuanKhas(),
+            menangKalah(), langkahAwal(), kerajaan(), kendali(), layar(), sumberDaya(), bangunan(), kampung(), pasukan(), kapal(), satuanKhas(), tipuDaya(),
             zaman(), tuahCandi(), kehidupanKota(), alam(), bertahan(), menyerang(), tingkatLawan(), mainBersama(), kalauBingung(), istilah(),
         )
     }
@@ -287,7 +287,7 @@ object Panduan {
                 "Gajah perang kuat melawan kerumunan dan bangunan.",
                 "Lihat dulu pasukan lawan, lalu latih yang unggul atasnya. Pasukan campuran paling aman.",
             ),
-        ) + Latihan.values().filter { !it.unit.laut && !it.unit.dagang && it.unit.khas == null }.map(::satuan) + listOf(
+        ) + Latihan.values().filter { !it.unit.laut && !it.unit.dagang && it.unit.khas == null && !it.unit.khusus }.map(::satuan) + listOf(
             Butir(
                 "Naik pangkat",
                 Pangkat.values().filter { it.perlu > 0 }.map {
@@ -363,12 +363,60 @@ object Panduan {
                 "Golongan ${u.golongan.nama}.".takeIf { u.khas != null },
                 "Dilatih di ${l.tempat.nama.lowercase()}: ${biaya(l.biaya)}, ${l.lama.roundToInt()} detik.",
                 "Nyawa ${u.nyawa}" + if (u.daya > 0) ", daya serang ${u.daya}; bertambah tiap naik zaman." else "; bertambah tiap naik zaman.",
-                "${if (u == JenisUnit.JUNG_PERANG) "Menembak" else if (u.khas != null) "Menyerang" else "Memanah"} sejauh ${u.jangkau.roundToInt()} petak.".takeIf { u.jarakJauh },
+                "${if (u == JenisUnit.DUKUN) "Merapal" else if (u == JenisUnit.JUNG_PERANG) "Menembak" else if (u.khas != null) "Menyerang" else "Memanah"} sejauh ${u.jangkau.toString().removeSuffix(".0").replace('.', ',')} petak.".takeIf { u.jarakJauh },
                 "Memakan ${u.tempat} tempat tinggal.".takeIf { u.tempat > 1 },
+                "Paling banyak ${l.batas} sekaligus.".takeIf { l.batas > 0 },
             ),
             Contoh.Orang(u),
         )
     }
+
+    private fun tipuDaya() = Bab(
+        "Telik sandi, anjing, dan dukun", "Menyusup, menjaga, dan menyihir",
+        listOf(
+            Butir(
+                "Bertugas sendiri-sendiri",
+                "Ketiganya tidak ikut terpilih dengan tombol Pasukan, tidak merebut kampung, dan tidak masuk menara. Ketuk orangnya untuk memilihnya.",
+                "Korbannya selalu diberi tahu: siapa yang mencuri, siapa yang menyihir, dan di mana.",
+            ),
+            satuan(Latihan.TELIK_SANDI),
+            Butir(
+                "Memakai telik sandi",
+                "Ia tampak seperti prajurit kerajaan yang didekatinya, jadi tidak diserang siapa pun. Di layarmu ia bertanda topeng.",
+                "Ketuk pusat kota, lumbung, atau pasar lawan: ia mencuri ${Sandi.PERSEN_CURIAN}% emasnya, paling banyak ${Sandi.CURIAN_TERBANYAK}.",
+                "Barak, dermaga, bengkel, balai tabib, atau menara: bangunannya berhenti bekerja ${Sandi.LAMA_KACAU.toInt()} detik.",
+                "Rumah atau istana: ${Sandi.LAMA_INTIP.toInt()} detik kamu melihat semua yang dilihat lawan, beserta isi gudangnya.",
+                "Ia hanya sekali pakai, dan tidak bisa menembus pagar yang rapat. Cari celahnya.",
+            ),
+            Butir(
+                "Menangkap telik sandi",
+                "Curigai prajurit yang berjalan sendirian ke lumbung. Bila ia tidak menurut saat diketuk, ia bukan orangmu.",
+                "Pilih pasukan, lalu ketuk dia: begitu didekati, penyamarannya terbongkar ${Sandi.LAMA_TERBONGKAR.toInt()} detik dan ia bisa diserang.",
+                "Berlama-lama di dekat menara juga membongkarnya. Yang paling ampuh adalah anjing penjaga.",
+            ),
+            satuan(Latihan.ANJING),
+            Butir(
+                "Menempatkan anjing penjaga",
+                "Taruh di dekat lumbung, pasar, dan pusat kota. Ia mencium telik sandi dan pasukan yang memadamkan obornya sejauh ${Sandi.JARAK_ENDUS.toInt()} petak, lalu menggonggong.",
+                "Telik sandi mati oleh sekali gigit, dan mantra dukun batal bila ia digigit. Melawan prajurit, pendekar, atau gajah ia kalah.",
+                "Ia menjaga satu tempat saja: lawan yang lari jauh tidak dikejar, dan ia kembali ke posnya. Ia tidak bisa merusak bangunan.",
+            ),
+            satuan(Latihan.DUKUN),
+            Butir(
+                "Memakai dukun",
+                "Pilih dukunnya, lalu ketuk seorang lawan. Sesudah mantranya selesai, orang itu menjadi milikmu selama dukunnya hidup.",
+                "Satu dukun hanya mengendalikan satu orang. Ketuk lawan lain untuk berganti; yang lama kembali ke kerajaannya.",
+                "Yang tidak mempan: datu, sesama dukun, bangunan, kapal, dan orang yang sudah dikendalikan.",
+            ),
+            Butir(
+                "Melawan dukun",
+                "Ikuti cahaya hijau dari orangmu yang disihir: di ujungnya ada dukun itu. Begitu ia gugur, orangmu langsung kembali.",
+                "Pemanah dan menara menjangkaunya lebih jauh daripada mantranya. Ia juga kewalahan bila didatangi beberapa orang sekaligus.",
+                "Orang sejauh ${Permainan.JARI_TABIB.toInt()} petak dari balai tabib kerajaannya sendiri kebal dari mantra.",
+                contoh = Contoh.Gedung(JenisBangunan.BALAI_TABIB),
+            ),
+        ),
+    )
 
     private fun kapal() = Bab(
         "Laut dan kapal", "Menyeberang, menangkap ikan, dan perang laut",
@@ -554,6 +602,7 @@ object Panduan {
                 "Saat muncul \"Kita diserang!\"",
                 "Ketuk kentongan di tepi kanan. Warga berlindung di candi, istana, rumah, atau menara.",
                 "Ketuk tombol Pasukan, lalu ketuk lawan yang datang.",
+                "Muncul \"Emas dicuri!\" atau \"disihir!\"? Itu ulah telik sandi atau dukun; cara menangkalnya ada di babnya sendiri.",
                 "Sesudah aman, ketuk kentongan lagi supaya warga kembali bekerja.",
             ),
             Butir(
@@ -623,6 +672,8 @@ object Panduan {
                     "Pasukannya pulang membela kotanya bila diserang.".takeIf { k.membela },
                     "Memagari kotanya sedikit demi sedikit, dengan gerbang di jalan-jalannya.".takeIf { k.pagar > 0f },
                     "Menyesuaikan jumlah dan jenis pasukannya dengan pasukanmu.".takeIf { k.imbangi },
+                    "Menjaga lumbungnya dengan anjing dan sesekali mengirim telik sandi.".takeIf { k.anjing > 0 && k.dukun == 0 },
+                    "Memakai anjing penjaga, telik sandi, dan dukun, serta memeriksa prajurit yang mencurigakan di kotanya.".takeIf { k.dukun > 0 },
                     "Langsung mengincar candimu, menyerang saat kamu lengah, dan mundur bila kalah jumlah.".takeIf { k.cerdik },
                 ),
             )
@@ -717,6 +768,8 @@ object Panduan {
             Butir("Upeti", "Pemberian emas sebagai tanda persahabatan."),
             Butir("Kentongan", "Alat bunyi dari kayu atau bambu yang dipukul sebagai tanda bahaya."),
             Butir("Hulubalang dan Senapati", "Pangkat pasukan yang sudah banyak mengalahkan lawan."),
+            Butir("Telik sandi", "Mata-mata. Sandi berarti rahasia."),
+            Butir("Dukun", "Orang yang dipercaya menguasai mantra dan pengobatan. Di game ini kekuatannya rekaan."),
             Butir("Jung", "Kapal layar besar buatan Nusantara bertiang lebih dari satu, dipakai berdagang dan mengangkut pasukan."),
             Butir("Lancaran", "Kapal dayung berlayar yang ramping dan cepat, disebut dalam banyak hikayat Melayu dan Jawa."),
             Butir("Cetbang", "Meriam kecil dari perunggu yang dipakai kapal-kapal Majapahit."),

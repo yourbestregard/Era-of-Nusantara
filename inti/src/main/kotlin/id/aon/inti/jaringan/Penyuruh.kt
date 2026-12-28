@@ -50,7 +50,7 @@ class Penyuruh(private val p: Permainan, private val kirim: ((String) -> Unit)? 
     else suruh(Perintah.Jenis.SERANG_UNIT, terpilih.filter { if (w.tersamar(p.sudut)) it.tempur && !it.jenis.laut else p.bisaDisuruh(it, w) }, w.id)
     /** Pasukan terpilih memadamkan obornya, atau menyalakannya lagi bila semuanya sudah padam. Mengembalikan banyaknya. */
     fun obor(padam: Boolean) = if (!p.bisaPadamkanObor) 0
-    else suruh(Perintah.Jenis.OBOR, terpilih.filter { it.tempur && it.padam != padam }, if (padam) 1 else 0)
+    else suruh(Perintah.Jenis.OBOR, terpilih.filter { it.tempur && it.jenis != JenisUnit.ANJING && it.padam != padam }, if (padam) 1 else 0)
     /** Telik sandi menyusup ke dalamnya; anjing dan dukun hanya ikut bila ada yang menyerang. */
     fun serang(b: Bangunan): Int {
         if (b.pihak == p.sudut || b.runtuh) return 0

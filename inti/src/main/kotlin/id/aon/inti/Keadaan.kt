@@ -33,7 +33,7 @@ internal class Keadaan(private val p: Permainan) {
         for (s in p.pihak) for (w in s.unit) {
             catat(w.incaran); catat(w.incaranGedung); catat(w.incaranAsal); catat(w.proyek); catat(w.depot); catat(w.ladang)
             catat(w.pajakDari); catat(w.urusPintu); catat(w.masukKe); catat(w.didalam)
-            catat(w.naikKe); catat(w.racunDari); catat(w.pengendali)
+            catat(w.naikKe); catat(w.racunDari); catat(w.pengendali); catat(w.memeriksa)
         }
         for (h in p.satwa) catat(h.mangsa)
         for (a in p.terbang) { catat(a.penyerang); catat(a.sasaran); catat(a.gedung); catat(a.menara) }
@@ -229,7 +229,7 @@ internal class Keadaan(private val p: Permainan) {
 
     /** Yang ditunjuk [w], ditulis sesudah semua orang dan bangunan dikenal. */
     private fun rujukan(k: Penulis, w: Warga) {
-        k.bulat(w.incaran?.id ?: 0); k.bulat(w.naikKe?.id ?: 0); k.bulat(w.racunDari?.id ?: 0); k.bulat(w.pengendali?.id ?: 0)
+        k.bulat(w.incaran?.id ?: 0); k.bulat(w.naikKe?.id ?: 0); k.bulat(w.racunDari?.id ?: 0); k.bulat(w.pengendali?.id ?: 0); k.bulat(w.memeriksa?.id ?: 0)
         if (w.jenis.muat > 0) k.daftar(w.dalamKapal.map { it.id })
         for (b in arrayOf(w.incaranGedung, w.incaranAsal, w.proyek, w.depot, w.ladang, w.pajakDari, w.urusPintu, w.masukKe, w.didalam)) k.bulat(b?.id ?: 0)
     }
@@ -286,7 +286,7 @@ internal class Keadaan(private val p: Permainan) {
             w.incaran = unit[k.bulat()]
             if (versi >= KAPAL) w.naikKe = unit[k.bulat()]
             if (versi >= KHAS) w.racunDari = unit[k.bulat()]
-            if (versi >= SANDI) w.pengendali = unit[k.bulat()]?.also { it.kendalian = w }
+            if (versi >= SANDI) { w.pengendali = unit[k.bulat()]?.also { it.kendalian = w }; w.memeriksa = unit[k.bulat()] }
             if (w.jenis.muat > 0) for (n in k.daftar()) unit[n]?.let { w.dalamKapal.add(it); it.diKapal = w }
             w.incaranGedung = gedung[k.bulat()]; w.incaranAsal = gedung[k.bulat()]; w.proyek = gedung[k.bulat()]; w.depot = gedung[k.bulat()]
             w.ladang = gedung[k.bulat()]; w.pajakDari = gedung[k.bulat()]; w.urusPintu = gedung[k.bulat()]; w.masukKe = gedung[k.bulat()]; w.didalam = gedung[k.bulat()]

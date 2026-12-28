@@ -232,7 +232,7 @@ enum class JenisUnit(
         KAPAL_DAGANG -> "berdagang ke kampung sahabat di tepi laut"
         RUSA -> "sekali berburu ${Rimba.DAGING} makanan"
         HARIMAU -> "keluar malam hari, takut api dan pasukan"
-        TELIK_SANDI -> "menyamar, lalu mencuri emas, mengacau, atau mengintip dari bangunan lawan; sekali pakai"
+        TELIK_SANDI -> "menyamar lalu menyusup ke bangunan lawan; sekali pakai"
         ANJING -> "mengendus telik sandi dan penyergap; menjaga satu tempat"
         DUKUN -> "mengendalikan satu orang lawan selama ia sendiri hidup"
         DATU -> "pasukan sejauh ${Datu.JARI.toInt()} petak darinya menyerang lebih kuat; bila ia gugur, kerajaannya runtuh"

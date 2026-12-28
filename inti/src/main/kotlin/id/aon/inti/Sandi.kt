@@ -1,5 +1,7 @@
 package id.aon.inti
 
+import kotlin.math.floor
+
 /** Yang dilakukan telik sandi di dalam bangunan lawan. */
 enum class Siasat {
     /** Mengambil sebagian emas yang disimpan di sana. */
@@ -24,6 +26,20 @@ internal class Sandi(private val p: Permainan) {
             for (i in s.mengintip.indices) if (s.mengintip[i] > 0f) s.mengintip[i] = maxOf(0f, s.mengintip[i] - detik)
         }
         for (s in p.pihak) for (w in s.unit) if (w.jenis == JenisUnit.TELIK_SANDI && w.nyawa > 0 && !w.tidur) awasi(w, detik)
+        val sedetik = floor(p.waktu) != floor(p.waktu - detik)
+        for (s in p.pihak) for (w in s.unit) w.memeriksa?.let { datangi(w, it, sedetik) }
+    }
+
+    /** [w] mendatangi [o] yang mencurigakan, mengikutinya bila ia berjalan, lalu menyerangnya begitu dikenali. */
+    private fun datangi(w: Warga, o: Warga, sedetik: Boolean) {
+        if (o.nyawa <= 0 || !p.bermusuhan(w.pihak, o.pihak)) { w.memeriksa = null; return }
+        val jarak = hypot(o.x - w.x, o.y - w.y)
+        if (jarak <= JARAK_PERIKSA) bongkar(o, w.pihak)
+        if (o.terbongkar) { p.suruhSerang(listOf(w), o, null); return }
+        val (tx, ty) = w.jalur.lastOrNull() ?: (w.x to w.y)
+        if (!sedetik || hypot(o.x - tx, o.y - ty) <= 2f) return
+        p.berangkatkan(listOf(w), floor(o.x).toInt(), floor(o.y).toInt())
+        w.memeriksa = o
     }
 
     /** Anjing, menara, dan penjaga di sekitar telik sandi [w]. */
@@ -162,6 +178,15 @@ internal class Sandi(private val p: Permainan) {
 /** Kerajaan yang pakaiannya ditiru telik sandi [w]: musuhnya yang kotanya paling dekat. */
 fun Permainan.samaran(w: Warga): Int = pihak.filter { !it.kalah && bermusuhan(it.nomor, w.pihak) }
     .minWithOrNull(compareBy<Pihak> { hypot(it.candi.x + 0.5f - w.x, it.candi.y + 0.5f - w.y) }.thenBy { it.nomor })?.nomor ?: w.pihak
+
+/** Pemilik [w] menurut mata kerajaan [nomor]: telik sandi lawan yang menyamar tampak sebagai prajurit kerajaan yang ditirunya. Penonton melihat yang sebenarnya. */
+fun Permainan.pemilikTampak(w: Warga, nomor: Int = sudut) = if (w.tersamar(nomor) && !penonton && !kalah(nomor)) samaran(w) else w.pihak
+
+/** Seberapa dekat penyamaran [w] dengan terbongkar, 0..1. */
+fun Permainan.curiga(w: Warga) = if (w.jenis == JenisUnit.TELIK_SANDI) (w.tersorot / Sandi.LAMA_MENARA).coerceIn(0f, 1f) else 0f
+
+/** Telik sandi [w] bisa menyusup ke [b] sekarang; false juga bila semua jalannya tertutup pagar. */
+fun Permainan.bisaMenyusup(w: Warga, b: Bangunan) = w.jenis == JenisUnit.TELIK_SANDI && sandi.bisaMasuk(w, b)
 
 /** Yang dilakukan telik sandi bila menyusup ke [b]; null = tidak bisa disusupi. */
 fun Permainan.siasat(b: Bangunan): Siasat? = sandi.siasat(b)

@@ -1,6 +1,10 @@
 YANG BARU
 
 28 Desember 2026
+- Baru: telik sandi, sejak Zaman Kedatuan. Ia menyamar sebagai prajurit lawan, lalu menyusup sekali jalan: mencuri emas dari pusat kota, lumbung, atau pasar, menghentikan barak 45 detik, atau mengintip kota dari rumahnya. Curigai prajurit yang berjalan sendirian ke lumbungmu.
+- Baru: anjing penjaga. Ia mengendus telik sandi dan pasukan yang memadamkan obornya, menggonggong, dan menerkam telik sandi dengan sekali gigit. Dilatih di barak, paling banyak lima.
+- Baru: dukun, sejak Zaman Kemaharajaan, dilatih di balai tabib. Mantranya membuat satu orang lawan menurut kepadamu selama ia hidup. Ikuti cahaya hijau untuk menemukan dukun lawan; orang di dekat balai tabibnya sendiri kebal.
+- Lawan bertingkat Sedang ke atas memakai telik sandi dan anjing penjaga, dan yang Sulit ke atas juga memakai dukun.
 - Baru: tuah candi, kekuatan pamungkas 21 kerajaan sejak Zaman Kemaharajaan. Contohnya Kutukan Telaga Batu Sriwijaya, amukan gajah rimba Melayu, dan badai Ternate. Ketuk lambangnya di tepi kanan bila sudah siap; hitungan mundur semua kerajaan terlihat, dan lawan juga memakainya. Bisa dimatikan sebelum bermain.
 - Baru: pilihan "Lindungi Datu" di layar sebelum bermain. Penguasa tiap kerajaan turun ke medan dan menyemangati pasukan di dekatnya; bila ia gugur, kerajaannya runtuh.
 - Baru: layar akhir dengan grafik kekuatan tiap kerajaan, hasil yang dikumpulkan, lawan yang dikalahkan, dan gelar untukmu.
