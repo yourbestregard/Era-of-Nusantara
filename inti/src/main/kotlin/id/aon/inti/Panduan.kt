@@ -177,7 +177,8 @@ object Panduan {
                 "Baris kedua",
                 "Biru di kiri adalah kerajaanmu, merah di kanan adalah lawan. Angka di sebelah gambar pedang menunjukkan kekuatannya.",
                 "Bila lawannya lebih dari satu, ketuk nama lawan untuk melihat lawan berikutnya.",
-                "Di tengah ada jam di dalam permainan, siang atau malam, dan musimnya. Di bawahnya, di kanan, ada lama kamu bermain.",
+                "Di tengah ada jam di dalam permainan, siang atau malam, dan musimnya. Kotak kecil berangka di dekat tombol kecepatan menunjukkan lama kamu bermain.",
+                "Saat HP dipegang mendatar, baris ini menyatu dengan baris paling atas.",
             ),
             Butir(
                 "Peta kecil",
@@ -199,7 +200,7 @@ object Panduan {
             ),
             Butir(
                 "Pesan singkat",
-                "Bila perintahmu tidak bisa dilakukan, alasannya muncul di bawah tombol kecepatan, misalnya \"Kayu kurang\".",
+                "Bila perintahmu tidak bisa dilakukan, alasannya muncul di bawah baris atas, misalnya \"Kayu kurang\".",
             ),
         ),
     )

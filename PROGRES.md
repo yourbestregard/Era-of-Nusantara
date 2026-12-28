@@ -46,14 +46,17 @@ Rancangan:
 - [ ] APK dirakit di PR
 - [ ] Dicoba di HP
 ## Tahap 30: gaya Lontar (dipilih pemilik 2026-12-28 18:45)
-**Cabang:** `claude/project-thread-szxhhv`, dimulai sesudah nama baru digabung. Contohnya di kanvas usulan (tautannya di bagian berikut) dan `/mnt/project-files/usulan-gaya/gaya-lontar.jpg`. Tahap 27, 28, dan 29 dikerjakan thread lain; layar barunya ikut berganti rupa sendiri selama memakai `Gaya`, `Perabot`, dan `Panel`.
+**Cabang:** `claude/project-thread-szxhhv`, di PR 16 bersama nama dan ikon baru; pemilik memilih menunggu gaya ini selesai sebelum PR-nya digabung (19:03). Contohnya di kanvas usulan (tautannya di bagian berikut) dan `/mnt/project-files/usulan-gaya/gaya-lontar.jpg`. Tahap 27, 28, dan 29 dikerjakan thread lain; layar barunya ikut berganti rupa sendiri selama memakai `Gaya`, `Perabot`, dan `Panel`.
 
 - [x] Ikon baru, terbit bersama nama baru
-- [ ] 30a Dasar bersama: warna di `Gaya`, ubin daun lontar, huruf Yatra One dan Mukta (OFL, catat di `ASET.md`), `Perabot`, `Panel`, dan semua dialog
-- [ ] 30b Layar awal, persiapan, dan main bersama
-- [ ] 30c Layar permainan (`Hud`, `Minimap`, kartu, regu), tegak dan mendatar
-- [ ] 30d Warna tanah dan laut
-- [ ] 30e Situs dan panduan, dipotret lewat Robolectric, dicatat beban gambarnya
+- [x] 30a Dasar bersama: warna di `Gaya`, ubin daun lontar, huruf Yatra One dan Mukta (OFL, catat di `ASET.md`), `Perabot`, `Panel`, dan semua dialog
+- [x] 30b Layar awal, persiapan, dan main bersama
+- [x] 30c Layar permainan (`Hud`, `Minimap`, kartu, regu), tegak dan mendatar
+- [x] 30d Warna tanah, laut, jalan, dan pohon (dibakar ke gambarnya oleh `tools/buat_gambar.py tanah`)
+- [ ] 30e Situs; panduan, foto lewat Robolectric, dan beban gambarnya sudah
+- [ ] APK dirakit di PR
+- [ ] Sesudah tahap 27, 28, dan 29 bertemu gaya ini: `Gaya.EMAS` dan `Gaya.DASAR` sengaja dihapus, dan `Gaya.panel` serta `Perabot.latar` tidak lagi memakai `sudut`, supaya layar yang belum disesuaikan gagal dirakit dan tidak terbit dengan tulisan yang tidak terbaca. `TampilanPeta` menjadi `LayarAwal`
+- [ ] Dicoba di HP
 
 ## Usulan gaya tampilan dan nama baru (permintaan pemilik 2026-12-28 18:14)
 **Cabang:** `claude/project-thread-szxhhv`. Nama sudah dipilih pemilik (2026-12-28 18:43): **Kedatuan**. Gaya sudah dipilih (18:45): **Lontar**, dikerjakan sebagai tahap 30 di bawah. Ikon sudah dipilih (18:50): **jung dan matahari** di daun lontar.
@@ -809,13 +812,13 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 | `gh release view` (GraphQL) ditolak di sesi Claude Code | Pakai `gh api repos/yourbestregard/era-of-nusantara/releases/tags/uji`. |
 
 ## Keterbatasan yang diketahui
-- Bayangan `candi_sriwijaya.webp` terpotong lurus di sisi kanan karena spritenya kurang lebar; perbaiki di `tools/buat_gambar.py` saat gambar dibuat ulang.
 - Lag saat zoom out dikerjakan lagi di PR #1 (2026-12-26; pemilik memastikan lagnya di Motorola Edge 60 Fusion), belum dicoba di HP. Riwayat: (laporan pemilik 2026-12-24, Poco X8 Pro Max). PR #23 belum cukup (dicoba pemilik di build 87): masih lag, terutama saat digeser dalam keadaan zoom out. Ditunda; penyebab belum diukur, ukur dulu sebelum mengubah lagi.
 - AI belum bisa menjalankan tampilan di HP atau emulator; pengujian tampilan dilakukan pemilik.
 - Garis pantai disederhanakan; pulau kecil banyak yang tidak ada.
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-28** (Claude Opus 5.6): Tahap 30, gaya Lontar. Semua warna, huruf, dan panel diambil dari `Gaya`; urat daunnya ubin 8 KB yang diulang. Layar awal menjadi naskah lontar diam (`LayarAwal`); peta kota yang bisa digeser di sana dihapus karena isinya sama dengan peta di layar persiapan, begitu juga `Kamera` yang hanya dipakai olehnya. Saat mendatar dua bilah atas menyatu dan deret tombol bangunan berhenti sebelum tombol regu. Merah kini hanya untuk satu pilihan utama. Tepi hutan di dataran memakai bayangan (`tepi_teduh_*`), jadi garis lurus di sambungannya hilang; bayangan 21 bangunan pusat yang terpotong lurus juga diperbaiki. Dipotret lewat Robolectric tegak dan mendatar: layar awal, pengaturan, panduan, persiapan, room, obrolan, permainan siang dan malam, kartu bangunan, memindahkan, datu, tuah, peta besar, dan layar akhir. Beban gambar di komputer (400×890 dp, median 9 putaran): satu bingkai 37,8 ms sebelum dan 39,3 ms sesudah, perekaman perintah gambarnya 1,0 dan 1,1 ms; **belum diukur di HP**. 431 uji `inti/` lulus (dua uji `Kamera` ikut dihapus).
 - **2026-12-28** (Claude Opus 5.6): Ikon baru, jung dan matahari di daun lontar (`tools/buat_logo.py`): ikon adaptif dua lapis yang aman dipotong bulat, lapisan satu warna untuk HP yang mewarnai ikon mengikuti tema, serta lambang di layar awal dan situs. Belum dilihat di HP.
 - **2026-12-28** (Claude Opus 5.6): Nama game menjadi Kedatuan. Nama dan teks asal-usul di `inti/Tentang.kt`; `TentangTest` memeriksa nama di `strings.xml` dan kalimat yang sama di README dan situs. `applicationId` dan simpanan tetap bernama lama supaya versi yang terpasang bisa diperbarui; rilis `uji` memuat `Kedatuan.apk` dan salinannya bernama lama. Komentar kepala `server/nusantara/index.js` dibiarkan supaya sama persis dengan yang terpasang di Altare. 433 uji `inti/` lulus; layar awal dan Pengaturan dipotret lewat Robolectric, tegak dan mendatar; situs diperiksa di lebar 1280 dan 390 piksel.
 - **2026-12-28** (Claude Opus 5.6): Usulan gaya tampilan, nama, dan ikon baru selesai dibuat sebagai gambar contoh, menunggu pilihan pemilik. Hanya catatan yang berubah; kode, nama, dan tautan belum disentuh.

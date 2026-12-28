@@ -2,7 +2,6 @@ package id.aon.game
 
 import android.app.Activity
 import android.graphics.Color
-import android.graphics.Typeface
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.TextUtils
@@ -12,6 +11,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.widget.Button
 import android.widget.LinearLayout
 import id.aon.inti.Aturan
 import id.aon.inti.DaftarKerajaan
@@ -45,10 +45,11 @@ class HalamanRoom(
     private val peta = PetaPilih(layar) { lihat(it) }
     private val tanda = alat.teks("", 11.5f, Gaya.REDUP).apply { gravity = Gravity.CENTER }
     private val rincian = wadah()
-    private val orang = wadah()
-    private val cepat = wadah()
-    private val daftar = wadah()
-    private val aturan = wadah()
+    private val orang = lembar()
+    private val cepat = lembar()
+    private val daftar = lembar()
+    private val aturan = lembar()
+    private val bingkai = berbingkai(peta, tanda)
     private val barisObrolan = LinearLayout(layar)
     private var kepalaKini = ""
     private var tertata = false
@@ -76,8 +77,8 @@ class HalamanRoom(
     }
 
     override fun kepala() = kepala("‹ Keluar", r.nama, bawahJudul()) { keluar() }
-    override fun satuKolom() = emptyList<View>() to listOf<View>(peta, tanda, rincian, orang, cepat, daftar, aturan)
-    override fun duaKolom() = listOf<View>(peta, tanda, rincian, cepat, aturan) to listOf<View>(orang, daftar)
+    override fun satuKolom() = emptyList<View>() to listOf<View>(bingkai, rincian, orang, cepat, daftar, aturan)
+    override fun duaKolom() = listOf<View>(bingkai, rincian, cepat, aturan) to listOf<View>(orang, daftar)
 
     fun segarkan() {
         r = bersama.ruang ?: return
@@ -114,9 +115,9 @@ class HalamanRoom(
 
     private fun tampilkanBerjalan() {
         removeAllViews()
-        addView(kepala("‹ Keluar", r.nama, "Permainan sedang berjalan") { keluar() }, LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+        pasangKepala(kepala("‹ Keluar", r.nama, "Permainan sedang berjalan") { keluar() })
         addView(
-            alat.teks(if (bersama.memuat) "Menyiapkan peta…" else "Menunggu permainan selesai di HP pemain lain…", 16f, Gaya.EMAS).apply { gravity = Gravity.CENTER },
+            alat.teks(if (bersama.memuat) "Menyiapkan peta…" else "Menunggu permainan selesai di HP pemain lain…", 16f, Gaya.TERANG).apply { gravity = Gravity.CENTER },
             LayoutParams(MATCH_PARENT, 0, 1f),
         )
     }
@@ -162,7 +163,7 @@ class HalamanRoom(
             izin == Izin.TERBUKA -> "Boleh dipilih pemain, belum ada yang mengambil."
             else -> "Tidak ikut bermain."
         }
-        kotak.addView(alat.teks(keadaan, 13f, Gaya.EMAS).apply { setPadding(0, px(8), 0, 0) })
+        kotak.addView(alat.teks(keadaan, 13f, Gaya.AKSEN, tebal = true).apply { setPadding(0, px(8), 0, 0) })
         if (pemakai != null) return
         if (!aku.penonton && (r.akuTuan || izin == Izin.TERBUKA)) alat.tombol("Mainkan kerajaan ini", utama = true, wadah = kotak) { mainkan(dilihat) }
         if (!r.akuTuan) return
@@ -204,12 +205,12 @@ class HalamanRoom(
         val kode = r.kursiDari(o)?.kerajaan
         val b = LinearLayout(layar).apply {
             gravity = Gravity.CENTER_VERTICAL
-            background = alat.latar(if (o.id == r.saya) MILIKKU else KARTU, 10, if (o.id == r.saya) Gaya.EMAS else Gaya.BINGKAI)
+            background = alat.kartu(if (o.id == r.saya) Gaya.AKSEN else Gaya.BINGKAI)
             setPadding(px(10), px(7), px(10), px(7))
         }
         b.addView(alat.lencanaHuruf(o.nama, kode?.let { RupaKerajaan.dari(it).warna }), LayoutParams(px(36), px(36)).apply { marginEnd = px(10) })
         val nama = wadah()
-        nama.addView(alat.teks(o.nama + if (o.id == r.saya) " (kamu)" else "", 15f).apply { typeface = Typeface.DEFAULT_BOLD })
+        nama.addView(alat.teks(o.nama + if (o.id == r.saya) " (kamu)" else "", 15f, tebal = true))
         nama.addView(alat.teks(bawah, 12f, Gaya.REDUP))
         b.addView(nama, LayoutParams(0, WRAP_CONTENT, 1f))
         orang.addView(b, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = px(6) })
@@ -243,7 +244,7 @@ class HalamanRoom(
     private fun kartuSlot(banyak: Int, pertama: Boolean) {
         val b = LinearLayout(layar).apply {
             gravity = Gravity.CENTER_VERTICAL
-            background = alat.latar(Gaya.DASAR, 10).apply { setStroke(px(1).coerceAtLeast(1), Gaya.BINGKAI, 6f * resources.displayMetrics.density, 4f * resources.displayMetrics.density) }
+            background = alat.kartu(isi = Color.TRANSPARENT).apply { setStroke(px(1).coerceAtLeast(1), Gaya.BINGKAI, 6f * resources.displayMetrics.density, 4f * resources.displayMetrics.density) }
             minimumHeight = px(46)
             setPadding(px(14), px(4), px(10), px(4))
         }
@@ -295,13 +296,13 @@ class HalamanRoom(
         val b = LinearLayout(layar).apply { gravity = Gravity.CENTER_VERTICAL }
         b.addView(titik(p.kode))
         val nama = wadah().apply { setOnClickListener { lihat(p.kode) } }
-        nama.addView(alat.teks(p.nama, 15f, if (k.orang == r.saya) Gaya.EMAS else Gaya.TEKS).apply { if (p.kode == dilihat) typeface = Typeface.DEFAULT_BOLD })
+        nama.addView(alat.teks(p.nama, 15f, if (k.orang == r.saya) Gaya.AKSEN else Gaya.TEKS, tebal = p.kode == dilihat))
         nama.addView(alat.teks(p.pulau, 11.5f, Gaya.REDUP))
         b.addView(nama, LayoutParams(0, WRAP_CONTENT, 1f))
         val pemakai = r.orangDi(k)
         val t = AturanRoom.tingkat(k.tingkat)
         when {
-            pemakai != null -> b.addView(alat.teks(if (pemakai.id == r.saya) "Kamu" else pemakai.nama, 13f, Gaya.EMAS).apply { typeface = Typeface.DEFAULT_BOLD })
+            pemakai != null -> b.addView(alat.teks(if (pemakai.id == r.saya) "Kamu" else pemakai.nama, 13f, Gaya.AKSEN, tebal = true))
             k.bot && r.akuTuan -> alat.kecil(b, "Bot: ${t.nama}", 118) { atur(p.kode, Izin.BOT, Kesulitan.values()[(t.ordinal + 1) % Kesulitan.values().size]) }
             k.bot -> b.addView(alat.teks("Bot, ${t.nama}", 13f, Gaya.REDUP))
             aku.penonton -> b.addView(alat.teks("Boleh dipilih", 12f, Gaya.REDUP))
@@ -333,9 +334,9 @@ class HalamanRoom(
             "Pilih kerajaan di peta atau di daftar.".takeIf { !r.akuTuan && !aku.penonton && r.kursiku == null },
             "Kamu menonton. Permainannya tampil begitu dimulai.".takeIf { aku.penonton && !r.akuTuan },
         )
-        if (catatan.isNotEmpty()) kaki.addView(alat.teks(catatan.joinToString(" "), 12f, Perabot.JINGGA).apply {
+        if (catatan.isNotEmpty()) kaki.addView(alat.teks(catatan.joinToString(" "), 12f, Gaya.TERANG).apply {
             gravity = Gravity.CENTER
-            setPadding(0, px(6), 0, 0)
+            setPadding(px(22), px(6), px(22), 0)
         })
         val b = LinearLayout(layar).apply { orientation = if (mendatar) HORIZONTAL else VERTICAL }
         kaki.addView(b, LayoutParams(MATCH_PARENT, WRAP_CONTENT))
@@ -352,17 +353,14 @@ class HalamanRoom(
         tombol?.textSize = 16f
     }
 
-    private fun View.aktif(nyala: Boolean) {
-        isEnabled = nyala
-        if (!nyala) background = alat.latar(Gaya.MATI, 9)
-    }
+    private fun Button.aktif(nyala: Boolean) { if (!nyala) alat.matikan(this) }
 
     /** Ucapan terakhir dan banyaknya yang belum dibaca; ketuk untuk membuka obrolannya. */
     fun segarkanObrolan() {
         barisObrolan.removeAllViews()
         barisObrolan.apply {
             gravity = Gravity.CENTER_VERTICAL
-            background = alat.latar(KARTU, 10)
+            background = alat.latar(Gaya.PANEL)
             setPadding(px(12), 0, px(10), 0)
             contentDescription = "Buka obrolan"
             setOnClickListener { obrolan() }
@@ -381,12 +379,10 @@ class HalamanRoom(
     private companion object {
         /** Slot kosong yang digambar satu-satu; sisanya digabung di baris terakhir. */
         const val SLOT_TAMPAK = 3
-        val KARTU = Color.rgb(50, 37, 26)
-        val MILIKKU = Color.rgb(74, 54, 30)
-        val PEMILIK = Color.rgb(134, 100, 34)
-        val BELUM = Color.rgb(84, 72, 58)
-        val TERPUTUS = Color.rgb(120, 44, 34)
-        val TITIK_IKUT = Color.rgb(88, 176, 96)
-        val TITIK_KOSONG = Color.rgb(150, 146, 136)
+        val PEMILIK = Color.rgb(128, 88, 22)
+        val BELUM = Color.rgb(107, 84, 58)
+        val TERPUTUS = Gaya.UTAMA
+        val TITIK_IKUT = Color.rgb(36, 112, 60)
+        val TITIK_KOSONG = Color.rgb(122, 108, 88)
     }
 }

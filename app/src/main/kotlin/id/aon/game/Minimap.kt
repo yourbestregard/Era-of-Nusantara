@@ -37,6 +37,10 @@ class Minimap(private val permainan: Permainan, private val rupa: List<RupaKeraj
     private val cat = Paint(Paint.ANTI_ALIAS_FLAG)
     private val matriks = Matrix()
     val kotak = RectF()
+    /** Bilah daun di sekeliling [kotak]. */
+    private val bingkai = RectF()
+    val kiri get() = bingkai.left
+    val bawah get() = bingkai.bottom
     /** Pembuka [PetaBesar], di kiri bawah peta kecil. */
     val tombolPeta = RectF()
     /** Piksel layar per petak pada salah satu sumbu miring. */
@@ -50,12 +54,14 @@ class Minimap(private val permainan: Permainan, private val rupa: List<RupaKeraj
     private var seranganY = 0f
     private var seranganSampai = 0L
 
-    /** Lebar seluruh minimap di layar. */
-    val lebarnya get() = (LEBAR + 2 * TEPI) * dp
+    /** Lebar seluruh minimap di layar, beserta bingkainya. */
+    val lebarnya get() = (LEBAR + 2 * TEPI + 2 * TEPI_BILAH) * dp
 
     fun atur(kanan: Float, atas: Float) {
-        kotak.set(kanan - lebarnya, atas, kanan, atas + (LEBAR / 2 + 2 * TEPI) * dp)
-        tombolPeta.set(kotak.left, kotak.bottom + 6 * dp, kanan - 50 * dp, kotak.bottom + 40 * dp)
+        bingkai.set(kanan - lebarnya, atas, kanan, atas + (LEBAR / 2 + 2 * TEPI + 2 * TEPI_BILAH) * dp)
+        kotak.set(bingkai)
+        kotak.inset(TEPI_BILAH * dp, TEPI_BILAH * dp)
+        tombolPeta.set(bingkai.left, bingkai.bottom + 7 * dp, kanan - 54 * dp, bingkai.bottom + 45 * dp)
     }
 
     private fun x(mx: Float, my: Float) = kotak.centerX() + (mx - my - tengahX + tengahY) * k
@@ -143,8 +149,9 @@ class Minimap(private val permainan: Permainan, private val rupa: List<RupaKeraj
             tengahY = kamera.pusatY
         }
         cat.style = Paint.Style.FILL
+        Gaya.panel(c, lukis.cat, bingkai, dp)
         cat.color = lukis.warna(Medan.LAUT)
-        c.drawRoundRect(kotak, 8 * dp, 8 * dp, cat)
+        c.drawRect(kotak, cat)
         c.save()
         c.clipRect(kotak.left + dp, kotak.top + dp, kotak.right - dp, kotak.bottom - dp)
         matriks.setValues(floatArrayOf(k, -k, x(0f, 0f), k / 2, k / 2, y(0f, 0f), 0f, 0f, 1f))
@@ -181,7 +188,7 @@ class Minimap(private val permainan: Permainan, private val rupa: List<RupaKeraj
                     // Datu ditandai bulatan emas; tepinya putih atau merah menurut pihaknya.
                     val warna = cat.color
                     c.drawCircle(px, py, 4.4f * dp, cat)
-                    cat.color = Gaya.EMAS
+                    cat.color = LukisDatu.EMAS
                     c.drawCircle(px, py, 3f * dp, cat)
                     cat.color = warna
                 } else c.drawCircle(px, py, (if (w.jenis.laut && w.jenis != JenisUnit.PERAHU) 2.4f else 1.5f) * dp, cat)
@@ -205,14 +212,16 @@ class Minimap(private val permainan: Permainan, private val rupa: List<RupaKeraj
             c.drawCircle(px, py, (4 + (kini % 600) / 60f) * dp, cat)
         }
         c.restore()
-        cat.color = Gaya.BINGKAI
+        cat.color = Gaya.TEKS
         cat.strokeWidth = dp
-        c.drawRoundRect(kotak, 8 * dp, 8 * dp, cat)
+        c.drawRect(kotak, cat)
         cat.style = Paint.Style.FILL
-        Gaya.panel(c, lukis.cat, tombolPeta, 8 * dp, dp)
-        lukis.tulisan.textSize = 12 * dp
+        Gaya.panel(c, lukis.cat, tombolPeta, dp)
+        lukis.tulisan.textSize = 13 * dp
+        lukis.tulisan.typeface = Huruf.TEBAL
         lukis.tulisan.color = Gaya.TEKS
         c.drawText("Peta", tombolPeta.centerX(), tombolPeta.centerY() + 4.5f * dp, lukis.tulisan)
+        lukis.tulisan.typeface = Huruf.ISI
     }
 
     /** Tanda kampung: berwarna kerajaan yang dirangkulnya, putih bila merdeka. */
@@ -231,12 +240,15 @@ class Minimap(private val permainan: Permainan, private val rupa: List<RupaKeraj
     }
     private val jejak = Path()
 
-    private companion object {
+    companion object {
+        /** Lebar petanya tanpa bingkai, dalam dp. */
         const val LEBAR = 112f
-        const val TEPI = 4f
+        private const val TEPI = 4f
+        /** Bingkai daun di sekeliling petanya. */
+        private const val TEPI_BILAH = 5f
         /** Jumlah petak yang tampak dari tepi kiri ke tepi kanan, dihitung menurut selisih x - y. */
-        const val BENTANG = 260f
-        val KITA = Color.rgb(70, 190, 255)
-        val LAWAN = Color.rgb(235, 60, 50)
+        private const val BENTANG = 260f
+        private val KITA = Color.rgb(70, 190, 255)
+        private val LAWAN = Color.rgb(235, 60, 50)
     }
 }

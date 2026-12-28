@@ -22,7 +22,7 @@ class LayarRoom(
 ) : FrameLayout(layar) {
     private var halaman: LayarBersiap? = null
 
-    init { setBackgroundColor(Gaya.DASAR) }
+    init { setBackgroundColor(Gaya.KAIN) }
 
     /** Tampilkan keadaan terbaru. */
     fun susun() {

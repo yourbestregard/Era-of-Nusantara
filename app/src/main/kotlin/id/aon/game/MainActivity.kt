@@ -17,11 +17,11 @@ import id.aon.inti.Susunan
 import id.aon.inti.jaringan.DuniaPermainan
 
 class MainActivity : Activity() {
-    private lateinit var nusantara: TampilanPeta
+    private lateinit var awal: LayarAwal
     private var wilayah: TampilanWilayah? = null
     private var persiapan: LayarPersiapan? = null
-    private enum class Tampak { NUSANTARA, PERSIAPAN, WILAYAH, ROOM, BERSAMA }
-    private var tampak = Tampak.NUSANTARA
+    private enum class Tampak { AWAL, PERSIAPAN, WILAYAH, ROOM, BERSAMA }
+    private var tampak = Tampak.AWAL
     private val diWilayah get() = tampak == Tampak.WILAYAH
     // Sprite dimuat sekali saja, juga saat memulai permainan baru.
     private val gambar by lazy { Gambar(assets) }
@@ -46,11 +46,11 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         pakaiRefreshTertinggi()
-        nusantara = TampilanPeta(this, { lanjutkan() }, { siapkan() }, { bukaPanduan() }) {
+        Gaya.siapkan(assets)
+        awal = LayarAwal(this, { lanjutkan() }, { siapkan() }, { bukaPanduan() }) {
             Pengaturan(this, suara, diAwal = true, { muatWilayah()?.permainan }).tampilkan()
         }
-        savedInstanceState?.getFloatArray("kamera")?.let { nusantara.pulihkan(it) }
-        if (savedInstanceState?.getBoolean("diWilayah") == true && muatWilayah() != null) lanjutkan() else bukaNusantara()
+        if (savedInstanceState?.getBoolean("diWilayah") == true && muatWilayah() != null) lanjutkan() else bukaAwal()
     }
 
     override fun onResume() {
@@ -83,7 +83,7 @@ class MainActivity : Activity() {
 
     private fun buatWilayah(susunan: Susunan, peta: Peta = Nusantara.buat()) = TampilanWilayah(
         this, gambar, suara, Permainan(peta, susunan),
-        menu = { bukaMenu() }, keluar = { bukaNusantara() }, mainLagi = { siapkan() },
+        menu = { bukaMenu() }, keluar = { bukaAwal() }, mainLagi = { siapkan() },
     )
 
     /** Permainan yang sedang ada di memori, atau dimuat dari simpanan; null bila belum pernah main. */
@@ -145,9 +145,9 @@ class MainActivity : Activity() {
             Pengaturan(this, suara, diAwal = false, { layar.permainan }, ditutup = { bukaMenu() }).tampilkan()
         }
         pilihan("Permainan baru") { siapkan() }
-        pilihan("Simpan dan keluar ke peta") {
+        pilihan("Simpan dan keluar") {
             simpanGame()
-            bukaNusantara()
+            bukaAwal()
         }
         panel.dialog.setOnCancelListener { layar.dijeda = false }
         panel.tampil()
@@ -170,7 +170,7 @@ class MainActivity : Activity() {
                 bukaWilayah(buatWilayah(susunan).also { wilayah = it })
             },
             bersama = { mainBersama() },
-            kembali = { if (dariWilayah) lanjutkan() else bukaNusantara() },
+            kembali = { if (dariWilayah) lanjutkan() else bukaAwal() },
         )
         setContentView(persiapan)
     }
@@ -309,12 +309,12 @@ class MainActivity : Activity() {
         return "${DaftarKerajaan.nama(saya.kerajaan)} $siapa, ${(detik / 60).toInt()} menit"
     }
 
-    private fun bukaNusantara() {
-        tampak = Tampak.NUSANTARA
+    private fun bukaAwal() {
+        tampak = Tampak.AWAL
         persiapan = null
         suara.putarMusik(null)
-        nusantara.lanjutan = judulLanjutan()
-        setContentView(nusantara)
+        awal.lanjutan = judulLanjutan()
+        setContentView(awal)
     }
 
     @Deprecated("Deprecated in Java")
@@ -325,13 +325,12 @@ class MainActivity : Activity() {
             Tampak.BERSAMA -> if (wilayahBersama?.tutupPeta() != true) if (wilayahBersama?.tamat == true) selesaiBersama() else menuBersama()
             Tampak.ROOM -> layarRoom?.mundur()
             Tampak.PERSIAPAN -> persiapan?.kembali?.invoke()
-            Tampak.NUSANTARA -> super.onBackPressed()
+            Tampak.AWAL -> super.onBackPressed()
         }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putFloatArray("kamera", nusantara.simpan())
         outState.putBoolean("diWilayah", diWilayah)
     }
 

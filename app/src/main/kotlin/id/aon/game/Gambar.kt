@@ -287,7 +287,8 @@ class Gambar(private val aset: AssetManager) {
     val bunga = Array(3) { this["bunga_$it"] }
     val kerikil = Array(3) { this["kerikil_$it"] }
 
-    val tepi = Medan.values().map { m ->
-        listOf("xm", "xp", "ym", "yp").map { muat("tepi_${m.name.lowercase()}_$it") }.toTypedArray()
-    }
+    val tepi = Medan.values().map { tepian(it.name.lowercase()) }
+    /** Bayangan tepi hutan di atas dataran. */
+    val tepiTeduh = tepian("teduh")
+    private fun tepian(nama: String) = arrayOf("xm", "xp", "ym", "yp").map { muat("tepi_${nama}_$it") }
 }

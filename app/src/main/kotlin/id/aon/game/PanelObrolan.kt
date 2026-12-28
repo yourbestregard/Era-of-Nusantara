@@ -7,7 +7,6 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
-import android.graphics.Typeface
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -93,13 +92,13 @@ class PanelObrolan(private val layar: Activity, private val bersama: Bersama, pr
         val saya = u.dari == bersama.ruang?.saya
         val balon = LinearLayout(layar).apply {
             orientation = LinearLayout.VERTICAL
-            background = panel.latar(if (saya) SAYA else LAIN, 12)
+            background = panel.kartu(isi = if (saya) SAYA else Gaya.TOMBOL)
             setPadding(px(11), px(6), px(11), px(7))
         }
         if (!berturut) {
             val kepala = LinearLayout(layar).apply { gravity = Gravity.CENTER_VERTICAL }
             if (u.kerajaan.isNotEmpty()) kepala.addView(panel.bulatan(RupaKerajaan.dari(u.kerajaan).warna), LinearLayout.LayoutParams(px(10), px(10)).apply { marginEnd = px(6) })
-            kepala.addView(panel.teks((if (saya) "Kamu" else u.nama) + if (u.penonton) " · penonton" else "", 12f, Gaya.EMAS).apply { typeface = Typeface.DEFAULT_BOLD })
+            kepala.addView(panel.teks((if (saya) "Kamu" else u.nama) + if (u.penonton) " · penonton" else "", 12f, Gaya.AKSEN, tebal = true))
             balon.addView(kepala)
         }
         balon.addView(panel.teks(u.isi, 14.5f))
@@ -111,22 +110,22 @@ class PanelObrolan(private val layar: Activity, private val bersama: Bersama, pr
     }
 
     private companion object {
-        val SAYA = Color.rgb(92, 52, 34)
-        val LAIN = Color.rgb(58, 44, 32)
+        /** Ucapan sendiri, sedikit lebih merah daripada ucapan orang lain. */
+        val SAYA = Color.rgb(246, 210, 172)
     }
 }
 
 /** Balon percakapan bergaya game, untuk tombol obrolan. */
 class IkonObrolan(konteks: Context) : View(konteks) {
     private val cat = Paint(Paint.ANTI_ALIAS_FLAG)
-    override fun onDraw(c: Canvas) = gambar(c, cat, width / 2f, height / 2f, width / 24f, Gaya.EMAS)
+    override fun onDraw(c: Canvas) = gambar(c, cat, width / 2f, height / 2f, width / 24f, Gaya.AKSEN, Gaya.TOMBOL)
 
     companion object {
         private val ekor = Path()
         private val badan = RectF()
 
-        /** Selebar 20 [u], berpusat di (x, y). */
-        fun gambar(c: Canvas, cat: Paint, x: Float, y: Float, u: Float, warna: Int) {
+        /** Selebar 20 [u], berpusat di (x, y); [titik] = warna tiga titik di dalamnya. */
+        fun gambar(c: Canvas, cat: Paint, x: Float, y: Float, u: Float, warna: Int, titik: Int) {
             cat.style = Paint.Style.FILL
             cat.color = warna
             badan.set(x - 10 * u, y - 8 * u, x + 10 * u, y + 5 * u)
@@ -137,7 +136,7 @@ class IkonObrolan(konteks: Context) : View(konteks) {
             ekor.lineTo(x + u, y + 4 * u)
             ekor.close()
             c.drawPath(ekor, cat)
-            cat.color = Gaya.DASAR
+            cat.color = titik
             for (i in -1..1) c.drawCircle(x + i * 4.5f * u, y - 1.5f * u, 1.5f * u, cat)
         }
     }

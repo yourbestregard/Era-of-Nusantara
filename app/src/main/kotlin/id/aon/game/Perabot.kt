@@ -1,9 +1,11 @@
 package id.aon.game
 
 import android.content.Context
+import android.content.res.ColorStateList
 import android.graphics.Color
-import android.graphics.Typeface
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
 import android.text.InputFilter
 import android.text.InputType
 import android.view.Gravity
@@ -11,6 +13,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -22,24 +25,28 @@ open class Perabot(private val konteks: Context) {
     protected val dp = konteks.resources.displayMetrics.density
     fun px(n: Int) = (n * dp).toInt()
 
-    fun latar(warna: Int, sudut: Int, bingkai: Int = Gaya.BINGKAI) = GradientDrawable().apply {
-        setColor(warna)
-        cornerRadius = sudut * dp
+    fun latar(isi: Int, bingkai: Int = Gaya.tepi(isi), lubang: Boolean = false): Drawable = Bilah(dp, isi, bingkai, lubang)
+
+    /** Kotak tipis lebih muda di atas daun, untuk pengelompokan yang tidak bisa ditekan. */
+    fun kartu(bingkai: Int = Gaya.BINGKAI, isi: Int = Gaya.TOMBOL) = GradientDrawable().apply {
+        setColor(isi)
+        cornerRadius = 4 * dp
         setStroke(px(1).coerceAtLeast(1), bingkai)
     }
 
-    fun teks(tulisan: String, ukuran: Float = 13f, warna: Int = Gaya.TEKS) = TextView(konteks).apply {
+    /** Latar tombol: menggelap sekejap di tempat yang ditekan. */
+    private fun latarTombol(isi: Int): Drawable = RippleDrawable(ColorStateList.valueOf(Color.argb(60, 58, 34, 18)), latar(isi), null)
+
+    fun teks(tulisan: String, ukuran: Float = 13f, warna: Int = Gaya.TEKS, tebal: Boolean = false) = TextView(konteks).apply {
         text = tulisan
         textSize = ukuran
+        typeface = if (tebal) Huruf.TEBAL else Huruf.ISI
         setTextColor(warna)
     }
 
     /** Judul bagian, mis. "Audio". */
-    fun bagian(judul: String, wadah: LinearLayout) {
-        wadah.addView(teks(judul.uppercase(), 12f, Gaya.EMAS).apply {
-            typeface = Typeface.DEFAULT_BOLD
-            setPadding(0, px(12), 0, px(4))
-        })
+    fun bagian(judul: String, wadah: LinearLayout, warna: Int = Gaya.AKSEN) {
+        wadah.addView(teks(judul, 15f, warna, tebal = true).apply { setPadding(0, px(10), 0, px(3)) })
     }
 
     fun tombol(tulisan: String, utama: Boolean = false, wadah: LinearLayout, aksi: () -> Unit): Button {
@@ -47,8 +54,10 @@ open class Perabot(private val konteks: Context) {
             text = tulisan
             isAllCaps = false
             textSize = 14f
-            setTextColor(Gaya.TEKS)
-            background = latar(if (utama) Gaya.UTAMA else Gaya.TOMBOL, 9)
+            typeface = Huruf.TEBAL
+            val isi = if (utama) Gaya.UTAMA else Gaya.TOMBOL
+            setTextColor(Gaya.diAtas(isi))
+            background = latarTombol(isi)
             stateListAnimator = null
             minHeight = px(42)
             minimumHeight = px(42)
@@ -84,11 +93,11 @@ open class Perabot(private val konteks: Context) {
             val nyala = p in aturan.nyala
             val baris = LinearLayout(konteks).apply { gravity = Gravity.CENTER_VERTICAL }
             val tulisan = LinearLayout(konteks).apply { orientation = LinearLayout.VERTICAL }
-            tulisan.addView(teks(p.nama, 14f).apply { typeface = Typeface.DEFAULT_BOLD })
+            tulisan.addView(teks(p.nama, 14f, tebal = true))
             tulisan.addView(teks(p.arti, 11.5f, Gaya.REDUP))
             baris.addView(tulisan, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             val keadaan = if (nyala) "Nyala" else "Mati"
-            if (ubah == null) baris.addView(teks(keadaan, 13f, if (nyala) Gaya.EMAS else Gaya.REDUP).apply { setPadding(px(10), 0, 0, 0) })
+            if (ubah == null) baris.addView(teks(keadaan, 13f, if (nyala) Gaya.AKSEN else Gaya.REDUP).apply { setPadding(px(10), 0, 0, 0) })
             else kecil(baris, keadaan, 72, utama = nyala) { ubah(p, !nyala) }.contentDescription = "${p.nama}: $keadaan"
             wadah.addView(baris, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = px(6) })
         }
@@ -103,38 +112,53 @@ open class Perabot(private val konteks: Context) {
             minWidth = 0
             minimumWidth = 0
             isEnabled = nyala
-            if (!nyala) {
-                background = latar(Gaya.MATI, 9)
-                setTextColor(Gaya.REDUP)
-            }
+            if (!nyala) matikan(this)
             layoutParams = LinearLayout.LayoutParams(if (lebar == 0) ViewGroup.LayoutParams.WRAP_CONTENT else px(lebar), px(38)).apply { marginStart = px(6) }
         }
 
+    /** Tombol yang belum bisa ditekan. */
+    fun matikan(tombol: Button) = tombol.run {
+        isEnabled = false
+        background = latar(Gaya.MATI)
+        setTextColor(Gaya.REDUP)
+    }
+
     /** Keterangan singkat berlatar warna, mis. "Siap". */
-    fun cap(tulisan: String, warna: Int) = teks(tulisan, 11.5f).apply {
-        typeface = Typeface.DEFAULT_BOLD
-        background = latar(warna, 9, Color.TRANSPARENT)
-        setPadding(px(8), px(3), px(8), px(4))
+    fun cap(tulisan: String, warna: Int) = teks(tulisan, 11.5f, Gaya.diAtas(warna), tebal = true).apply {
+        background = GradientDrawable().apply {
+            setColor(warna)
+            cornerRadius = 3 * dp
+        }
+        setPadding(px(8), px(3), px(8), px(3))
     }
 
     fun bulatan(warna: Int) = View(konteks).apply {
         background = GradientDrawable().apply {
             shape = GradientDrawable.OVAL
             setColor(warna)
-            setStroke(px(1).coerceAtLeast(1), Color.argb(150, 255, 240, 210))
+            setStroke(px(1).coerceAtLeast(1), Gaya.TEKS)
         }
     }
 
     /** Lingkaran berisi huruf pertama [nama], berwarna kerajaannya bila sudah memilih. */
-    fun lencanaHuruf(nama: String, warna: Int? = null) = teks(nama.trim().take(1).uppercase(), 17f, Color.WHITE).apply {
+    fun lencanaHuruf(nama: String, warna: Int? = null) = teks(nama.trim().take(1).uppercase(), 17f, Color.WHITE, tebal = true).apply {
         gravity = Gravity.CENTER
-        typeface = Typeface.DEFAULT_BOLD
         setShadowLayer(2 * dp, 0f, dp, Color.BLACK)
         background = GradientDrawable().apply {
             shape = GradientDrawable.OVAL
-            setColor(warna ?: Gaya.TOMBOL)
-            setStroke(px(2), Gaya.EMAS)
+            setColor(warna ?: Gaya.BINGKAI)
+            setStroke(px(2), Gaya.TALI)
         }
+    }
+
+    /** Kotak centang bertulisan [tulisan]. */
+    fun centang(tulisan: String, nyala: Boolean, ubah: (Boolean) -> Unit) = CheckBox(konteks).apply {
+        text = tulisan
+        typeface = Huruf.ISI
+        setTextColor(Gaya.TEKS)
+        buttonTintList = ColorStateList.valueOf(Gaya.AKSEN)
+        isChecked = nyala
+        setOnCheckedChangeListener { _, v -> ubah(v) }
     }
 
     /**
@@ -155,16 +179,18 @@ open class Perabot(private val konteks: Context) {
             true
         }
         textSize = 16f
+        typeface = Huruf.ISI
         setTextColor(Gaya.TEKS)
         setHintTextColor(Gaya.REDUP)
-        background = latar(Color.rgb(24, 17, 11), 9)
+        background = latar(Color.rgb(252, 242, 214))
         setPadding(px(12), px(9), px(12), px(9))
         layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
     }
 
     companion object {
-        val HIJAU = Color.rgb(136, 200, 112)
-        val JINGGA = Color.rgb(240, 190, 110)
-        val SIAP = Color.rgb(54, 112, 54)
+        /** Tulisan kabar baik dan peringatan di atas daun. */
+        val HIJAU = Color.rgb(38, 92, 48)
+        val JINGGA = Color.rgb(138, 66, 12)
+        val SIAP = Gaya.HIJAU
     }
 }

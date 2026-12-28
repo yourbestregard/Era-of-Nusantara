@@ -1,8 +1,6 @@
 package id.aon.game
 
 import android.app.Activity
-import android.content.res.ColorStateList
-import android.graphics.Typeface
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
@@ -10,7 +8,6 @@ import android.text.style.RelativeSizeSpan
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.ViewGroup
-import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.LinearLayout
 import id.aon.inti.Bab
@@ -51,13 +48,7 @@ class PanelPanduan(private val layar: Activity, kerajaan: String, private val di
 
     private fun daftarIsi() {
         ganti(-1, JUDUL)
-        panel.isi.addView(CheckBox(layar).apply {
-            text = "Tampilkan petunjuk saat bermain"
-            setTextColor(Gaya.TEKS)
-            buttonTintList = ColorStateList.valueOf(Gaya.EMAS)
-            isChecked = petunjuk.nyala
-            setOnCheckedChangeListener { _, v -> petunjuk.nyala = v }
-        })
+        panel.isi.addView(panel.centang("Tampilkan petunjuk saat bermain", petunjuk.nyala) { petunjuk.nyala = it })
         Panduan.bab.forEachIndexed { i, b ->
             panel.tombol("", utama = i == 0) { buka(i) }.apply {
                 gravity = Gravity.START or Gravity.CENTER_VERTICAL
@@ -65,7 +56,7 @@ class PanelPanduan(private val layar: Activity, kerajaan: String, private val di
                 text = SpannableString("${b.judul}\n${b.ringkas}").apply {
                     val awal = b.judul.length
                     setSpan(RelativeSizeSpan(0.82f), awal, length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
-                    setSpan(ForegroundColorSpan(if (i == 0) Gaya.TEKS else Gaya.REDUP), awal, length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    setSpan(ForegroundColorSpan(if (i == 0) Gaya.TERANG else Gaya.REDUP), awal, length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
                 }
             }
         }
@@ -113,7 +104,7 @@ class PanelPanduan(private val layar: Activity, kerajaan: String, private val di
             )
         }
         val tulisan = LinearLayout(layar).apply { orientation = LinearLayout.VERTICAL }
-        tulisan.addView(panel.teks(b.judul, 15f, Gaya.EMAS).apply { typeface = Typeface.DEFAULT_BOLD })
+        tulisan.addView(panel.teks(b.judul, 15f, Gaya.AKSEN, tebal = true))
         for (kalimat in b.isi) tulisan.addView(panel.teks(kalimat, 14f).apply {
             setLineSpacing(0f, 1.12f)
             setPadding(if (kalimat.startsWith("•")) px(6) else 0, px(3), 0, 0)

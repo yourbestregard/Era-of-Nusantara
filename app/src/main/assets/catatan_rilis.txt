@@ -2,6 +2,9 @@ YANG BARU
 
 28 Desember 2026
 - Nama baru: Kedatuan, sebelumnya Age of Nusantara. Permainanmu yang tersimpan tetap ada. Asal-usulnya bisa dibaca di Pengaturan, bagian Tentang.
+- Tampilan baru bergaya naskah lontar di semua layar: bilah daun lontar bertali emas di atas kain merah, huruf baru, dan tombol merah untuk pilihan utama. Tanah, laut, dan pohon kini bernuansa senja.
+- Layar awal baru: nama game, peta Nusantara, dan jung yang digores di daun lontar. Keterangan tiap kerajaan ada di layar sebelum bermain.
+- Saat HP mendatar, persediaan dan kekuatan menyatu dalam satu baris, jadi medan terlihat lebih luas.
 - Ikon baru: jung dan matahari di daun lontar.
 - Baru: tuah candi, kekuatan pamungkas 21 kerajaan sejak Zaman Kemaharajaan. Contohnya Kutukan Telaga Batu Sriwijaya, amukan gajah rimba Melayu, dan badai Ternate. Ketuk lambangnya di tepi kanan bila sudah siap; hitungan mundur semua kerajaan terlihat, dan lawan juga memakainya. Bisa dimatikan sebelum bermain.
 - Baru: pilihan "Lindungi Datu" di layar sebelum bermain. Penguasa tiap kerajaan turun ke medan dan menyemangati pasukan di dekatnya; bila ia gugur, kerajaannya runtuh.

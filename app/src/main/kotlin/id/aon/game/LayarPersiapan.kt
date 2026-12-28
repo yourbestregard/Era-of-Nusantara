@@ -2,8 +2,6 @@ package id.aon.game
 
 import android.app.Activity
 import android.content.Context
-import android.graphics.Color
-import android.graphics.Typeface
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -35,9 +33,10 @@ class LayarPersiapan(
     private val peta = PetaPilih(layar) { lihat(it) }
     private val mode = deretMode(bersama = false) { bersama() }
     private val rincian = wadah()
-    private val cepat = wadah()
-    private val daftar = wadah()
-    private val aturan = wadah()
+    private val cepat = lembar()
+    private val daftar = lembar()
+    private val aturan = lembar()
+    private val bingkai = berbingkai(peta)
 
     init {
         tata()
@@ -45,8 +44,8 @@ class LayarPersiapan(
     }
 
     override fun kepala() = kepala("‹ Kembali", "Permainan baru", "") { kembali() }
-    override fun satuKolom() = listOf<View>(mode) to listOf<View>(peta, rincian, cepat, daftar, aturan)
-    override fun duaKolom() = listOf<View>(mode, peta, cepat, aturan) to listOf<View>(rincian, daftar)
+    override fun satuKolom() = listOf<View>(mode) to listOf<View>(bingkai, rincian, cepat, daftar, aturan)
+    override fun duaKolom() = listOf<View>(mode, bingkai, cepat, aturan) to listOf<View>(rincian, daftar)
 
     /** Tulis ulang semua bagian sesudah pilihan berubah. */
     private fun segarkan() {
@@ -84,7 +83,7 @@ class LayarPersiapan(
         rincian.addView(kotak)
         val lawan = p.kode in pilihan.lawan
         if (p.kode == pilihan.saya) {
-            kotak.addView(alat.teks("Kerajaan ini kamu mainkan. Ketuk kerajaan lain di peta untuk memilihnya.", 12.5f, Gaya.EMAS).apply {
+            kotak.addView(alat.teks("Kerajaan ini kamu mainkan. Ketuk kerajaan lain di peta untuk memilihnya.", 12.5f, Gaya.AKSEN).apply {
                 setPadding(0, px(8), 0, 0)
             })
         } else alat.deret(kotak, listOf("Mainkan kerajaan ini", if (lawan) "Keluarkan dari lawan" else "Jadikan lawan"), nyala = 0) {
@@ -135,8 +134,7 @@ class LayarPersiapan(
         val b = LinearLayout(layar).apply { gravity = Gravity.CENTER_VERTICAL }
         b.addView(titik(kode))
         b.addView(
-            alat.teks(p.nama, 15f, if (utama) Gaya.EMAS else Gaya.TEKS).apply {
-                if (kode == dilihat) typeface = Typeface.DEFAULT_BOLD
+            alat.teks(p.nama, 15f, if (utama) Gaya.AKSEN else Gaya.TEKS, tebal = kode == dilihat).apply {
                 gravity = Gravity.CENTER_VERTICAL
                 minHeight = px(42)
                 setOnClickListener { lihat(kode) }
@@ -153,23 +151,22 @@ class LayarPersiapan(
         if (ganti != null) {
             kecil(alat.tombol(keterangan, wadah = b) { ubah(ganti) }, 96)
             kecil(alat.tombol("✕", wadah = b) { ubah { pilihan.buangLawan(kode) } }.apply { contentDescription = "Keluarkan ${p.nama}" }, 40)
-        } else b.addView(alat.teks(keterangan, 13f, Gaya.EMAS).apply { typeface = Typeface.DEFAULT_BOLD })
+        } else b.addView(alat.teks(keterangan, 13f, Gaya.AKSEN, tebal = true))
         daftar.addView(b, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = px(2) })
     }
 
     private fun isiKaki() {
         kaki.removeAllViews()
         val catatan = listOfNotNull(pilihan.peringatan(), "Permainan yang tersimpan akan diganti.".takeIf { adaLama })
-        if (catatan.isNotEmpty()) kaki.addView(alat.teks(catatan.joinToString(" "), 12f, Color.rgb(240, 190, 110)).apply {
+        if (catatan.isNotEmpty()) kaki.addView(alat.teks(catatan.joinToString(" "), 12f, Gaya.TERANG).apply {
             gravity = Gravity.CENTER
-            setPadding(0, px(6), 0, 0)
+            setPadding(px(22), px(6), px(22), 0)
         })
         val n = pilihan.lawan.size
         alat.tombol("Mulai: ${DaftarKerajaan.nama(pilihan.saya)}" + if (n > 0) " melawan $n kerajaan" else " tanpa lawan", utama = true, wadah = kaki) {
             mulai(pilihan.susunan())
         }.apply {
             textSize = 16f
-            background = alat.latar(Gaya.UTAMA, 10, Gaya.EMAS)
             minHeight = px(48)
         }
     }

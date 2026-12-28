@@ -3,12 +3,10 @@ package id.aon.game
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Build
 import android.text.InputType
 import android.widget.Button
-import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -54,7 +52,7 @@ class Pengaturan(
 
     fun tampilkan() {
         panel.bagian("Audio")
-        panel.isi.addView(panelAudio(layar, suara))
+        panel.isi.addView(panelAudio(layar, panel, suara))
         if (bolehCheat) {
             panel.bagian("Cheat")
             val cheat = LinearLayout(layar).apply { orientation = LinearLayout.VERTICAL }
@@ -91,6 +89,7 @@ class Pengaturan(
         val isian = EditText(layar).apply {
             inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
             hint = "Kata sandi"
+            typeface = Huruf.ISI
             setTextColor(Gaya.TEKS)
             setHintTextColor(Gaya.REDUP)
         }
@@ -104,15 +103,7 @@ class Pengaturan(
     private fun menuCheat(wadah: LinearLayout) {
         val p = permainan() ?: return
         wadah.removeAllViews()
-        fun saklar(teks: String, nyala: Boolean, ubah: (Boolean) -> Unit) = wadah.addView(
-            CheckBox(layar).apply {
-                text = teks
-                isChecked = nyala
-                setTextColor(Gaya.TEKS)
-                buttonTintList = ColorStateList.valueOf(Gaya.EMAS)
-                setOnCheckedChangeListener { _, v -> ubah(v) }
-            },
-        )
+        fun saklar(teks: String, nyala: Boolean, ubah: (Boolean) -> Unit) = wadah.addView(panel.centang(teks, nyala, ubah))
         fun tambah(jenis: JenisUnit, banyak: Int) = panel.tombol("Tambah $banyak ${jenis.nama}", wadah = wadah) {
             val n = p.tambahPasukan(jenis, banyak)
             val pesan = if (n > 0) "+$n ${jenis.nama} (penduduk ${p.penduduknya})" else "Sudah maksimum"

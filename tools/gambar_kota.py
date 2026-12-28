@@ -11,7 +11,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import buat_gambar
-from buat_gambar import (ISYARAT, JALAN, KURAS, PAKAIAN, R, Model, anak, atap_pelana, bata_kotak, obor_batu, perempuan, render,
+from buat_gambar import (ISYARAT, JALAN, KURAS, PAKAIAN, R, Model, anak, atap_pelana, bata_kotak, obor_batu, perempuan, render, senja,
                          rimbun, sumur, tempelkan, warga, warnai)
 from gambar_kerajaan import ANDESIT, BATA, EMAS, GAYA, GELAP, IJUK, KARANG, RUMBIA, pasang_atap
 from gambar_khas import WARNA
@@ -669,6 +669,7 @@ def _satu(t):
     m = globals()[buat](*argumen, **k)
     if hadap: m.putar(hadap * math.pi / 4)
     gambar = render(m, **u)
+    if nama == 'beringin_alun': gambar = senja(gambar, 'daun')
     ax, ay = u['ax'] * R, u['ay'] * R
     if pangkas:                  # buang tepi kosong dan geser jangkarnya
         x0, y0, x1, y1 = gambar.getchannel('A').getbbox() or (0, 0, 2, 2)

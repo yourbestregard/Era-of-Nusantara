@@ -21,9 +21,9 @@ internal class LukisJalan(private val gambar: Gambar) {
         const val SETENGAH = 64f
         /** Bahu jalan: dari yang paling lebar dan samar ke yang paling pekat. */
         val LAPIS_BAHU = listOf(
-            Color.argb(60, 150, 122, 76) to 0.92f,
-            Color.argb(120, 140, 112, 70) to 0.76f,
-            Color.argb(255, 122, 96, 62) to 0.64f,
+            Color.argb(60, 176, 136, 78) to 0.92f,
+            Color.argb(120, 164, 124, 70) to 0.76f,
+            Color.argb(255, 146, 108, 62) to 0.64f,
         )
         val SISI = listOf(1 to 0, -1 to 0, 0 to 1, 0 to -1)
         /** Rumput tepi jalan sedikit lebih kecil daripada hiasan tanah. */
