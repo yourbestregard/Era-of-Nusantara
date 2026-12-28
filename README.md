@@ -302,7 +302,7 @@ Era-of-Nusantara/
 │   ├── gambar_satwa.py      # Rusa, harimau, dan warga yang berburu
 │   ├── gambar_khas.py       # Satuan khas tiap kerajaan
 │   ├── buat_suara.py        # Perakit seluruh efek & musik CC0 (memerlukan numpy & ffmpeg)
-│   ├── buat_logo.py         # Generator logo Jung Sriwijaya & ikon adaptif Android
+│   ├── buat_logo.py         # Generator lambang & ikon adaptif Android (jung dan matahari di daun lontar)
 │   └── uji_lokal.sh         # Uji logika inti/ tanpa Android SDK
 ├── .github/workflows/       # CI/CD build APK & rilis (apk.yml) + GitHub Pages (pages.yml)
 ├── AGENTS.md                # Panduan wajib untuk AI dan pengembang

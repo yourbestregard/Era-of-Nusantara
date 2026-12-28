@@ -48,6 +48,7 @@ Rancangan:
 ## Tahap 30: gaya Lontar (dipilih pemilik 2026-12-28 18:45)
 **Cabang:** `claude/project-thread-szxhhv`, dimulai sesudah nama baru digabung. Contohnya di kanvas usulan (tautannya di bagian berikut) dan `/mnt/project-files/usulan-gaya/gaya-lontar.jpg`. Tahap 27, 28, dan 29 dikerjakan thread lain; layar barunya ikut berganti rupa sendiri selama memakai `Gaya`, `Perabot`, dan `Panel`.
 
+- [x] Ikon baru, terbit bersama nama baru
 - [ ] 30a Dasar bersama: warna di `Gaya`, ubin daun lontar, huruf Yatra One dan Mukta (OFL, catat di `ASET.md`), `Perabot`, `Panel`, dan semua dialog
 - [ ] 30b Layar awal, persiapan, dan main bersama
 - [ ] 30c Layar permainan (`Hud`, `Minimap`, kartu, regu), tegak dan mendatar
@@ -55,7 +56,7 @@ Rancangan:
 - [ ] 30e Situs dan panduan, dipotret lewat Robolectric, dicatat beban gambarnya
 
 ## Usulan gaya tampilan dan nama baru (permintaan pemilik 2026-12-28 18:14)
-**Cabang:** `claude/project-thread-szxhhv`. Nama sudah dipilih pemilik (2026-12-28 18:43): **Kedatuan**. Gaya sudah dipilih (18:45): **Lontar**, dikerjakan sebagai tahap 30 di bawah. Ikon menunggu pilihannya.
+**Cabang:** `claude/project-thread-szxhhv`. Nama sudah dipilih pemilik (2026-12-28 18:43): **Kedatuan**. Gaya sudah dipilih (18:45): **Lontar**, dikerjakan sebagai tahap 30 di bawah. Ikon sudah dipilih (18:50): **jung dan matahari** di daun lontar.
 
 Kanvas contohnya: https://claude.ai/artifact/WhE5rZxeadyypxjuSyjFB6 (pribadi, milik pemilik).
 
@@ -813,6 +814,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-28** (Claude Opus 5.6): Ikon baru, jung dan matahari di daun lontar (`tools/buat_logo.py`): ikon adaptif dua lapis yang aman dipotong bulat, lapisan satu warna untuk HP yang mewarnai ikon mengikuti tema, serta lambang di layar awal dan situs. Belum dilihat di HP.
 - **2026-12-28** (Claude Opus 5.6): Nama game menjadi Kedatuan. Nama dan teks asal-usul di `inti/Tentang.kt`; `TentangTest` memeriksa nama di `strings.xml` dan kalimat yang sama di README dan situs. Berkas APK, `applicationId`, dan simpanan tetap bernama lama supaya versi yang terpasang bisa diperbarui. Komentar kepala `server/nusantara/index.js` dibiarkan supaya sama persis dengan yang terpasang di Altare. 433 uji `inti/` lulus; layar awal dan Pengaturan dipotret lewat Robolectric, tegak dan mendatar; situs diperiksa di lebar 1280 dan 390 piksel.
 - **2026-12-28** (Claude Opus 5.6): Usulan gaya tampilan, nama, dan ikon baru selesai dibuat sebagai gambar contoh, menunggu pilihan pemilik. Hanya catatan yang berubah; kode, nama, dan tautan belum disentuh.
 - **2026-12-28** (Claude Opus 5.6): Situs mengikuti tahap 22 sampai 26, diperiksa di lebar 1280 dan 390 piksel tanpa gambar rusak atau geser ke samping. `/health` modul server kini memuat `"aturan":true`, jadi bisa dilihat apakah server sudah meneruskan pilihan permainan; 32 uji server lulus. Modulnya disiapkan untuk dipasang pemilik di Altare. APK sekarang 88 MB (dari 66 MB), terutama karena gambar datu, kampung, dan kawanan liar.
