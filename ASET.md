@@ -1,13 +1,13 @@
 # Aset dan lisensi
 
-Sprite di `app/src/main/assets/gambar/` dibuat sendiri oleh `tools/buat_gambar.py`, `tools/gambar_kerajaan.py`, `tools/gambar_kota.py`, `tools/gambar_kapal.py`, dan `tools/gambar_khas.py` (lisensi mengikuti proyek). Satu aset gambar dari luar:
+Sprite di `app/src/main/assets/gambar/` dibuat sendiri oleh `tools/buat_gambar.py`, `tools/gambar_kerajaan.py`, `tools/gambar_kota.py`, `tools/gambar_kapal.py`, `tools/gambar_kampung.py`, `tools/gambar_satwa.py`, `tools/gambar_datu.py`, `tools/gambar_tuah.py`, dan `tools/gambar_khas.py` (lisensi mengikuti proyek). Satu aset gambar dari luar:
 
 | Berkas | Dipakai untuk | Sumber | Pembuat | Lisensi |
 |---|---|---|---|---|
 | `tools/aset/rumput.jpg` (asal `Grass 5.png`) | tekstur dasar tanah berumput | https://github.com/zuujis-cc0/opengameart-texture-14 | LuminousDragonGames | CC0 1.0 |
 
 ## Suara
-Dirakit oleh `tools/buat_suara.py` (dipotong, dicampur, diubah tinggi nada, disusun menjadi lagu; komposisinya sendiri). Rekaman mentah tidak disimpan di repositori. Bunyi panah (`panah_N.ogg`), kentongan (`kentongan_0.ogg`, `kentongan_aman_0.ogg`), dan laut (`cetbang_N.ogg`, `jaring_N.ogg`, `karam_N.ogg`) dibuat sendiri tanpa rekaman (lisensi mengikuti proyek).
+Dirakit oleh `tools/buat_suara.py` (dipotong, dicampur, diubah tinggi nada, disusun menjadi lagu; komposisinya sendiri). Rekaman mentah tidak disimpan di repositori. Bunyi panah (`panah_N.ogg`), kentongan (`kentongan_0.ogg`, `kentongan_aman_0.ogg`), laut (`cetbang_N.ogg`, `jaring_N.ogg`, `karam_N.ogg`), uang cukai (`cukai_N.ogg`), auman harimau (`harimau_N.ogg`), guntur (`musim_0.ogg`), hujan (`hujan_0.ogg`), serta tuah candi (`tuah_*_0.ogg`) dibuat sendiri tanpa rekaman (lisensi mengikuti proyek).
 
 | Dipakai untuk | Sumber | Pembuat | Lisensi |
 |---|---|---|---|

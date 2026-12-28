@@ -14,6 +14,8 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
+import id.aon.inti.Aturan
+import id.aon.inti.Pilihan
 
 /** Tulisan dan tombol bergaya game, dipakai semua dialog dan layar persiapan. */
 open class Perabot(private val konteks: Context) {
@@ -73,6 +75,23 @@ open class Perabot(private val konteks: Context) {
         }
         wadah.addView(baris, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         return baris
+    }
+
+    /** Daftar [Pilihan] permainan dengan saklarnya; [ubah] null = hanya bisa dilihat. */
+    fun aturan(wadah: LinearLayout, aturan: Aturan, ubah: ((Pilihan, Boolean) -> Unit)?) {
+        bagian("Pilihan permainan", wadah)
+        for (p in Pilihan.values()) {
+            val nyala = p in aturan.nyala
+            val baris = LinearLayout(konteks).apply { gravity = Gravity.CENTER_VERTICAL }
+            val tulisan = LinearLayout(konteks).apply { orientation = LinearLayout.VERTICAL }
+            tulisan.addView(teks(p.nama, 14f).apply { typeface = Typeface.DEFAULT_BOLD })
+            tulisan.addView(teks(p.arti, 11.5f, Gaya.REDUP))
+            baris.addView(tulisan, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            val keadaan = if (nyala) "Nyala" else "Mati"
+            if (ubah == null) baris.addView(teks(keadaan, 13f, if (nyala) Gaya.EMAS else Gaya.REDUP).apply { setPadding(px(10), 0, 0, 0) })
+            else kecil(baris, keadaan, 72, utama = nyala) { ubah(p, !nyala) }.contentDescription = "${p.nama}: $keadaan"
+            wadah.addView(baris, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = px(6) })
+        }
     }
 
     /** Tombol kecil di ujung sebuah baris; [lebar] 0 = selebar tulisannya. */

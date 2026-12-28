@@ -88,8 +88,10 @@ class Suara(private val konteks: Context) {
             Bunyi.PUKUL, Bunyi.GUGUR, Bunyi.UNIT_JADI, Bunyi.DEWASA, Bunyi.PANGKAT -> 0.7f
             Bunyi.PANAH -> 0.6f
             Bunyi.JARING -> 0.45f
+            Bunyi.CUKAI, Bunyi.CUKAI_DIBAYAR -> 0.5f
             Bunyi.CETBANG -> 0.9f
-            Bunyi.KENTONGAN, Bunyi.KENTONGAN_AMAN -> 0.9f
+            Bunyi.KENTONGAN, Bunyi.KENTONGAN_AMAN, Bunyi.HARIMAU -> 0.9f
+            Bunyi.MUSIM -> 0.7f
             else -> 1f
         }
         // Nada sedikit diacak agar ulangan tidak terdengar sama persis.
@@ -99,11 +101,29 @@ class Suara(private val konteks: Context) {
         val pengganti = when (b) {
             Bunyi.DEWASA, Bunyi.PANGKAT -> Bunyi.UNIT_JADI
             Bunyi.KERAJAAN_RUNTUH -> Bunyi.ZAMAN
-            Bunyi.TEMPA -> Bunyi.BANGUNAN_SELESAI
+            Bunyi.TEMPA, Bunyi.KAMPUNG_DIRANGKUL, Bunyi.KAMPUNG_DIREBUT -> Bunyi.BANGUNAN_SELESAI
+            Bunyi.KAMPUNG_DISERANG, Bunyi.KAMPUNG_LEPAS -> Bunyi.DISERANG
+            Bunyi.CUKAI_DIBAYAR -> Bunyi.CUKAI
             else -> null
         }
-        if (pengganti != null) return mainkan(tanda.getValue(kerajaanPemain).getValue(pengganti), keras, 1f, utama = 2)
+        if (pengganti != null) return mainkan(tanda.getValue(kerajaanPemain).getValue(pengganti).takeIf { it.isNotEmpty() } ?: efek.getValue(pengganti), keras, 1f, utama = 2)
         if (khas.isNotEmpty()) mainkan(khas, keras, nada, utama = 2) else mainkan(efek.getValue(b), keras, nada)
+    }
+
+    private val gemericik = ragam("hujan")
+    private var hujanDiputar = 0
+    private var kerasHujan = 0f
+
+    /** Bunyi hujan yang terus berulang, [lebat] 0..1; 0 = berhenti. */
+    fun hujan(lebat: Float) {
+        val keras = if (efekHidup) lebat * VOLUME_HUJAN * volumeEfek / 100f else 0f
+        if (keras == kerasHujan) return
+        kerasHujan = keras
+        if (keras <= 0f) {
+            kolam.stop(hujanDiputar)
+            hujanDiputar = 0
+        } else if (hujanDiputar != 0) kolam.setVolume(hujanDiputar, keras, keras)
+        else if (gemericik.isNotEmpty()) hujanDiputar = kolam.play(gemericik[0], keras, keras, 3, -1, 1f)
     }
 
     fun ketukPilih() {
@@ -116,7 +136,7 @@ class Suara(private val konteks: Context) {
         Bunyi.TERNAK, Bunyi.TERNAK_AYAM, Bunyi.TERNAK_DOMBA -> 4000L
         Bunyi.PUKUL, Bunyi.PANAH -> 140L
         Bunyi.GUGUR, Bunyi.ROBOH, Bunyi.KARAM, Bunyi.CETBANG -> 250L
-        Bunyi.JARING -> 1500L
+        Bunyi.JARING, Bunyi.CUKAI, Bunyi.CUKAI_DIBAYAR -> 1500L
         else -> 0L
     }
 
@@ -171,5 +191,7 @@ class Suara(private val konteks: Context) {
     private companion object {
         /** Volume musik pada slider penuh; di bawah efek supaya tanda bunyi tetap terdengar. */
         const val VOLUME_MUSIK = 0.4f
+        /** Bunyi hujan di latar, supaya yang lain tetap terdengar. */
+        const val VOLUME_HUJAN = 0.22f
     }
 }

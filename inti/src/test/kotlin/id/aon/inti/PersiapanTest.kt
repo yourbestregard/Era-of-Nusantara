@@ -47,6 +47,13 @@ class PersiapanTest {
         val q = Persiapan.dari(p.tulis())
         assertEquals("gowa", q.saya)
         assertEquals(p.lawan, q.lawan)
+        // Pilihan yang tidak pernah diubah mengikuti bawaannya, juga bila bawaannya kelak berubah.
+        assertEquals(Aturan(), q.aturan)
+        assertTrue("kabut" !in p.tulis())
+        p.aturan = p.aturan.dengan(Pilihan.KABUT, false)
+        assertEquals(p.aturan, Persiapan.dari(p.tulis()).aturan)
+        assertEquals(p.lawan, Persiapan.dari(p.tulis()).lawan)
+        assertEquals(p.aturan, p.susunan().aturan)
         assertEquals("sriwijaya", Persiapan.dari(null).saya)
         assertEquals("sriwijaya", Persiapan.dari("entah:3,,x").saya)
         assertEquals(0, Persiapan.dari("gowa,gowa:1,hilang:2,bali:99").lawan.size)

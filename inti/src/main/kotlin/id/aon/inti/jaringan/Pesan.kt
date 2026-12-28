@@ -1,5 +1,6 @@
 package id.aon.inti.jaringan
 
+import id.aon.inti.Aturan
 import id.aon.inti.DaftarKerajaan
 import id.aon.inti.Persiapan
 
@@ -20,6 +21,8 @@ class Orang(val id: Int, val nama: String, val penonton: Boolean, val siap: Bool
 class IsiRuang(
     val kode: String, val nama: String, val bermain: Boolean, val versi: Int, val tuan: Int, val saya: Int,
     val kursi: List<Kursi>, val orang: List<Orang>, val slot: Int = 0,
+    /** Pilihan permainannya; null bila servernya belum mengenalnya, jadi berlaku bawaannya. */
+    val aturan: Aturan? = null,
 ) {
     val pemain get() = orang.filter { !it.penonton }
     val penonton get() = orang.filter { it.penonton }
@@ -79,7 +82,7 @@ sealed class Pesan {
     /** Permainan dimulai atau dimuat ulang; [potret] lebih dari nol bila [Potret] menyusul. [saya] -1 = penonton. */
     class Mulai(
         val sesi: Int, val benih: Int, val peserta: List<PesertaRuang>, val saya: Int,
-        val selang: Int, val langkah: Int, val selangCap: Int, val potret: Int,
+        val selang: Int, val langkah: Int, val selangCap: Int, val potret: Int, val aturan: Aturan = Aturan(),
     ) : Pesan()
     class Potret(val n: Int, val sesi: Int, val data: ByteArray) : Pesan()
     /** Semua giliran sampai [n] yang belum diterima; yang tidak disebut di [isi] kosong. */
@@ -108,6 +111,7 @@ sealed class Pesan {
                     p.angka("s"), p.angka("benih"),
                     p.objek("peserta").map { PesertaRuang(it.teks("kerajaan"), it.ya("bot"), it.angka("tingkat"), it.teks("nama")) },
                     p.angka("saya", -1), p.angka("selang", 100), p.angka("langkah", 6), p.angka("cap", 50), p.angka("potret"),
+                    aturan(p) ?: Aturan(),
                 )
                 "susul" -> Susul(p.angka("n"), p.larik("isi").filterIsInstance<List<*>>().map {
                     giliran((it[0] as Number).toInt(), it[1] as List<*>, it[2] as List<*>)
@@ -139,7 +143,9 @@ sealed class Pesan {
             p.teks("kode"), p.teks("nama"), p.teks("status") == "bermain", p.angka("versi"), p.angka("tuan"), p.angka("saya"),
             p.objek("kursi").map { Kursi(it.teks("kerajaan"), it.ya("bot"), it.angka("tingkat"), it.angka("orang")) },
             p.objek("orang").map { Orang(it.angka("id"), it.teks("nama"), it.teks("peran") == "penonton", it.ya("siap"), it.ya("hadir")) },
-            p.angka("slot"),
+            p.angka("slot"), aturan(p),
         )
+
+        private fun aturan(p: Map<*, *>) = (p["aturan"] as? Map<*, *>)?.let { a -> Aturan.dari { a[it] as? Boolean } }
     }
 }

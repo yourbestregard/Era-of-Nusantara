@@ -37,12 +37,14 @@ class RupaKerajaan private constructor(val kode: String, val rumpun: String, val
     fun warnaGedung(jenis: JenisBangunan) = pewarna.takeIf { jenis in BERSAMA }
 
     /** Gambar orang yang sedang diam menghadap pemain. */
-    fun orang(jenis: JenisUnit) = jenis.khas?.let { "khas_${it.kerajaan}_0_${Postur.arahIkon(jenis)}" } ?: when (jenis) {
+    fun orang(jenis: JenisUnit) = if (jenis == JenisUnit.PADEWAKANG) "padewakang_1_7" else jenis.khas?.let { "khas_${it.kerajaan}_0_${Postur.arahIkon(jenis)}" } ?: when (jenis) {
         JenisUnit.WARGA -> "warga_${rumpun}_1_0"
         JenisUnit.PRAJURIT -> "prajurit${if (rumpun == "sriwijaya") "" else "_$rumpun"}_0_1"
+        JenisUnit.DATU -> "datu_${kode}_0_1"
+        JenisUnit.PEDAGANG -> "pedagang_penuh_${rumpun}_0_1"
         // Kapal tampak dari samping; jung dengan layar terkembang.
         JenisUnit.PERAHU, JenisUnit.LANCARAN -> "${jenis.name.lowercase()}_${rumpun}_0_7"
-        JenisUnit.JUNG, JenisUnit.JUNG_PERANG -> "${jenis.name.lowercase()}_${rumpun}_1_7"
+        JenisUnit.JUNG, JenisUnit.JUNG_PERANG, JenisUnit.KAPAL_DAGANG -> "${jenis.name.lowercase()}_${rumpun}_1_7"
         else -> "${jenis.name.lowercase()}_${rumpun}_0_1"
     }
 
@@ -79,6 +81,9 @@ class RupaKerajaan private constructor(val kode: String, val rumpun: String, val
         ).associateBy { it.kode }
 
         fun dari(kode: String) = semua.getValue(kode)
+
+        /** Penduduk kampung merdeka: berkain cokelat muda, bukan warna kerajaan mana pun. */
+        val MERDEKA = RupaKerajaan("merdeka", "sriwijaya", Color.rgb(188, 164, 126))
     }
 }
 

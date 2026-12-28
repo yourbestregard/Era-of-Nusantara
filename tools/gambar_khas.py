@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Satuan khas tiap kerajaan: 17 pejalan kaki, 2 penunggang kuda, regu pendobrak, dan 2 kapal.
+"""Satuan khas tiap kerajaan: 17 pejalan kaki, 2 penunggang kuda, regu pendobrak, dan 3 kapal.
 
 Pakaian dan senjatanya diilhami catatan dan peninggalan daerahnya (lihat RANCANGAN.md, tahap 21);
 susunan dan hiasannya rekaan. Berbeda dengan satuan biasa, kainnya langsung berwarna kerajaannya
 (dibaca dari RupaKerajaan.kt), jadi game tidak perlu mewarnainya lagi.
-Dari akar repositori: python3 tools/gambar_khas.py [kode kerajaan ...], sekitar lima menit untuk semuanya
+Dari akar repositori: python3 tools/gambar_khas.py [kode kerajaan atau awal nama ...], sekitar lima menit untuk semuanya
 """
 import math, multiprocessing, os, re, sys
 import numpy as np
@@ -12,7 +12,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import buat_gambar
 from buat_gambar import GEMPUR, JALAN, MEMANAH, PUKUL, R, REBAH, TEMPUR, TUSUK, Model, busur, kurva, render, warnai
-from gambar_kapal import DAYUNG, MUDA, TALI, TUA, Lambung, alas, kemudi, panji, pendayung, tanja
+from gambar_kapal import DAYUNG, MUDA, TALI, TUA, Lambung, alas, cetbang, kemudi, panji, pendayung, rumah_geladak, tanja
 
 EMAS, PERAK, BESI, TEMBAGA = (236, 188, 70), (214, 214, 224), (206, 210, 220), (190, 122, 62)
 HITAM, PUTIH, GADING, KULIT = (34, 28, 26), (240, 236, 224), (240, 232, 208), (188, 128, 88)
@@ -217,6 +217,27 @@ def penutup_kepala(m, jenis, z, kain, logam, langkah, kulit):
             m.segitiga((0.074 * math.cos(a - 0.17), 0.074 * math.sin(a - 0.17), z + 0.042), (0.074 * math.cos(a + 0.17), 0.074 * math.sin(a + 0.17), z + 0.042), (0.076 * math.cos(a), 0.076 * math.sin(a), z + (0.098 if k == 2 else 0.076)), logam)
         m.bola(-0.045, 0, z + 0.085, 0.036, 0.036, 0.034, HITAM, 8, 6); m.kerucut(-0.045, 0, z + 0.064, 0.036, 0.034, 0.014, kain, 9)
         for s in (-1, 1): m.batang((0.0, s * 0.068, z + 0.0), (-0.03, s * 0.085, z + 0.06), 0.012, logam, 5)
+    elif jenis == 'kirita':     # mahkota raja: jamang bersulur dan puncak emas bersusun
+        m.kerucut(0, 0, z + 0.014, 0.08, 0.077, 0.034, logam, 16)
+        for k in range(8):
+            a = k * math.tau / 8
+            m.segitiga((0.078 * math.cos(a - 0.3), 0.078 * math.sin(a - 0.3), z + 0.045), (0.078 * math.cos(a + 0.3), 0.078 * math.sin(a + 0.3), z + 0.045), (0.082 * math.cos(a), 0.082 * math.sin(a), z + (0.112 if k == 0 else 0.085)), logam)
+        for k, (r, t) in enumerate(((0.062, 0.03), (0.05, 0.028), (0.037, 0.026), (0.025, 0.026))):
+            m.kerucut(-0.006, 0, z + 0.044 + k * 0.028, r, r * 0.86, t, logam if k % 2 == 0 else warnai(logam, 0.78), 12)
+        m.bola(-0.006, 0, z + 0.168, 0.016, 0.016, 0.024, logam, 7, 5); m.bola(0.081, 0, z + 0.05, 0.012, 0.018, 0.02, (200, 44, 50), 6, 4)
+        for s in (-1, 1): m.batang((0.0, s * 0.072, z + 0.0), (-0.035, s * 0.096, z + 0.075), 0.013, logam, 5)     # sumping
+    elif jenis == 'salokoa':    # mahkota emas berkelopak teratai
+        m.kerucut(0, 0, z + 0.014, 0.078, 0.08, 0.024, logam, 14); m.bola(-0.004, 0, z + 0.05, 0.062, 0.062, 0.036, warnai(kain, 0.8), 10, 6)
+        for k in range(9):
+            a = k * math.tau / 9
+            m.segitiga((0.078 * math.cos(a - 0.33), 0.078 * math.sin(a - 0.33), z + 0.034), (0.078 * math.cos(a + 0.33), 0.078 * math.sin(a + 0.33), z + 0.034), (0.104 * math.cos(a), 0.104 * math.sin(a), z + 0.1), logam if k % 2 else warnai(logam, 0.85))
+        m.batang((-0.004, 0, z + 0.07), (-0.004, 0, z + 0.15), 0.011, logam, 6); m.bola(-0.004, 0, z + 0.155, 0.02, 0.02, 0.022, (200, 44, 50), 7, 5)
+    elif jenis == 'tajuk':      # destar tinggi berhias tajuk emas
+        m.kerucut(0, 0, z + 0.014, 0.077, 0.074, 0.036, kain, 12); m.kerucut(0, 0, z + 0.013, 0.08, 0.08, 0.012, logam, 14)
+        for k in range(8):
+            a, b = k * math.tau / 8, (k + 1) * math.tau / 8
+            m.segitiga((0.072 * math.cos(a), 0.072 * math.sin(a), z + 0.046), (0.072 * math.cos(b), 0.072 * math.sin(b), z + 0.046), (-0.03, 0, z + 0.15), warnai(kain, 1.0 if k % 2 else 0.85))
+        m.segitiga((0.07, -0.05, z + 0.03), (0.07, 0.05, z + 0.03), (0.088, 0, z + 0.14), logam); m.bola(0.084, 0, z + 0.06, 0.01, 0.016, 0.018, (200, 44, 50), 6, 4)
     elif jenis == 'tanduk':     # hiasan dahi bulan sabit perak khas Timor
         m.kerucut(0, 0, z + 0.012, 0.076, 0.071, 0.034, kain, 12)
         titik = [np.array((0.062, 0.115 * math.sin(a), z + 0.075 - 0.075 * math.cos(a) + 0.02)) for a in np.linspace(-1.9, 1.9, 11)]
@@ -327,6 +348,20 @@ def badan(m, g, kain, z0, kulit, langkah):
         k = 0.05 * math.sin(langkah)
         m.segiempat((-0.088, -0.05, 0.32 + z0), (-0.088, 0.05, 0.32 + z0), (-0.17 - k, 0.075, 0.12), (-0.17 - k, -0.06, 0.12), kain)
         m.segiempat((-0.17 - k, -0.06, 0.12), (-0.17 - k, 0.075, 0.12), (-0.175 - k, 0.076, 0.1), (-0.175 - k, -0.061, 0.1), logam)
+    if 'jubah_raja' in hias:    # jubah panjang bertepi emas sampai ke betis
+        k = 0.045 * math.sin(langkah)
+        lapis = ((-0.07, 0.085, 0.335 + z0), (-0.1, 0.1, 0.24 + z0), (-0.13 - k * 0.5, 0.115, 0.15), (-0.165 - k, 0.125, 0.06))
+        for (x0, l0, a0), (x1, l1, a1) in zip(lapis, lapis[1:]):
+            m.segiempat((x0, -l0, a0), (x0, l0, a0), (x1, l1, a1), (x1, -l1, a1), kain)
+            for s in (-1, 1): m.batang((x0, s * l0, a0), (x1, s * l1, a1), 0.011, logam, 5)
+        m.batang((lapis[-1][0], -0.125, 0.06), (lapis[-1][0], 0.125, 0.06), 0.013, logam, 5)
+        for s in (-1, 1): m.bola(0, s * 0.09, 0.332 + z0, 0.038, 0.032, 0.02, logam, 8, 5)
+    if 'kalung' in hias:        # kalung kebesaran tiga susun
+        for k in range(3):
+            for j in range(-3, 4):
+                a = j * (0.27 - k * 0.03)
+                m.bola((0.083 + k * 0.002) * math.cos(a), (0.083 + k * 0.002) * math.sin(a), 0.316 - k * 0.022 - 0.008 * (3 - abs(j)) + z0, 0.011, 0.011, 0.011, logam, 5, 4)
+        m.bola(0.092, 0, 0.246 + z0, 0.012, 0.022, 0.024, logam, 8, 5); m.bola(0.102, 0, 0.246 + z0, 0.006, 0.011, 0.012, (200, 44, 50), 6, 4)
     if 'lukis' in hias:         # lukisan badan putih
         for s in (-1, 1):
             for k in range(3): m.batang((0.082 + k * 0.003, s * 0.012, 0.25 + k * 0.026 + z0), (0.066 + k * 0.004, s * 0.056, 0.262 + k * 0.026 + z0), 0.006, PUTIH, 4)
@@ -454,8 +489,8 @@ PENUNGGANG = {
 # Kuda saat menyerang: (saat, badan depan terangkat 0..1)
 ANGKAT = ((0, 0.0), (0.2, 0.1), (0.55, 0.9), (0.75, 1.0), (1, 0.0))
 
-def kuda(kode, jalan=None, serang=None, rebah=0.0):
-    """Penunggang kuda pasir. jalan = 0..1 dalam satu derap."""
+def kuda(kode, jalan=None, serang=None, rebah=0.0, liar=False):
+    """Penunggang kuda pasir. jalan = 0..1 dalam satu derap; liar = tanpa pelana, kekang, dan penunggang."""
     g = PENUNGGANG[kode]
     kain, logam, bulu = WARNA[kode], g['logam'], g['bulu']
     surai = HITAM if kode == 'bima' else (92, 70, 52)
@@ -477,13 +512,14 @@ def kuda(kode, jalan=None, serang=None, rebah=0.0):
     m.bola(*k, 0.075, 0.055, 0.062, bulu, 10, 8); m.batang(k + (0.02, 0, -0.01), k + (0.15, 0, -0.09), 0.044, bulu, 9); m.bola(*(k + (0.155, 0, -0.092)), 0.042, 0.038, 0.038, warnai(bulu, 0.7), 8, 6)
     for s in (-1, 1):
         m.kerucut(k[0] - 0.02, s * 0.03, k[2] + 0.045, 0.02, 0.002, 0.06, bulu, 6); m.bola(k[0] + 0.05, s * 0.048, k[2] + 0.012, 0.012, 0.009, 0.012, HITAM, 6, 4)
-        m.batang(k + (0.11, s * 0.043, -0.06), (0.12, s * 0.06, 0.66 + naik), 0.008, (110, 40, 34), 4)      # tali kekang
-    m.batang(k + (0.09, -0.044, -0.03), k + (0.09, 0.044, -0.03), 0.012, kain, 5); m.bola(*(k + (0.07, 0, 0.035)), 0.016, 0.018, 0.016, logam, 6, 4)
+        if not liar: m.batang(k + (0.11, s * 0.043, -0.06), (0.12, s * 0.06, 0.66 + naik), 0.008, (110, 40, 34), 4)      # tali kekang
+    if not liar: m.batang(k + (0.09, -0.044, -0.03), k + (0.09, 0.044, -0.03), 0.012, kain, 5); m.bola(*(k + (0.07, 0, 0.035)), 0.016, 0.018, 0.016, logam, 6, 4)
     for i in range(8):
         f = i / 7
         p = np.array((0.16 + 0.27 * f, 0, 0.6 + 0.2 * f + naik)); m.batang(p, p + (-0.05, 0.03 * (-1) ** i, -0.03), 0.026, surai, 5)
     kibas = 0.05 * math.sin(a)
     m.batang((-0.31, 0, 0.5 + naik), (-0.4, kibas, 0.42), 0.03, surai, 6); m.batang((-0.4, kibas, 0.42), (-0.45, kibas * 1.6, 0.2), 0.036, surai, 6)
+    if liar: return m
     # kain pelana dan rumbai
     for i in range(8):
         for j in range(12):
@@ -639,6 +675,43 @@ def peledang(kode, fase=0):
     panji(m, -0.96, 0, l.tepi(0.06), 0.46, kain, EMAS, 0.85)
     return m, l
 
+def padewakang(kode, fase=1):
+    """Kapal dagang Makassar: lambung gemuk berburitan tinggi, dua tiang layar tanja, dan cetbang di sisinya. fase 0 = layar digulung."""
+    m = Model()
+    kain, logam = WARNA[kode], EMAS
+    l = Lambung(2.4, 0.84, 0.36, 0.24, 0.46, 0.5)
+    l.gambar(m, (158, 110, 66), 20, 6, 0.7)
+    for s in (-1, 1):       # lajur putih dan warna kerajaan, seperti perahu Makassar
+        for i in range(1, 19):
+            p, q = l.titik(i / 20, s, 0.66), l.titik((i + 1) / 20, s, 0.66)
+            r, t = l.titik(i / 20, s, 0.8), l.titik((i + 1) / 20, s, 0.8)
+            v, u = l.titik(i / 20, s, 0.95), l.titik((i + 1) / 20, s, 0.95)
+            d = np.array((0, s * 0.006, 0))
+            m.segiempat(p + d, q + d, t + d, r + d, PUTIH); m.segiempat(r + d, t + d, u + d, v + d, kain)
+        e = l.titik(0.91, s, 0.55); m.bola(*e, 0.034, 0.018, 0.034, PUTIH, 8, 6); m.bola(e[0] + 0.006, e[1] + s * 0.012, e[2], 0.017, 0.012, 0.017, HITAM, 6, 5)
+    # linggi haluan bertakuk dengan cucur bambu; galeri menggantung di buritan
+    p = l.titik(1, 0, 1)
+    m.batang(p, p + np.array((0.1, 0, 0.1)), 0.036, TUA, 7); m.batang(p + np.array((-0.2, 0, 0.02)), p + np.array((0.42, 0, 0.15)), 0.022, MUDA, 6)
+    m.bola(*(p + np.array((0.11, 0, 0.13))), 0.034, 0.034, 0.04, logam, 8, 6)
+    z = l.tepi(0.04)
+    m.kotak(-1.34, -0.2, z - 0.16, -1.02, 0.2, z + 0.05, (142, 98, 58))
+    for y in (-0.12, 0, 0.12): m.kotak(-1.35, y - 0.035, z - 0.1, -1.338, y + 0.035, z - 0.01, HITAM)
+    for s in (-1, 1): m.batang((-1.34, s * 0.2, z + 0.13), (-0.98, s * 0.22, z + 0.13), 0.013, logam, 5)
+    kemudi(m, l)
+    rumah_geladak(m, -0.92, -0.4, 0.26, l.z(-0.68), 0.22, (196, 158, 100), (122, 96, 62), True, logam)
+    tanja(m, 0.36, l.z(0.36), 1.86, 1.42, 0.92, kain, fase, tiang=0.03)
+    tanja(m, -0.34, l.z(-0.34), 1.5, 1.02, 0.66, kain, fase, tiang=0.025, isi=0.12)
+    # muatan: teripang kering, lada, dan guci dari seberang
+    for x, y, r, w in ((0.08, 0.2, 0.085, (212, 188, 130)), (0.0, -0.18, 0.09, (96, 70, 52)), (0.16, -0.05, 0.08, (214, 196, 150)), (0.7, 0.13, 0.07, (84, 130, 160)), (0.72, -0.12, 0.075, (156, 92, 60))):
+        zz = l.z(x)
+        if x < 0.5: m.bola(x, y, zz + 0.065, r, r * 0.9, 0.085, w, 8, 6)
+        else: m.kerucut(x, y, zz, r * 0.65, r, 0.09, w, 9); m.kerucut(x, y, zz + 0.09, r, r * 0.45, 0.05, w, 9)
+    for s in (-1, 1): cetbang(m, 0.52, s * 0.3, l.z(0.52) + 0.04, s * math.pi / 2)
+    g = dict(bawah='celana', atas='telanjang', kepala='pasapu', senjata='tanpa', gerak='pukul', logam=EMAS, kain=kain, kulit=KULIT)
+    awak(m, 0.5, 0.02, l.z(0.5), g, 0.7, 0.5); awak(m, -1.1, 0, z + 0.05, dict(g, atas='baju'), 0.7)
+    panji(m, -1.24, 0, z + 0.05, 0.62, kain, logam, 1.05)
+    return m, l
+
 
 # ---------- keluaran ----------
 POSE = dict(lebar=92, tinggi=92, ax=46, ay=76, bayang=0.28, derau=0)
@@ -647,12 +720,14 @@ BERKUDA = dict(lebar=150, tinggi=146, ax=75, ay=112, bayang=0.5, derau=0)
 REGU = dict(lebar=164, tinggi=128, ax=82, ay=86, bayang=0.72, derau=0)
 LAUT = dict(lebar=300, tinggi=250, ax=150, ay=168)
 BURU = dict(LAUT, lebar=350, ax=175)      # anjungan dan tempulingnya jauh ke depan
+NIAGA = dict(LAUT, tinggi=280, ay=198)
 KAPAL = {'ternate': 'kora_kora', 'larantuka': 'peledang'}
 
 def daftar(kode):
     """(nama, pembuat, argumen, arah, ukuran) semua gambar satuan khas [kode]."""
     t = []
     for a in range(8):
+        if kode == 'gowa': t += [(f'padewakang_{f}_{a}', 'padewakang', dict(kode=kode, fase=f), a, NIAGA) for f in range(2)]
         if kode in KAPAL:
             t += [(f'khas_{kode}_{f}_{a}', KAPAL[kode], dict(kode=kode, fase=f), a, LAUT if kode == 'ternate' else BURU) for f in range(DAYUNG + 1)]
             continue
@@ -675,7 +750,7 @@ def _satu(t):
     nama, buat, argumen, hadap, u = t
     m = globals()[buat](**argumen)
     l = None
-    if buat in KAPAL.values(): m, l = m
+    if buat in KAPAL.values() or buat == 'padewakang': m, l = m
     m.putar(hadap * math.pi / 4)
     gambar = render(m, **dict(u, derau=0))
     if l:
@@ -688,8 +763,8 @@ def _satu(t):
 
 def main():
     semua = [k for k in WARNA if k in ORANG or k in PENUNGGANG or k in KAPAL or k == 'dipa']
-    kode = sys.argv[1:] or semua
-    tugas = [t for k in kode for t in daftar(k)]
+    minta = sys.argv[1:] or semua
+    tugas = [t for k in semua for t in daftar(k) if k in minta or t[0].startswith(tuple(minta))]
     with multiprocessing.Pool() as kolam:
         baris = kolam.map(_satu, tugas, chunksize=6)
     berkas = f'{buat_gambar.KELUAR}/jangkar.txt'

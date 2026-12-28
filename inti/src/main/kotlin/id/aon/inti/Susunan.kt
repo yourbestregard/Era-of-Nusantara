@@ -7,6 +7,38 @@ enum class Kendali { MANUSIA, KOMPUTER, PENJAGA }
 data class Peserta(val kerajaan: String, val kendali: Kendali, val kesulitan: Kesulitan = Kesulitan.SEDANG)
 
 /**
+ * Yang bisa dinyalakan atau dimatikan sebelum mulai. [kode] dipakai di ingatan HP dan di pesan ke server,
+ * [arti] tampil di bawah saklarnya, [bawaan] = keadaannya bila tidak diatur siapa pun.
+ */
+enum class Pilihan(val kode: String, val nama: String, val arti: String, val bawaan: Boolean) {
+    KABUT("kabut", "Kabut perang", "Tanah yang belum didatangi gelap, dan lawan hanya tampak di dekat orang atau bangunanmu.", true),
+    DATU("datu", "Lindungi Datu", "Rajamu ikut turun ke medan dan menyemangati pasukan di dekatnya. Bila ia gugur, kamu kalah.", false),
+    TUAH("tuah", "Tuah", "Sejak Zaman Kemaharajaan tiap kerajaan mengisi kekuatan pamungkasnya, sekitar enam menit sekali.", true),
+}
+
+/** Pilihan yang berlaku selama satu permainan, sama untuk semua pemainnya. */
+data class Aturan(val nyala: Set<Pilihan> = BAWAAN) {
+    val kabut get() = Pilihan.KABUT in nyala
+    val datu get() = Pilihan.DATU in nyala
+    val tuah get() = Pilihan.TUAH in nyala
+
+    /** Aturan yang sama dengan [p] dinyalakan atau dimatikan. */
+    fun dengan(p: Pilihan, nyala: Boolean) = Aturan(if (nyala) this.nyala + p else this.nyala - p)
+
+    /** Yang berbeda dari bawaannya, menurut [Pilihan.kode]. */
+    fun ubahan(): Map<String, Boolean> = Pilihan.values().filter { (it in nyala) != it.bawaan }.associate { it.kode to (it in nyala) }
+
+    companion object {
+        val BAWAAN = Pilihan.values().filterTo(LinkedHashSet()) { it.bawaan }
+        /** Semua pilihan mati, seperti permainan sebelum pilihannya ada. */
+        val POLOS = Aturan(emptySet())
+
+        /** Kebalikan [ubahan]; [nilai] mengembalikan null bagi yang tidak diatur. */
+        inline fun dari(nilai: (String) -> Boolean?) = Aturan(Pilihan.values().filterTo(LinkedHashSet()) { nilai(it.kode) ?: it.bawaan })
+    }
+}
+
+/**
  * Siapa saja yang bermain. Nomor pihak = urutan di [peserta]. [saya] = pihak yang dimainkan di HP
  * ini, -1 bila hanya menonton; nilainya tidak boleh memengaruhi hitungan permainan.
  */
@@ -15,6 +47,7 @@ class Susunan(
     val saya: Int = 0,
     /** Warga manusia yang lama menganggur bekerja sendiri. */
     val bantuOtomatis: Boolean = true,
+    val aturan: Aturan = Aturan(),
 ) {
     init {
         require(peserta.isNotEmpty()) { "Tidak ada peserta" }

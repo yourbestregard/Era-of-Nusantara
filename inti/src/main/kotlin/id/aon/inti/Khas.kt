@@ -60,6 +60,9 @@ class Khas internal constructor(
     /** Lawan yang kena melambat sampai [LAJU_TERTAHAN] selama [LAMA_TERTAHAN]. */
     internal val menahan: Boolean = false,
 
+    /** Pengali emas sekali berdagang. */
+    internal val muatan: Float = 1f,
+
     /** Berenang secepat berjalan. */
     internal val perenang: Boolean = false,
 ) {

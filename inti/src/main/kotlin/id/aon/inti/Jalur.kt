@@ -55,7 +55,7 @@ class Jalur internal constructor(
                 val sungai = peta.medan(t % peta.lebar, t / peta.lebar) == Medan.SUNGAI
                 // Lewat jalan lebih murah, sebanding dengan lebih cepatnya berjalan di sana.
                 // Berenang dihitung jauh lebih mahal: jalan dan jembatan lebih dipilih.
-                val baru = biaya[p] + if (peta.jalanTanah[t]) jarak / LAJU_JALAN else if (sungai) jarak * BIAYA_RENANG else jarak
+                val baru = biaya[p] + if (peta.jalanTanah[t]) jarak / LAJU_JALAN else if (sungai) jarak * (if (peta.sungaiMeluap) BIAYA_ARUS else BIAYA_RENANG) else jarak
                 // Tanpa berenang, langkah serong juga tidak boleh memotong sudut petak sungai.
                 fun basah(q: Int) = !peta.jalanTanah[q] && peta.medan(q % peta.lebar, q / peta.lebar) == Medan.SUNGAI
                 val dilarang = tanpaSungai && (sungai && !peta.jalanTanah[t] ||
@@ -81,5 +81,7 @@ class Jalur internal constructor(
         const val LAJU_JALAN = 1.5f
         /** Seberapa enggan orang berenang: memutar lewat jembatan sejauh sekian kali masih dipilih. */
         const val BIAYA_RENANG = 4f
+        /** Sama, sewaktu sungainya meluap: hanya bila sama sekali tidak ada jembatan di dekatnya. */
+        const val BIAYA_ARUS = 45f
     }
 }

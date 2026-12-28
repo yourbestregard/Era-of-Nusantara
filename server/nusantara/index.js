@@ -6,7 +6,7 @@
 //     if (nusantara.naik(req, soket, awal)) return;   // hanya mengambil alamat /ws-nusantara
 //     ...
 //   });
-//   nusantara.kesehatan();                            // { versi, kursi, rooms, online } untuk /health
+//   nusantara.kesehatan();                            // { versi, kursi, rooms, online, aturan } untuk /health
 //   nusantara.tutup();                                // menghentikan pewaktunya
 const { randomInt } = require('node:crypto');
 const { jabatTangan } = require('./soket.js');
@@ -121,7 +121,7 @@ function buat({ kini = Date.now, catat = (t) => console.log(`[nusantara] ${t}`),
         case 'peran': return r.gantiPeran(a, p.peran === 'penonton' ? 'penonton' : 'pemain');
         case 'kerajaan': return r.pilihKerajaan(a, p.kerajaan);
         case 'atur': return r.atur(a, p.kursi);
-        case 'ubah': return r.ubah(a, p.kerajaan, p.slot);
+        case 'ubah': return r.ubah(a, p.kerajaan, p.slot, p.aturan);
         case 'keluarkan': return this.keluarkan(r, a, p.id);
         case 'obrolan': return r.ucapkan(a, p.isi);
         case 'siap': return r.siapkan(a, p.siap === true);
@@ -235,7 +235,7 @@ function buat({ kini = Date.now, catat = (t) => console.log(`[nusantara] ${t}`),
   return {
     ALAMAT,
     detak, siarkanDaftar,
-    kesehatan: () => ({ versi: PROTOKOL, kursi: KURSI_MAKS, rooms: ruang.size, online: sambungan.size }),
+    kesehatan: () => ({ versi: PROTOKOL, kursi: KURSI_MAKS, rooms: ruang.size, online: sambungan.size, aturan: true }),
     daftar,
     /** Ambil alih permintaan WebSocket ke [ALAMAT]; false bila bukan untuk game ini. */
     naik(req, soket, awal) {

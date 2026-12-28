@@ -16,6 +16,9 @@ class SimpananTest {
         assertEquals(p.simpan().toList(), isi.data.toList())
         assertEquals(listOf("melayu", "sriwijaya"), isi.susunan.peserta.map { it.kerajaan })
         assertEquals(0, isi.susunan.saya)
+        assertEquals(Aturan(), isi.susunan.aturan)
+        val polos = Permainan(Sumatera.buat(), Susunan(isi.susunan.peserta, aturan = Aturan.POLOS))
+        assertEquals(Aturan.POLOS, Simpanan.baca(Simpanan.tulis(kamera, polos))!!.susunan.aturan)
         assertEquals(p.waktu, isi.waktu)
     }
 
@@ -32,6 +35,8 @@ class SimpananTest {
         val isi = Simpanan.baca(berkas)!!
         val q = Permainan(Sumatera.buat(), isi.susunan)
         assertTrue(q.pulihkan(isi.data))
+        // Permainan lama tidak tiba-tiba berkabut.
+        assertEquals(Aturan.POLOS, isi.susunan.aturan)
         assertEquals(isi.waktu, q.waktu)
         assertTrue(q.waktu > 89f && q.warga.isNotEmpty() && q.musuh.isNotEmpty())
         // Nyawa bangunan versi 8 jauh lebih kecil; semuanya dianggap utuh.

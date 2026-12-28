@@ -12,6 +12,10 @@ import id.aon.inti.Sumber
 import id.aon.inti.Susunan
 import id.aon.inti.beli
 import id.aon.inti.jual
+import id.aon.inti.kampung
+import id.aon.inti.kirimUpeti
+import id.aon.inti.padamkan
+import id.aon.inti.suruhNiaga
 import id.aon.inti.suruhPindah
 import id.aon.inti.tempatkan
 import java.io.EOFException
@@ -39,6 +43,7 @@ class DuniaPermainan(val permainan: Permainan) : Dunia {
                 Peserta(o.kerajaan, if (o.bot) Kendali.KOMPUTER else Kendali.MANUSIA, tingkat(o.tingkat))
             },
             m.saya,
+            aturan = m.aturan,
         )
 
         private fun tingkat(kode: Int) = Kesulitan.values().firstOrNull { it.kode == kode } ?: Kesulitan.SEDANG
@@ -94,8 +99,8 @@ internal fun Perintah.jalankan(p: Permainan, nomor: Int): Int {
     return when (jenis) {
         Perintah.Jenis.JALAN -> if (diPeta(0)) p.berangkatkan(regu, angka[0], angka[1]) else 0
         Perintah.Jenis.SERANG_UNIT -> {
-            val lawan = p.pihak.firstNotNullOfOrNull { l -> if (l === s) null else p.wargaBerId(l.nomor, angka[0]) }
-            if (lawan == null || lawan.tidur || lawan.nyawa <= 0) 0 else p.suruhSerang(regu, lawan, null)
+            val lawan = p.pihak.firstNotNullOfOrNull { l -> if (l === s) null else p.wargaBerId(l.nomor, angka[0]) } ?: p.rimba.berId(angka[0])
+            if (lawan == null || lawan.tidur || lawan.nyawa <= 0 || lawan.tersembunyi(nomor)) 0 else p.suruhSerang(regu, lawan, null)
         }
         Perintah.Jenis.SERANG_GEDUNG -> {
             val lawan = p.pihak.firstNotNullOfOrNull { l -> if (l === s) null else p.bangunanBerId(l.nomor, angka[0]) }
@@ -115,7 +120,7 @@ internal fun Perintah.jalankan(p: Permainan, nomor: Int): Int {
             else p.suruhPagar(s, j, angka[1], angka[2], angka[3], angka[4], regu).angka()
         }
         Perintah.Jenis.ISI_MENARA -> milik()?.let { p.suruhIsi(regu, it) } ?: 0
-        Perintah.Jenis.KOSONGKAN_MENARA -> milik()?.takeIf { it.jenis == JenisBangunan.MENARA }?.let { p.kosongkanMenara(it); 1 } ?: 0
+        Perintah.Jenis.KOSONGKAN_MENARA -> milik()?.takeIf { it.jenis == JenisBangunan.MENARA || it.jenis == JenisBangunan.CANDI }?.let { p.kosongkanMenara(it); 1 } ?: 0
         Perintah.Jenis.GERBANG -> milik()?.let { (p.suruhGerbang(s, it) != null).angka() } ?: 0
         Perintah.Jenis.BONGKAR -> milik()?.let { p.suruhBongkar(s, it).angka() } ?: 0
         Perintah.Jenis.PINTU -> milik()?.let { p.suruhPintu(it).angka() } ?: 0
@@ -136,5 +141,9 @@ internal fun Perintah.jalankan(p: Permainan, nomor: Int): Int {
         Perintah.Jenis.TEMPATKAN -> milik()?.let { p.tempatkan(it, angka[1] != 0).angka() } ?: 0
         Perintah.Jenis.JUAL -> Sumber.values().getOrNull(angka[0])?.let { p.jual(s, it).angka() } ?: 0
         Perintah.Jenis.BELI -> Sumber.values().getOrNull(angka[0])?.let { p.beli(s, it).angka() } ?: 0
+        Perintah.Jenis.UPETI -> p.kampung.getOrNull(angka[0])?.let { p.kirimUpeti(s, it).angka() } ?: 0
+        Perintah.Jenis.NIAGA -> if (angka[0] < 0) p.suruhNiaga(regu, null) else p.kampung.getOrNull(angka[0])?.let { p.suruhNiaga(regu, it) } ?: 0
+        Perintah.Jenis.OBOR -> p.padamkan(regu, angka[0] != 0)
+        Perintah.Jenis.TUAH -> p.kesaktian.lepaskan(s, angka[0], angka[1]).angka()
     }
 }

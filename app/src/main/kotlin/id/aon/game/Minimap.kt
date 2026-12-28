@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.RectF
 import android.os.SystemClock
 import id.aon.inti.JenisBangunan
@@ -13,6 +14,9 @@ import id.aon.inti.KameraIso
 import id.aon.inti.Medan
 import id.aon.inti.Permainan
 import id.aon.inti.Sumber
+import id.aon.inti.kampung
+import id.aon.inti.tampak
+import id.aon.inti.tanpaKabut
 
 /**
  * Peta kecil daerah di sekitar kamera, searah dengan tampilan utama: medan, sumber daya, bangunan,
@@ -23,6 +27,11 @@ class Minimap(private val permainan: Permainan, private val rupa: List<RupaKeraj
     private val piksel = IntArray(peta.lebar * peta.tinggi)
     /** Medan dari atas, utara di atas; dipakai juga oleh [PetaBesar]. */
     val medan: Bitmap = Bitmap.createBitmap(peta.lebar, peta.tinggi, Bitmap.Config.ARGB_8888)
+    /** Yang belum didatangi dan yang ditinggalkan, setengah ukuran [medan]; dipakai juga oleh [PetaBesar]. */
+    val kabut: Bitmap = Bitmap.createBitmap(peta.lebar / 2, peta.tinggi / 2, Bitmap.Config.ARGB_8888)
+    private val pikselKabut = IntArray(kabut.width * kabut.height)
+    private var barisKabut = 0
+    private var adaKabut = false
     private var diperbarui = 0L
     private var baris = 0
     private val cat = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -95,6 +104,36 @@ class Minimap(private val permainan: Permainan, private val rupa: List<RupaKeraj
         medan.setPixels(piksel, 0, peta.lebar, 0, 0, peta.lebar, peta.tinggi)
     }
 
+    /** Seperti [perbaruiMedan], untuk kabutnya. */
+    private fun perbaruiKabut(banyak: Int) {
+        val ada = !permainan.tanpaKabut()
+        // Kabut yang baru hilang atau muncul langsung disusun seluruhnya.
+        val sampai = if (ada != adaKabut) kabut.height else minOf(barisKabut + banyak, kabut.height)
+        if (ada != adaKabut) barisKabut = 0
+        adaKabut = ada
+        if (!ada) return
+        val pandangan = permainan.kabut
+        for (y in barisKabut until sampai) for (x in 0 until kabut.width) {
+            pikselKabut[y * kabut.width + x] = when {
+                pandangan.terlihat(x * 2, y * 2, permainan.sudut) -> 0
+                pandangan.pernah(x * 2, y * 2, permainan.sudut) -> 90
+                else -> 176
+            } shl 24 or LapisKabut.WARNA
+        }
+        barisKabut = sampai
+        if (barisKabut < kabut.height) return
+        barisKabut = 0
+        kabut.setPixels(pikselKabut, 0, kabut.width, 0, 0, kabut.width, kabut.height)
+    }
+
+    /** Kabut di atas seluruh peta di [ruang], sepekat [alfa]. */
+    fun gambarKabut(c: Canvas, ruang: RectF, alfa: Int) {
+        if (!adaKabut) return
+        catKabut.alpha = alfa
+        c.drawBitmap(kabut, null, ruang, catKabut)
+    }
+    private val catKabut = Paint(Paint.FILTER_BITMAP_FLAG)
+
     fun gambar(c: Canvas, kamera: KameraIso, lebarLayar: Int, tinggiLayar: Int) {
         val kini = SystemClock.uptimeMillis()
         // Medan jarang berubah, jadi cukup disusun ulang sesekali.
@@ -110,9 +149,15 @@ class Minimap(private val permainan: Permainan, private val rupa: List<RupaKeraj
         c.clipRect(kotak.left + dp, kotak.top + dp, kotak.right - dp, kotak.bottom - dp)
         matriks.setValues(floatArrayOf(k, -k, x(0f, 0f), k / 2, k / 2, y(0f, 0f), 0f, 0f, 1f))
         c.drawBitmap(medan, matriks, null)
+        perbaruiKabut(5)
+        if (adaKabut) {
+            matriks.preScale(2f, 2f)
+            catKabut.alpha = 255
+            c.drawBitmap(kabut, matriks, catKabut)
+        }
 
         for (n in 0 until permainan.banyakPihak) for (b in permainan.bangunan(n)) {
-            if (b.runtuh) continue
+            if (b.runtuh || !permainan.tampak(b)) continue
             val px = x(b.x + 0.5f, b.y + 0.5f)
             val py = y(b.x + 0.5f, b.y + 0.5f)
             if (!kotak.contains(px, py)) continue
@@ -124,13 +169,22 @@ class Minimap(private val permainan: Permainan, private val rupa: List<RupaKeraj
             cat.color = rupa[n].warna
             c.drawRect(px - s + dp, py - s + dp, px + s - dp, py + s - dp, cat)
         }
+        for (k in permainan.kampung) belahKetupat(c, x(k.x, k.y), y(k.x, k.y), 3f * dp, if (k.pemegang < 0) Color.WHITE else rupa[k.pemegang].warna)
         for (n in 0 until permainan.banyakPihak) {
             cat.color = if (n == permainan.sudut) Color.WHITE else Color.rgb(255, 90, 70)
             for (w in permainan.warga(n)) {
-                if (w.tidur) continue
+                if (w.tidur || !permainan.tampak(w)) continue
                 val px = x(w.x, w.y)
                 val py = y(w.x, w.y)
-                if (kotak.contains(px, py)) c.drawCircle(px, py, (if (w.jenis.laut && w.jenis != JenisUnit.PERAHU) 2.4f else 1.5f) * dp, cat)
+                if (!kotak.contains(px, py)) continue
+                if (w.jenis == JenisUnit.DATU) {
+                    // Datu ditandai bulatan emas; tepinya putih atau merah menurut pihaknya.
+                    val warna = cat.color
+                    c.drawCircle(px, py, 4.4f * dp, cat)
+                    cat.color = Gaya.EMAS
+                    c.drawCircle(px, py, 3f * dp, cat)
+                    cat.color = warna
+                } else c.drawCircle(px, py, (if (w.jenis.laut && w.jenis != JenisUnit.PERAHU) 2.4f else 1.5f) * dp, cat)
             }
         }
 
@@ -160,6 +214,22 @@ class Minimap(private val permainan: Permainan, private val rupa: List<RupaKeraj
         lukis.tulisan.color = Gaya.TEKS
         c.drawText("Peta", tombolPeta.centerX(), tombolPeta.centerY() + 4.5f * dp, lukis.tulisan)
     }
+
+    /** Tanda kampung: berwarna kerajaan yang dirangkulnya, putih bila merdeka. */
+    private fun belahKetupat(c: Canvas, px: Float, py: Float, r: Float, warna: Int) {
+        if (!kotak.contains(px, py)) return
+        for ((s, w) in listOf(r + 1.2f * dp to Color.BLACK, r to warna)) {
+            cat.color = w
+            jejak.rewind()
+            jejak.moveTo(px, py - s)
+            jejak.lineTo(px + s, py)
+            jejak.lineTo(px, py + s)
+            jejak.lineTo(px - s, py)
+            jejak.close()
+            c.drawPath(jejak, cat)
+        }
+    }
+    private val jejak = Path()
 
     private companion object {
         const val LEBAR = 112f

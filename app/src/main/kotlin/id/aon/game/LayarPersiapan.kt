@@ -37,6 +37,7 @@ class LayarPersiapan(
     private val rincian = wadah()
     private val cepat = wadah()
     private val daftar = wadah()
+    private val aturan = wadah()
 
     init {
         tata()
@@ -44,14 +45,16 @@ class LayarPersiapan(
     }
 
     override fun kepala() = kepala("‹ Kembali", "Permainan baru", "") { kembali() }
-    override fun satuKolom() = listOf<View>(mode) to listOf<View>(peta, rincian, cepat, daftar)
-    override fun duaKolom() = listOf<View>(mode, peta, cepat) to listOf<View>(rincian, daftar)
+    override fun satuKolom() = listOf<View>(mode) to listOf<View>(peta, rincian, cepat, daftar, aturan)
+    override fun duaKolom() = listOf<View>(mode, peta, cepat, aturan) to listOf<View>(rincian, daftar)
 
     /** Tulis ulang semua bagian sesudah pilihan berubah. */
     private fun segarkan() {
         isiRincian()
         isiCepat()
         isiDaftar()
+        aturan.removeAllViews()
+        alat.aturan(aturan, pilihan.aturan) { p, nyala -> ubah { pilihan.aturan = pilihan.aturan.dengan(p, nyala) } }
         isiKaki()
         peta.tampilkan(dilihat) {
             when (it) {

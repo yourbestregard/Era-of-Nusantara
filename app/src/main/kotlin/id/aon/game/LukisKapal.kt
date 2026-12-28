@@ -9,6 +9,7 @@ import id.aon.inti.JenisUnit
 import id.aon.inti.KameraIso
 import id.aon.inti.Panah
 import id.aon.inti.Permainan
+import id.aon.inti.Saudagar
 import id.aon.inti.Warga
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -27,7 +28,7 @@ class LukisKapal(
         val r = rupa(w.pihak)
         val deret = r.kapal.getValue(w.jenis)
         val bingkai = when (w.jenis) {
-            JenisUnit.JUNG, JenisUnit.JUNG_PERANG -> if (w.berjalan || w.menyerang) 1 else 0
+            JenisUnit.JUNG, JenisUnit.JUNG_PERANG, JenisUnit.KAPAL_DAGANG, JenisUnit.PADEWAKANG -> if (w.berjalan || w.menyerang) 1 else 0
             JenisUnit.PERAHU -> {
                 if (w.bekerja && !w.berjalan) return r.jala[(w.lamaKerja / 0.7f).toInt() % 4][w.arah]
                 if (w.berjalan) 1 + (w.tempuh * 7f).toInt() % 8 else 0
@@ -38,32 +39,37 @@ class LukisKapal(
     }
 
     fun gambar(c: Canvas, w: Warga, zoom: Float) {
-        if (w.berjalan) jejak(c, w)
-        val jam = SystemClock.uptimeMillis()
-        val benih = w.id * 1.7f
-        val px = kamera.keLayarX(w.x, w.y)
-        val py = kamera.keLayarY(w.x, w.y)
-        c.save()
+        if (w.berjalan) jejak(c, w.x, w.y, w.arah, setengahPanjang(w.jenis))
         // Perahu kecil lebih mudah diombang-ambingkan daripada jung.
-        val ringan = if (w.jenis == JenisUnit.PERAHU) 2.2f else 1.1f
-        c.rotate(ringan * sin(jam / 760f + benih), px, py)
+        oleng(c, rupa(w), w.x, w.y, if (w.jenis == JenisUnit.PERAHU) 2.2f else 1.1f, w.id * 1.7f, zoom)
+    }
+
+    /** Kapal saudagar asing [s] di [l]; asalnya bergantian menurut nomornya. */
+    fun saudagar(c: Canvas, s: Saudagar, l: Saudagar.Letak, zoom: Float) {
+        jejak(c, l.x, l.y, l.arah, SETENGAH_SAUDAGAR)
+        oleng(c, gambar.saudagar[s.nomor % 2][l.arah], l.x, l.y, 1f, s.nomor * 2.3f, zoom)
+    }
+
+    private fun oleng(c: Canvas, s: Gambar.Sprite, x: Float, y: Float, ringan: Float, benih: Float, zoom: Float) {
+        val jam = SystemClock.uptimeMillis()
+        c.save()
+        c.rotate(ringan * sin(jam / 760f + benih), kamera.keLayarX(x, y), kamera.keLayarY(x, y))
         c.translate(0f, kamera.skala * 0.022f * sin(jam / 520f + benih))
-        sprite(c, rupa(w), w.x, w.y, zoom)
+        sprite(c, s, x, y, zoom)
         c.restore()
     }
 
     /** Dua garis buih melebar di belakang buritan. */
-    private fun jejak(c: Canvas, w: Warga) {
-        val sudut = w.arah * SEPERDELAPAN
+    private fun jejak(c: Canvas, kx: Float, ky: Float, arah: Int, setengah: Float) {
+        val sudut = arah * SEPERDELAPAN
         val dx = cos(sudut)
         val dy = sin(sudut)
-        val setengah = setengahPanjang(w.jenis)
         val sk = kamera.skala
         cat.style = Paint.Style.STROKE
         for (s in intArrayOf(-1, 1)) for (k in 0 until RUAS) {
             // Di tiap ruas makin jauh, makin lebar, dan makin samar.
-            fun x(t: Float) = w.x - dx * (setengah * (0.55f + t)) - s * dy * (0.1f + 0.34f * t) * setengah
-            fun y(t: Float) = w.y - dy * (setengah * (0.55f + t)) + s * dx * (0.1f + 0.34f * t) * setengah
+            fun x(t: Float) = kx - dx * (setengah * (0.55f + t)) - s * dy * (0.1f + 0.34f * t) * setengah
+            fun y(t: Float) = ky - dy * (setengah * (0.55f + t)) + s * dx * (0.1f + 0.34f * t) * setengah
             val a = k * PANJANG_RUAS
             val b = a + PANJANG_RUAS * 0.92f
             cat.color = Color.argb(150 - k * 150 / RUAS, 226, 244, 246)
@@ -75,8 +81,12 @@ class LukisKapal(
 
     /** Kilat dan asap di haluan sesaat sesudah cetbang ditembakkan; digambar di atas semua kapal. */
     fun asap(c: Canvas, w: Warga) {
-        if (w.jenis != JenisUnit.JUNG_PERANG || !w.menyerang) return
-        val f = w.faseSerang / 0.4f
+        // Padewakang menembak sambil terus berlayar, jadi dilihat dari cetbangnya yang baru dipakai.
+        val f = when {
+            w.jenis == JenisUnit.JUNG_PERANG && w.menyerang -> w.faseSerang / 0.4f
+            w.jenis == JenisUnit.PADEWAKANG && w.pulihSerang > 0f -> 1f - w.pulihSerang / w.jenis.jeda
+            else -> return
+        }
         if (f >= 1f) return
         val sudut = w.arah * SEPERDELAPAN
         val sk = kamera.skala
@@ -199,6 +209,7 @@ class LukisKapal(
         private const val RUAS = 5
         private const val PANJANG_RUAS = 0.32f
         private const val DETIK_KARAM = 5f
+        const val SETENGAH_SAUDAGAR = 1.3f
 
         /** Setengah panjang kapal, dalam petak. */
         fun setengahPanjang(j: JenisUnit) = when (j) {
@@ -206,6 +217,8 @@ class LukisKapal(
             JenisUnit.LANCARAN -> 1.15f
             JenisUnit.PELEDANG -> 1.1f
             JenisUnit.JUNG -> 1.25f
+            JenisUnit.KAPAL_DAGANG -> 1.02f
+            JenisUnit.PADEWAKANG -> 1.2f
             else -> 1.38f
         }
 
@@ -216,6 +229,8 @@ class LukisKapal(
             JenisUnit.LANCARAN, JenisUnit.PELEDANG -> 1.75f
             JenisUnit.KORA_KORA -> 1.85f
             JenisUnit.JUNG -> 2.2f
+            JenisUnit.KAPAL_DAGANG -> 1.95f
+            JenisUnit.PADEWAKANG -> 2.25f
             else -> 2.4f
         }
         fun tengah(j: JenisUnit) = if (j == JenisUnit.PERAHU) 0.2f else 0.55f

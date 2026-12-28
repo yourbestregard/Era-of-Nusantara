@@ -24,9 +24,16 @@ Seluruh antarmuka dan teks dalam gim berbahasa Indonesia, serta dirancang untuk 
 - **Peta Seluruh Nusantara (756 × 320 petak)** — Dari Aceh sampai Papua dalam tampilan isometrik 2× tajam, dengan gunung, danau, dan sungai besar tiap pulau. Peta kecil menampilkan sekitar kamera; tombol *Peta* membuka seluruh kepulauan dan daftar kerajaannya.
 - **Layar Sebelum Bermain** — Pilih kerajaan sendiri di peta, kerajaan mana saja yang menjadi lawan (sepulau, semua, atau satu per satu), dan tingkat tiap lawan. Pilihan terakhir diingat.
 - **Main Bersama Lewat Internet** — Buat room dan beri nama, atau masuk ke room yang tersedia untuk bermain atau menonton. Pemilik room mengatur slot pemain, kerajaan yang boleh dipilih, serta bot dan tingkatnya; pemain lain memilih kerajaannya sendiri. Ada obrolan di room dan di dalam permainan. Pemain yang terputus bisa kembali ke kerajaannya, dan selama itu komputer menggantikannya.
-- **Lawan Komputer Cerdas** — Empat tingkat (*Mudah*, *Sedang*, *Sulit*, *Sangat Sulit*) dengan modal dan kecepatan kerja yang sama dengan pemain; bedanya hanya kecerdasan. Komputer mengumpulkan sumber daya, membangun, bertani, naik zaman, dan menyerang bergelombang, juga terhadap sesama komputer. Bisa juga bermain tanpa lawan.
+- **Lawan Komputer Cerdas** — Empat tingkat (*Mudah*, *Sedang*, *Sulit*, *Sangat Sulit*) dengan modal dan kecepatan kerja yang sama dengan pemain; bedanya hanya kecerdasan. Komputer mengumpulkan sumber daya, membangun, bertani, memagari kotanya, naik zaman, dan menyerang bergelombang, juga terhadap sesama komputer. Bisa juga bermain tanpa lawan.
 - **Siklus Alam & Pangan Hidup** — Pohon dan semak buah tumbuh kembali setelah 7 menit; gunung berisi emas/batu (2.500 per petak). Ladang meliputi Kebun, Sawah, Kandang Kerbau, Kandang Ayam, dan Kandang Domba dengan pintu pagar yang dibuka-tutup warga serta hewan yang bergerak dan beranimasi.
 - **Alun-alun & Pasar** — Tiap kota punya alun-alun dengan tugu, balai, dan hiasan khas kerajaannya yang berganti tiap zaman; warga baru berkumpul di sana. Di pasar, kayu, makanan, dan batu ditukar dengan emas dengan harga yang naik turun mengikuti jual beli. Penduduk berbelanja di siang hari, dan malamnya pasar tutup.
+- **Kampung Merdeka, Upeti & Pedagang** — 52 kampung di letak sejarahnya, dari Haru sampai Marind, memberi hasil terus-menerus kepada kerajaan yang dipihaknya. Rangkul dengan upeti atau rebut dengan pasukan, lalu kirim pedagang dan kapal dagang untuk membawa pulang emas. Komputer ikut memperebutkannya.
+- **Kabut Perang** — Tanah yang belum didatangi gelap, yang ditinggalkan meredup, dan lawan hanya tampak di dekat orang atau bangunan sendiri. Komputer pun hanya menyerang yang pernah dilihatnya. Bisa dimatikan sebelum bermain.
+- **Malam, Harimau & Musim** — Malam hari pandangan menyusut; pasukan bisa memadamkan obornya untuk menyergap, dan harimau mengincar warga yang masih di luar. Musim hujan membuat sawah lebih cepat dipanen tetapi sungai meluap, sehingga jembatan menjadi rebutan.
+- **Berburu Rusa** — Kawanan rusa merumput di tepi hutan, lari bila diserang, dan berkembang biak selama masih tersisa sepasang.
+- **Lindungi Datu** — Pilihan sebelum bermain: penguasa tiap kerajaan, bermahkota dan berpayung kebesaran, turun ke medan dan menyemangati pasukan di dekatnya. Bila ia gugur, kerajaannya runtuh. Komputer pun menjaga datunya sendiri dan mengincar datumu.
+- **Tuah Candi** — Kekuatan pamungkas tiap kerajaan sejak Kemaharajaan, dari *Kutukan Telaga Batu* Sriwijaya, amukan gajah rimba Melayu, sampai badai Ternate. Terisi dalam 6 menit dengan hitung mundur yang terlihat semua pemain, lalu diarahkan ke tempat pilihanmu. Komputer pun memakainya dan menyingkir darinya. Bisa dimatikan sebelum bermain.
+- **Layar Akhir Bergrafik** — Sesudah permainan selesai tampil grafik kekuatan tiap kerajaan dari waktu ke waktu, hasil bumi, lawan yang dikalahkan, dan gelar menurut cara bermainmu.
 - **Menata Kota** — Bangunan bisa dipindahkan atau dibongkar, puingnya bisa dibersihkan, dan rancangan bangunan baru bisa diseret dengan kotak hijau dan merah sebagai penunjuk letak. Warga bisa dikirim ke sebuah bangunan langsung dari kartunya.
 - **Istana & Pegawai Kerajaan** — Istana mempercepat kerja dan menambah penduduk. Pegawainya menarik pajak dari rumah ke rumah, menyalakan obor, berpatroli, memperbaiki bangunan, dan ikut bertahan.
 - **Jalan, Jembatan & Sumur** — Pegawai tukang menyambung jalan sampai ke depan pintu tiap bangunan, membuat jembatan kayu yang melengkung mengikuti jalannya, menggali sumur, dan membongkar ruas lama yang tidak dipakai. Jalur yang sering dilewati orang ikut dijadikan jalan, sungai yang sering direnangi diberi jembatan, dan jalur yang lama sepi dibongkar lagi. Bila senggang, tukang memungut puing, menguras sumur kotor, dan menyapu alun-alun. Orang berjalan lebih cepat di jalan.
@@ -37,6 +44,7 @@ Seluruh antarmuka dan teks dalam gim berbahasa Indonesia, serta dirancang untuk 
 - **Pertahanan Kota** — Menara jaga yang memanah dan bisa diisi orang, pagar kayu dan benteng bata yang ditarik dengan jari, serta gerbang yang terbuka sendiri untuk kawan. Pukul *kentongan*, dan semua warga berlindung; ketuk lagi, semua kembali bekerja. Balai tabib menyembuhkan yang terluka.
 - **Satuan Khas** — Tiap kerajaan punya satu satuan yang tidak dimiliki kerajaan lain, seperti Bhayangkara Majapahit, penunggang jara Bima, penyumpit Tanjungpura, dan kora-kora Ternate, masing-masing dengan satu kemampuan sendiri.
 - **Kapal & Perang Laut** — Dermaga di tepi pantai membuat perahu nelayan, jung pengangkut pasukan, lancaran yang cepat, dan jung perang bercetbang. Seberangkan pasukan ke pulau mana pun; komputer juga berlayar, mendarat, mengawal kapalnya, dan menjemput pasukannya.
+- **Selat, Saudagar & Cukai** — Jung Cina dan dhow Teluk Persia hilir mudik lewat 29 selat, dari Selat Malaka sampai Selat Sele. Dermaga di tepi selat memungut emas dari tiap kapal yang lewat, juga dari kapal kerajaan lain.
 - **Kendali Pasukan** — Tiga regu, titik kumpul, tombol warga menganggur beserta kabar sebab mereka berhenti bekerja, dan serang sambil jalan.
 - **Kawasan Kota yang Meluas** — Tanah kota terbentang 20 petak dari candi, dan setiap bangunan yang sudah jadi (selain pagar dan menara) menambah 10 petak di sekelilingnya. Pagar dan menara boleh 2 petak di luar batasnya. Tanah kerajaan lain tidak bisa dibangun selama kerajaannya masih berdiri. Batasnya tampak di peta saat memilih letak, dan aturan yang sama berlaku bagi lawan.
 - **Pembangunan & Pertempuran** — Pembangunan tampil dalam 3 tahap; pertempuran mendukung pilihan satuan, blok banyak unit, animasi tempur mulus, unit gugur, dan peringatan serangan.
@@ -106,6 +114,14 @@ Setiap bangunan menempati lahan `3 × 3` petak, kecuali menara, pagar, benteng, 
 
 Memindahkan bangunan memakan 70% biayanya dan ia dibangun ulang di tempat baru; membongkar mengembalikan separuh bahannya, atau kurang bila bangunannya rusak. Candi tidak bisa dipindahkan atau dibongkar; dermaga, menara, dan pagar hanya bisa dibongkar.
 
+### Berburu, malam, dan musim
+
+- **Rusa:** 120 makanan seekor, dipikul 20 sekali jalan. Sekali terkena lembing seluruh kawanan lari; kawanan bertambah selama masih tersisa dua ekor.
+- **Pandangan** di siang hari 13 petak dari candi dan menara, 10 dari istana, dermaga, kapal perang, dan penunggang kuda, 9 dari pemanah, 8 dari pasukan lain, 7 dari warga dan bangunan biasa. Malam hari menjadi 65%-nya.
+- **Obor padam:** pasukan baru terlihat dalam 3 petak (atau di dekat obor dan menara lawan), berjalan 20% lebih lambat, dan serangan pertamanya 50% lebih kuat.
+- **Harimau** keluar sejak malam kedua dan mengincar yang tidak dijaga api atau pasukan; pagi hari kembali ke hutan.
+- **Musim** berganti tiap dua hari, dimulai dari kemarau. Musim hujan: panen sawah 35% lebih cepat, berenang jauh lebih pelan dan terluka.
+
 ### Pasukan
 
 | Satuan | Sejak | Biaya | Lama | Nyawa / Daya di Wanua (tambahan tiap zaman) | Laju | Jeda serang | Unggul atas | Kalah oleh |
@@ -114,6 +130,18 @@ Memindahkan bangunan memakan 70% biayanya dan ia dibangun ulang di tempat baru; 
 | **Pemanah** | Kedatuan | 60 kayu, 25 emas | 15 detik | 40 / 9 (+12 / +2), jangkauan 5 petak | 0,9× | 1,7 detik | Pendekar | Prajurit, Gajah perang |
 | **Pendekar** | Kedatuan | 60 makanan, 25 emas | 15 detik | 50 / 6 (+18 / +2) | 1,3× | 0,7 detik | Prajurit | Pemanah, Gajah perang |
 | **Gajah perang** | Kemaharajaan | 160 makanan, 90 emas | 35 detik | 210 / 23 (+55 / +6), memakan 2 tempat tinggal | 0,75× | 2,2 detik | Pemanah, Pendekar | Prajurit |
+
+### Kampung dan pedagang
+
+- **Upeti** 80 emas, ditambah 40 emas untuk tiap kampung yang sudah memihak. Utusan bersiap 15 detik lalu menempuh 2,2 petak tiap detik; kampung di seberang laut memerlukan dermaga.
+- **Merebut:** 5 orang di dekat balainya selama 20 detik. Makin banyak orang makin cepat, dan tidak bisa selama pasukan dua kerajaan ada di sana.
+- **Hasil** 20 sampai 50 satuan tiap menit, atau satu kemudahan: gajah 40% lebih murah (Pasemah), kapal 30% lebih murah (Jepara, Lamalera, Buton), tempaan 35% lebih murah (Kedah, Belitung, Banggai), pasukan pulih 60% lebih cepat (Muaro Jambi, Buru). Daftarnya ada di dalam gim dan di [`RANCANGAN.md`](RANCANGAN.md), tahap 22.
+
+| Pengangkut | Dilatih di | Biaya | Lama | Nyawa di Wanua | Emas sekali jalan |
+| --- | --- | --- | --- | --- | --- |
+| **Pedagang** | Pasar | 40 makanan, 40 kayu | 14 detik | 35 | 12, ditambah 0,75 tiap petak jaraknya |
+| **Kapal dagang** | Dermaga | 110 kayu, 20 emas | 22 detik | 120 | 15, ditambah 0,9 tiap petak jaraknya |
+| **Padewakang** (khas Gowa, sejak Kedatuan) | Dermaga | 130 kayu, 45 emas | 26 detik | 170 | 1,5 kali kapal dagang; cetbangnya (daya 10, jangkauan 5 petak) menembak sambil berlayar |
 
 ### Kapal
 
@@ -126,6 +154,7 @@ Semua dibuat di dermaga dan hanya berlayar di laut, tidak di danau dan sungai.
 | **Lancaran** | Kedatuan | 90 kayu, 35 emas | 20 detik | 130 / 12 (+35 / +3), jangkauan 5,5 petak | 1,5× | Pemburu di laut: 1,6× terhadap jung perang, 1,25× terhadap kapal lain; memakan 2 tempat tinggal |
 | **Jung perang** | Kemaharajaan | 180 kayu, 110 emas | 38 detik | 270 / 38 (+70 / +9), jangkauan 8 petak | 0,85× | Cetbangnya merobohkan bangunan dekat pantai dan melukai yang bergerombol; memakan 3 tempat tinggal |
 
+- **Cukai selat:** dermaga paling jauh 20 petak dari tengah sebuah selat memungut 20 emas dari tiap kapal saudagar asing yang lewat dan 8 emas dari kapal kerajaan lain, sekali tiap lewat.
 - Orang di darat hanya 0,6× terhadap kapal, dan selain pemanah harus menunggu kapalnya merapat.
 - Jung yang karam di dekat pantai: penumpangnya berenang ke darat dengan separuh nyawa. Di laut lepas mereka ikut tenggelam.
 
@@ -137,7 +166,7 @@ Laju dibandingkan dengan warga (1×, jeda serang 1,4 detik); pegawai istana 1,1�
 
 ### Satuan khas
 
-Sejak Kedatuan tiap kerajaan bisa melatih satu satuan yang tidak dimiliki kerajaan lain, di barak atau di dermaga (peledang dan kora-kora). Golongannya menentukan untung-ruginya: yang bergolongan pendekar unggul atas prajurit dan kalah oleh pemanah, seperti pendekar biasa. Dasar sejarah dan mana yang rekaan ada di [`RANCANGAN.md`](RANCANGAN.md), tahap 21.
+Sejak Kedatuan tiap kerajaan bisa melatih satu satuan yang tidak dimiliki kerajaan lain, di barak atau di dermaga (peledang dan kora-kora). Gowa punya satu lagi, kapal dagang padewakang di bagian "Kampung dan pedagang". Golongannya menentukan untung-ruginya: yang bergolongan pendekar unggul atas prajurit dan kalah oleh pemanah, seperti pendekar biasa. Dasar sejarah dan mana yang rekaan ada di [`RANCANGAN.md`](RANCANGAN.md), tahap 21.
 
 | Kerajaan | Satuan | Golongan | Biaya | Nyawa / Daya di Wanua | Laju | Kemampuan |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -165,6 +194,20 @@ Sejak Kedatuan tiap kerajaan bisa melatih satu satuan yang tidak dimiliki keraja
 
 ---
 
+## Tuah Candi
+
+Terbuka di Zaman Kemaharajaan, siap sesudah 6 menit, dan terisi lagi setiap kali dipakai. Sesudah dilepas ada aba-aba 4 detik. Bangunan pusat dan datu tidak pernah habis nyawanya karena tuah. Dasar sejarah tiap nama ada di [`RANCANGAN.md`](RANCANGAN.md).
+
+| Jenis | Pengaruh | Kerajaan |
+| --- | --- | --- |
+| **Kutukan** | Lawan sejauh 7 petak menyerang 40% lebih lemah dan berjalan lebih lambat, 30 detik | Sriwijaya (*Kutukan Telaga Batu*), Wehali (*Lulik Wehali*), Tanjungpura (*Kabut Ipoh*), Sahulau (*Bisik Nunusaku*) |
+| **Amukan** | Kawanan liar menerjang jalur 32 petak: orang luka parah, pagar jebol, bangunan lain rusak hampir separuh | Melayu (*Amuk Gajah Rimba*), Bima (*Derap Jara Mbojo*), Umalulu (*Lari Kuda Sandel*), Kutai (*Kawanan Waprakeswara*) |
+| **Perisai** | Orang dan bangunan sendiri sejauh 8 petak hanya menerima 40% kerusakan, 30 detik | Gowa (*Benteng Somba Opu*), Negara Dipa (*Pagar Ulin Candi Agung*), Mataram Kuno (*Penjaga Seribu Candi*), Pajajaran (*Kabuyutan Pakuan*), Luwu (*Pamor Sawerigading*), Selaparang (*Tameng Rinjani*) |
+| **Pemulihan** | Orang dan kapal sendiri sejauh 7 petak mendapat kembali 72% nyawanya dalam 12 detik | Majapahit (*Sumpah Palapa*), Bali (*Tirta Empul*), Jailolo (*Orom Sasadu*) |
+| **Badai** | Kapal, orang, dan bangunan lawan sejauh 7 petak diterpa badai 20 detik; kapal yang paling parah | Samudera Pasai (*Angin Barat Samudera*), Ternate (*Badai Gapi*), Larantuka (*Arus Gonsalu*), Onin (*Badai Teluk Berau*) |
+
+---
+
 ## Tiga Zaman & Tingkat Kesulitan
 
 ### Perkembangan Zaman
@@ -174,7 +217,7 @@ Diteliti di **Candi** untuk meningkatkan efisiensi kerja dan kekuatan seluruh un
 | --- | --- | --- | --- | --- | --- | --- |
 | **Wanua** | *(Awal)* | — | 1,0× | 25 / 2 | 60 / 9 | Prajurit |
 | **Kedatuan** | 300 makanan, 100 emas | 40 detik | 1,2× | 30 / 3 | 80 / 12 | Pemanah, Pendekar, Bengkel (tempaan tingkat 1), Benteng bata, Balai tabib |
-| **Kemaharajaan** | 600 makanan, 300 emas | 60 detik | 1,4× | 35 / 4 | 100 / 15 | Gajah perang, tempaan tingkat 2 |
+| **Kemaharajaan** | 600 makanan, 300 emas | 60 detik | 1,4× | 35 / 4 | 100 / 15 | Gajah perang, tempaan tingkat 2, tuah candi |
 
 ### Tingkat Kesulitan Lawan AI
 
@@ -183,8 +226,8 @@ Modal awal dan kecepatan kerja semua tingkat sama dengan pemain. Tiap lawan bole
 | Tingkat | Serangan Pertama | Gelombang Awal → Maks | Target Warga | Kecerdasan Tambahan | Jeda Pikir |
 | --- | --- | --- | --- | --- | --- |
 | **Mudah** | Menit ke-12 | 3 → 6 prajurit | 9 | — | 2,0 detik |
-| **Sedang** | Menit ke-7 | 5 → 12 prajurit | 12 | Membela kotanya, memakai bengkel, menara, dan kentongan | 1,5 detik |
-| **Sulit** | Menit ke-5,5 | 5 → 18 prajurit | 18 | + mengimbangi jumlah dan jenis pasukan pemain, dua menara, balai tabib | 0,5 detik |
+| **Sedang** | Menit ke-7 | 5 → 12 prajurit | 12 | Membela kotanya, memagarinya, memakai bengkel, menara, dan kentongan | 1,5 detik |
+| **Sulit** | Menit ke-5,5 | 5 → 18 prajurit | 18 | + mengimbangi jumlah dan jenis pasukan pemain, dua menara, balai tabib, benteng bata | 0,5 detik |
 | **Sangat Sulit** | Menit ke-4 | 6 → 24 prajurit | 20 | + menyerbu candi, menyerang saat lengah, mundur saat kalah jumlah, tiga menara | 0,25 detik |
 
 ---
@@ -222,6 +265,8 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 - **Pagar dan benteng** — Pilih warga, buka *Pertahanan*, pilih pagarnya, lalu tarik dengan satu jari dari titik ke titik (dua jari menggeser peta) dan tekan *Letakkan*. Ketuk satu petak pagar untuk menjadikannya gerbang atau membongkarnya.
 - **Naik kapal** — Pilih orang lalu ketuk jung; jung merapat sendiri untuk menjemput. Mendarat: pilih jung yang berisi lalu ketuk daratan, atau tekan *Turunkan* untuk menurunkan semuanya di pantai terdekat.
 - **Menangkap ikan** — Pilih perahu nelayan lalu ketuk ikan di laut.
+- **Berburu** — Pilih warga lalu ketuk rusa.
+- **Padamkan obor** *(pasukan terpilih, sejak hari mulai gelap)* — Mengendap untuk menyergap; ketuk lagi untuk menyalakannya.
 - **Mengisi menara** — Pilih orang lalu ketuk menara; ketuk menaranya untuk mengeluarkan mereka.
 - **Ketuk tanah / seret ke tujuan** — Memerintahkan unit berjalan. Pasukan melawan musuh yang ditemui di jalan; yang diperintah saat sedang bertempur akan mundur.
 - **Kumpul** *(di kartu candi atau barak)* — Menentukan tempat berkumpul bagi yang baru dilatih. Warga yang dikumpulkan di pohon atau tambang langsung bekerja.
@@ -230,6 +275,8 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 - **Dua jari** — Geser peta dan cubit untuk zoom.
 - **Ketuk minimap** — Melompat langsung ke lokasi tersebut. Tombol **Peta** di bawahnya membuka peta seluruh Nusantara; ketuk sebuah kerajaan untuk melihat kotanya.
 - **Ketuk nama lawan di baris atas** — Mengganti lawan yang ditampilkan, bila lebih dari satu.
+- **Ketuk lambang tuah** *(tepi kanan)* — Membidik tuah candi yang sudah siap: ketuk atau seret ke tempatnya, lalu tekan *Lepaskan*. Lambang kerajaan lain di kiri atas menyebutkan nama tuahnya.
+- **Ketuk kampung** — Membaca hasilnya, mengirim upeti, atau memilih pedagang. Dengan pasukan terpilih: datang merebutnya. Dengan pedagang terpilih: berdagang ke sana.
 - **Ketuk bangunan** — Melihat kartu keterangan (biaya, lama bangun, hasil), melatih unit, meneliti zaman, berdagang di pasar, atau mengatur pintu kandang. Tombol *Pindah*, *Bongkar*, *Kirim warga*, dan *Alihkan warga* juga ada di sini.
 - **Memilih letak bangunan** — Seret rancangannya atau ketuk tanah, lalu tekan *Letakkan*. Kotak hijau boleh menjadi tengah bangunan, yang merah tidak.
 - **Ketuk tunggul atau puing** *(dengan warga terpilih)* — Membersihkannya.
@@ -240,7 +287,7 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 
 ```text
 Era-of-Nusantara/
-├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 359 uji unit
+├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 439 uji unit
 ├── app/                     # Aplikasi Android (tampilan isometrik, sentuhan, suara, pembaruan)
 │   └── src/main/assets/     # Sprite WebP (2×), suara OGG, logo, dan catatan_rilis.txt
 ├── situs/                   # Website statis resmi (diterbitkan otomatis ke GitHub Pages)
@@ -248,7 +295,11 @@ Era-of-Nusantara/
 │   ├── buat_gambar.py       # Generator seluruh sprite (memerlukan numpy & Pillow)
 │   ├── gambar_kerajaan.py   # Bangunan khas tiap kerajaan (dipanggil juga oleh buat_gambar.py)
 │   ├── gambar_kota.py       # Alun-alun, pasar, dan gerak orang di kota (dipanggil juga oleh buat_gambar.py)
+│   ├── gambar_kampung.py    # Balai kampung, barang dagangan, pedagang, dan kapal dagang
 │   ├── gambar_kapal.py      # Kapal, dermaga, dan ikan
+│   ├── gambar_datu.py       # Penguasa 21 kerajaan dan payung kebesarannya
+│   ├── gambar_tuah.py       # Lambang tuah 21 kerajaan, kawanan gajah dan kuda liar
+│   ├── gambar_satwa.py      # Rusa, harimau, dan warga yang berburu
 │   ├── gambar_khas.py       # Satuan khas tiap kerajaan
 │   ├── buat_suara.py        # Perakit seluruh efek & musik CC0 (memerlukan numpy & ffmpeg)
 │   ├── buat_logo.py         # Generator logo Jung Sriwijaya & ikon adaptif Android

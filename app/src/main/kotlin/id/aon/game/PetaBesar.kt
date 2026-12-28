@@ -7,6 +7,8 @@ import android.graphics.RectF
 import id.aon.inti.JenisUnit
 import id.aon.inti.KameraIso
 import id.aon.inti.Permainan
+import id.aon.inti.kampung
+import id.aon.inti.saudagar
 
 /**
  * Peta seluruh Nusantara di atas permainan, dengan daftar kerajaan yang ikut bermain. Ketuk tempat di
@@ -50,20 +52,43 @@ class PetaBesar(
         lukis.cat.color = Color.argb(225, 18, 13, 9)
         c.drawRect(0f, 0f, lebar, tinggi, lukis.cat)
         val atas = atasAman + 10 * dp
-        hud.tulis(c, "Peta Nusantara", 14 * dp, atas + 24 * dp, 18f, Gaya.EMAS, Paint.Align.LEFT, tebal = true)
+        hud.tulis(c, "Peta Nusantara", 14 * dp, atas + 17 * dp, 18f, Gaya.EMAS, Paint.Align.LEFT, tebal = true)
+        val sahabat = permainan.kampung.count { it.pemegang == permainan.sudut }
+        if (permainan.kampung.isNotEmpty()) hud.tulis(
+            c, "◆ kampung: putih = merdeka" + if (permainan.penonton) "" else ", bersahabat denganmu $sahabat",
+            14 * dp, atas + 34 * dp, 11f, Gaya.TEKS, Paint.Align.LEFT, lebar - 110 * dp,
+        )
+        hud.tulis(c, "≈ selat bercukai · titik emas = kapal saudagar", 14 * dp, atas + 49 * dp, 11f, Gaya.TEKS, Paint.Align.LEFT, lebar - 28 * dp)
         tutup.set(lebar - 88 * dp, atas, lebar - 10 * dp, atas + 36 * dp)
         hud.gambarTombol(c, tutup, Gaya.UTAMA)
         hud.tulis(c, "Tutup", tutup.centerX(), tutup.centerY() + 5 * dp, 14f, Color.WHITE)
 
         val mendatar = lebar > tinggi
-        val isi = atas + 46 * dp
+        val isi = atas + 58 * dp
         // Tegak: daftar di bawah peta. Mendatar: di sebelah kanannya.
         if (mendatar) peta.atur(10 * dp, isi, lebar * 0.62f, tinggi - 14 * dp)
         else peta.atur(6 * dp, isi, lebar - 6 * dp, isi + lebar * 0.5f)
-        peta.gambar(c, minimap.medan, titik(), -1)
+        // Pulau dan letak kotanya diketahui semua orang, jadi kabutnya hanya tipis di sini.
+        peta.gambar(c, minimap.medan, titik(), -1) { minimap.gambarKabut(c, peta.kotak, 150) }
         c.save()
         c.clipRect(peta.kotak)
         val cat = lukis.cat
+        for (s in permainan.peta.selat) hud.tulis(c, "≈", peta.keLayarX(s.x + 0.5f), peta.keLayarY(s.y + 0.5f) + 4 * dp, 12f, SELAT, tebal = true)
+        for (s in permainan.saudagar) s.letak(permainan.waktu).let {
+            cat.color = Color.BLACK
+            c.drawCircle(peta.keLayarX(it.x), peta.keLayarY(it.y), 2.2f * dp, cat)
+            cat.color = Gaya.EMAS
+            c.drawCircle(peta.keLayarX(it.x), peta.keLayarY(it.y), 1.4f * dp, cat)
+        }
+        for (k in permainan.kampung) {
+            val x = peta.keLayarX(k.x)
+            val y = peta.keLayarY(k.y)
+            for ((s, w) in listOf(3.6f * dp to Color.BLACK, 2.6f * dp to if (k.pemegang < 0) Color.WHITE else rupa[k.pemegang].warna)) {
+                cat.color = w
+                lukis.segitiga(c, x - s, y, x + s, y, x, y - s)
+                lukis.segitiga(c, x - s, y, x + s, y, x, y + s)
+            }
+        }
         cat.style = Paint.Style.STROKE
         cat.strokeWidth = 2 * dp
         cat.color = Color.WHITE
@@ -112,5 +137,9 @@ class PetaBesar(
             val ket = if (runtuh) "runtuh" else "${permainan.zaman(n).nama} · kekuatan ${permainan.kekuatan(n)}"
             if (muatDua) hud.tulis(c, ket, r.left + 25 * dp, r.centerY() + 12 * dp, 10f, Gaya.REDUP, Paint.Align.LEFT, ruang)
         }
+    }
+
+    private companion object {
+        val SELAT = Color.rgb(170, 224, 244)
     }
 }

@@ -8,7 +8,7 @@ Rekaman mentah tidak disimpan di repositori. Ambil dulu ke satu folder:
   git clone --depth 1 https://github.com/karolpiczak/ESC-50 esc   (hanya klip berlisensi CC0)
 lalu, dari akar repositori (perlu numpy dan ffmpeg):
   python3 tools/buat_suara.py FOLDER
-Bunyi panah, kentongan, dan laut dibuat sendiri tanpa rekaman: python3 tools/buat_suara.py panah (atau kentongan, laut)
+Bunyi panah, kentongan, laut, uang, rimba, dan tuah dibuat sendiri tanpa rekaman: python3 tools/buat_suara.py panah (atau kentongan, laut, uang, rimba, tuah)
 """
 import functools, glob, os, subprocess, sys
 import numpy as np
@@ -208,6 +208,139 @@ def laut():
         b = [(0, derak(210 + 40 * i), 0.7), (0.32, derak(160), 0.8), (0.75, derak(250), 0.45), (0.35, cebur(1.8, 3600), 0.9), (1.0, cebur(1.5, 2400), 0.55)]
         b += [(0.9 + acak.uniform(0, 1.5), tetes(acak.uniform(160, 520), 0.14), acak.uniform(0.15, 0.4)) for _ in range(22)]
         simpan(f'karam_{i}', potong(campur(b), 2.7, 0.8), 0.85)
+
+
+def uang():
+    """Cukai diterima: beberapa keping emas jatuh berdenting ke dalam peti kayu."""
+    acak = np.random.default_rng(90)
+    def keping(nada):
+        t = np.arange(int(R * 0.45)) / R
+        s = np.zeros(len(t))
+        # Getar cakram logam tipis: perbandingan nadanya tidak bulat, yang tinggi cepat padam.
+        for kali, kuat, padam in ((1, 1, 15), (1.72, 0.7, 19), (2.41, 0.5, 26), (3.6, 0.32, 38), (5.2, 0.16, 60)):
+            s += kuat * np.sin(2 * np.pi * nada * kali * t + acak.uniform(0, 6)) * np.exp(-t * padam)
+        s[:20] *= np.linspace(0, 1, 20)
+        return s / np.abs(s).max()
+    for i in range(2):
+        isi, mulai = [], 0.0
+        for k in range(5):
+            isi.append((mulai, keping(2050 * 1.19 ** acak.integers(-2, 3)), 0.9 - 0.12 * k))
+            mulai += acak.uniform(0.05, 0.11)
+        simpan(f'cukai_{i}', potong(campur(isi), 0.8, 0.3), 0.45)
+
+
+def rimba():
+    """Auman harimau, guntur penanda musim hujan, dan hujan yang diputar berulang; tanpa rekaman."""
+    acak = np.random.default_rng(110)
+    def saring(s, *bentuk):
+        """Jumlah beberapa pita: (frekuensi tengah, lebar dalam oktaf, kuat)."""
+        f = np.maximum(np.fft.rfftfreq(len(s), 1 / R), 1)
+        w = sum(k * np.exp(-(np.log2(f / c) / lebar) ** 2) for c, lebar, k in bentuk)
+        return np.fft.irfft(np.fft.rfft(s) * w, len(s))
+    def halus(titik, n):
+        return np.interp(np.arange(n) / n, *zip(*titik))
+    for i, (detik, dasar) in enumerate(((2.1, 82), (1.7, 94))):
+        n = int(R * detik)
+        # Pita suara: denyut kasar yang naik lalu turun, parau karena getarnya tidak rata.
+        nada = dasar * halus(((0, 0.62), (0.22, 1.0), (0.45, 1.12), (1, 0.5)), n) * (1 + 0.05 * np.interp(np.arange(n), np.arange(0, n, 700), acak.normal(0, 1, len(range(0, n, 700)))))
+        fase = np.cumsum(nada) / R
+        denyut = (1 - fase % 1) ** 3 - 0.25
+        parau = 0.55 + 0.45 * np.sin(np.pi * fase) ** 2
+        napas = acak.normal(0, 0.32, n) * (0.4 + denyut.clip(0, 1))
+        s = denyut * parau + napas
+        # Mulut membuka lalu menutup: "a-um".
+        buka = halus(((0, 0), (0.25, 1), (0.5, 0.85), (0.85, 0.1), (1, 0)), n)
+        terbuka = saring(s, (240, 0.7, 1.0), (760, 0.45, 1.3), (1500, 0.4, 0.8), (2900, 0.5, 0.35))
+        tertutup = saring(s, (190, 0.8, 1.3), (430, 0.4, 0.7), (1100, 0.4, 0.15))
+        kuat = halus(((0, 0), (0.1, 0.5), (0.28, 1), (0.55, 0.8), (1, 0)), n)
+        simpan(f'harimau_{i}', potong(np.tanh(2.2 * (terbuka * buka + tertutup * (1 - buka)) * kuat / np.abs(terbuka).max()), detik, 0.3), 0.85)
+    # Guntur: sambaran jauh, lalu gemuruh yang bergulung.
+    n = int(R * 4.2)
+    t = np.arange(n) / R
+    guntur = saring(acak.normal(0, 1, n), (700, 1.1, 0.5), (180, 0.9, 1.0)) * np.exp(-t * 5) * np.clip(t / 0.05, 0, 1)
+    gulung = halus([(k / 14, acak.uniform(0.25, 1) * (1 - k / 14) ** 0.8) for k in range(15)], n)
+    guntur = guntur * 1.3 + saring(acak.normal(0, 1, n), (75, 0.8, 1.0), (210, 0.7, 0.6)) * gulung * np.clip(t / 0.25, 0, 1)
+    simpan('musim_0', potong(np.tanh(1.5 * guntur / np.abs(guntur).max()), 4.2, 1.6), 0.8)
+    # Hujan: derau lebat di dedaunan ditambah ribuan tetes; ujungnya dilipat ke awal supaya ulangannya mulus.
+    detik, lipat = 7.0, 1.0
+    n, m = int(R * detik), int(R * lipat)
+    sisi = []
+    for _ in range(2):
+        s = saring(acak.normal(0, 1, n + m), (4200, 1.5, 0.5), (900, 1.3, 0.35))
+        for _ in range(1500):
+            a = acak.integers(0, n + m - 900)
+            u = np.arange(900) / R
+            s[a:a + 900] += np.sin(2 * np.pi * acak.uniform(1500, 5200) * u) * np.exp(-u * 330) * acak.uniform(0.1, 0.9) ** 3
+        pudar = np.sqrt(np.linspace(0, 1, m))
+        s[:m] = s[:m] * pudar + s[n:] * pudar[::-1]
+        sisi.append(s[:n])
+    simpan('hujan_0', np.stack(sisi, 1), 0.6, 3)
+
+
+def tuah():
+    """Tuah candi: gong dan gamelan saat siap dan saat dilepas, lalu satu bunyi untuk tiap jenis tuah; tanpa rekaman."""
+    acak = np.random.default_rng(260)
+    def saring(s, *bentuk):
+        """Jumlah beberapa pita: (frekuensi tengah, lebar dalam oktaf, kuat)."""
+        f = np.maximum(np.fft.rfftfreq(len(s), 1 / R), 1)
+        return np.fft.irfft(np.fft.rfft(s) * sum(k * np.exp(-(np.log2(f / c) / lebar) ** 2) for c, lebar, k in bentuk), len(s))
+    def halus(titik, n):
+        return np.interp(np.arange(n) / n, *zip(*titik))
+    def derau(detik): return acak.normal(0, 1, int(R * detik))
+    def getar(nada, detik, isi, mulai=0.004):
+        """Logam dipukul: isi = (kelipatan nada, kuat, cepat padam)."""
+        t = np.arange(int(R * detik)) / R
+        s = sum(k * np.sin(2 * np.pi * nada * kali * t + acak.uniform(0, 6)) * np.exp(-t * padam) for kali, k, padam in isi)
+        return s * np.clip(t / mulai, 0, 1) / sum(k for _, k, _ in isi)
+    def gong(nada, detik):
+        # Dua getar yang nyaris sama nadanya menghasilkan ombak khas gong besar.
+        return getar(nada, detik, ((1, 1, 0.9), (1.013, 0.8, 0.9), (2.02, 0.5, 1.6), (2.74, 0.35, 2.6), (3.9, 0.2, 4), (5.4, 0.12, 7)), 0.012)
+    def bilah(nada, detik=1.6):
+        return getar(nada, detik, ((1, 1, 2.6), (1.006, 0.6, 2.6), (2.76, 0.32, 6), (5.4, 0.14, 13)))
+    slendro = [262 * 2 ** (i / 5) for i in range(11)]
+
+    simpan('tuah_siap_0', potong(campur([(0, gong(98, 3.4), 0.9)] + [(0.18 + 0.13 * i, bilah(slendro[n]), 0.42) for i, n in enumerate((0, 2, 3, 5, 7, 8, 10))]), 3.4, 1.4), 0.75)
+
+    n = int(R * 3.6)
+    desir = saring(derau(3.6), (420, 1.2, 1), (2400, 0.8, 0.3)) * halus(((0, 0), (0.3, 1), (0.42, 0.25), (1, 0)), n)
+    simpan('tuah_dilepas_0', potong(np.tanh(1.4 * campur([(0, gong(65, 3.6), 1.1), (0.9, gong(58, 2.7), 0.8), (0, desir / np.abs(desir).max(), 0.35)])), 3.6, 1.5), 0.9)
+
+    # Kutukan: dengung sumbang dan bisikan yang datang silih berganti.
+    n = int(R * 3.8); t = np.arange(n) / R
+    dengung = sum(np.sin(2 * np.pi * f * t + 0.8 * np.sin(2 * np.pi * g * t)) for f, g in ((73, 0.7), (77.8, 0.9), (110, 1.3), (155.6, 0.5)))
+    bisik = saring(derau(3.8), (1700, 0.35, 1), (3300, 0.4, 0.8), (6200, 0.5, 0.35)) * halus([(k / 22, acak.uniform(0, 1) ** 1.5 * (k % 2)) for k in range(23)], n)
+    simpan('tuah_kutukan_0', potong(np.tanh((dengung / 4 + 0.75 * bisik / np.abs(bisik).max()) * halus(((0, 0), (0.2, 1), (0.7, 0.9), (1, 0)), n) * 1.5), 3.8, 1.2), 0.75)
+
+    # Amukan: derap yang makin rapat dan lengking gajah.
+    derap, w = [], 0.0
+    while w < 3.0:
+        k = int(R * 0.22); u = np.arange(k) / R
+        derap.append((w, np.sin(2 * np.pi * (acak.uniform(48, 66) * u + 1.3 * (1 - np.exp(-u * 40)))) * np.exp(-u * 20) + 0.5 * saring(derau(0.22), (300, 1, 1)) * np.exp(-u * 45), acak.uniform(0.35, 0.8) * min(1, 0.4 + w)))
+        w += acak.uniform(0.045, 0.13)
+    n = int(R * 1.5)
+    fase = np.cumsum(430 * halus(((0, 0.7), (0.15, 1.05), (0.5, 1.22), (0.8, 1.05), (1, 0.75)), n) * (1 + 0.02 * np.sin(np.arange(n) / R * 2 * np.pi * 27))) / R
+    lengking = saring(np.tanh(3 * np.sin(2 * np.pi * fase) + 0.8 * np.sin(4 * np.pi * fase)) + 0.35 * derau(1.5), (900, 0.6, 1), (2100, 0.6, 0.9), (3600, 0.5, 0.5)) * halus(((0, 0), (0.08, 1), (0.7, 0.9), (1, 0)), n)
+    simpan('tuah_amuk_0', potong(np.tanh(1.3 * campur(derap + [(0.35, lengking / np.abs(lengking).max(), 0.6)])), 3.2, 0.7), 0.9)
+
+    # Perisai: dentang logam besar yang berkilau.
+    kilau = [(0.12 + 0.07 * i, getar(1500 * 1.12 ** i, 1.2, ((1, 1, 6), (2.7, 0.3, 12))), 0.16) for i in range(7)]
+    simpan('tuah_perisai_0', potong(campur([(0, getar(196, 2.8, ((1, 1, 1.8), (1.5, 0.6, 2.2), (2.41, 0.6, 3), (3.8, 0.4, 5), (6.1, 0.25, 9))), 1.0), (0.02, getar(294, 2.6, ((1, 1, 2), (2.41, 0.5, 4), (4.3, 0.3, 8))), 0.5)] + kilau), 2.8, 1.1), 0.75)
+
+    # Pemulihan: genta lembut yang naik di atas gemercik air.
+    air = np.zeros(int(R * 3.4))
+    for _ in range(150):
+        a, k = acak.integers(0, len(air) - 3000), 3000; u = np.arange(k) / R; f = acak.uniform(700, 2100)
+        air[a:a + k] += np.sin(2 * np.pi * (f * u + f * 3 * u * u)) * np.exp(-u * 70) * np.clip(u / 0.004, 0, 1) * acak.uniform(0.2, 1)
+    simpan('tuah_pemulihan_0', potong(campur([(0, air / np.abs(air).max() * halus(((0, 0), (0.15, 1), (0.6, 0.8), (1, 0)), len(air)), 0.3)] + [(0.22 * i, bilah(slendro[n] * 2, 2.0), 0.5) for i, n in enumerate((0, 2, 3, 5, 3, 7))]), 3.4, 1.3), 0.65)
+
+    # Badai: angin menderu dan guntur dekat.
+    n = int(R * 4.4); t = np.arange(n) / R
+    angin = sum(saring(derau(4.4), (c, 0.3, 1)) * halus([(k / 9, acak.uniform(0.15, 1)) for k in range(10)], n) for c in (260, 390, 560, 820)) * halus(((0, 0), (0.15, 1), (0.75, 0.9), (1, 0)), n)
+    sambar = np.zeros(n)
+    for w, k in ((0.5, 1.0), (2.3, 0.7)):
+        u = np.clip(t - w, 0, None)
+        sambar += k * (t > w) * (saring(derau(4.4), (1300, 1.4, 1)) * np.exp(-u * 13) + 1.5 * saring(derau(4.4), (85, 0.9, 1)) * np.exp(-u * 1.7))
+    simpan('tuah_badai_0', potong(np.tanh(1.6 * (angin / np.abs(angin).max() * 0.6 + sambar / np.abs(sambar).max())), 4.4, 1.3), 0.9)
 
 
 # ---------- musik ----------
@@ -463,12 +596,15 @@ def tanda_melayu():
 
 if __name__ == '__main__':
     os.makedirs(KELUAR, exist_ok=True)
-    if SUMBER in ('panah', 'kentongan', 'laut'):
+    if SUMBER in ('panah', 'kentongan', 'laut', 'uang', 'rimba', 'tuah'):
         globals()[SUMBER]()
         raise SystemExit
     panah()
     kentongan()
     laut()
+    uang()
+    rimba()
+    tuah()
     efek()
     tanda_sriwijaya()
     tanda_melayu()

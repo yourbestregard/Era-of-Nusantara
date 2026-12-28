@@ -6,7 +6,14 @@ import java.io.EOFException
 object Simpanan {
     private const val TANDA = 0x414F4E32 // "AON2"
 
-    class Isi internal constructor(val kamera: FloatArray, val susunan: Susunan, val waktu: Float, val data: ByteArray)
+    class Isi internal constructor(
+        val kamera: FloatArray, val susunan: Susunan, val waktu: Float, val data: ByteArray,
+        /** Permainannya dimulai di peta yang sudah berkampung. */
+        val berkampung: Boolean,
+    ) {
+        /** Peta baru yang sama dengan peta tempat permainan ini dimulai. */
+        fun peta() = Nusantara.buat(berkampung)
+    }
 
     fun tulis(kamera: FloatArray, p: Permainan): ByteArray {
         val k = PenulisBerkas()
@@ -16,6 +23,7 @@ object Simpanan {
         for (v in kamera) k.pecahan(v)
         k.bulat(if (p.penonton) -1 else p.susunan.saya)
         k.benar(p.susunan.bantuOtomatis)
+        k.daftar(p.susunan.aturan.nyala.map { it.ordinal }.sorted())
         k.bulat(p.banyakPihak)
         for (i in 0 until p.banyakPihak) {
             k.teks(p.kerajaanDari(i).kode)
@@ -31,11 +39,15 @@ object Simpanan {
     /** null bila berkasnya rusak, terpotong, atau dari versi game yang simpanannya berbeda. */
     fun baca(isi: ByteArray): Isi? = try {
         val k = Pembaca(isi)
-        if (k.bulat() != TANDA || !Keadaan.terbaca(k.bulat())) null
+        if (k.bulat() != TANDA) null
         else {
+            val versi = k.bulat()
+            require(Keadaan.terbaca(versi))
             val kamera = FloatArray(k.bulat().coerceIn(0, 8)) { k.pecahan() }
             val saya = k.bulat()
             val bantu = k.benar()
+            // Permainan yang dimulai sebelum ada pilihannya diteruskan tanpa kabut.
+            val aturan = if (versi >= Keadaan.KAMPUNG) Aturan(k.daftar().mapTo(LinkedHashSet()) { Pilihan.values()[it] }) else Aturan.POLOS
             val peserta = List(k.bulat().coerceIn(1, 64)) {
                 val kode = k.teks()
                 val kendali = Kendali.values()[k.bulat()]
@@ -46,7 +58,7 @@ object Simpanan {
             val banyak = k.bulat()
             val mulai = k.letak
             if (banyak != isi.size - mulai) null
-            else Isi(kamera, Susunan(peserta, saya, bantu), waktu, isi.copyOfRange(mulai, isi.size))
+            else Isi(kamera, Susunan(peserta, saya, bantu, aturan), waktu, isi.copyOfRange(mulai, isi.size), versi >= Keadaan.KAMPUNG)
         }
     } catch (e: EOFException) {
         null

@@ -4,6 +4,7 @@ import id.aon.inti.Bangunan
 import id.aon.inti.Ilmu
 import id.aon.inti.JenisBangunan
 import id.aon.inti.JenisUnit
+import id.aon.inti.Kampung
 import id.aon.inti.Latihan
 import id.aon.inti.Permainan
 import id.aon.inti.Sumber
@@ -11,9 +12,14 @@ import id.aon.inti.Warga
 import id.aon.inti.alasanTidakBisaBeli
 import id.aon.inti.alasanTidakBisaJual
 import id.aon.inti.alasanTidakBisaPindah
+import id.aon.inti.alasanTidakBisaTuah
+import id.aon.inti.alasanTidakBisaUpeti
+import id.aon.inti.bisaBerdagang
+import id.aon.inti.bisaPadamkanObor
 import id.aon.inti.butuhPekerja
 import id.aon.inti.calonPekerja
 import id.aon.inti.puingDekat
+import id.aon.inti.tampak
 
 /**
  * Semua yang bisa disuruh pemain dari layar, untuk unit yang sedang dipilihnya. Saat bermain
@@ -39,8 +45,11 @@ class Penyuruh(private val p: Permainan, private val kirim: ((String) -> Unit)? 
 
     fun jalan(x: Int, y: Int) = suruh(Perintah.Jenis.JALAN, terpilih, x, y)
     /** Yang tidak bersenjata, atau kapal yang tidak bisa mencapai sasarannya, tidak ikut. */
-    fun serang(w: Warga) = if (w.pihak == p.sudut || w.tidur) 0
+    fun serang(w: Warga) = if (w.pihak == p.sudut || w.tidur || !p.tampak(w)) 0
     else suruh(Perintah.Jenis.SERANG_UNIT, terpilih.filter { it.jenis.daya > 0 && (it.jenis.laut == w.jenis.laut || p.bisaMelawan(it, w)) }, w.id)
+    /** Pasukan terpilih memadamkan obornya, atau menyalakannya lagi bila semuanya sudah padam. Mengembalikan banyaknya. */
+    fun obor(padam: Boolean) = if (!p.bisaPadamkanObor) 0
+    else suruh(Perintah.Jenis.OBOR, terpilih.filter { it.tempur && it.padam != padam }, if (padam) 1 else 0)
     fun serang(b: Bangunan) = if (b.pihak == p.sudut || b.runtuh) 0
     else suruh(Perintah.Jenis.SERANG_GEDUNG, terpilih.filter { it.jenis.daya > 0 && (!it.jenis.laut || p.bisaDiserbu(it, b)) }, b.id)
     fun kumpulkan(x: Int, y: Int) = when {
@@ -65,9 +74,11 @@ class Penyuruh(private val p: Permainan, private val kirim: ((String) -> Unit)? 
         p.alasanTidakBisaPagar(p.rencanaPagar(jenis, x0, y0, x1, y1)) == null &&
             suruh(Perintah.Jenis.PAGAR, wargaTerpilih, jenis.ordinal, x0, y0, x1, y1) > 0
 
+    /** Naik ke menara [b], atau datu berlindung di bangunan pusatnya. */
     fun isiMenara(b: Bangunan): Int {
-        if (!milikku(b) || b.jenis != JenisBangunan.MENARA || !b.selesai) return 0
-        val regu = terpilih.filter { it.jenis.muatMenara }
+        val pusat = b.jenis == JenisBangunan.CANDI
+        if (!milikku(b) || !pusat && b.jenis != JenisBangunan.MENARA || !b.selesai) return 0
+        val regu = terpilih.filter { it.jenis.muatMenara && (!pusat || it.jenis == JenisUnit.DATU) }
         val muat = maxOf(0, b.jenis.tampung - b.penghuni)
         return if (muat == 0) 0 else suruh(Perintah.Jenis.ISI_MENARA, regu, b.id, perkiraan = minOf(regu.size, muat))
     }
@@ -92,15 +103,22 @@ class Penyuruh(private val p: Permainan, private val kirim: ((String) -> Unit)? 
         p.calonPekerja(b, menganggur).isNotEmpty() && suruh(Perintah.Jenis.TEMPATKAN, b.id, if (menganggur) 1 else 0)
     fun jual(jenis: Sumber) = p.alasanTidakBisaJual(jenis) == null && suruh(Perintah.Jenis.JUAL, jenis.ordinal)
     fun beli(jenis: Sumber) = p.alasanTidakBisaBeli(jenis) == null && suruh(Perintah.Jenis.BELI, jenis.ordinal)
+    fun upeti(k: Kampung) = p.alasanTidakBisaUpeti(k) == null && suruh(Perintah.Jenis.UPETI, k.nomor)
+    /** Pedagang terpilih berdagang ke [k]; null = kampung sahabat yang paling cocok. */
+    fun berdagang(k: Kampung?): Int {
+        val regu = terpilih.filter { it.jenis.dagang && (k == null || p.bisaBerdagang(it, k)) }
+        return if (k != null && k.pemegang != p.sudut) 0 else suruh(Perintah.Jenis.NIAGA, regu, k?.nomor ?: -1)
+    }
     fun pintu(b: Bangunan) = milikku(b) && b.kawanan != null && suruh(Perintah.Jenis.PINTU, b.id)
     fun latih(b: Bangunan, l: Latihan) =
         milikku(b) && p.alasanTidakBisaLatih(b, l) == null && suruh(Perintah.Jenis.LATIH, b.id, l.ordinal)
 
     /** Petak bangunan itu sendiri = hapus titik kumpulnya. */
     fun titikKumpul(b: Bangunan, x: Int, y: Int) =
-        milikku(b) && b.latihan.isNotEmpty() && suruh(Perintah.Jenis.TITIK_KUMPUL, b.id, x, y)
+        milikku(b) && b.bisaKumpul && suruh(Perintah.Jenis.TITIK_KUMPUL, b.id, x, y)
 
     fun naikZaman() = p.alasanTidakBisaNaik() == null && suruh(Perintah.Jenis.NAIK_ZAMAN)
     fun tempa(i: Ilmu) = p.alasanTidakBisaTempa(i) == null && suruh(Perintah.Jenis.TEMPA, i.ordinal)
+    fun tuah(x: Int, y: Int) = p.alasanTidakBisaTuah() == null && p.alasanTidakBisaTuah(x, y) == null && suruh(Perintah.Jenis.TUAH, x, y)
     fun kentongan() = suruh(Perintah.Jenis.KENTONGAN, if (p.berlindung) 0 else 1)
 }

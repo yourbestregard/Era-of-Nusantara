@@ -24,8 +24,8 @@ object Panduan {
     /** Bab pertama sengaja tentang menang dan kalah: itu yang paling dulu ditanyakan pemain baru. */
     val bab: List<Bab> by lazy {
         listOf(
-            menangKalah(), langkahAwal(), kerajaan(), kendali(), layar(), sumberDaya(), bangunan(), pasukan(), kapal(), satuanKhas(),
-            zaman(), kehidupanKota(), bertahan(), menyerang(), tingkatLawan(), mainBersama(), kalauBingung(), istilah(),
+            menangKalah(), langkahAwal(), kerajaan(), kendali(), layar(), sumberDaya(), bangunan(), kampung(), pasukan(), kapal(), satuanKhas(),
+            zaman(), tuahCandi(), kehidupanKota(), alam(), bertahan(), menyerang(), tingkatLawan(), mainBersama(), kalauBingung(), istilah(),
         )
     }
 
@@ -45,6 +45,7 @@ object Panduan {
                 "Bila kerajaan lain masih bertarung, kamu boleh terus melihat dengan tombol Tonton.",
                 "Candi yang rusak bisa diperbaiki gratis: pilih warga, lalu ketuk candi.",
             ),
+            lindungiDatu(),
             Butir(
                 "Selama candi berdiri, kamu belum kalah",
                 "Kehilangan rumah, warga, atau seluruh pasukan belum berarti kalah. Latih lagi warga dari candi, lalu bangun kembali.",
@@ -53,6 +54,7 @@ object Panduan {
                 "Yang tidak menentukan menang",
                 "Angka di sebelah gambar pedang hanya perbandingan kekuatan, bukan nilai akhir.",
                 "Tidak ada batas waktu dan tidak ada seri.",
+                "Gelar di layar akhir hanya kenang-kenangan dari cara bermainmu.",
                 "Keluar saat main sendiri bukan berarti kalah: permainanmu tersimpan dan bisa dilanjutkan.",
             ),
             Butir(
@@ -65,6 +67,15 @@ object Panduan {
                 "Bila tidak ada kerajaan lain yang ikut, tidak ada menang atau kalah. Cocok untuk belajar membangun kota.",
             ),
         ),
+    )
+
+    private fun lindungiDatu() = Butir(
+        "Pilihan \"Lindungi Datu\"",
+        "Bila dinyalakan sebelum bermain, tiap kerajaan punya seorang datu di medan, bermahkota dan berpayung. Kerajaan yang datunya gugur langsung runtuh, meskipun candinya masih berdiri.",
+        "Pasukan sejauh ${Datu.JARI.toInt()} petak dari datu menyerang ${((Datu.SEMANGAT - 1) * 100).roundToInt()}% lebih kuat. Datu juga bisa bertarung, tetapi tidak bisa dilatih lagi.",
+        "Tombol bergambar datu di tepi kanan memilihnya, dan memerah saat ia diserang. Tekan Berlindung untuk menyembunyikannya di candi; di sana ia aman selama candinya berdiri, tetapi tidak menyemangati siapa pun.",
+        "Ia juga bisa mengisi menara. Tombol Pasukan tidak ikut memilih datu, supaya ia tidak terbawa menyerbu.",
+        contoh = Contoh.Orang(JenisUnit.DATU),
     )
 
     private fun kerajaan() = Bab(
@@ -88,7 +99,7 @@ object Panduan {
                 "Di layar sebelum bermain, ketuk sebuah kerajaan di peta untuk membaca kelebihannya, lalu tekan Mainkan kerajaan ini atau Jadikan lawan.",
                 "Lawan bisa dipilih sekaligus: Sepulau, Semua kerajaan, atau Tanpa lawan. Yang sepulau berjalan kaki kepadamu; yang di pulau lain harus menyeberang dengan kapal.",
                 "Tiap lawan punya tingkatnya sendiri; ketuk tingkatnya di daftar untuk mengganti. Pakai ${Kesulitan.MUDAH.nama} untuk pertama kali, atau tanpa lawan supaya bisa belajar tanpa diserang.",
-                "Pilihanmu diingat untuk permainan berikutnya.",
+                "Di bagian Pilihan permainan, ${Pilihan.values().dropLast(1).joinToString { it.nama.lowercase() }}, dan ${Pilihan.values().last().nama.lowercase()} bisa dinyalakan atau dimatikan. Semua pilihanmu diingat untuk permainan berikutnya.",
                 "Di dalam permainan, kartu petunjuk menuntunmu melewati langkah-langkah di bawah ini.",
             ),
         ) + Langkah.values().mapIndexed { i, l -> Butir("${i + 1}. ${l.judul}", l.petunjuk(), contoh = l.contoh) },
@@ -109,6 +120,7 @@ object Panduan {
                 "Pilih orangnya dulu, lalu ketuk tujuannya:",
                 "• tanah: berjalan ke sana",
                 "• pohon, semak, batu, atau emas: warga mengumpulkannya",
+                "• rusa: warga memburunya",
                 "• kebun, sawah, atau kandang: warga menggarapnya",
                 "• bangunan yang belum jadi atau rusak: warga membangun atau memperbaikinya",
                 "• orang atau bangunan lawan: menyerang",
@@ -165,7 +177,7 @@ object Panduan {
                 "Baris kedua",
                 "Biru di kiri adalah kerajaanmu, merah di kanan adalah lawan. Angka di sebelah gambar pedang menunjukkan kekuatannya.",
                 "Bila lawannya lebih dari satu, ketuk nama lawan untuk melihat lawan berikutnya.",
-                "Di tengah ada jam di dalam permainan. Di bawahnya, di kanan, ada lama kamu bermain.",
+                "Di tengah ada jam di dalam permainan, siang atau malam, dan musimnya. Di bawahnya, di kanan, ada lama kamu bermain.",
             ),
             Butir(
                 "Peta kecil",
@@ -182,6 +194,7 @@ object Panduan {
                 "Tombol di tepi kanan",
                 "Kentongan: semua warga berlindung. Ketuk lagi bila sudah aman.",
                 "Gambar warga dengan angka: banyaknya warga yang menganggur. Ketuk untuk menemukannya.",
+                "Lambang bulat dengan hitungan mundur: tuah candimu, sejak Zaman ${Tuah.ZAMAN.nama}. Lambang kerajaan lain berderet di kiri atas.",
                 "Angka 1, 2, 3: regu. Pilih pasukan lalu tahan tombolnya untuk menyimpan; ketuk untuk memanggilnya; ketuk dua kali untuk melihat ke sana.",
             ),
             Butir(
@@ -199,7 +212,7 @@ object Panduan {
                 contoh = Contoh.Hasil(Sumber.KAYU),
             ),
             Butir(
-                "Makanan", "Dari semak buah, kebun, sawah, dan kandang. Dipakai untuk melatih orang dan naik zaman.",
+                "Makanan", "Dari semak buah, rusa buruan, kebun, sawah, dan kandang. Dipakai untuk melatih orang dan naik zaman.",
                 contoh = Contoh.Hasil(Sumber.MAKANAN),
             ),
             Butir("Emas", "Dari tambang emas dan pajak istana. Dipakai untuk pasukan, tempaan, dan naik zaman.", contoh = Contoh.Hasil(Sumber.EMAS)),
@@ -220,6 +233,14 @@ object Panduan {
                 "Pilih warga, lalu ketuk ladangnya. Satu ladang bisa digarap beberapa warga.",
                 "Bila isinya habis, penggarapnya mengisi ulang sendiri dan gratis.",
                 contoh = Contoh.Gedung(JenisBangunan.SAWAH),
+            ),
+            Butir(
+                "Berburu rusa",
+                "Kawanan rusa merumput di luar kota, di tepi hutan. Pilih beberapa warga, lalu ketuk seekor rusa: mereka mendekat dan melemparkan lembing.",
+                "Seekor rusa memberi ${Rimba.DAGING} makanan, dan pemburu memikul ${Rimba.PIKULAN} sekali jalan. Sesudah habis, mereka mencari rusa berikutnya di dekat situ.",
+                "Sekali terkena lembing, seluruh kawanan lari. Rusa juga lari dari pasukan, jadi biarkan warga yang berburu.",
+                "Sisakan sedikitnya dua ekor supaya kawanannya bertambah lagi. Kawanan yang habis muncul lagi di tempat lain.",
+                contoh = Contoh.Orang(JenisUnit.RUSA),
             ),
             Butir(
                 "Jual beli di pasar",
@@ -266,7 +287,7 @@ object Panduan {
                 "Gajah perang kuat melawan kerumunan dan bangunan.",
                 "Lihat dulu pasukan lawan, lalu latih yang unggul atasnya. Pasukan campuran paling aman.",
             ),
-        ) + Latihan.values().filter { !it.unit.laut && it.unit.khas == null }.map(::satuan) + listOf(
+        ) + Latihan.values().filter { !it.unit.laut && !it.unit.dagang && it.unit.khas == null }.map(::satuan) + listOf(
             Butir(
                 "Naik pangkat",
                 Pangkat.values().filter { it.perlu > 0 }.map {
@@ -281,6 +302,42 @@ object Panduan {
         ),
     )
 
+    private fun kampung() = Bab(
+        "Kampung dan pedagang", "Mencari sahabat di luar kota",
+        listOf(
+            Butir(
+                "Kampung merdeka",
+                "Di seluruh Nusantara ada ${Nusantara.kampung.size} kampung yang tidak memihak siapa pun. Di peta kecil dan peta besar tandanya belah ketupat putih.",
+                "Kampung yang memihakmu memberi hasil terus-menerus selama permainan: emas, kayu, makanan, atau batu. Beberapa memberi kemudahan, misalnya pasukan gajah lebih murah.",
+                "Ketuk sebuah kampung untuk membaca hasilnya, siapa yang dipihaknya, dan cara merangkulnya.",
+            ),
+            Butir(
+                "Merangkul dengan upeti",
+                "Ketuk kampungnya, lalu Kirim upeti. Utusanmu berjalan ke sana, dan begitu ia tiba kampung itu bersahabat denganmu tanpa perang.",
+                "Upeti pertama ${Kampung.UPETI} emas, dan bertambah ${Kampung.UPETI_TAMBAH} emas untuk tiap kampung yang sudah memihakmu.",
+                "Kampung di seberang laut baru bisa dikirimi upeti sesudah kamu punya dermaga. Bila kerajaan lain mendahuluimu, emasnya kembali.",
+            ),
+            Butir(
+                "Merebut dengan pasukan",
+                "Kampung yang sudah memihak kerajaan lain hanya bisa direbut. Bawa pasukan ke dekat balainya dan bertahan di sana sampai bilahnya penuh.",
+                "${Kampung.REGU} orang perlu sekitar ${Kampung.LAMA_REBUT.roundToInt()} detik. Selama pasukan dua kerajaan ada di sana, tidak ada yang bisa menguasainya.",
+                "Kampung yang merdeka juga boleh direbut begitu saja, tanpa membayar upeti. Penduduknya tidak bisa diserang.",
+                "Pasukanmu tidak harus tinggal di sana sesudahnya, tetapi lawan bisa merebutnya kembali.",
+            ),
+            Butir(
+                "Berdagang",
+                "Latih pedagang di pasar. Ia berjalan sendiri ke kampung yang bersahabat, memuat barang, lalu pulang membawa emas ke pasar.",
+                "Makin jauh kampungnya, makin banyak emasnya. Pilih pedagangnya lalu ketuk sebuah kampung untuk menentukan tujuannya.",
+                "Jalur yang sering dilewati pedagang dijadikan jalan oleh tukang istana, dan di jalan mereka berjalan lebih cepat.",
+                "Pedagang tidak bersenjata. Lawan bisa mencegatnya, jadi jaga jalurnya; dan kamu pun bisa mencegat pedagang lawan.",
+            ),
+        ) + Latihan.values().filter { it.unit.dagang && it.unit.khas == null }.map(::satuan) + Butir(
+            "Hasil tiap kampung",
+            Nusantara.kampung.sortedWith(compareBy({ it.sumber?.ordinal ?: Sumber.values().size }, { -it.semenit })).groupBy { it.hasil }
+                .map { (hasil, daftar) -> "• ${besar(hasil)}: ${daftar.joinToString(", ") { it.nama }}" },
+        ),
+    )
+
     private fun satuanKhas() = Bab(
         "Satuan khas", "Yang hanya dimiliki satu kerajaan",
         listOf(
@@ -289,9 +346,10 @@ object Panduan {
                 "Sejak Zaman ${Zaman.KEDATUAN.nama} tiap kerajaan bisa melatih satu satuan yang tidak dimiliki kerajaan lain, di barak atau di dermaga. Tombolnya bertanda bintang.",
                 "Tiap satuan khas termasuk satu golongan. Yang bergolongan pendekar, misalnya, unggul atas prajurit dan kalah oleh pemanah seperti pendekar biasa.",
                 "Kelebihan kerajaanmu untuk suatu golongan berlaku juga bagi satuan khasnya.",
+                "Gowa punya dua: selain tubarani di barak, dermaganya membuat padewakang, kapal dagang yang bersenjata.",
                 "Kemampuan yang berpengaruh pada orang di dekatnya berlaku sejauh ${Khas.JARI_PENGARUH.toInt()} petak dan tidak bertumpuk, jadi sebarkan mereka di antara pasukanmu.",
             ),
-        ) + DaftarKerajaan.semua.mapNotNull { k -> Latihan.khas(k.kode)?.let { satuan(it, k.nama) } },
+        ) + DaftarKerajaan.semua.flatMap { k -> Latihan.semuaKhas(k.kode).map { satuan(it, k.nama) } },
     )
 
     /** [kerajaan] = nama pemiliknya bila khas. */
@@ -344,7 +402,18 @@ object Panduan {
                 "Lancaran cepat dan unggul atas jung perang serta kapal angkut. Jung perang menang atas bangunan di tepi pantai dan kapal yang bergerombol.",
                 "Pemanah dan menara di pantai bisa mengenai kapal. Prajurit hanya bisa menyerang kapal yang merapat.",
             ),
-        ) + Latihan.values().filter { it.unit.laut && it.unit.khas == null }.map(::satuan),
+            Butir(
+                "Cukai di selat",
+                "Kapal saudagar dari Cina dan Teluk Persia hilir mudik lewat selat-selat Nusantara. Mereka tidak memihak siapa pun dan tidak bisa diserang.",
+                "Dermaga yang jaraknya paling jauh ${Cukai.JARI.toInt()} petak dari tengah selat memungut ${Cukai.SAUDAGAR} emas dari tiap kapal saudagar yang lewat, dan ${Cukai.KAPAL} emas dari kapal kerajaan lain.",
+                "Saat memilih letak dermaga, selat di dekatnya bergaris biru, dan kartunya menyebut nama selatnya. Di peta besar selat bertanda ≈.",
+                "Kapalmu juga membayar di selat yang dijaga lawan. Robohkan dermaganya bila ingin bebas lewat.",
+            ),
+            Butir(
+                "Nama selatnya",
+                Nusantara.SELAT.map { it.nama.removePrefix("Selat ") }.distinct().chunked(10).map { "• ${it.joinToString(", ")}" },
+            ),
+        ) + Latihan.values().filter { it.unit.laut && !it.unit.dagang && it.unit.khas == null }.map(::satuan),
     )
 
     private fun zaman() = Bab(
@@ -357,7 +426,8 @@ object Panduan {
         ) + Zaman.values().filter { it != Zaman.WANUA }.map { z ->
             val baru = Latihan.values().filter { it.zaman == z && it.unit.khas == null }.map { it.nama } +
                 listOfNotNull("satuan khas kerajaanmu".takeIf { z == Zaman.KEDATUAN }) +
-                JenisBangunan.values().filter { it.zaman == z && !it.gerbang }.map { it.nama.lowercase() }
+                JenisBangunan.values().filter { it.zaman == z && !it.gerbang }.map { it.nama.lowercase() } +
+                listOfNotNull("tuah candi".takeIf { z == Tuah.ZAMAN })
             Butir(
                 "Zaman ${z.nama}",
                 "Biaya: ${biaya(listOf(Sumber.MAKANAN to z.makanan, Sumber.EMAS to z.emas))}, ${z.lama.roundToInt()} detik.",
@@ -370,6 +440,43 @@ object Panduan {
                 "Tingkat 2 memerlukan Zaman ${Ilmu.BILAH.zaman(2).nama}.",
             Contoh.Gedung(JenisBangunan.BENGKEL),
         ),
+    )
+
+    private fun tuahCandi() = Bab(
+        "Tuah candi", "Kekuatan pamungkas tiap kerajaan",
+        listOf(
+            Butir(
+                "Apa itu tuah",
+                "Tiap kerajaan punya satu tuah. Tuahnya terbuka di Zaman ${Tuah.ZAMAN.nama}, siap sesudah ${menit(Tuah.LAMA_ISI)} menit, lalu terisi lagi setiap kali dipakai.",
+                "Tuah membantu memenangkan pertempuran, bukan menggantikannya: candi dan datu tidak pernah habis nyawanya karena tuah.",
+                "Bisa dimatikan di bagian Pilihan permainan sebelum mulai. Lawan juga memakainya.",
+            ),
+            Butir(
+                "Melepas tuah",
+                "Ketuk lambangnya di tepi kanan. Bila sudah siap, latarnya keemasan; bila belum, artinya dan sisa waktunya dijelaskan.",
+                "Ketuk atau seret ke tempat yang dituju, lalu tekan Lepaskan. Tombolnya menyebut berapa yang akan terkena.",
+                "Hanya tempat yang pernah didatangi yang bisa dituju.",
+            ),
+            Butir(
+                "Bersiap menghadapi tuah lawan",
+                "Hitungan mundur tuah semua kerajaan tampil di kiri atas. Yang merah bertulisan Siap! bisa dilepas kapan saja; ketuk lambangnya untuk membaca namanya.",
+                "Sesudah dilepas ada aba-aba ${Tuah.ABA_ABA.toInt()} detik: lingkaran atau jalurnya sudah tampak di tanah. Bawa pasukanmu keluar dari sana.",
+                "Jangan mengumpulkan semua pasukan di satu tempat bila tuah lawan sudah siap.",
+            ),
+        ) + JenisTuah.values().map { j ->
+            val milik = Tuah.semua.filter { it.jenis == j }
+            Butir(
+                "Tuah ${j.nama}",
+                listOf(besar(j.arti) + ".", when (j) {
+                    JenisTuah.KUTUKAN -> "Lepaskan ke pasukan yang menyerbu kotamu, atau ke pembela kota lawan sebelum kamu menyerbu. Menara lawan juga melemah."
+                    JenisTuah.AMUK -> "Kawanannya berlari menjauhi kotamu, sepanjang ${JenisTuah.PANJANG.toInt()} petak. Pakai untuk menjebol pagar dan membubarkan barisan."
+                    JenisTuah.PERISAI -> "Lepaskan ke kota yang sedang diserbu, atau ke pasukanmu yang sedang merobohkan bangunan lawan."
+                    JenisTuah.PEMULIHAN -> "Lepaskan di tengah pertempuran ke pasukan yang banyak terluka. Racun pada mereka juga hilang."
+                    JenisTuah.BADAI -> "Paling berguna terhadap armada yang berkumpul dan kota di tepi laut."
+                }) + milik.map { "• ${DaftarKerajaan.dari(it.kode)!!.nama}: ${it.nama}" },
+                Contoh.Lambang(milik.first()),
+            )
+        },
     )
 
     private fun kehidupanKota() = Bab(
@@ -399,6 +506,43 @@ object Panduan {
                 "Jalur yang sering dilewati orang dijadikan jalan, dan sungai yang sering direnangi diberi jembatan. Yang lama sepi dibongkar lagi.",
                 "Orang berjalan lebih cepat di jalan, dan lebih pelan saat berenang di sungai.",
                 contoh = Contoh.Gedung(JenisBangunan.ISTANA),
+            ),
+        ),
+    )
+
+    private fun alam() = Bab(
+        "Kabut, malam, dan musim", "Yang tersembunyi di luar kotamu",
+        listOf(
+            Butir(
+                "Kabut perang",
+                "Tanah yang belum pernah didatangi gelap. Yang sudah ditinggalkan meredup: bangunan yang pernah dilihat masih tergambar, tetapi orang dan kapal lawan di sana tidak tampak.",
+                "Orang, kapal, dan bangunanmu membuka kabut di sekelilingnya. Candi dan menara melihat paling jauh, lalu penunggang kuda dan kapal.",
+                "Kirim satu orang untuk melihat keadaan sebelum mengirim pasukan. Letak semua kerajaan dan kampung tetap tertulis di peta besar.",
+                "Kabut bisa dimatikan di layar sebelum bermain. Di room, pemilik room yang mengaturnya.",
+            ),
+            Butir(
+                "Pandangan di malam hari",
+                "Jarak pandang orang dan bangunan menyusut sepertiganya. Pasukan yang membawa obor terlihat dari jauh oleh lawan, begitu pula sebaliknya.",
+            ),
+            Butir(
+                "Menyergap dari gelap",
+                "Sejak hari mulai gelap, pilih pasukan lalu tekan Padamkan obor. Mereka baru terlihat lawan dalam ${Kabut.JARAK_PERGOK.toInt()} petak, atau bila mendekati obor dan menara.",
+                "Serangan pertama dari gelap ${persen(Sergapan.DAYA - 1f)} lebih kuat. Sesudah menyerang, mereka terlihat selama ${Sergapan.KETAHUAN.toInt()} detik.",
+                "Tanpa obor mereka berjalan ${persen(1f - Sergapan.LAJU)} lebih lambat. Obornya menyala lagi sendiri pada malam berikutnya.",
+                "Lawan bertingkat ${Kesulitan.SULIT.nama} dan ${Kesulitan.SANGAT_SULIT.nama} juga melakukannya. Obor jalan dan menara di sekitar kotamu membuat mereka ketahuan.",
+            ),
+            Butir(
+                "Harimau",
+                "Sejak malam kedua, harimau kadang keluar dari hutan dan mengincar warga, pedagang, dan pemburu yang masih di luar. Aumannya terdengar lebih dulu.",
+                "Harimau takut api dan pasukan. Warga aman di dekat obor yang menyala, di dekat pasukan, atau di dalam rumah.",
+                "Pasukan bisa memburunya. Begitu pagi tiba, harimau kembali ke hutan.",
+                contoh = Contoh.Orang(JenisUnit.HARIMAU),
+            ),
+            Butir(
+                "Musim kemarau dan musim hujan",
+                "Musim berganti tiap ${Musim.HARI} hari, dimulai dari kemarau. Nama musimnya tertulis di bawah jam.",
+                "Di musim hujan sawah dipanen ${persen(Musim.PANEN_SAWAH - 1f)} lebih cepat, tetapi sungai meluap: orang berenang jauh lebih pelan dan terluka oleh arusnya.",
+                "Karena itu jembatan menjadi penting. Jaga jembatanmu, atau serang selagi kemarau, saat sungai bisa direnangi di mana saja.",
             ),
         ),
     )
@@ -460,6 +604,7 @@ object Panduan {
             Butir(
                 "Penentu kemenangan",
                 "Arahkan pasukan ke candi lawan. Begitu candi itu roboh, kamu menang.",
+                "Dengan pilihan Lindungi Datu, mengalahkan datunya sama saja. Ia biasanya di dekat candi, atau berlindung di dalamnya.",
                 contoh = Contoh.Gedung(JenisBangunan.CANDI),
             ),
         ),
@@ -476,6 +621,7 @@ object Panduan {
                     "Serangan pertama paling cepat ${menit(k.seranganPertama)} menit sesudah mulai, dengan ${k.gelombangPertama} orang.",
                     "Tiap serangan membesar, sampai ${k.gelombangTerbesar} orang.",
                     "Pasukannya pulang membela kotanya bila diserang.".takeIf { k.membela },
+                    "Memagari kotanya sedikit demi sedikit, dengan gerbang di jalan-jalannya.".takeIf { k.pagar > 0f },
                     "Menyesuaikan jumlah dan jenis pasukannya dengan pasukanmu.".takeIf { k.imbangi },
                     "Langsung mengincar candimu, menyerang saat kamu lengah, dan mundur bila kalah jumlah.".takeIf { k.cerdik },
                 ),
@@ -495,7 +641,7 @@ object Panduan {
             Butir(
                 "Membuat room",
                 "Pembuatnya menjadi pemilik room. Ia mengatur banyaknya slot pemain, kerajaan yang boleh dipilih, kerajaan yang dimainkan komputer (bot), dan tingkat bot.",
-                "Ketuk sebuah kerajaan di peta untuk mengaturnya: boleh dipilih, bot, atau tidak ikut.",
+                "Ketuk sebuah kerajaan di peta untuk mengaturnya: boleh dipilih, bot, atau tidak ikut. Pilihan permainan, seperti kabut perang, juga diatur olehnya.",
                 "Pemilik room bisa mengeluarkan orang dengan tombol ✕ di samping namanya. Bila pemiliknya pergi, orang lain di room menggantikannya.",
             ),
             Butir(
@@ -566,7 +712,9 @@ object Panduan {
                 Zaman.values().joinToString(", ") { it.nama },
                 "Nama tiga zaman di game ini, dari permukiman kecil, pusat kekuasaan seorang datu, sampai kerajaan besar.",
             ),
+            Butir("Datu", "Pemimpin sebuah kedatuan. Di game ini berarti penguasa kerajaan mana pun, walaupun gelarnya berbeda-beda, seperti Dapunta Hyang, Sultan, atau Somba."),
             Butir("Alun-alun", "Lapangan di depan pusat kota, tempat orang berkumpul."),
+            Butir("Upeti", "Pemberian emas sebagai tanda persahabatan."),
             Butir("Kentongan", "Alat bunyi dari kayu atau bambu yang dipukul sebagai tanda bahaya."),
             Butir("Hulubalang dan Senapati", "Pangkat pasukan yang sudah banyak mengalahkan lawan."),
             Butir("Jung", "Kapal layar besar buatan Nusantara bertiang lebih dari satu, dipakai berdagang dan mengangkut pasukan."),

@@ -82,47 +82,104 @@ Satu satuan khas tiap kerajaan, dilatih sejak zaman Kedatuan. Golongan menentuka
 | Sahulau | Pemburu Alifuru † | pendekar | Di dalam hutan kerusakan yang diterima berkurang 40% dan pulih sendiri | Orang Alifuru di pedalaman Seram |
 | Onin | Pemburu Kasuari † | pemanah | Panahnya 60% lebih kuat pada lawan yang nyawanya tinggal separuh | Pemburu di Semenanjung Onin |
 
-## Usulan: kampung, pasar, dan pusaka
-Memberi alasan keluar kota dan menghidupkan utara Sumatera.
+## Tahap 22: kampung merdeka, upeti, pedagang (dipilih pemilik 2026-12-28)
+Memberi alasan keluar kota (gabungan dagang AoE II dan kilang minyak RA2 yang bisa direbut). Kampung netral memberi hasil terus-menerus kepada kerajaan yang dipihaknya: direbut dengan menempatkan pasukan, atau dirangkul dengan upeti tanpa perang. Pedagang dan kapal dagang membawa pulang emas dari sana; lawan bisa mencegatnya. Angkanya ada di README, bagian "Kampung dan pedagang".
 
-- ★ **Kampung merdeka** (gabungan dagang AoE II dan kilang minyak RA2 yang bisa direbut): kampung netral yang memberi hasil terus-menerus kepada yang memegangnya. Direbut dengan menempatkan pasukan di sana, atau **dirangkul dengan upeti** tanpa perang. Letaknya sudah dicek bisa dicapai lewat darat:
+Nama kampung diambil dari bandar, negeri, dan daerah yang dikenal dalam sejarah atau sampai sekarang, dan barangnya dari hasil daerah itu. Letaknya digeser seperlunya ke tanah lapang. **Besar hasilnya, kemudahannya, dan rupa kampungnya rekaan untuk permainan**, dan tidak semua nama itu sezaman dengan kerajaan-kerajaannya.
 
-| Kampung | Hasil | Jarak dari Sriwijaya / Melayu |
+| Kampung | Dikenal karena | Hasil | Daerah |
+|---|---|---|---|
+| Haru | kemenyan | 20 emas tiap menit | Sumatera |
+| Barus | kapur barus | 32 emas tiap menit | Sumatera |
+| Tanah Datar | emas urai | 24 emas tiap menit | Sumatera |
+| Muara Takus | bata candi | 28 batu tiap menit | Sumatera |
+| Muaro Jambi | ramuan para biksu | pasukan yang terluka pulih 60% lebih cepat | Sumatera |
+| Bengkulu | padi ladang | 45 makanan tiap menit | Sumatera |
+| Pasemah | pawang gajah | pasukan gajah dan pendobrak 40% lebih murah | Sumatera |
+| Lampung | damar | 20 emas tiap menit | Sumatera |
+| Bangka | timah | 22 emas tiap menit | Sumatera |
+| Kedah | tungku besi | menempa di bengkel 35% lebih murah dan lebih cepat | Sumatera |
+| Tumasik | bandar singgah | 26 emas tiap menit | Sumatera |
+| Banten | lada | 22 emas tiap menit | Jawa |
+| Cirebon | terasi dan ikan asin | 45 makanan tiap menit | Jawa |
+| Jepara | galangan kapal | semua kapal 30% lebih murah | Jawa |
+| Pacitan | batu dan kapak batu | 28 batu tiap menit | Jawa |
+| Madura | garam | 20 emas tiap menit | Jawa |
+| Blambangan | padi | 45 makanan tiap menit | Jawa |
+| Sambas | emas urai | 26 emas tiap menit | Kalimantan |
+| Mentaya | rotan | 45 kayu tiap menit | Kalimantan |
+| Tewah | kayu ulin | 50 kayu tiap menit | Kalimantan |
+| Berau | sarang walet | 26 emas tiap menit | Kalimantan |
+| Brunei | kamper | 28 emas tiap menit | Kalimantan |
+| Belitung | besi | menempa di bengkel 35% lebih murah dan lebih cepat | Sumatera |
+| Jembrana | kerbau | 42 makanan tiap menit | Bali |
+| Bayan | padi bulu | 42 makanan tiap menit | Lombok |
+| Seran | kayu sepang | 24 emas tiap menit | Sumbawa |
+| Dompu | madu hutan | 42 makanan tiap menit | Sumbawa |
+| Manggarai | kayu manis | 22 emas tiap menit | Flores |
+| Ende | tenun dan kelapa | 40 makanan tiap menit | Flores |
+| Lamalera | perahu pemburu paus | semua kapal 30% lebih murah | Flores |
+| Kodi | kayu cendana | 24 emas tiap menit | Sumba |
+| Amanuban | kayu cendana | 28 emas tiap menit | Timor |
+| Lautem | lilin lebah | 22 emas tiap menit | Timor |
+| Toraja | kerbau belang | 45 makanan tiap menit | Sulawesi |
+| Kaili | kelapa | 42 makanan tiap menit | Sulawesi |
+| Gorontalo | emas urai | 24 emas tiap menit | Sulawesi |
+| Minahasa | beras | 45 makanan tiap menit | Maluku |
+| Banggai | besi | menempa di bengkel 35% lebih murah dan lebih cepat | Sulawesi |
+| Buton | pelaut dan pandai kapal | semua kapal 30% lebih murah | Sulawesi |
+| Tidore | cengkih | 28 emas tiap menit | Maluku |
+| Tobelo | sagu | 42 makanan tiap menit | Halmahera |
+| Weda | damar | 45 kayu tiap menit | Halmahera |
+| Bacan | cengkih | 26 emas tiap menit | Halmahera |
+| Buru | minyak kayu putih | pasukan yang terluka pulih 60% lebih cepat | Seram |
+| Ambon | cengkih | 26 emas tiap menit | Seram |
+| Banda | pala | 36 emas tiap menit | Seram |
+| Dore | bulu cenderawasih | 28 emas tiap menit | Papua |
+| Asmat | kayu ukir | 45 kayu tiap menit | Papua |
+| Baliem | ubi | 45 makanan tiap menit | Papua |
+| Sentani | kapak batu | 28 batu tiap menit | Papua |
+| Marind | sagu | 42 makanan tiap menit | Papua |
+| Kepulauan Aru | mutiara | 30 emas tiap menit | Papua |
+
+## Tahap 23: selat, padewakang, dan pagar komputer (dipilih pemilik 2026-12-28)
+- **Cukai selat.** Sriwijaya menjadi besar karena menguasai Selat Malaka dan Selat Sunda serta memungut cukai dari kapal yang lewat. Di game, 29 selat yang dikenal namanya dilewati enam jalur dagang; 22 kapal saudagar asing (jung Cina dan dhow Teluk Persia) hilir mudik di sana. Dermaga di dalam 20 petak dari tengah selat memungut 20 emas dari tiap saudagar dan 8 emas dari kapal kerajaan lain, sekitar 20 emas tiap menit. Jalurnya, banyaknya kapal, dan besar cukainya rekaan.
+- **Padewakang** (Gowa): kapal layar Makassar dan Bugis sebelum pinisi, yang berlayar sampai ke pantai utara Australia mencari teripang. Di game ia kapal dagang yang membawa 50% lebih banyak dan cetbangnya menembak sambil berlayar. Meriam di sisinya tercatat dipakai melawan perompak; angkanya rekaan.
+- **Pagar komputer.** Sejak tingkat Sedang komputer memagari inti kotanya beberapa petak sekali, dengan gerbang di jalan dan tiap 11 petak; sejak Sulit pagarnya diganti benteng bata di Zaman Kedatuan.
+- **Ditunda atas permintaan pemilik:** musik khas tiap kerajaan.
+
+## Tahap 26: tuah candi (dipilih pemilik 2026-12-28)
+★ **Tuah candi** meniru senjata pamungkas RA2: terbuka di Kemaharajaan, terisi dalam 6 menit, dan **hitung mundurnya terlihat semua pemain**. Pemain memilih tempatnya di peta; sesudah dilepas ada aba-aba 4 detik supaya yang di sana sempat menyingkir. Bisa dimatikan sebelum bermain (bawaannya menyala).
+
+Tuah membantu memenangkan pertempuran, bukan menjatuhkan kota: bangunan pusat dan datu paling parah tersisa satu nyawa.
+
+| Jenis | Pengaruhnya | Kerajaan |
 |---|---|---|
-| Pasemah | gajah lebih murah | 24 / 37 petak |
-| Bengkulu | makanan | 36 / 28 |
-| Muaro Jambi | biksu | 45 / 28 |
-| Kerinci | emas | 60 / 16 |
-| Lampung | gaharu (emas) | 23 / 65 |
-| Muara Takus | pusaka | 94 / 51 |
-| Barus | kapur barus (emas terbanyak) | 139 / 95 |
+| Kutukan | lawan sejauh 7 petak menyerang 40% lebih lemah (menara juga) dan berjalan 30% lebih lambat, 30 detik | Sriwijaya *Kutukan Telaga Batu*, Wehali *Lulik Wehali*, Tanjungpura *Kabut Ipoh*, Sahulau *Bisik Nunusaku* |
+| Amukan | kawanan liar menerjang jalur sepanjang 32 petak: orang kehilangan sekitar dua pertiga nyawanya, pagar jebol, bangunan lain rusak hampir separuh | Melayu *Amuk Gajah Rimba*, Bima *Derap Jara Mbojo*, Umalulu *Lari Kuda Sandel*, Kutai *Kawanan Waprakeswara* |
+| Perisai | orang dan bangunan sendiri sejauh 8 petak hanya menerima 40% kerusakan, 30 detik | Gowa *Benteng Somba Opu*, Negara Dipa *Pagar Ulin Candi Agung*, Mataram *Penjaga Seribu Candi*, Pajajaran *Kabuyutan Pakuan*, Luwu *Pamor Sawerigading*, Selaparang *Tameng Rinjani* |
+| Pemulihan | orang dan kapal sendiri sejauh 7 petak mendapat 72% nyawanya kembali dalam 12 detik, racun hilang | Majapahit *Sumpah Palapa*, Bali *Tirta Empul*, Jailolo *Orom Sasadu* |
+| Badai | kapal lawan sejauh 7 petak kehilangan 80% nyawanya dalam 20 detik, orang 60%, bangunan 30%; semuanya melambat | Samudera Pasai *Angin Barat Samudera*, Ternate *Badai Gapi*, Larantuka *Arus Gonsalu*, Onin *Badai Teluk Berau* |
 
-- **Pasar dan pedagang**: tukar sumber daya dengan harga naik turun. Pedagang berjalan ke kampung yang bersahabat dan membawa pulang emas; lebih cepat bila ada jalan, jadi tukang jalan makin berguna.
-- **Pusaka** (relik AoE II): tiga pusaka di reruntuhan candi. Dibawa ke candi sendiri, menghasilkan emas; memegang ketiganya selama 5 menit berarti menang.
-- ★ **Sumpah setia** (pengganti biksu yang mengubah kubu): dari Prasasti Telaga Batu, tempat air sumpah dialirkan di atas batu lalu diminum. Prajurit lawan yang hampir gugur di dekat biksu bisa menyerah dan bersumpah setia, bukan berpindah kubu begitu saja.
+Kejadiannya rekaan, namanya punya dasar: Prasasti Telaga Batu dan ketujuh kepala naganya; Waprakeswara dan sedekah sapi di yupa Kutai; Sumpah Palapa di Pararaton; mata air Tirta Empul (abad ke-10); makan adat orom sasadu orang Sahu; Nunusaku sebagai asal-usul orang Seram; lulik (keramat) dalam bahasa Tetun; kabuyutan dalam Amanat Galunggung; dongeng seribu candi di Prambanan; pamor Luwu dan Sawerigading dari La Galigo; benteng Somba Opu; Gapi, nama lama Ternate; arus Selat Gonsalu di Larantuka; kuda sandel Sumba dan kuda Bima (*jara*). Kabut Ipoh, Pagar Ulin, Tameng Rinjani, Angin Barat, dan Badai Teluk Berau disusun dari kekayaan alam daerahnya.
 
-## Usulan: jati diri kerajaan
+**Komputer** memakai tuahnya di semua tingkat (Mudah lebih jarang menimbang dan menunggu gerombolan yang lebih besar): menyerang gerombolan atau kota yang sedang diserbunya, melindungi kota atau penyerbunya, atau memulihkan yang banyak terluka. Bila perang sudah berlarut, tuahnya disimpan untuk menembus kota lawan. Tingkat Sulit ke atas menyingkirkan pasukannya selama aba-aba.
 
-| | Sriwijaya | Melayu |
-|---|---|---|
-| Keunggulan | Pedagang membawa 25% lebih banyak; orang berenang dan (nanti) berlayar lebih cepat | Emas ditambang 20% lebih cepat; bangunan bata lebih kuat |
-| Satuan khas | **Puhawang**: pelaut bertombak lempar, tidak melambat di sungai | **Pengawal Batanghari**: berperisai besar, kuat menjaga bangunan |
-| ★ Tuah candi | **Kutukan Telaga Batu**: lawan di satu daerah melemah 30 detik | **Amuk gajah rimba**: kawanan gajah liar menerjang satu jalur |
+## Tahap 24: kabut, malam, dan musim (dipilih pemilik 2026-12-28)
+- **Kabut perang** seperti AoE II: yang belum didatangi gelap, yang sudah ditinggalkan meredup dengan bangunan yang pernah dilihat. Letak semua kerajaan dan kampung tetap tertulis di peta besar, sebab pemain memilih lawannya sendiri dari sana. Komputer memakai kabut yang sama: ia hanya menyerang yang pernah dilihatnya. Bisa dimatikan sebelum bermain.
+- ★ **Malam mengubah perang**: jarak pandang menyusut menjadi 65%, dan pasukan berobor terlihat dari jauh. Pasukan bisa **memadamkan obor** untuk menyergap: baru ketahuan dalam 3 petak atau di dekat obor dan menara lawan, serangan pertamanya 50% lebih kuat, tetapi berjalan 20% lebih lambat. Komputer Sulit ke atas ikut memakainya.
+- ★ **Harimau** keluar dari hutan sejak malam kedua dan mengincar warga yang masih di luar. Takut api dan pasukan. Tidak lebih dari satu untuk tiap kerajaan dalam semalam.
+- **Rusa** (AoE II): dua kawanan di sekitar tiap kota, 120 makanan seekor. Lari bila diserang, dan berkembang biak selama masih tersisa sepasang.
+- ★ **Musim hujan dan kemarau**, dua hari permainan masing-masing: di musim hujan sawah dipanen 35% lebih cepat, tetapi sungai meluap sehingga berenang jauh lebih pelan dan terluka. Jembatan menjadi rebutan.
+- Belum dibuat: nelayan yang mencari ikan di sungai. Perahu tetap hanya berlayar di laut.
 
-★ **Tuah candi** meniru senjata pamungkas RA2: butuh Kemaharajaan, mengisi sekitar 6 menit, dan **hitung mundurnya terlihat kedua pihak**. Bisa dimatikan saat memulai permainan.
+## Tahap 25: cara menang lain (dipilih pemilik 2026-12-28)
+**Ditunda atas permintaan pemilik:** Kisah Nusantara (2026-12-27) dan Mahligai Agung (2026-12-28).
 
-Nama dan satuan sengaja dibuat berbeda dari peradaban Malay di AoE II (Karambit Warrior dan Harbor), supaya tetap orisinal.
-
-## Usulan: kabut, malam, dan musim
-- **Kabut perang** seperti AoE II: yang belum didatangi gelap, yang sudah ditinggalkan meredup.
-- ★ **Malam mengubah perang**: jarak pandang menyusut dan obor meneranginya. Pasukan bisa **memadamkan obor** untuk menyergap, tetapi berjalan lebih lambat.
-- ★ **Harimau** berkeliaran di hutan pada malam hari dan mengincar warga yang masih di luar. Rusa bisa diburu dan nelayan mencari ikan di sungai.
-- ★ **Musim hujan dan kemarau**: hujan membuat sawah lebih banyak hasilnya tetapi sungai terlalu deras untuk direnangi, jadi jembatan menjadi rebutan.
-
-Dikerjakan sesudah lag zoom out dipastikan beres di HP, karena kabut dan hujan menambah beban gambar.
-
-## Usulan: kisah dan cara menang
-**Kisah Nusantara ditunda atas permintaan pemilik (2026-12-27).** Butir lain di bawah tetap usulan.
+- ★ **Lindungi Datu** (mode raja AoE II), pilihan sebelum bermain yang bawaannya mati. Tiap kerajaan punya satu datu: 320 nyawa (+80 tiap zaman), daya 15, dan pasukan sejauh 6 petak darinya menyerang 20% lebih kuat. Bila gugur, kerajaannya runtuh. Ia bisa berlindung di bangunan pusat atau menara, tetapi dari sana tidak menyemangati siapa pun. Komputer menahannya di dekat pusat kota, menyembunyikannya saat lemah atau kalah jumlah, dan mengincar datu lawan yang terlihat.
+- Sebutan penguasa mengikuti daerahnya: Sultan (Pasai), Maharaja (Melayu, Dipa, Kutai), Dapunta Hyang (Sriwijaya), Prabu (Pajajaran), Rakai (Mataram), Sri Maharaja (Majapahit), Dalem (Bali), Datu (Selaparang, Luwu), Sangaji (Bima), Maramba (Umalulu), Raja (Larantuka, Tanjungpura, Onin), Liurai (Wehali), Somba (Gowa), Kolano (Ternate, Jailolo), Latu (Sahulau). Pakaian dan mahkotanya rekaan yang diilhami arca dan pusaka daerahnya; payung kebesaran dipakai semua.
+- **Layar akhir**: grafik kekuatan dari awal sampai akhir (paling banyak empat garis berwarna, selebihnya kelabu), hasil bumi, lawan yang dikalahkan, orang yang gugur, bangunan yang dirobohkan, kampung, dan gelar menurut yang paling menonjol (Senapati Agung, Penakluk Kota, Saudagar Agung, Pengayom Kampung, Pembangun Negeri, Pengisi Lumbung, Penakluk Harimau, Bayangan Malam, Pemersatu Nusantara, Cakrawartin).
+- Perang komputer yang berlarut (lebih dari 25 menit, tingkat Sulit ke atas): penyerbunya berkumpul dulu di luar kota lawan, gajahnya diperbanyak, dan emas yang menumpuk dibelikan makanan dan kayu di pasar. Tanpa ini sebagian perang setara tidak pernah selesai.
 
 - **Kisah Nusantara** (kampanye): dipilih dari peta Nusantara yang sekarang baru satu wilayahnya bisa dimainkan. Usulan babak:
   1. *Perjalanan Jaya* (abad ke-7): membawa 1.312 orang (diperkecil) lewat darat dan mendirikan kota, dari Prasasti Kedukan Bukit.
@@ -130,8 +187,11 @@ Dikerjakan sesudah lag zoom out dipastikan beres di HP, karena kabut dan hujan m
   3. *Badai dari Seberang* (1025): bertahan dari serbuan Chola ke Palembang.
   4. *Pamalayu* (1275): sebagai Melayu, menghadapi atau merangkul utusan Singhasari.
 - **Mahligai Agung** (keajaiban dunia AoE II): bangunan raksasa; bertahan 10 menit setelah berdiri berarti menang.
-- **Lindungi Datu** (mode raja AoE II): rajamu turun ke peta sebagai pahlawan yang menyemangati pasukan; bila gugur, kalah.
-- **Layar akhir**: grafik kekuatan sepanjang permainan, hasil kumpul, lawan yang dikalahkan, dan gelar.
+
+## Ditunda atas permintaan pemilik (2026-12-28)
+- **Pusaka** (relik AoE II): tiga pusaka di reruntuhan candi. Dibawa ke candi sendiri, menghasilkan emas; memegang ketiganya selama 5 menit berarti menang.
+- ★ **Sumpah setia** (pengganti biksu yang mengubah kubu): dari Prasasti Telaga Batu, tempat air sumpah dialirkan di atas batu lalu diminum. Prajurit lawan yang hampir gugur di dekat biksu bisa menyerah dan bersumpah setia, bukan berpindah kubu begitu saja.
+- Musik khas tiap kerajaan, dan bangunan keajaiban (Mahligai Agung).
 
 ## Sengaja tidak diambil
 - ~~Main bersama lewat internet~~: diminta pemilik 2026-12-27, dikerjakan di cabang `claude/project-thread-x0rmj8`.

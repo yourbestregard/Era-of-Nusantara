@@ -17,7 +17,7 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
         /** Kayu, makanan, emas, batu (urutan [id.aon.inti.Sumber]), lalu penduduk. */
         val stok: List<String>,
         val waktu: String,
-        /** "siang" atau "malam", di bawah waktu. */
+        /** Siang atau malam dan musimnya, di bawah waktu. */
         val paruhHari: String,
         val kita: String,
         val zamanKita: String,
@@ -207,7 +207,7 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
     }
 
     /** Potong [isi] di spasi, baris pertama selebar [awal] dan berikutnya [ruang]; lebih dari [maks] baris diakhiri titik-titik. */
-    private fun bungkus(isi: String, awal: Float, ruang: Float, maks: Int): List<String> {
+    fun bungkus(isi: String, awal: Float, ruang: Float, maks: Int): List<String> {
         val baris = ArrayList<String>()
         var sisa = isi.trim()
         while (true) {

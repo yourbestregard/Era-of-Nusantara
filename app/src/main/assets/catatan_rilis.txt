@@ -1,6 +1,21 @@
 YANG BARU
 
 28 Desember 2026
+- Baru: tuah candi, kekuatan pamungkas 21 kerajaan sejak Zaman Kemaharajaan. Contohnya Kutukan Telaga Batu Sriwijaya, amukan gajah rimba Melayu, dan badai Ternate. Ketuk lambangnya di tepi kanan bila sudah siap; hitungan mundur semua kerajaan terlihat, dan lawan juga memakainya. Bisa dimatikan sebelum bermain.
+- Baru: pilihan "Lindungi Datu" di layar sebelum bermain. Penguasa tiap kerajaan turun ke medan dan menyemangati pasukan di dekatnya; bila ia gugur, kerajaannya runtuh.
+- Baru: layar akhir dengan grafik kekuatan tiap kerajaan, hasil yang dikumpulkan, lawan yang dikalahkan, dan gelar untukmu.
+- Lawan bertingkat Sulit ke atas menyatukan serangannya bila perang sudah lama, dan membelanjakan emasnya di pasar.
+- Baru: kabut perang. Tanah yang belum didatangi gelap, dan lawan hanya tampak di dekat orang atau bangunanmu. Bisa dimatikan di layar sebelum bermain; di room, pemiliknya yang mengatur.
+- Baru: rusa merumput di luar kota. Pilih warga lalu ketuk rusanya untuk berburu; seekor memberi 120 makanan.
+- Baru: malam hari pasukan bisa memadamkan obornya untuk menyergap. Lawan bertingkat Sulit ke atas juga melakukannya.
+- Baru: harimau keluar dari hutan di malam hari dan mengincar warga yang masih di luar. Obor dan pasukan menakutinya.
+- Baru: musim kemarau dan musim hujan. Saat hujan sawah lebih cepat dipanen, tetapi sungai meluap dan berbahaya direnangi.
+- Baru: kapal saudagar dari Cina dan Teluk Persia hilir mudik di selat-selat Nusantara. Dermaga di tepi selat memungut cukai dari tiap kapal yang lewat.
+- Baru: padewakang, kapal dagang khas Gowa. Muatannya lebih banyak dan meriamnya menembak sambil berlayar.
+- Lawan bertingkat Sedang ke atas kini memagari kotanya.
+- Baru: 52 kampung merdeka di seluruh Nusantara, dari Haru sampai Marind. Yang bersahabat denganmu memberi emas, kayu, makanan, atau batu terus-menerus, atau kemudahan seperti kapal yang lebih murah.
+- Baru: rangkul kampung dengan mengirim upeti, atau rebut dengan pasukan. Lawan juga memperebutkannya.
+- Baru: pedagang dan kapal dagang. Mereka berjalan sendiri ke kampung sahabat dan pulang membawa emas; makin jauh makin banyak.
 - Sungai yang sering direnangi warga kini diberi jembatan, dan jalannya disambungkan.
 - Jalan di jalur yang sudah lama tidak dilewati dibongkar lagi oleh tukang.
 - Baru: tiap kota punya alun-alun dengan tugu, balai, dan hiasan khas kerajaannya, yang berganti tiap naik zaman. Warga yang baru dilatih menunggu di sana.

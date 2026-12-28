@@ -97,6 +97,9 @@ class Gambar(private val aset: AssetManager) {
     fun gedung(jenis: JenisBangunan, rupa: RupaKerajaan, ragam: Int = 0) =
         rupa.gedung(jenis, ragam).let { if (rupa.warnaGedung(jenis) == null) this[it] else berwarna(it, rupa) }
 
+    /** Kapal saudagar asing: jung dari Cina dan dhow, menurut arah hadapnya. */
+    val saudagar by lazy { deret(2) { i, a -> "saudagar_${i}_$a" } }
+
     /** Gerak satu satuan tempur. Indeks luar = bingkai (jalan: 0 = diam), dalam = arah hadap. */
     class Pasukan(
         val jalan: Array<Array<Sprite>>, val serang: Array<Array<Sprite>>,
@@ -126,11 +129,21 @@ class Gambar(private val aset: AssetManager) {
             JenisUnit.PEMANAH to pasukan("pemanah", 12),
             JenisUnit.PENDEKAR to pasukan("pendekar", 12),
             JenisUnit.GAJAH to pasukan("gajah", 8),
-        ) + khas(laut = false) { k, j ->
+        ) + datu() + khas(laut = false) { k, j ->
             Pasukan(
                 asli(9) { f, a -> "${k}_${f}_$a" }, asli(if (Postur.dari(j) == Postur.ORANG) 12 else 8) { f, a -> "serang_${k}_${f}_$a" },
                 asli(3) { f, a -> "rebah_${k}_${f}_$a" }, Array(8) { this@Gambar["jasad_${k}_$it"] },
             )
+        }
+
+        /** Penguasa kerajaan ini, sudah berwarna kerajaannya; kampung merdeka tidak punya. */
+        private fun datu(): Map<JenisUnit, Pasukan> {
+            if (rupa === RupaKerajaan.MERDEKA) return emptyMap()
+            val k = "datu_${rupa.kode}"
+            return mapOf(JenisUnit.DATU to Pasukan(
+                asli(9) { f, a -> "${k}_${f}_$a" }, asli(8) { f, a -> "serang_${k}_${f}_$a" },
+                asli(3) { f, a -> "rebah_${k}_${f}_$a" }, Array(8) { this@Gambar["jasad_${k}_$it"] },
+            ))
         }
 
         /** Satuan khas kerajaan ini; gambarnya sudah berwarna kerajaannya, jadi tidak diwarnai lagi. */
@@ -145,15 +158,21 @@ class Gambar(private val aset: AssetManager) {
             Array(8) { ambil("jasad_${nama}_${kerajaan}_$it") },
         )
 
-        /** Kapal: jung 0 = layar digulung, 1 = terkembang; perahu dan lancaran 0 = diam, 1..8 = mendayung. */
-        val kapal = mapOf(JenisUnit.PERAHU to 9, JenisUnit.JUNG to 2, JenisUnit.LANCARAN to 9, JenisUnit.JUNG_PERANG to 2)
+        /** Pedagang berpikulan: bakulnya kosong, lalu penuh; bingkai seperti [warga]. */
+        val pedagang = listOf("pedagang", "pedagang_penuh").map { n -> deret(9) { f, a -> "${n}_${kerajaan}_${f}_$a" } }
+
+        /** Kapal: jung dan kapal dagang 0 = layar digulung, 1 = terkembang; perahu dan lancaran 0 = diam, 1..8 = mendayung. */
+        val kapal = mapOf(JenisUnit.PERAHU to 9, JenisUnit.JUNG to 2, JenisUnit.LANCARAN to 9, JenisUnit.JUNG_PERANG to 2, JenisUnit.KAPAL_DAGANG to 2)
             .mapValues { (j, n) -> deret(n) { f, a -> "${j.name.lowercase()}_${kerajaan}_${f}_$a" } } +
-            khas(laut = true) { k, _ -> asli(9) { f, a -> "${k}_${f}_$a" } }
+            khas(laut = true) { k, _ -> asli(9) { f, a -> "${k}_${f}_$a" } } +
+            JenisUnit.semuaKhas(rupa.kode).filter { it.golongan == JenisUnit.KAPAL_DAGANG }.associateWith { j -> asli(2) { f, a -> "${j.name.lowercase()}_${f}_$a" } }
         /** Perahu nelayan menebar lalu menarik jala. */
         val jala = deret(4) { f, a -> "jala_${kerajaan}_${f}_$a" }
 
         /** Satu pukulan warga; bingkai 0 = saat menghantam. */
         val pukul = deret(12) { f, a -> "pukul_${kerajaan}_${f}_$a" }
+        /** Melempar lembing ke rusa; bingkai 0 = saat lembingnya dilepas. */
+        val buru = deret(8) { f, a -> "buru_${kerajaan}_${f}_$a" }
         val rebah = deret(3) { f, a -> "rebah_${kerajaan}_${f}_$a" }
         val jasad = Array(8) { ambil("jasad_${kerajaan}_$it") }
         /** Menurut urutan [Sumber]. */

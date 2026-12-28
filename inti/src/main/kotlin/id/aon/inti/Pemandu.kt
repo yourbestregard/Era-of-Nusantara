@@ -7,6 +7,7 @@ sealed interface Contoh {
     class Gedung(val jenis: JenisBangunan) : Contoh
     class Orang(val jenis: JenisUnit) : Contoh
     class Hasil(val jenis: Sumber) : Contoh
+    class Lambang(val tuah: Tuah) : Contoh
 }
 
 /**
@@ -125,7 +126,7 @@ class Pemandu(private val p: Permainan, nomor: Int = 0) {
         Langkah.LADANG -> berdiri { it.jenis.panen > 0f }
         Langkah.TAMBANG -> mengambil(Sumber.BATU) && mengambil(Sumber.EMAS)
         Langkah.BARAK -> berdiri { it.jenis == JenisBangunan.BARAK }
-        Langkah.PASUKAN -> p.warga.any { it.prajurit } || berdiri { it.jenis == JenisBangunan.BARAK && it.antrean > 0 }
+        Langkah.PASUKAN -> p.warga.any { it.prajurit && it.jenis != JenisUnit.DATU } || berdiri { it.jenis == JenisBangunan.BARAK && it.antrean > 0 }
         Langkah.ZAMAN -> p.sedangNaikZaman || p.zaman != Zaman.WANUA
         Langkah.KAPAL -> p.warga.any { it.jenis == JenisUnit.JUNG } || berdiri { it.jenis == JenisBangunan.DERMAGA && it.antrean > 0 }
         Langkah.SERBU -> p.hasil != null

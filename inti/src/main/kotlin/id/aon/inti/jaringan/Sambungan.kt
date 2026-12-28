@@ -7,6 +7,7 @@ import java.util.concurrent.LinkedBlockingQueue
 import java.util.zip.Deflater
 import java.util.zip.DeflaterOutputStream
 import java.util.zip.InflaterInputStream
+import id.aon.inti.Pilihan
 
 /** Yang dibutuhkan permainan bersama dari sambungannya. */
 interface Pengirim {
@@ -66,6 +67,7 @@ class Sambungan(
     fun ubah(kerajaan: List<Ubahan>) {
         if (kerajaan.isNotEmpty()) kirim("ubah", "kerajaan" to kerajaan.map { mapOf("kerajaan" to it.kerajaan, "izin" to it.izin.kode, "tingkat" to it.tingkat) })
     }
+    fun aturPilihan(p: Pilihan, nyala: Boolean) = kirim("ubah", "aturan" to mapOf(p.kode to nyala))
     fun aturSlot(slot: Int) = kirim("ubah", "slot" to slot)
     fun keluarkan(orang: Int) = kirim("keluarkan", "id" to orang)
     fun siap(siap: Boolean) = kirim("siap", "siap" to siap)
