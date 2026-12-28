@@ -14,7 +14,7 @@ Terakhir diperbarui: 2026-12-28
 - [x] 24 Kabut perang, berburu rusa, penyergapan dengan obor padam, harimau malam, musim hujan dan kemarau
   - [x] `inti/`: `Kabut` (pandangan tiap kerajaan, obor padam), `Rimba` (rusa dan harimau), `Musim`, komputer berburu dan mengendap di malam hari, simpanan, uji
   - [x] Gambar (`tools/gambar_satwa.py`), hujan, sungai keruh, kabut di layar, minimap, dan peta besar, bunyi, pilihan kabut di main sendiri dan di room (`Pilihan`, `Aturan`), panduan, README, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
-  - [ ] Modul server baru dipasang di Altare. Sebelum itu, pilihan kabut di room hanya tampil dan selalu memakai bawaannya
+  - [x] Modul server baru dipasang pemilik di Altare (2026-12-28 17:24; `/health` memuat `"aturan":true`, berkasnya sama persis dengan `server/nusantara`). Pilihan kabut, datu, dan tuah di room belum dicoba di HP
 - [x] 25 Cara menang lain: mode Lindungi Datu, grafik dan gelar di layar akhir
   - [x] `inti/`: `Datu` (semangat, runtuh bila gugur, berlindung), `Riwayat` (catatan, titik kekuatan, `Gelar`), komputer menjaga dan mengincar datu, perang yang berlarut diselesaikan, simpanan, uji
   - [x] Gambar (`tools/gambar_datu.py`), tombol datu, `LayarAkhir`, panduan, README, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
