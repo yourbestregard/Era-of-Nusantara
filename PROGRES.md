@@ -2,6 +2,22 @@
 
 Terakhir diperbarui: 2026-12-28
 
+## Dikerjakan: tahap 29, tim, perdamaian, dan statistik (permintaan pemilik 2026-12-28 18:14)
+**Cabang:** `claude/project-thread-morqr2`, dari `main` sesudah PR #15. Berjalan bersamaan dengan unit baru (tahap 27), peta komunitas, dan usulan tampilan; yang bersinggungan: layar sebelum bermain dan layar room, `Susunan`/`Persiapan`, `Keadaan` (versi simpanan), `Perintah`, `Komputer`.
+
+Rancangan:
+- Sebelum mulai, tiap kerajaan **Netral** (sendiri, melawan semua) atau di **Tim A sampai H**. Yang setim tidak saling menyerang, saling membuka gerbang, berbagi pandangan, dan menang bersama.
+- Pilihan **Boleh berganti tim** (bawaannya mati). Bila menyala: damai diajukan satu pihak dan berlaku sesudah pihak lain setuju; bermusuhan cukup dinyatakan satu pihak dan berlaku 30 detik kemudian, supaya pasukan di dalam kota sahabat tidak menyerang tiba-tiba.
+- Bot ikut mengajukan, menerima, dan menolak damai menurut keadaannya, tetapi tidak mau berdamai dengan lawan terakhirnya.
+- Di room, tim diatur pemilik room lewat pilihan permainan yang sudah diteruskan server, jadi modul server di Altare tidak perlu dipasang ulang.
+- [ ] 29a `inti/`: tim, hubungan antar kerajaan, kemenangan bersama, damai dan bermusuhan, simpanan, uji
+- [ ] 29b Komputer: membela sekutu, tidak mengincarnya, dan memutuskan damai
+- [ ] 29c Memilih tim di main sendiri dan di room
+- [ ] 29d Tombol dan layar statistik, tawaran damai di layar, layar akhir per tim
+- [ ] 29e Panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
+- [ ] APK dirakit di PR
+- [ ] Dicoba di HP
+
 ## Dikerjakan: tahap 27, telik sandi, anjing penjaga, dan dukun (permintaan pemilik 2026-12-28 18:14)
 **Cabang:** `claude/project-thread-livhfg`, dari `main` sesudah PR #15. Berjalan bersamaan dengan tiga pekerjaan lain (peta komunitas, tim dan diplomasi, usulan tampilan); yang bersinggungan: `Permainan`, `Keadaan` (versi simpanan), `Perintah`, `Komputer`.
 
