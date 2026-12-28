@@ -2,8 +2,8 @@
 
 Terakhir diperbarui: 2026-12-28
 
-## Sedang dikerjakan: tahap 22-26, kampung sampai tuah candi (permintaan pemilik 2026-12-28 05:09)
-**Cabang:** `claude/project-thread-c1opn1`, dari `main` sesudah PR #14. Pemilik meminta semuanya dikerjakan berurutan, jadi tidak berhenti di antara tahap. Menyentuh hampir semua `inti/` dan layar permainan; sesi lain jangan mengerjakan bagian yang sama. Rancangan: `RANCANGAN.md`.
+## Di `main` (PR #15, build 264), menunggu dicoba di HP: tahap 22-26, kampung sampai tuah candi (permintaan pemilik 2026-12-28 05:09)
+**Cabang:** `claude/project-thread-c1opn1`, dari `main` sesudah PR #14. Pemilik meminta semuanya dikerjakan berurutan, jadi tidak berhenti di antara tahap. Digabung atas pilihan pemilik (2026-12-28 12:54). Rancangan: `RANCANGAN.md`.
 
 - [x] 22 Kampung merdeka: direbut dengan pasukan atau dirangkul dengan upeti, memberi hasil terus-menerus; pedagang ke kampung bersahabat, darat dan laut
   - [x] `inti/`: 52 kampung, penguasaan, upeti, berkah, pedagang dan kapal dagang, bot (`Kampung`, `Perantau`), simpanan versi 13, uji
@@ -22,7 +22,8 @@ Terakhir diperbarui: 2026-12-28
   - [x] 26a aturan, komputer, simpanan, dan perintahnya (`Tuah.kt`, `JuruTuah.kt`)
   - [x] 26b gambar (`tools/gambar_tuah.py`), bunyi, tombol, cara mengarahkan, hitung mundur, tampilan di medan (`LukisTuah`), panduan, README, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
 - [x] Situs diperbarui untuk semua tahap ini (enam kartu fitur baru, lambang tuah di kartu 21 kerajaan, kendali, dan catatan rilis)
-- [ ] APK dirakit, digabung atas izin pemilik, dan dicoba di HP
+- [x] APK dirakit (88 MB) dan digabung atas izin pemilik
+- [ ] Dicoba di HP
 
 Tiap tahap: `inti/` beserta uji, bot ikut memakainya, `app/`, panduan, README, situs, catatan rilis, dan pemeriksaan lewat Robolectric. Ditunda atas permintaan pemilik: bangunan keajaiban, musik tiap kerajaan, tiga pusaka, sumpah setia.
 
@@ -735,7 +736,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
-- **2026-12-28** (Claude Opus 5.6): Situs mengikuti tahap 22 sampai 26, diperiksa di lebar 1280 dan 390 piksel tanpa gambar rusak atau geser ke samping. `/health` modul server kini memuat `"aturan":true`, jadi bisa dilihat apakah server sudah meneruskan pilihan permainan; 32 uji server lulus. Modulnya disiapkan untuk dipasang pemilik di Altare. APK sekarang 79 MB (dari 66 MB), terutama karena gambar datu, kampung, dan kawanan liar.
+- **2026-12-28** (Claude Opus 5.6): Situs mengikuti tahap 22 sampai 26, diperiksa di lebar 1280 dan 390 piksel tanpa gambar rusak atau geser ke samping. `/health` modul server kini memuat `"aturan":true`, jadi bisa dilihat apakah server sudah meneruskan pilihan permainan; 32 uji server lulus. Modulnya disiapkan untuk dipasang pemilik di Altare. APK sekarang 88 MB (dari 66 MB), terutama karena gambar datu, kampung, dan kawanan liar.
 - **2026-12-28** (Claude Opus 5.6): Tahap 26, tampilannya. Semua rupa tuah digambar `LukisTuah` dari gumpalan bergradasi, garis, dan lambang kerajaannya yang rebah di tanah, jadi tidak perlu sprite baru selain lambang dan kawanan liar. Geraknya mengikuti `TuahAktif.umur`, bukan jam HP, sehingga berhenti saat dijeda. Daerahnya hanya tampak bila tuahnya sendiri atau pusatnya sedang terlihat; hitung mundur dan kabar pelepasannya tampil untuk semua. Selagi membidik (`TampilanWilayah.bidikan`), ketukan di peta memindah sasaran, dan perintahnya baru dikirim lewat `Penyuruh.tuah` saat Lepaskan ditekan. Tombol samping kini tujuh; di layar yang pendek sisanya pindah ke deret kedua di sebelah kirinya. Belum dicoba di HP.
 - **2026-12-28** (Claude Opus 5.6): Tahap 26, logikanya. Lima jenis tuah (`JenisTuah`) dibagi ke 21 kerajaan (`Tuah`); `Kesaktian` mengisi dan menjalankannya, `JuruTuah` memakainya untuk komputer. Pengaruhnya dibaca di tempat yang sama dengan satuan khas (`seranganKhas`, `tahananKhas`, `laju`, `gempur`, `lukaMenara`). Bangunan pusat dan datu paling parah tersisa satu nyawa, jadi tuah tidak pernah menjatuhkan kerajaan sendirian. Perintah barunya `TUAH`; isinya ikut simpanan versi 13. Saat mengukur perang antarkomputer ditemukan dua penyebab perang antarpulau yang tidak pernah selesai: kapal lawan yang mondar-mandir di lepas pantai dianggap mengepung kota, dan gelombang berikutnya menunggu pasukan sebanyak yang tidak muat di kota yang sudah penuh. Keduanya dibetulkan di `Komputer.serbu` dan `bela`. Perang yang berimbang (Pajajaran lawan Majapahit, Bima lawan Pasai) masih bisa lebih dari 90 menit bila tidak ada pemain, tetapi terus saling menyerang.
 - **2026-12-28** (Claude Opus 5.6): Tahap 25. Datu adalah `Warga` berjenis `DATU` (`Pihak.datu`), tidak memakan tempat tinggal dan tidak terhitung sebagai pasukan yang diserbukan komputer. Runtuhnya kerajaan diperiksa di `Permainan.majukan` sebelum unit mati dihapus. Ia boleh masuk bangunan pusat lewat perintah `ISI_MENARA` dan `KOSONGKAN_MENARA` yang sudah ada, jadi tidak ada perintah baru. Titik grafik dicatat tiap 10 detik dan dirapatkan dua kali lipat sesudah 120 titik (`Riwayat`), jadi simpanan permainan panjang tetap kecil. Garis grafik yang warnanya mirip digambar putus-putus dan namanya juga ditulis di dekat garisnya, sebab 21 warna kerajaan tidak mungkin semuanya mudah dibedakan. Uji 15 perang komputer: sebagian perang setingkat dulu tidak selesai dalam 90 menit karena penyerbunya datang satu per satu; sesudah gelombangnya dihimpun (menit ke-25, tingkat Sulit ke atas) semuanya selesai dalam 11 sampai 55 menit. 424 uji lulus. Belum dicoba di HP.
