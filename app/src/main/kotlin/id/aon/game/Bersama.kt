@@ -78,9 +78,7 @@ class Bersama(
     var nama: String = simpanan.getString("nama", "") ?: ""
         private set
     /** Tanda pengenal rahasia HP ini, supaya bisa kembali ke room yang sama sesudah terputus. */
-    private val kunci: String = simpanan.getString("kunci", null) ?: List(32) { HURUF.random(ACAK) }.joinToString("").also {
-        simpanan.edit().putString("kunci", it).apply()
-    }
+    private val kunci = kunci(konteks)
 
     /** Permainan di room ini sudah dimulai, tetapi petanya belum siap di HP ini. */
     val memuat get() = ruang?.bermain == true && !main.siap
@@ -202,5 +200,11 @@ class Bersama(
         const val PANJANG_NAMA = 16
         private const val HURUF = "abcdefghijklmnopqrstuvwxyz0123456789"
         private val ACAK = kotlin.random.Random(java.security.SecureRandom().nextLong())
+
+        /** Dibuat sekali, lalu diingat; juga mengenali peta yang dikirim HP ini. */
+        fun kunci(konteks: Context): String {
+            val simpanan = konteks.getSharedPreferences("bersama", Context.MODE_PRIVATE)
+            return simpanan.getString("kunci", null) ?: List(32) { HURUF.random(ACAK) }.joinToString("").also { simpanan.edit().putString("kunci", it).apply() }
+        }
     }
 }

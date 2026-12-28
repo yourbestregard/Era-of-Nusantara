@@ -36,6 +36,14 @@ class LayananPeta(
             ?: throw Gagal("Peta ini tidak cocok dengan versi game ini. Perbarui game kamu")
     }
 
+    /** Unduh beberapa peta lewat satu sambungan, mis. untuk gambar kecil di daftarnya. Yang bermasalah dilewati. */
+    fun ambilSemua(kode: List<String>, tiap: (PetaBuatan) -> Unit) = tersambung { s ->
+        for (k in kode) try {
+            val p = tanya(s, "peta_ambil", "peta_isi", "kode" to k)
+            PetaBuatan.dari(k, p.teks("judul"), p.teks("pembuat"), p.teks("isi"))?.takeIf(StandarPeta::lulus)?.let(tiap)
+        } catch (_: Gagal) { }
+    }
+
     /** Kirim [peta]; [ganti] = kode peta milik sendiri yang digantikannya. Mengembalikan peta dengan kode dari server. */
     fun kirim(peta: PetaBuatan, ganti: String?): PetaBuatan {
         if (peta.isi.length > PetaBuatan.KIRIMAN_MAKS) throw Gagal("Petanya terlalu rumit untuk dikirim. Kurangi petak yang berselang-seling")
@@ -45,22 +53,24 @@ class LayananPeta(
 
     fun hapus(kode: String) { tanya("peta_hapus", "peta_terhapus", "kunci" to kunci, "kode" to kode) }
 
-    private fun tanya(jenis: String, jawaban: String, vararg isi: Pair<String, Any?>): Map<*, *> {
+    private fun tanya(jenis: String, jawaban: String, vararg isi: Pair<String, Any?>) = tersambung { tanya(it, jenis, jawaban, *isi) }
+
+    private fun tanya(s: Saluran, jenis: String, jawaban: String, vararg isi: Pair<String, Any?>): Map<*, *> {
+        s.kirim(Json.tulis(mapOf("t" to jenis) + isi))
+        while (true) {
+            val p = Json.baca(s.baca() as? String ?: throw IOException("ditutup")) as? Map<*, *> ?: continue
+            when (p.teks("t")) {
+                jawaban -> return p
+                // Server yang belum mengenal peta menyuruh berkenalan dulu.
+                "galat" -> throw Gagal(p.teks("pesan").takeIf { it != "Belum berkenalan" } ?: "Server belum diperbarui untuk peta komunitas")
+            }
+        }
+    }
+
+    private fun <T> tersambung(aksi: (Saluran) -> T): T {
         try {
             val s = buka(alamat)
-            try {
-                s.kirim(Json.tulis(mapOf("t" to jenis) + isi))
-                while (true) {
-                    val p = Json.baca(s.baca() as? String ?: throw IOException("ditutup")) as? Map<*, *> ?: continue
-                    when (p.teks("t")) {
-                        jawaban -> return p
-                        // Server yang belum mengenal peta menyuruh berkenalan dulu.
-                        "galat" -> throw Gagal(p.teks("pesan").takeIf { it != "Belum berkenalan" } ?: "Server belum diperbarui untuk peta komunitas")
-                    }
-                }
-            } finally {
-                s.tutup()
-            }
+            try { return aksi(s) } finally { s.tutup() }
         } catch (e: IOException) {
             throw Gagal("Server tidak bisa dihubungi. Periksa sambungan internetmu")
         } catch (e: Json.Rusak) {

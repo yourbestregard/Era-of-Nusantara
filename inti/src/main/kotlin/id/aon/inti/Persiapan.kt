@@ -86,6 +86,12 @@ class Persiapan(saya: String = "sriwijaya", lawan: Map<String, Kesulitan> = mapO
 
     fun semuaKerajaan() = DaftarKerajaan.semua.forEach { tambahLawan(it.kode) }
 
+    /** Tambahkan lawan sampai semua titik muncul di peta buatan terisi. */
+    fun penuhiTitik() {
+        val calon = DaftarKerajaan.semua.map { it.kode }.filter { it != saya && it !in isiLawan }
+        for (kode in calon.withIndex().sortedBy { Peta.acak(it.index, calon.size) }) tambahLawan(kode.value)
+    }
+
     /** Lawan yang bisa didatangi lewat darat. */
     val terjangkau: List<String> get() {
         val p = peta ?: return isiLawan.keys.filter { it in sepulau(saya) }

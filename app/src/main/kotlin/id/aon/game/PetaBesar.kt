@@ -11,7 +11,7 @@ import id.aon.inti.kampung
 import id.aon.inti.saudagar
 
 /**
- * Peta seluruh Nusantara di atas permainan, dengan daftar kerajaan yang ikut bermain. Ketuk tempat di
+ * Peta seluruh Nusantara (atau peta buatan yang dimainkan) di atas permainan, dengan daftar kerajaan yang ikut bermain. Ketuk tempat di
  * peta atau nama kerajaan untuk melihat ke sana. Permainan tetap berjalan selama petanya terbuka.
  */
 class PetaBesar(
@@ -19,7 +19,8 @@ class PetaBesar(
     private val dp: Float, private val lukis: Lukis, private val hud: Hud,
 ) {
     var terbuka = false
-    private val peta = PetaNusantara(dp, lukis)
+    private val peta = PetaNusantara(dp, lukis, permainan.peta.lebar, permainan.peta.tinggi)
+    private val judul = permainan.susunan.petaBuatan?.judul ?: "Peta Nusantara"
     private val tutup = RectF()
     private val baris = List(permainan.banyakPihak) { RectF() }
 
@@ -52,13 +53,13 @@ class PetaBesar(
         lukis.cat.color = Color.argb(225, 18, 13, 9)
         c.drawRect(0f, 0f, lebar, tinggi, lukis.cat)
         val atas = atasAman + 10 * dp
-        hud.tulis(c, "Peta Nusantara", 14 * dp, atas + 17 * dp, 18f, Gaya.EMAS, Paint.Align.LEFT, tebal = true)
+        hud.tulis(c, judul, 14 * dp, atas + 17 * dp, 18f, Gaya.EMAS, Paint.Align.LEFT, lebar - 110 * dp, true)
         val sahabat = permainan.kampung.count { it.pemegang == permainan.sudut }
         if (permainan.kampung.isNotEmpty()) hud.tulis(
             c, "◆ kampung: putih = merdeka" + if (permainan.penonton) "" else ", bersahabat denganmu $sahabat",
             14 * dp, atas + 34 * dp, 11f, Gaya.TEKS, Paint.Align.LEFT, lebar - 110 * dp,
         )
-        hud.tulis(c, "≈ selat bercukai · titik emas = kapal saudagar", 14 * dp, atas + 49 * dp, 11f, Gaya.TEKS, Paint.Align.LEFT, lebar - 28 * dp)
+        if (permainan.peta.selat.isNotEmpty()) hud.tulis(c, "≈ selat bercukai · titik emas = kapal saudagar", 14 * dp, atas + 49 * dp, 11f, Gaya.TEKS, Paint.Align.LEFT, lebar - 28 * dp)
         tutup.set(lebar - 88 * dp, atas, lebar - 10 * dp, atas + 36 * dp)
         hud.gambarTombol(c, tutup, Gaya.UTAMA)
         hud.tulis(c, "Tutup", tutup.centerX(), tutup.centerY() + 5 * dp, 14f, Color.WHITE)
@@ -67,7 +68,11 @@ class PetaBesar(
         val isi = atas + 58 * dp
         // Tegak: daftar di bawah peta. Mendatar: di sebelah kanannya.
         if (mendatar) peta.atur(10 * dp, isi, lebar * 0.62f, tinggi - 14 * dp)
-        else peta.atur(6 * dp, isi, lebar - 6 * dp, isi + lebar * 0.5f)
+        else {
+            // Peta buatan bisa persegi; daftar kerajaannya tetap mendapat tempat di bawahnya.
+            val t = lebar * permainan.peta.tinggi / permainan.peta.lebar
+            peta.atur(6 * dp, isi, lebar - 6 * dp, isi + t.coerceIn(lebar * 0.5f, maxOf(lebar * 0.5f, (tinggi - isi) * 0.62f)))
+        }
         // Pulau dan letak kotanya diketahui semua orang, jadi kabutnya hanya tipis di sini.
         peta.gambar(c, minimap.medan, titik(), -1) { minimap.gambarKabut(c, peta.kotak, 150) }
         c.save()

@@ -32,7 +32,10 @@ enum class Ubin(val huruf: Char, val nama: String, val medan: Medan, val endapan
 data class Titik(val x: Int, val y: Int)
 
 /** Kampung merdeka di peta buatan; [kode] menunjuk ke [Nusantara.kampung], tempat nama dan hasilnya ditulis. */
-data class TitikKampung(val kode: String, val x: Int, val y: Int)
+data class TitikKampung(val kode: String, val x: Int, val y: Int) {
+    /** Nama, hasil, dan bangunannya. */
+    val letak: LetakKampung get() = Nusantara.kampung.first { it.kode == kode }.copy(x = x, y = y)
+}
 
 /**
  * Peta buatan pemain (atau bawaan game) yang bisa dimainkan sebagai ganti peta Nusantara. Isinya tidak
@@ -98,8 +101,7 @@ class PetaBuatan internal constructor(
         val benda = kerajaan.flatMap(TataKota::benda)
         for (b in benda) for (dy in -1..1) for (dx in -1..1) medan[(b.y + dy) * lebar + b.x + dx] = Medan.DATARAN
         val alun = kerajaan.mapNotNull { TataKota.alun(medan, lebar, it) }
-        val katalog = Nusantara.kampung.associateBy { it.kode }
-        val desa = kampung.map { d -> katalog.getValue(d.kode).copy(x = d.x, y = d.y) }
+        val desa = kampung.map { it.letak }
         val r = LetakKampung.JARI_TANAH
         for (d in desa) for (y in d.y - r..d.y + r) for (x in d.x - r..d.x + r) {
             val p = y * lebar + x

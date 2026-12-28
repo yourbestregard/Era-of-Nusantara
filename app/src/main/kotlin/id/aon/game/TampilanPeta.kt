@@ -24,6 +24,7 @@ class TampilanPeta(
     private val lanjutkan: () -> Unit,
     private val baru: () -> Unit,
     private val panduan: () -> Unit,
+    private val daftarPeta: () -> Unit,
     private val pengaturan: () -> Unit,
 ) : View(context) {
     private val peta = Peta.nusantara()
@@ -43,6 +44,7 @@ class TampilanPeta(
     private val tombolLanjut = RectF()
     private val tombolAtur = RectF()
     private val tombolPanduan = RectF()
+    private val tombolPeta = RectF()
     /** Keterangan permainan yang bisa dilanjutkan; null bila tidak ada. */
     var lanjutan: String? = null
         set(nilai) {
@@ -83,6 +85,10 @@ class TampilanPeta(
             }
             if (tombolPanduan.contains(e.x, e.y)) {
                 panduan()
+                return true
+            }
+            if (tombolPeta.contains(e.x, e.y)) {
+                daftarPeta()
                 return true
             }
             if (tombolAtur.contains(e.x, e.y)) {
@@ -165,18 +171,21 @@ class TampilanPeta(
         kotakLambang.set(8 * dp, atasAman + 12 * dp, 52 * dp, atasAman + 56 * dp)
         c.drawBitmap(lambang, null, kotakLambang, catPeta)
 
-        val l = minOf(280 * dp, width - 32 * dp)
+        val l = minOf(330 * dp, width - 32 * dp)
         tombol.set((width - l) / 2, height - 80 * dp, (width + l) / 2, height - 28 * dp)
         Gaya.panel(c, lukis.cat, tombol, 12 * dp, dp, Gaya.UTAMA, Gaya.EMAS)
         lukis.tulisan.textSize = 16 * dp
         lukis.tulisan.color = Color.WHITE
         c.drawText(if (lanjutan == null) "Main" else "Permainan baru", tombol.centerX(), tombol.centerY() + 6 * dp, lukis.tulisan)
 
-        // Panduan dan pengaturan sebaris; panduan ditonjolkan selama belum pernah bermain.
-        tombolPanduan.set((width - l) / 2, height - 136 * dp, width / 2f - 4 * dp, height - 92 * dp)
-        tombolAtur.set(width / 2f + 4 * dp, height - 136 * dp, (width + l) / 2, height - 92 * dp)
-        lukis.tulisan.textSize = 15 * dp
-        for ((t, judul) in listOf(tombolPanduan to "Cara bermain", tombolAtur to "Pengaturan")) {
+        // Panduan, peta, dan pengaturan sebaris; panduan ditonjolkan selama belum pernah bermain.
+        val sepertiga = (l - 16 * dp) / 3
+        for ((i, t) in listOf(tombolPanduan, tombolPeta, tombolAtur).withIndex()) {
+            val kiri = (width - l) / 2 + i * (sepertiga + 8 * dp)
+            t.set(kiri, height - 136 * dp, kiri + sepertiga, height - 92 * dp)
+        }
+        lukis.tulisan.textSize = 14 * dp
+        for ((t, judul) in listOf(tombolPanduan to "Cara bermain", tombolPeta to "Peta buatan", tombolAtur to "Pengaturan")) {
             Gaya.panel(c, lukis.cat, t, 12 * dp, dp, bingkai = if (t === tombolPanduan && lanjutan == null) Gaya.EMAS else Gaya.BINGKAI)
             c.drawText(judul, t.centerX(), t.centerY() + 5.5f * dp, lukis.tulisan)
         }

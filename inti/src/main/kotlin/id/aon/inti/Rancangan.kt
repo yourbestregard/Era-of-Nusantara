@@ -60,6 +60,15 @@ class Rancangan(val lebar: Int, val tinggi: Int, dasar: Ubin = Ubin.TANAH) {
         perubahan++
     }
 
+    /** Kembalikan semua yang diubah sejak [mulaiLangkah], seolah tidak pernah terjadi. */
+    fun batalkanLangkah() {
+        val l = kini ?: return
+        kini = null
+        for ((p, lama) in l.petak) pasang(p, lama)
+        titik = l.titik
+        kampung = l.kampung
+    }
+
     fun urungkan() = pindahkan(lampau, depan)
     fun ulangi() = pindahkan(depan, lampau)
 
