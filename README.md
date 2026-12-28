@@ -313,7 +313,7 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 
 ```text
 Era-of-Nusantara/
-├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 508 uji unit
+├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 526 uji unit
 ├── app/                     # Aplikasi Android (tampilan isometrik, sentuhan, suara, pembaruan)
 │   └── src/main/assets/     # Sprite WebP (2×), suara OGG, logo, dan catatan_rilis.txt
 ├── situs/                   # Website statis resmi (diterbitkan otomatis ke GitHub Pages)
