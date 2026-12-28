@@ -123,7 +123,7 @@ class PelayaranTest {
 
     @Test fun karamDekatPantaiSelamatDiLautLepasTidak() {
         for (jauh in listOf(false, true)) {
-            val p = baru()
+            val p = baru("bali")
             val b = dermaga(p)
             val jung = kapal(p, JenisUnit.JUNG, b.x, b.y)
             p.pilihYang { !it.jenis.laut }
@@ -136,7 +136,7 @@ class PelayaranTest {
                 assertTrue(maju(p, 120) { !jung.berjalan })
             }
             jung.nyawa = 1
-            val pemburu = kapal(p, JenisUnit.LANCARAN, jung.x.toInt() + 3, jung.y.toInt())
+            val pemburu = kapal(p, JenisUnit.LANCARAN, jung.x.toInt() + 3, jung.y.toInt(), pihak = 1)
             p.lukaiUntukUji(jung, pemburu)
             p.perbarui(0.05f)
             assertTrue(jung !in p.warga)

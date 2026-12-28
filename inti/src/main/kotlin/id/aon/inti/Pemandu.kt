@@ -142,7 +142,7 @@ class Pemandu(private val p: Permainan, nomor: Int = 0) {
         Langkah.LATIH, Langkah.ZAMAN -> tengah(p.candi)
         Langkah.PASUKAN -> p.bangunan.firstOrNull { it.jenis == JenisBangunan.BARAK && !it.runtuh }?.let(::tengah)
         Langkah.KAPAL -> p.bangunan.firstOrNull { it.jenis == JenisBangunan.DERMAGA && !it.runtuh }?.let(::tengah) ?: pantai
-        Langkah.SERBU -> (p.lawanSedaratan().filter { !p.kalah(it) }.ifEmpty { (0 until p.banyakPihak).filter { it != p.sudut && !p.kalah(it) } })
+        Langkah.SERBU -> (p.lawanSedaratan().filter { !p.kalah(it) }.ifEmpty { p.lawanDari() })
             .map { p.pihak[it].candi }
             .minByOrNull { hypot((it.x - p.candi.x).toFloat(), (it.y - p.candi.y).toFloat()) }?.let(::tengah)
         Langkah.RUMAH, Langkah.LADANG, Langkah.BARAK, null -> null

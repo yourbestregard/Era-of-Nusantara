@@ -3,8 +3,8 @@ package id.aon.inti
 /** Siapa yang memberi perintah. PENJAGA hanya bertahan di kotanya, untuk latihan dan uji. */
 enum class Kendali { MANUSIA, KOMPUTER, PENJAGA }
 
-/** Satu kerajaan yang ikut bermain. [kerajaan] = kode di [DaftarKerajaan]; [kesulitan] hanya untuk komputer. */
-data class Peserta(val kerajaan: String, val kendali: Kendali, val kesulitan: Kesulitan = Kesulitan.SEDANG)
+/** Satu kerajaan yang ikut bermain. [kerajaan] = kode di [DaftarKerajaan]; [kesulitan] hanya untuk komputer; [tim] lihat [Tim]. */
+data class Peserta(val kerajaan: String, val kendali: Kendali, val kesulitan: Kesulitan = Kesulitan.SEDANG, val tim: Int = Tim.NETRAL)
 
 /**
  * Yang bisa dinyalakan atau dimatikan sebelum mulai. [kode] dipakai di ingatan HP dan di pesan ke server,
@@ -14,6 +14,7 @@ enum class Pilihan(val kode: String, val nama: String, val arti: String, val baw
     KABUT("kabut", "Kabut perang", "Tanah yang belum didatangi gelap, dan lawan hanya tampak di dekat orang atau bangunanmu.", true),
     DATU("datu", "Lindungi Datu", "Rajamu ikut turun ke medan dan menyemangati pasukan di dekatnya. Bila ia gugur, kamu kalah.", false),
     TUAH("tuah", "Tuah", "Sejak Zaman Kemaharajaan tiap kerajaan mengisi kekuatan pamungkasnya, sekitar enam menit sekali.", true),
+    GANTI_TIM("ganti_tim", "Boleh berganti tim", "Selama bermain, kerajaan bisa mengajukan damai (perlu persetujuan) atau menyatakan bermusuhan. Bila mati, timnya tetap sampai selesai.", false),
 }
 
 /** Pilihan yang berlaku selama satu permainan, sama untuk semua pemainnya. */
@@ -21,6 +22,7 @@ data class Aturan(val nyala: Set<Pilihan> = BAWAAN) {
     val kabut get() = Pilihan.KABUT in nyala
     val datu get() = Pilihan.DATU in nyala
     val tuah get() = Pilihan.TUAH in nyala
+    val gantiTim get() = Pilihan.GANTI_TIM in nyala
 
     /** Aturan yang sama dengan [p] dinyalakan atau dimatikan. */
     fun dengan(p: Pilihan, nyala: Boolean) = Aturan(if (nyala) this.nyala + p else this.nyala - p)

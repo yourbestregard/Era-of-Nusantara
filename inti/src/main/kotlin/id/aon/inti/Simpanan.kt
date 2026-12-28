@@ -29,6 +29,8 @@ object Simpanan {
             k.teks(p.kerajaanDari(i).kode)
             k.bulat(p.kendali(i).ordinal)
             k.bulat(p.kesulitan(i).kode)
+            // Tim saat mulai; yang sekarang ada di keadaannya.
+            k.bulat(p.susunan.peserta[i].tim)
         }
         k.pecahan(p.waktu)
         val data = p.simpan()
@@ -52,7 +54,8 @@ object Simpanan {
                 val kode = k.teks()
                 val kendali = Kendali.values()[k.bulat()]
                 val tingkat = k.bulat()
-                Peserta(kode, kendali, Kesulitan.values().first { it.kode == tingkat })
+                val tim = if (versi >= Keadaan.TIM) k.bulat() else Tim.NETRAL
+                Peserta(kode, kendali, Kesulitan.values().first { it.kode == tingkat }, tim)
             }
             val waktu = k.pecahan()
             val banyak = k.bulat()
