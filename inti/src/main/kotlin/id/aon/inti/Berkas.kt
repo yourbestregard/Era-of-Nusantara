@@ -56,5 +56,5 @@ internal class Pembaca(private val isi: ByteArray) {
     fun benar() = bulat() != 0
     fun daftar(): List<Int> = List(bulat()) { bulat() }
     fun jalur(isi: ArrayDeque<Pair<Float, Float>>) { isi.clear(); repeat(bulat()) { isi.add(pecahan() to pecahan()) } }
-    fun teks(): String = String(CharArray(bulat().coerceIn(0, 256)) { bulat().toChar() })
+    fun teks(maks: Int = 256): String = String(CharArray(bulat().coerceIn(0, maks)) { bulat().toChar() })
 }

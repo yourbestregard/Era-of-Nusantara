@@ -47,8 +47,8 @@ internal object TataKota {
         }
     }
 
-    /** Endapan di dekat tiap ibu kota, lalu yang tersebar. [gunung] = dekat pegunungan: di sana ada emas dan batu. */
-    fun endapan(petak: Array<Medan>, lebar: Int, tinggi: Int, kota: List<Kerajaan>, gunung: (Int, Int) -> Boolean): Map<Int, Sumber> {
+    /** Endapan yang selalu ada di dekat tiap ibu kota. */
+    fun dekat(petak: Array<Medan>, lebar: Int, kota: List<Kerajaan>): HashMap<Int, Sumber> {
         val hasil = HashMap<Int, Sumber>()
         for (k in kota) for ((jenis, letak) in DEKAT) for ((dx, dy) in letak) {
             val x = k.x.toInt() + dx
@@ -63,6 +63,12 @@ internal object TataKota {
             petak[i] = Medan.DATARAN
             hasil[i] = jenis
         }
+        return hasil
+    }
+
+    /** Endapan di dekat tiap ibu kota, lalu yang tersebar. [gunung] = dekat pegunungan: di sana ada emas dan batu. */
+    fun endapan(petak: Array<Medan>, lebar: Int, tinggi: Int, kota: List<Kerajaan>, gunung: (Int, Int) -> Boolean): Map<Int, Sumber> {
+        val hasil = dekat(petak, lebar, kota)
         // Tersebar: hanya di petak yang 8 tetangganya terbuka, supaya tidak menutup jalan.
         for (y in 2 until tinggi - 2) for (x in 2 until lebar - 2) {
             if (petak[y * lebar + x] != Medan.DATARAN) continue

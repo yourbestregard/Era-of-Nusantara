@@ -11,8 +11,8 @@ Rancangan:
 - Server menyimpan peta sebagai berkas dan langsung menyiarkannya; pembuatnya bisa memperbarui dan menghapus miliknya. Peta yang pernah diunduh tersimpan di HP dan bisa dimainkan tanpa internet. **Modul server berubah dan harus dipasang ulang di Altare.**
 - Di peta selain Nusantara tiap pemain memilih titik munculnya sendiri; titik bot boleh diatur, dan yang belum diatur diisi sendiri.
 
-- [ ] 28a `inti/`: `PetaBuatan`, pemeriksa, pelengkap, pembangkit, titik muncul di susunan permainan, simpanan, uji
-- [ ] 28b Beberapa peta bawaan buatan Claude, terinspirasi gaya peta Age of Empires 2, diuji dengan bot
+- [x] 28a `inti/`: `PetaBuatan`, pemeriksa, pelengkap, pembangkit, titik muncul di susunan permainan, simpanan, uji
+- [x] 28b Beberapa peta bawaan buatan Claude, terinspirasi gaya peta Age of Empires 2, diuji dengan bot
 - [ ] 28c Server dan jaringan: menyimpan, mendaftar, mengunduh, memperbarui, dan menghapus peta; peta dan titik di room; uji
 - [ ] 28d Layar editor: kuas, cermin, urungkan, periksa, coba main, simpan, kirim
 - [ ] 28e Memilih peta dan titik muncul di main sendiri dan di room
