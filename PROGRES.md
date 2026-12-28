@@ -44,7 +44,7 @@ Rancangan:
 - [x] 27b Komputer memakai dan melawan ketiganya menurut tingkatnya; angka diseimbangkan lewat simulasi
 - [x] 27c Gambar, bunyi, tampilan (samaran, garis sihir, pemberitahuan), panduan, README, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
 - [x] 27d Disatukan dengan tahap 29: sekutu mengenali telik sandi, tidak bisa disusupi atau disihir, dan berbagi penciuman anjing serta hasil mengintip; 498 uji lulus
-- [ ] APK dirakit di PR #18
+- [x] APK dirakit di PR #18 (85 MB), bersama tahap 29. Menunggu editor peta (tahap 28), lalu ketiganya terbit bersama
 - [ ] Dicoba di HP
 
 ## Tahap 30: gaya Lontar (dipilih pemilik 2026-12-28 18:45)
