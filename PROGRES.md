@@ -45,8 +45,17 @@ Rancangan:
 - [ ] 27c Gambar, bunyi, tampilan (samaran, garis sihir, pemberitahuan), panduan, README, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
 - [ ] APK dirakit di PR
 - [ ] Dicoba di HP
+## Tahap 30: gaya Lontar (dipilih pemilik 2026-12-28 18:45)
+**Cabang:** `claude/project-thread-szxhhv`, dimulai sesudah nama baru digabung. Contohnya di kanvas usulan (tautannya di bagian berikut) dan `/mnt/project-files/usulan-gaya/gaya-lontar.jpg`. Tahap 27, 28, dan 29 dikerjakan thread lain; layar barunya ikut berganti rupa sendiri selama memakai `Gaya`, `Perabot`, dan `Panel`.
+
+- [ ] 30a Dasar bersama: warna di `Gaya`, ubin daun lontar, huruf Yatra One dan Mukta (OFL, catat di `ASET.md`), `Perabot`, `Panel`, dan semua dialog
+- [ ] 30b Layar awal, persiapan, dan main bersama
+- [ ] 30c Layar permainan (`Hud`, `Minimap`, kartu, regu), tegak dan mendatar
+- [ ] 30d Warna tanah dan laut
+- [ ] 30e Situs dan panduan, dipotret lewat Robolectric, dicatat beban gambarnya
+
 ## Usulan gaya tampilan dan nama baru (permintaan pemilik 2026-12-28 18:14)
-**Cabang:** `claude/project-thread-szxhhv`. Nama sudah dipilih pemilik (2026-12-28 18:43): **Kedatuan**. Gaya dan ikon menunggu pilihannya.
+**Cabang:** `claude/project-thread-szxhhv`. Nama sudah dipilih pemilik (2026-12-28 18:43): **Kedatuan**. Gaya sudah dipilih (18:45): **Lontar**, dikerjakan sebagai tahap 30 di bawah. Ikon menunggu pilihannya.
 
 Kanvas contohnya: https://claude.ai/artifact/WhE5rZxeadyypxjuSyjFB6 (pribadi, milik pemilik).
 
@@ -56,7 +65,7 @@ Kanvas contohnya: https://claude.ai/artifact/WhE5rZxeadyypxjuSyjFB6 (pribadi, mi
   - **Lontar**: bilah lontar terang bertulisan tinta, paling sedikit menutupi peta
 - [x] Nama baru, dicari dulu di Play, App Store, dan Steam: **Kedatuan** (disarankan), **Wanua**, **Panji Nusantara**. Ditolak: Dwipantara (sudah ada "Dwipantara: Strategi Kerajaan" di Play). Merek terdaftar (DJKI) belum diperiksa
 - [x] Ikon game baru untuk tiap gaya (permintaan tambahan 2026-12-28 18:18): candi benang emas (Songket), Kala (Andesit), jung dan matahari (Lontar)
-- [ ] Pilihan pemilik dicatat, lalu disusun rencana pengerjaannya. Batas kinerjanya: warna dunia dibakar ke sprite dan lapisan tanah, panel memakai ubin kecil; tanpa kabur (blur), gradien tiap bingkai, atau lapisan tembus pandang selayar penuh. Belum diukur di HP
+- [x] Pilihan nama dan gaya dicatat, lalu disusun rencana pengerjaannya. Batas kinerjanya: warna dunia dibakar ke sprite dan lapisan tanah, panel memakai ubin kecil; tanpa kabur (blur), gradien tiap bingkai, atau lapisan tembus pandang selayar penuh. Belum diukur di HP
 - [ ] Ganti nama menjadi Kedatuan di game (`strings.xml`, layar awal), README, situs, server, judul rilis, dan panduan AI
   - Tidak diganti: `applicationId` `id.aon.game`, paket `id.aon.*`, dan berkas simpanan (supaya pembaruan memasang di atas versi lama dan permainan tersimpan tetap ada); nama berkas `AgeOfNusantara.apk` dan alamat repositori (dipakai tombol pembaruan di versi yang sudah terpasang); "Zaman Kedatuan" di dalam game
 - [ ] Sesudah nama dipilih, pasang teks asal-usul ini di README, situs, dan layar tentang di dalam game (disetujui pemilik 2026-12-28 18:24):
