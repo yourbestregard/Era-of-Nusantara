@@ -60,13 +60,13 @@ jobs:
         run: gradle :inti:test :app:assembleRelease --no-daemon
       - name: Siapkan APK
         run: |
-          cp app/build/outputs/apk/release/app-release.apk AgeOfNusantara.apk
+          cp app/build/outputs/apk/release/app-release.apk Kedatuan.apk
           # Sidik jari sertifikat (publik), untuk memastikan kunci yang dipakai.
-          "$(ls "$ANDROID_HOME"/build-tools/*/apksigner | tail -1)" verify --print-certs AgeOfNusantara.apk | grep SHA-256
+          "$(ls "$ANDROID_HOME"/build-tools/*/apksigner | tail -1)" verify --print-certs Kedatuan.apk | grep SHA-256
       - uses: actions/upload-artifact@v4
         with:
-          name: AgeOfNusantara
-          path: AgeOfNusantara.apk
+          name: Kedatuan
+          path: Kedatuan.apk
       # APK berkunci uji (kuncinya umum) tidak boleh jadi rilis: pembaruan berikutnya tidak bisa dipasang di atasnya.
       - name: Pastikan kunci rilis terpasang
         if: github.ref == 'refs/heads/main' && env.BERKAS_KUNCI == ''
@@ -93,7 +93,9 @@ jobs:
           # catatan.txt (ditampilkan di game) hanya berisi perubahan build ini.
           grep '^- ' catatan_lengkap.txt | grep -Fxv -f lama/catatan_lengkap.txt > catatan.txt ||
             echo "- Perbaikan kecil di balik layar." > catatan.txt
-          gh release create uji AgeOfNusantara.apk versi.txt catatan.txt catatan_lengkap.txt --prerelease --target "$GITHUB_SHA" \
+          # Versi sebelum berganti nama (build 264 ke bawah) mencari pembaruannya dengan nama berkas lama.
+          cp Kedatuan.apk AgeOfNusantara.apk
+          gh release create uji Kedatuan.apk AgeOfNusantara.apk versi.txt catatan.txt catatan_lengkap.txt --prerelease --target "$GITHUB_SHA" \
             --title "Kedatuan (versi uji)" --notes "Build otomatis dari commit $GITHUB_SHA"
           # Arsip permanen tiap build; GitHub menyertakan salinan kode sumbernya otomatis.
           {
@@ -103,8 +105,8 @@ jobs:
             cat catatan_lengkap.txt
             printf '\nCommit: %s\n' "$GITHUB_SHA"
           } > changelog.md
-          cp AgeOfNusantara.apk "AgeOfNusantara-build-$NOMOR_BUILD.apk"
+          cp Kedatuan.apk "Kedatuan-build-$NOMOR_BUILD.apk"
           gh release view "build-$NOMOR_BUILD" >/dev/null 2>&1 ||
-            gh release create "build-$NOMOR_BUILD" "AgeOfNusantara-build-$NOMOR_BUILD.apk" \
+            gh release create "build-$NOMOR_BUILD" "Kedatuan-build-$NOMOR_BUILD.apk" \
               --prerelease --target "$GITHUB_SHA" \
               --title "Kedatuan build $NOMOR_BUILD" --notes-file changelog.md

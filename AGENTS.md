@@ -32,7 +32,7 @@ Jangan menulis "sudah dicoba di HP" kecuali pemilik proyek yang melaporkannya.
 - Jangan menambah fitur di luar tahap yang disepakati tanpa bertanya.
 
 ## Aturan proyek
-- Game strategi real-time orisinal bertema kerajaan Nusantara, nama: **Kedatuan** (dipilih pemilik 2026-12-28; sebelumnya Age of Nusantara). `Tentang.kt` memuat nama dan teks asal-usulnya; `TentangTest` menagih nama yang sama di `strings.xml` dan teks yang sama di README dan situs. Yang sengaja tetap memakai nama lama: `applicationId`, paket `id.aon.*`, berkas simpanan, dan berkas `AgeOfNusantara.apk`, supaya versi yang sudah terpasang tetap bisa diperbarui.
+- Game strategi real-time orisinal bertema kerajaan Nusantara, nama: **Kedatuan** (dipilih pemilik 2026-12-28; sebelumnya Age of Nusantara). `Tentang.kt` memuat nama dan teks asal-usulnya; `TentangTest` menagih nama yang sama di `strings.xml` dan teks yang sama di README dan situs. Yang sengaja tetap memakai nama lama: `applicationId`, paket `id.aon.*`, dan berkas simpanan, supaya pembaruan terpasang di atas versi lama dan permainan tersimpan tidak hilang.
 - Bernuansa seperti Age of Empires II, tetapi jangan menyalin aset game lain. Gambar dan suara diutamakan buatan sendiri; aset berlisensi bebas (utamakan CC0) boleh bila hasilnya jauh lebih bagus, dengan sumber dan lisensi dicatat di `ASET.md`.
 - Semua teks di game berbahasa Indonesia.
 - Harus jalan di portrait dan landscape. Main sendiri melawan komputer sepenuhnya offline; internet hanya untuk main bersama dan tombol pembaruan.
@@ -64,11 +64,11 @@ Jangan menulis "sudah dicoba di HP" kecuali pemilik proyek yang melaporkannya.
 
 ## Rilis Beta dan Stabil
 
-- **Beta:** `releases/download/uji/AgeOfNusantara.apk` (unduhan langsung), dibuat ulang otomatis tiap build. `uji` dan arsip `build-N` selalu **pre-release**; jangan diubah.
-- **Stabil:** `releases/download/stabil/AgeOfNusantara.apk` (nama berkas harus persis itu). Tombol di website aktif sendiri begitu rilis itu ada, tanpa mengubah kode.
+- **Beta:** `releases/download/uji/Kedatuan.apk` (unduhan langsung; salinannya `AgeOfNusantara.apk` untuk tombol pembaruan di build 264 ke bawah), dibuat ulang otomatis tiap build. `uji` dan arsip `build-N` selalu **pre-release**; jangan diubah.
+- **Stabil:** `releases/download/stabil/Kedatuan.apk` (nama berkas harus persis itu). Tombol di website aktif sendiri begitu rilis itu ada, tanpa mengubah kode.
 - Menerbitkan rilis stabil (hanya atas permintaan pemilik): pilih build yang sudah dicoba, lalu buat rilis bertag tepat `stabil`, **bukan** pre-release, berisi APK-nya. Sesi Claude di web tidak diizinkan membuat atau mengubah rilis, jadi dilakukan pemilik di halaman Releases atau lewat alat yang berizin:
-  `gh release create stabil AgeOfNusantara.apk --target <commit> --title "Kedatuan (stabil)" --latest`
-  Rilis stabil berikutnya: ganti APK dan judul di rilis `stabil` yang sama (`gh release upload stabil AgeOfNusantara.apk --clobber`), supaya linknya tetap.
+  `gh release create stabil Kedatuan.apk --target <commit> --title "Kedatuan (stabil)" --latest`
+  Rilis stabil berikutnya: ganti APK dan judul di rilis `stabil` yang sama (`gh release upload stabil Kedatuan.apk --clobber`), supaya linknya tetap.
 - Nomor build = 200 + nomor run GitHub Actions (`NOMOR_BUILD`), supaya melanjutkan nomor repositori asal. Tanpa rahasia kunci, build `main` berhenti sebelum menerbitkan.
 - Build `main` (dan build manual `workflow_dispatch`) ditandatangani kunci rilis pemilik dari GitHub Secrets (`KUNCI_RILIS` = keystore base64, `SANDI_KUNCI`, alias `rilis`). Kunci itu tidak boleh masuk repositori.
 

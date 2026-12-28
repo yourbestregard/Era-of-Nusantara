@@ -237,7 +237,7 @@ Modal awal dan kecepatan kerja semua tingkat sama dengan pemain. Tiap lawan bole
 **Syarat minimum:** Android 8.0 (API 26) atau lebih baru.
 
 1. Buka [Website Resmi](https://yourbestregard.github.io/Era-of-Nusantara/) atau halaman [Rilis `uji`](https://github.com/yourbestregard/Era-of-Nusantara/releases/tag/uji).
-2. Unduh berkas `AgeOfNusantara.apk`.
+2. Unduh berkas `Kedatuan.apk`.
 3. Buka berkas APK yang telah diunduh; jika diminta, izinkan pemasangan dari sumber tidak dikenal.
 4. Untuk pembaruan berikutnya, buka menu **Pengaturan → Periksa pembaruan** dari layar awal gim.
 

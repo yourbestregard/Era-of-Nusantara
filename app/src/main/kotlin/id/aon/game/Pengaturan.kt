@@ -185,8 +185,7 @@ class Pengaturan(
 
     /** Browser yang mengunduh; pemasangannya dikonfirmasi pemain dari unduhan itu. */
     private fun unduh() {
-        // Nama berkasnya tetap yang lama: versi yang sudah terpasang mencarinya dengan nama itu.
-        if (!bukaAlamat("$RILIS/AgeOfNusantara.apk")) tulis(TANPA_BROWSER)
+        if (!bukaAlamat("$RILIS/Kedatuan.apk")) tulis(TANPA_BROWSER)
     }
 
     /** false bila HP ini tidak punya browser. */

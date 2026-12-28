@@ -160,3 +160,4 @@ Catat di sini **setiap** permintaan, keputusan, atau rencana dari pemilik (terba
 | 2026-12-28 | Tombol statistik permainan: tiap kerajaan ada di zaman apa, terisi berapa slot unitnya, tim apa, dan hubungannya denganmu; di situ pula tombol damai dan bermusuhan | Dikerjakan sebagai tahap 29 |
 | 2026-12-28 | Nama baru game: **Kedatuan** (dipilih pemilik 18:43 dari Kedatuan, Wanua, dan Panji Nusantara) | Selesai di cabang `claude/project-thread-szxhhv`, beserta teks asal-usul game; menunggu digabung |
 | 2026-12-28 | Gaya tampilan baru: **Lontar** (dipilih pemilik 18:45 dari Songket, Andesit, dan Lontar) | Dikerjakan sebagai tahap 30 di cabang `claude/project-thread-szxhhv`, sesudah nama baru |
+| 2026-12-28 | Nama berkas APK dan alamat repositori boleh ikut diganti | Berkas menjadi `Kedatuan.apk`; alamat repositori diganti sesudah tahap 27, 28, dan 29 digabung |
