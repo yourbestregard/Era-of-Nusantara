@@ -83,12 +83,13 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
     internal val pengawal = PengawalDatu(permainan, s)
     internal val juruTuah = JuruTuah(permainan, s)
     internal val juruSandi = JuruSandi(permainan, s)
+    internal val juruDamai = JuruDamai(permainan, s)
 
     fun pikir(detik: Float) {
         jeda -= detik
         if (jeda > 0f) return
         jeda = tingkat.jedaPikir
-        if (incaran < 0 || permainan.pihak[incaran].kalah) pilihIncaran()
+        if (incaran < 0 || permainan.pihak[incaran].kalah || !permainan.bermusuhan(incaran, s.nomor)) pilihIncaran()
         kentongan()
         pengawal.pikir()
         juruTuah.pikir(lawan, berlarut)
@@ -105,7 +106,9 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
         if (!armada.latih(lawan, besarGelombang, hanyaKayu = menahan) && !menahan) latih()
         armada.pikir(lawan)
         if (tingkat.imbangi && permainan.bisaPadamkanObor) mengendap()
-        perantau.pikir(menahan, pasukan().filter { !it.menyerbu && !it.mundur && it.incaran == null && it.incaranGedung == null && armada.diRumah(it) && it.naikKe == null })
+        fun siaga() = pasukan().filter { !it.menyerbu && !it.mundur && it.incaran == null && it.incaranGedung == null && armada.diRumah(it) && it.naikKe == null }
+        perantau.pikir(menahan, siaga())
+        if (permainan.berpihak) juruDamai.pikir(siaga())
         serbu()
         juruSandi.pikir(lawan, menahan || pasukan().size < tingkat.gelombangPertama)
     }
@@ -117,14 +120,24 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
 
     private val lawan get() = if (incaran < 0) null else permainan.pihak[incaran]
 
-    /** Kerajaan terdekat; yang sepulau dan yang pasukannya lemah lebih menarik. */
+    /** Kerajaan [lain] baru berdamai dengan kerajaan ini, atau baru memusuhinya lagi: serangan ke sana ditarik pulang. */
+    fun hubunganBerubah(lain: Int) {
+        if (incaran != lain || permainan.bermusuhan(lain, s.nomor)) return
+        incaran = -1
+        himpun = -1
+        for (w in s.unit) if (w.menyerbu && !w.jenis.laut && w.diKapal == null) pulangkan(w)
+        armada.batalkan()
+    }
+
+    /** Lawan terdekat; yang sepulau, yang pasukannya lemah, dan yang sedang diserang sekutunya lebih menarik. */
     private fun pilihIncaran() {
         // Selagi pasukannya menyeberang, sasarannya tidak berganti.
-        if (armada.tahap != Armada.Tahap.SIAGA && incaran >= 0 && !permainan.pihak[incaran].kalah) return
-        incaran = permainan.pihak.filter { it !== s && !it.kalah }.minWithOrNull(
+        if (armada.tahap != Armada.Tahap.SIAGA && incaran >= 0 && !permainan.pihak[incaran].kalah && permainan.bermusuhan(incaran, s.nomor)) return
+        val sekutu = permainan.pihak.filter { it !== s && !it.kalah && !permainan.bermusuhan(it.nomor, s.nomor) }
+        incaran = permainan.pihak.filter { permainan.bermusuhan(it.nomor, s.nomor) && !it.kalah }.minWithOrNull(
             compareBy<Pihak> { o ->
                 hypot(o.candi.x - s.candi.x + 0f, o.candi.y - s.candi.y + 0f) + 2f * o.unit.count { it.tempur } +
-                    if (permainan.sedaratan(s, o)) 0f else ENGGAN_MENYEBERANG
+                    (if (permainan.sedaratan(s, o)) 0f else ENGGAN_MENYEBERANG) - if (sekutu.any { it.komputer?.incaran == o.nomor }) SEREMPAK else 0f
             }.thenBy { it.nomor },
         )?.nomor ?: -1
     }
@@ -207,7 +220,7 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
 
     /** Menara berjajar di sisi kota yang menghadap lawan, tidak di atas jalan dan tidak berdempetan. */
     private fun lahanMenara(): Pair<Int, Int>? {
-        val sasaran = (lawan ?: permainan.pihak.firstOrNull { it !== s && !it.kalah } ?: return null).candi
+        val sasaran = (lawan ?: permainan.pihak.firstOrNull { permainan.bermusuhan(it.nomor, s.nomor) && !it.kalah } ?: return null).candi
         val jauh = hypot(sasaran.x - s.candi.x + 0f, sasaran.y - s.candi.y + 0f).coerceAtLeast(1f)
         val ux = (sasaran.x - s.candi.x) / jauh
         val uy = (sasaran.y - s.candi.y) / jauh
@@ -572,6 +585,8 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
         const val PENJAGA_SAAT_MENABUNG = 6
         /** Kerajaan di pulau lain dianggap sekian petak lebih jauh daripada letaknya. */
         const val ENGGAN_MENYEBERANG = 60f
+        /** Yang diincar sekutunya dianggap sekian petak lebih dekat, supaya diserang bersama. */
+        const val SEREMPAK = 25f
         /** Kosinus dan sinus 0; 0,9; -0,9; 1,8; dan -1,8 radian: arah menara dari garis ke lawan. */
         private val PUTAR_X = floatArrayOf(1f, 0.62161f, 0.62161f, -0.2272f, -0.2272f)
         private val PUTAR_Y = floatArrayOf(0f, 0.78333f, -0.78333f, 0.97385f, -0.97385f)

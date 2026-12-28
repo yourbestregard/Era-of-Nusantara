@@ -68,6 +68,10 @@ class Sambungan(
         if (kerajaan.isNotEmpty()) kirim("ubah", "kerajaan" to kerajaan.map { mapOf("kerajaan" to it.kerajaan, "izin" to it.izin.kode, "tingkat" to it.tingkat) })
     }
     fun aturPilihan(p: Pilihan, nyala: Boolean) = kirim("ubah", "aturan" to mapOf(p.kode to nyala))
+    /** Hanya pemilik room: ganti tim sebagian kerajaan. [lama] = tim semuanya sebelum diganti. */
+    fun aturTim(lama: Map<String, Int>, ubah: Map<String, Int>) {
+        if (ubah.isNotEmpty()) kirim("ubah", "aturan" to TimRoom.tulis(lama, ubah))
+    }
     fun aturSlot(slot: Int) = kirim("ubah", "slot" to slot)
     fun keluarkan(orang: Int) = kirim("keluarkan", "id" to orang)
     fun siap(siap: Boolean) = kirim("siap", "siap" to siap)

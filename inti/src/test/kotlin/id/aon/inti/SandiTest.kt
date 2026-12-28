@@ -8,13 +8,13 @@ import kotlin.test.assertTrue
 /** Telik sandi, anjing penjaga, dan dukun. */
 class SandiTest {
     /** Tanah datar tanpa siapa pun; kota pihak 0 di barat, pihak 1 di timur, dan [banyak] - 2 lagi di utara. */
-    private fun arena(banyak: Int = 2, kendali: Kendali = Kendali.MANUSIA, tingkat: Kesulitan = Kesulitan.SANGAT_SULIT): Permainan {
+    private fun arena(banyak: Int = 2, kendali: Kendali = Kendali.MANUSIA, tingkat: Kesulitan = Kesulitan.SANGAT_SULIT, tim: List<Int> = emptyList(), ganti: Boolean = false): Permainan {
         val kode = listOf("sriwijaya", "majapahit", "mataram").take(banyak)
         val letak = listOf(8 to 30, 62 to 30, 34 to 8)
         val kota = kode.mapIndexed { i, k -> Kerajaan(k, letak[i].first + 0f, letak[i].second + 0f) }
         val p = Permainan(
             Peta(LEBAR, TINGGI, Array(LEBAR * TINGGI) { if (it / LEBAR >= LAUT) Medan.LAUT else Medan.DATARAN }, kota, kota.map { Benda("candi_${it.kode}", it.x.toInt(), it.y.toInt(), 1, 1) }),
-            Susunan(kode.mapIndexed { i, k -> Peserta(k, if (i == 0) Kendali.MANUSIA else kendali, tingkat) }, 0, bantuOtomatis = false),
+            Susunan(kode.mapIndexed { i, k -> Peserta(k, if (i == 0) Kendali.MANUSIA else kendali, tingkat, tim.getOrElse(i) { Tim.NETRAL }) }, 0, bantuOtomatis = false, aturan = Aturan().dengan(Pilihan.GANTI_TIM, ganti)),
         )
         p.pihak.forEach { it.unit.clear(); it.zaman = Zaman.KEMAHARAJAAN }
         return p
@@ -200,6 +200,95 @@ class SandiTest {
         w.ketahuan = 0f
         p.pihak[2].kalah = true
         assertEquals(listOf(1, 0), listOf(p.pemilikTampak(w, 1), p.pemilikTampak(w, 2)))
+    }
+
+    // ---------- sekutu ----------
+
+    /** Kerajaan 0 dan 2 setim melawan 1. */
+    private fun bersekutu() = arena(3, tim = listOf(1, 2, 1))
+
+    private fun damaikan(p: Permainan, a: Int, b: Int) = assertTrue(p.hubungan.ajukan(a, b) && p.hubungan.jawab(b, a, true))
+
+    @Test fun telikSandiDikenaliSekutunya() {
+        val p = bersekutu()
+        val w = taruh(p, JenisUnit.TELIK_SANDI, 36, 14)
+        // Anjing, menara, dan prajurit sekutu membiarkannya.
+        val anjing = taruh(p, JenisUnit.ANJING, 38, 14, 2)
+        dirikan(p, JenisBangunan.MENARA, 36, 16, 2)
+        assertEquals(listOf(0, 1, 0), List(3) { p.pemilikTampak(w, it) })
+        val k = maju(p, 8f)
+        assertTrue(k.none { it.bunyi == Bunyi.TELIK_TERBONGKAR || it.bunyi == Bunyi.GONGGONG })
+        assertTrue(w.nyawa == w.nyawaPenuh && anjing.incaran == null)
+        // Ia juga tidak menyusup ke kota sekutunya.
+        assertTrue(!p.bisaMenyusup(w, p.pihak[2].candi) && p.bisaMenyusup(w, p.pihak[1].candi))
+        assertEquals(0, p.suruhSerang(listOf(w), null, p.pihak[2].candi))
+        // Telik sandi lawan meniru salah satu dari keduanya, dan menipu keduanya.
+        val asing = taruh(p, JenisUnit.TELIK_SANDI, 34, 18, 1)
+        assertEquals(listOf(2, 1, 2), List(3) { p.pemilikTampak(asing, it) })
+        assertEquals(p.nyawaTampak(asing, 0), taruh(p, JenisUnit.PRAJURIT, 5, 5, 2).nyawaPenuh.let { it to it })
+        assertEquals(asing.nyawa to asing.nyawaPenuh, p.nyawaTampak(asing, 1))
+    }
+
+    @Test fun anjingDanIntipanBergunaBagiSekutu() {
+        val p = bersekutu()
+        p.waktu = Permainan.DETIK_SIANG + 20f
+        val w = taruh(p, JenisUnit.PRAJURIT, 38, 30, 1)
+        taruh(p, JenisUnit.WARGA, 38, 35)
+        assertEquals(1, p.padamkan(listOf(w), true))
+        maju(p, 0.6f)
+        assertTrue(w.tersembunyi(0) && w.tersembunyi(2))
+        // Anjing kerajaan 2 menciumnya, jadi kerajaan 0 pun melihatnya.
+        taruh(p, JenisUnit.ANJING, 33, 30, 2).let { it.posX = it.x; it.posY = it.y }
+        maju(p, 0.6f)
+        assertTrue(!w.tersembunyi(0) && !w.tersembunyi(2))
+        // Yang diintip kerajaan 0 tampak juga bagi sekutunya.
+        val jauh = taruh(p, JenisUnit.WARGA, 66, 38, 1)
+        maju(p, 0.6f)
+        assertTrue(!p.tampak(jauh, 0) && !p.tampak(jauh, 2))
+        p.pihak[0].mengintip[1] = 10f
+        maju(p, 0.6f)
+        assertTrue(p.tampak(jauh, 0) && p.tampak(jauh, 2))
+    }
+
+    @Test fun dukunTidakMenyihirSekutuDanMelepasSesudahBerdamai() {
+        val p = arena(3, ganti = true)
+        val d = taruh(p, JenisUnit.DUKUN, 40, 30)
+        val o = taruh(p, JenisUnit.PRAJURIT, 43, 30, 1)
+        assertEquals(1, p.suruhSerang(listOf(d), o, null))
+        maju(p, 6f)
+        assertTrue(o.pihak == 0 && o.asal == 1 && d.kendalian === o)
+        // Berdamai: orangnya dikembalikan.
+        val nyawa = o.nyawa to d.nyawa
+        damaikan(p, 0, 1)
+        val k = maju(p, 0.5f)
+        assertEquals(listOf(1 to 0), k.filter { it.bunyi == Bunyi.SIHIR_LEPAS }.map { it.pihak to it.oleh })
+        assertTrue(o.pihak == 1 && o.asal == -1 && o in p.pihak[1].unit && d.kendalian !== o)
+        // Sekutu tidak bisa disihir, dan tidak ada yang saling menyerang.
+        assertEquals(0, p.suruhSerang(listOf(d), o, null))
+        maju(p, 8f)
+        assertEquals(1, o.pihak)
+        assertEquals(nyawa, o.nyawa to d.nyawa)
+        // Kerajaan ketiga masih lawan.
+        val lain = taruh(p, JenisUnit.PRAJURIT, 40, 27, 2)
+        assertEquals(1, p.suruhSerang(listOf(d), lain, null))
+        maju(p, 6f)
+        assertEquals(0, lain.pihak)
+    }
+
+    @Test fun berdamaiMembatalkanPenyusupanDanPemeriksaan() {
+        val p = arena(3, ganti = true)
+        p.pihak[1].stok[Sumber.EMAS.ordinal] = 400
+        val w = taruh(p, JenisUnit.TELIK_SANDI, 45, 30)
+        val o = taruh(p, JenisUnit.PENDEKAR, 60, 42, 1)
+        assertEquals(1, p.suruhSerang(listOf(w), null, p.pihak[1].candi))
+        assertEquals(1, p.suruhSerang(listOf(o), w, null))
+        maju(p, 1f)
+        assertTrue(o.memeriksa === w && w.incaranGedung != null)
+        damaikan(p, 0, 1)
+        val k = maju(p, 20f)
+        assertTrue(k.none { it.bunyi == Bunyi.SUSUP || it.bunyi == Bunyi.TELIK_TERBONGKAR })
+        assertTrue(w.nyawa == w.nyawaPenuh && w.incaranGedung == null && o.memeriksa == null)
+        assertEquals(400, p.pihak[1].stok[Sumber.EMAS.ordinal])
     }
 
     // ---------- anjing penjaga ----------

@@ -108,9 +108,11 @@ class Gelar internal constructor(val nama: String, val sebab: String) {
 
         fun dari(p: Permainan, nomor: Int): Gelar {
             val s = p.pihak[nomor]
-            val lawan = p.pihak.size - 1
-            if (p.hasil == nomor && lawan >= DaftarKerajaan.semua.size - 1) return Gelar("Cakrawartin", "menguasai seluruh Nusantara")
-            if (p.hasil == nomor && lawan >= 4) return Gelar("Pemersatu Nusantara", "mengungguli $lawan kerajaan")
+            // Yang menang bersamanya bukan lawan yang diungguli.
+            val menang = p.menang(nomor)
+            val lawan = p.pihak.size - 1 - if (menang) p.pihak.count { it !== s && p.menang(it.nomor) } else 0
+            if (menang && lawan >= DaftarKerajaan.semua.size - 1) return Gelar("Cakrawartin", "menguasai seluruh Nusantara")
+            if (menang && lawan >= 4) return Gelar("Pemersatu Nusantara", "mengungguli $lawan kerajaan")
             fun nilai(patokan: Int, isi: (Catatan) -> Int): Float {
                 val n = isi(s.catatan)
                 val terbaik = lawan > 0 && p.pihak.all { it === s || isi(it.catatan) < n }

@@ -31,6 +31,8 @@ Seluruh antarmuka dan teks dalam gim berbahasa Indonesia, serta dirancang untuk 
 - **Kabut Perang** — Tanah yang belum didatangi gelap, yang ditinggalkan meredup, dan lawan hanya tampak di dekat orang atau bangunan sendiri. Komputer pun hanya menyerang yang pernah dilihatnya. Bisa dimatikan sebelum bermain.
 - **Malam, Harimau & Musim** — Malam hari pandangan menyusut; pasukan bisa memadamkan obornya untuk menyergap, dan harimau mengincar warga yang masih di luar. Musim hujan membuat sawah lebih cepat dipanen tetapi sungai meluap, sehingga jembatan menjadi rebutan.
 - **Berburu Rusa** — Kawanan rusa merumput di tepi hutan, lari bila diserang, dan berkembang biak selama masih tersisa sepasang.
+- **Tim, Damai & Bermusuhan** — Tiap kerajaan, pemain maupun bot, bisa netral atau masuk Tim A sampai H; yang setim berbagi pandangan dan gerbang, dan menang bersama. Dengan pilihan *Boleh berganti tim*, kerajaan bisa mengajukan damai di tengah permainan (perlu persetujuan) atau menyatakan bermusuhan (cukup sepihak). Komputer ikut menimbang, menawarkan, membela sekutunya, dan kadang ingkar.
+- **Statistik Permainan** — Satu tombol menampilkan zaman, tempat unit, pasukan, kekuatan, tim, dan hubungan semua kerajaan selama permainan berjalan.
 - **Lindungi Datu** — Pilihan sebelum bermain: penguasa tiap kerajaan, bermahkota dan berpayung kebesaran, turun ke medan dan menyemangati pasukan di dekatnya. Bila ia gugur, kerajaannya runtuh. Komputer pun menjaga datunya sendiri dan mengincar datumu.
 - **Tuah Candi** — Kekuatan pamungkas tiap kerajaan sejak Kemaharajaan, dari *Kutukan Telaga Batu* Sriwijaya, amukan gajah rimba Melayu, sampai badai Ternate. Terisi dalam 6 menit dengan hitung mundur yang terlihat semua pemain, lalu diarahkan ke tempat pilihanmu. Komputer pun memakainya dan menyingkir darinya. Bisa dimatikan sebelum bermain.
 - **Telik Sandi, Anjing Penjaga & Dukun** — Telik sandi menyamar sebagai prajurit lawan, lalu menyusup untuk mencuri emas, menghentikan barak, atau mengintip kota. Anjing penjaga mengendusnya dan menggonggong saat ada penyergap. Dukun mengendalikan satu orang lawan selama ia hidup. Korbannya selalu diberi tahu, dan komputer pun memakai serta menangkal ketiganya.
@@ -291,6 +293,7 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 - **Dua jari** — Geser peta dan cubit untuk zoom.
 - **Ketuk minimap** — Melompat langsung ke lokasi tersebut. Tombol **Peta** di bawahnya membuka peta seluruh Nusantara; ketuk sebuah kerajaan untuk melihat kotanya.
 - **Ketuk nama lawan di baris atas** — Mengganti lawan yang ditampilkan, bila lebih dari satu.
+- **Tombol tiga batang** *(di sebelah lama bermain)* — Membuka statistik permainan: keadaan tiap kerajaan, timnya, dan tombol *Ajukan damai* atau *Nyatakan bermusuhan*. Tawaran damai untukmu muncul di kiri atas.
 - **Ketuk lambang tuah** *(tepi kanan)* — Membidik tuah candi yang sudah siap: ketuk atau seret ke tempatnya, lalu tekan *Lepaskan*. Lambang kerajaan lain di kiri atas menyebutkan nama tuahnya.
 - **Menyusup** — Pilih telik sandi lalu ketuk bangunan lawan. Ketuk prajurit yang mencurigakan dengan pasukan terpilih untuk memeriksanya.
 - **Menyihir** — Pilih dukun lalu ketuk orang lawan; ketuk orang lain untuk berganti.
@@ -305,7 +308,7 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 
 ```text
 Era-of-Nusantara/
-├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 469 uji unit
+├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 498 uji unit
 ├── app/                     # Aplikasi Android (tampilan isometrik, sentuhan, suara, pembaruan)
 │   └── src/main/assets/     # Sprite WebP (2×), suara OGG, logo, dan catatan_rilis.txt
 ├── situs/                   # Website statis resmi (diterbitkan otomatis ke GitHub Pages)

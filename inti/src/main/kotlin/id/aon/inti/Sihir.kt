@@ -33,7 +33,8 @@ internal class Sihir(private val p: Permainan) {
         var lepas: ArrayList<Warga>? = null
         for (s in p.pihak) for (w in s.unit) {
             val d = w.pengendali ?: continue
-            if (d.nyawa <= 0 || d.kendalian !== w || p.pihak[d.pihak].kalah) (lepas ?: ArrayList<Warga>().also { lepas = it }).add(w)
+            // Sesudah kedua kerajaan berdamai, orangnya dikembalikan.
+            if (d.nyawa <= 0 || d.kendalian !== w || p.pihak[d.pihak].kalah || !p.bermusuhan(d.pihak, w.asal)) (lepas ?: ArrayList<Warga>().also { lepas = it }).add(w)
         }
         lepas?.forEach(::lepaskan)
     }
@@ -59,6 +60,7 @@ internal class Sihir(private val p: Permainan) {
         val asal = w.asal
         val dari = w.pihak
         w.asal = -1
+        w.pengendali?.let { if (it.kendalian === w) it.kendalian = null }
         w.pengendali = null
         val s = p.pihak[asal]
         // Kerajaannya sudah runtuh: tidak ada tempat untuk kembali.

@@ -1,6 +1,7 @@
 package id.aon.inti
 
 import kotlin.math.floor
+import kotlin.math.roundToInt
 
 /** Yang dilakukan telik sandi di dalam bangunan lawan. */
 enum class Siasat {
@@ -116,7 +117,7 @@ internal class Sandi(private val p: Permainan) {
     /** [w] sudah di samping [b] dan masuk. Selagi penyamarannya terbongkar pintunya dijaga: ia harus menunggu. */
     fun susup(w: Warga, b: Bangunan) {
         val siasat = siasat(b)
-        if (siasat == null || !b.selesai) { p.batalkan(w); return }
+        if (siasat == null || !b.selesai || !p.bermusuhan(w.pihak, b.pihak)) { p.batalkan(w); return }
         if (w.terbongkar) return
         val s = p.pihak[w.pihak]
         val korban = p.pihak[b.pihak]
@@ -179,8 +180,16 @@ internal class Sandi(private val p: Permainan) {
 fun Permainan.samaran(w: Warga): Int = pihak.filter { !it.kalah && bermusuhan(it.nomor, w.pihak) }
     .minWithOrNull(compareBy<Pihak> { hypot(it.candi.x + 0.5f - w.x, it.candi.y + 0.5f - w.y) }.thenBy { it.nomor })?.nomor ?: w.pihak
 
-/** Pemilik [w] menurut mata kerajaan [nomor]: telik sandi lawan yang menyamar tampak sebagai prajurit kerajaan yang ditirunya. Penonton melihat yang sebenarnya. */
-fun Permainan.pemilikTampak(w: Warga, nomor: Int = sudut) = if (w.tersamar(nomor) && !penonton && !kalah(nomor)) samaran(w) else w.pihak
+/** Pemilik [w] menurut mata kerajaan [nomor]: telik sandi lawan yang menyamar tampak sebagai prajurit kerajaan yang ditirunya. Sekutunya dan penonton melihat yang sebenarnya. */
+fun Permainan.pemilikTampak(w: Warga, nomor: Int = sudut) = if (w.tersamar(nomor) && bermusuhan(w.pihak, nomor) && !penonton && !kalah(nomor)) samaran(w) else w.pihak
+
+/** Nyawa dan nyawa penuh [w] menurut mata kerajaan [nomor]; yang menyamar tampak sekuat prajurit kerajaan yang ditirunya. */
+fun Permainan.nyawaTampak(w: Warga, nomor: Int = sudut): Pair<Int, Int> {
+    val tiruan = pemilikTampak(w, nomor)
+    if (tiruan == w.pihak) return w.nyawa to w.nyawaPenuh
+    val penuh = JenisUnit.PRAJURIT.let { (it.nyawa + it.nyawaZaman * pihak[tiruan].zaman.ordinal) * pihak[tiruan].kelebihan.nyawa(it) }.roundToInt()
+    return maxOf(1, penuh * w.nyawa / w.nyawaPenuh) to penuh
+}
 
 /** Seberapa dekat penyamaran [w] dengan terbongkar, 0..1. */
 fun Permainan.curiga(w: Warga) = if (w.jenis == JenisUnit.TELIK_SANDI) (w.tersorot / Sandi.LAMA_MENARA).coerceIn(0f, 1f) else 0f

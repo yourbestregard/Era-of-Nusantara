@@ -158,5 +158,6 @@ Catat di sini **setiap** permintaan, keputusan, atau rencana dari pemilik (terba
 | 2026-12-28 | Tim: tiap pemain (sungguhan atau bot) netral atau masuk Tim A, B, C, dan seterusnya; ada pilihan apakah tim boleh berubah selama bermain | Dikerjakan sebagai tahap 29 di cabang `claude/project-thread-morqr2` |
 | 2026-12-28 | Bila tim boleh berubah: kerajaan bisa mengajukan damai (menjadi tim), berlaku sesudah **kedua pihak setuju**; bermusuhan cukup **salah satu** yang menyatakan | Dikerjakan sebagai tahap 29 |
 | 2026-12-28 | Tombol statistik permainan: tiap kerajaan ada di zaman apa, terisi berapa slot unitnya, tim apa, dan hubungannya denganmu; di situ pula tombol damai dan bermusuhan | Dikerjakan sebagai tahap 29 |
+| 2026-12-28 | PR #17 (tim, damai, statistik) jangan digabung dulu: tunggu unit baru dan editor peta, lalu terbit bersama supaya cukup sekali memperbarui | Menunggu tahap 27 dan 28 |
 | 2026-12-28 | Nama baru game: **Kedatuan** (dipilih pemilik 18:43 dari Kedatuan, Wanua, dan Panji Nusantara) | Dikerjakan di cabang `claude/project-thread-szxhhv`, beserta teks asal-usul game |
 | 2026-12-28 | Gaya tampilan baru: **Lontar** (dipilih pemilik 18:45 dari Songket, Andesit, dan Lontar) | Dikerjakan sebagai tahap 30 di cabang `claude/project-thread-szxhhv`, sesudah nama baru |

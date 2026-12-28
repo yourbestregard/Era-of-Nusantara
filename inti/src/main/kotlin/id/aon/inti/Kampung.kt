@@ -133,11 +133,11 @@ internal class Perkampungan(private val p: Permainan) {
         p.sekitar(k.x, k.y, Kampung.JARI) { w ->
             if (w.nyawa > 0 && !w.tidur && !w.pegawai && w.tempur && !w.jenis.laut && !w.jenis.khusus && hypot(w.x - k.x, w.y - k.y) <= Kampung.JARI) hadir[w.pihak]++
         }
-        val banyak = hadir.count { it > 0 }
-        k.bentrok = banyak > 1
+        k.bentrok = hadir.indices.any { a -> hadir[a] > 0 && hadir.indices.any { b -> hadir[b] > 0 && p.bermusuhan(a, b) } }
         if (k.bentrok) return
-        val n = hadir.indexOfFirst { it > 0 }
-        if (n < 0 || n == k.pemegang) {
+        // Pasukan yang bersahabat merebut bersama; kampungnya memihak yang memulai, atau yang terbanyak.
+        val n = k.perebut.takeIf { it >= 0 && hadir[it] > 0 } ?: hadir.indices.filter { hadir[it] > 0 }.maxByOrNull { hadir[it] } ?: -1
+        if (n < 0 || k.pemegang >= 0 && !p.bermusuhan(n, k.pemegang)) {
             // Penguasaannya luntur begitu pasukannya pergi.
             k.kemajuan -= detik / Kampung.LAMA_REBUT
             if (k.kemajuan <= 0f) { k.kemajuan = 0f; k.perebut = -1 }
@@ -148,7 +148,7 @@ internal class Perkampungan(private val p: Permainan) {
             k.kemajuan = 0f
             if (k.pemegang >= 0) p.catat(Bunyi.KAMPUNG_DISERANG, k.x, k.y, k.pemegang)
         }
-        k.kemajuan += detik / Kampung.LAMA_REBUT * (hadir[n] / Kampung.REGU.toFloat()).coerceIn(LAJU_SEORANG, LAJU_RAMAI)
+        k.kemajuan += detik / Kampung.LAMA_REBUT * (hadir.sum() / Kampung.REGU.toFloat()).coerceIn(LAJU_SEORANG, LAJU_RAMAI)
         if (k.kemajuan >= 1f) rangkul(k, n, Bunyi.KAMPUNG_DIREBUT)
     }
 
@@ -206,6 +206,7 @@ fun Permainan.alasanTidakBisaUpeti(k: Kampung, nomor: Int = sudut): String? {
     val harga = hargaUpeti(nomor)
     return when {
         k.pemegang == nomor -> "Sudah bersahabat"
+        k.pemegang >= 0 && !bermusuhan(k.pemegang, nomor) -> "Sahabat sekutumu, ${kerajaanDari(k.pemegang).nama}"
         k.pemegang >= 0 -> "Memihak ${kerajaanDari(k.pemegang).nama}: rebut dengan pasukan"
         k.utusan[nomor] >= 0f -> "Utusan sedang di jalan"
         !lewatDarat(s, k) && k.pelabuhan < 0 -> "Kampung ini tidak bisa didatangi dari kotamu"

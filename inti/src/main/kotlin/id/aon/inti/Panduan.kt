@@ -25,7 +25,7 @@ object Panduan {
     val bab: List<Bab> by lazy {
         listOf(
             menangKalah(), langkahAwal(), kerajaan(), kendali(), layar(), sumberDaya(), bangunan(), kampung(), pasukan(), kapal(), satuanKhas(), tipuDaya(),
-            zaman(), tuahCandi(), kehidupanKota(), alam(), bertahan(), menyerang(), tingkatLawan(), mainBersama(), kalauBingung(), istilah(),
+            zaman(), tuahCandi(), kehidupanKota(), alam(), bertahan(), menyerang(), tingkatLawan(), timDanDamai(), mainBersama(), kalauBingung(), istilah(),
         )
     }
 
@@ -36,6 +36,7 @@ object Panduan {
                 "Kamu MENANG bila candi lawan roboh",
                 "Bila lawannya lebih dari satu, kerajaan terakhir yang candinya masih berdiri menjadi pemenang.",
                 "Cukup candinya. Bangunan, warga, dan pasukan lawan yang lain tidak perlu dihabiskan.",
+                "Yang setim menang bersama begitu semua lawannya runtuh. Baca bab Tim, damai, dan bermusuhan.",
                 "Candi punya ${ribuan(JenisBangunan.CANDI.nyawa)} nyawa, dan bertambah tiap naik zaman, jadi bawalah pasukan yang cukup banyak.",
                 contoh = Contoh.Gedung(JenisBangunan.CANDI),
             ),
@@ -96,7 +97,7 @@ object Panduan {
         listOf(
             Butir(
                 "Sebelum mulai",
-                "Di layar sebelum bermain, ketuk sebuah kerajaan di peta untuk membaca kelebihannya, lalu tekan Mainkan kerajaan ini atau Jadikan lawan.",
+                "Di layar sebelum bermain, ketuk sebuah kerajaan di peta untuk membaca kelebihannya, lalu tekan Mainkan kerajaan ini atau Ikutkan sebagai bot.",
                 "Lawan bisa dipilih sekaligus: Sepulau, Semua kerajaan, atau Tanpa lawan. Yang sepulau berjalan kaki kepadamu; yang di pulau lain harus menyeberang dengan kapal.",
                 "Tiap lawan punya tingkatnya sendiri; ketuk tingkatnya di daftar untuk mengganti. Pakai ${Kesulitan.MUDAH.nama} untuk pertama kali, atau tanpa lawan supaya bisa belajar tanpa diserang.",
                 "Di bagian Pilihan permainan, ${Pilihan.values().dropLast(1).joinToString { it.nama.lowercase() }}, dan ${Pilihan.values().last().nama.lowercase()} bisa dinyalakan atau dimatikan. Semua pilihanmu diingat untuk permainan berikutnya.",
@@ -176,7 +177,7 @@ object Panduan {
             Butir(
                 "Baris kedua",
                 "Biru di kiri adalah kerajaanmu, merah di kanan adalah lawan. Angka di sebelah gambar pedang menunjukkan kekuatannya.",
-                "Bila lawannya lebih dari satu, ketuk nama lawan untuk melihat lawan berikutnya.",
+                "Bila lawannya lebih dari satu, ketuk nama lawan untuk melihat lawan berikutnya. Sekutu tidak ikut ditampilkan di sini.",
                 "Di tengah ada jam di dalam permainan, siang atau malam, dan musimnya. Di bawahnya, di kanan, ada lama kamu bermain.",
             ),
             Butir(
@@ -189,6 +190,15 @@ object Panduan {
                 "Tombol Peta",
                 "Membuka peta seluruh Nusantara beserta daftar kerajaan yang ikut bermain, zamannya, dan kekuatannya.",
                 "Ketuk sebuah kerajaan untuk melihat kotanya. Tanda silang merah berarti kerajaan itu sudah runtuh.",
+            ),
+            Butir(
+                "Tombol statistik",
+                "Bergambar tiga batang, di sebelah lama bermain. Isinya zaman, tempat unit yang terpakai, pasukan, kekuatan, tim, dan hubungan tiap kerajaan denganmu.",
+                "Permainan tetap berjalan selama layarnya terbuka. Tombolnya memerah bila ada kerajaan yang menawarkan damai.",
+            ),
+            Butir(
+                "Garis nyawa",
+                "Hijau milikmu, biru milik sekutu, dan merah milik lawan.",
             ),
             Butir(
                 "Tombol di tepi kanan",
@@ -680,6 +690,52 @@ object Panduan {
         },
     )
 
+    private fun timDanDamai() = Bab(
+        "Tim, damai, dan bermusuhan", "Bersekutu, berdamai, atau mengingkarinya",
+        listOf(
+            Butir(
+                "Memilih tim sebelum mulai",
+                "Ketuk tombol tim di samping nama kerajaan, untukmu maupun untuk bot. Pilihannya Netral atau Tim ${Tim.huruf(1)} sampai Tim ${Tim.huruf(Tim.BANYAK)}. Yang netral melawan semuanya.",
+                "Sekaligus untuk semua: Semua netral, Dua tim, atau Semua melawanku. Di room, pemiliknya yang mengatur tim, dan ada pilihan Pemain lawan bot.",
+            ),
+            Butir(
+                "Yang setim atau berdamai",
+                "Tidak saling menyerang, saling membukakan gerbang, dan melihat apa yang dilihat sekutunya.",
+                "Tuah candi dan cukai selat tidak mengenai sekutu, dan kampung yang memihaknya tidak bisa direbut.",
+                "Sekutumu mengenali telik sandimu, dan tidak bisa disusupi atau disihir. Orang yang sedang kamu sihir kembali kepadanya begitu kalian berdamai.",
+                "Komputer bertingkat ${Kesulitan.values().filter { it.membela }.sortedBy { -it.seranganPertama }.joinToString { it.nama }} mengirim sebagian pasukannya membela kota sekutu yang sepulau.",
+            ),
+            Butir(
+                "Menang bersama",
+                "Permainan selesai begitu semua yang masih berdiri saling berdamai. Semuanya menang.",
+                "Bila kerajaanmu runtuh tetapi timmu akhirnya menang, kamu ikut menang. Tekan Tonton untuk melihatnya sampai selesai.",
+            ),
+            Butir(
+                "Pilihan \"${Pilihan.GANTI_TIM.nama}\"",
+                "Mati bila tidak kamu ubah: tim yang dipilih sebelum mulai berlaku sampai selesai.",
+                "Bila dinyalakan, setiap kerajaan bisa mengajukan damai atau menyatakan bermusuhan selama permainan, termasuk komputer.",
+            ),
+            Butir(
+                "Mengajukan damai",
+                "Buka tombol statistik, lalu tekan Ajukan damai di kerajaan yang dituju. Damai baru berlaku bila kerajaan itu menyetujuinya.",
+                "Tawaran untukmu muncul di kiri atas dengan tombol Terima dan Tolak. Tawaran yang tidak dijawab ${Hubungan.LAMA_TAWARAN.toInt()} detik dianggap ditolak.",
+                "Sesudah ditolak, tunggu ${Hubungan.JEDA_DITOLAK.toInt()} detik sebelum mengajukan lagi kepada kerajaan yang sama.",
+                "Kalian menjadi satu tim bila semua anggota kedua tim sudah saling berdamai. Bila belum, hubungannya hanya berdamai.",
+            ),
+            Butir(
+                "Menyatakan bermusuhan",
+                "Tekan Nyatakan bermusuhan di layar statistik. Tidak perlu persetujuan siapa pun, dan kamu keluar dari tim yang sama dengannya.",
+                "Berlaku ${Hubungan.LAMA_RETAK.toInt()} detik kemudian, supaya kedua pihak sempat menarik pasukannya.",
+            ),
+            Butir(
+                "Kapan komputer mau berdamai",
+                "Lebih mudah bila ia punya banyak lawan, sedang dikepung, atau ada kerajaan lain yang jauh lebih kuat darinya.",
+                "Ia menolak bila merasa cukup kuat, bila kamu lawan terakhirnya, atau bila kamu pernah mengingkari damai dengannya.",
+                "Ia juga bisa menawarkan damai lebih dulu saat terdesak. Tingkat ${Kesulitan.values().filter { it.imbangi }.sortedBy { -it.seranganPertama }.joinToString(" dan ") { it.nama }} bisa mengingkari damai bila kamu menjadi terlalu lemah.",
+            ),
+        ),
+    )
+
     private fun mainBersama() = Bab(
         "Main bersama", "Bermain dengan orang lain lewat internet",
         listOf(
@@ -710,7 +766,7 @@ object Panduan {
                 "Yang berbeda dari main sendiri",
                 "Permainan tidak bisa dijeda, dipercepat, atau disimpan. Membuka menu tidak menghentikan pemain lain.",
                 "Perintahmu dijalankan sekejap kemudian, sebab harus terjadi bersamaan di semua HP.",
-                "Aturan menang dan kalah tetap sama: kerajaan terakhir yang candinya berdiri menjadi pemenang.",
+                "Aturan menang dan kalah tetap sama: kerajaan atau tim terakhir yang candinya berdiri menjadi pemenang.",
             ),
             Butir(
                 "Bila sambungan terputus",
@@ -764,6 +820,7 @@ object Panduan {
                 "Nama tiga zaman di game ini, dari permukiman kecil, pusat kekuasaan seorang datu, sampai kerajaan besar.",
             ),
             Butir("Datu", "Pemimpin sebuah kedatuan. Di game ini berarti penguasa kerajaan mana pun, walaupun gelarnya berbeda-beda, seperti Dapunta Hyang, Sultan, atau Somba."),
+            Butir("Sekutu", "Kerajaan yang setim atau berdamai denganmu."),
             Butir("Alun-alun", "Lapangan di depan pusat kota, tempat orang berkumpul."),
             Butir("Upeti", "Pemberian emas sebagai tanda persahabatan."),
             Butir("Kentongan", "Alat bunyi dari kayu atau bambu yang dipukul sebagai tanda bahaya."),

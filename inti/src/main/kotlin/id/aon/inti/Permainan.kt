@@ -227,15 +227,17 @@ enum class Zaman(val nama: String, val makanan: Int, val emas: Int, val lama: Fl
 }
 
 /** Hal yang baru terjadi dan perlu terdengar. */
-enum class Bunyi { TEBANG, TAMBANG, PETIK, TERNAK, TERNAK_AYAM, TERNAK_DOMBA, BANGUN, PUKUL, GUGUR, ROBOH, BANGUNAN_SELESAI, UNIT_JADI, DISERANG, ZAMAN, MENANG, KALAH, KOKOK, DEWASA, PANAH, PANGKAT, TEMPA, KENTONGAN, KENTONGAN_AMAN, KERAJAAN_RUNTUH, CETBANG, KARAM, JARING, KAMPUNG_DIRANGKUL, KAMPUNG_DIREBUT, KAMPUNG_DISERANG, KAMPUNG_LEPAS, CUKAI, CUKAI_DIBAYAR, HARIMAU, MUSIM, TUAH_SIAP, TUAH_DILEPAS, TUAH_KUTUKAN, TUAH_AMUK, TUAH_PERISAI, TUAH_PEMULIHAN, TUAH_BADAI, GONGGONG, SUSUP, TELIK_TERBONGKAR, SIHIR, SIHIR_LEPAS }
+enum class Bunyi { TEBANG, TAMBANG, PETIK, TERNAK, TERNAK_AYAM, TERNAK_DOMBA, BANGUN, PUKUL, GUGUR, ROBOH, BANGUNAN_SELESAI, UNIT_JADI, DISERANG, ZAMAN, MENANG, KALAH, KOKOK, DEWASA, PANAH, PANGKAT, TEMPA, KENTONGAN, KENTONGAN_AMAN, KERAJAAN_RUNTUH, CETBANG, KARAM, JARING, KAMPUNG_DIRANGKUL, KAMPUNG_DIREBUT, KAMPUNG_DISERANG, KAMPUNG_LEPAS, CUKAI, CUKAI_DIBAYAR, HARIMAU, MUSIM, TUAH_SIAP, TUAH_DILEPAS, TUAH_KUTUKAN, TUAH_AMUK, TUAH_PERISAI, TUAH_PEMULIHAN, TUAH_BADAI, GONGGONG, SUSUP, TELIK_TERBONGKAR, SIHIR, SIHIR_LEPAS, DAMAI_DIAJUKAN, DAMAI_DITOLAK, DAMAI_RETAK, DAMAI, BERMUSUHAN }
 
 /**
  * [pihak] = yang mengalaminya. Bila ada kerajaan lain yang melakukannya, nomornya di [oleh]; [siasat],
- * [jumlah], dan [satuan] menerangkan apa yang terjadi, lihat [Sandi] dan [Sihir].
+ * [jumlah], dan [satuan] menerangkan apa yang terjadi, lihat [Sandi] dan [Sihir]. [ke] = kerajaan lain
+ * yang bersangkutan pada kabar damai dan bermusuhan, [sebab] = alasan tawaran damainya ditolak.
  */
 class Kejadian(
     val bunyi: Bunyi, val x: Float, val y: Float, val pihak: Int,
     val oleh: Int = -1, val siasat: Siasat? = null, val jumlah: Int = 0, val satuan: JenisUnit? = null, val gedung: JenisBangunan? = null,
+    val ke: Int = -1, val sebab: Penolakan? = null,
 )
 
 /** Unit yang gugur, tampak sebentar lalu hilang. */
@@ -627,7 +629,7 @@ class Permainan(
 
     private val daratan = Daratan(peta)
     private val ruang = RuangJalur(peta.lebar * peta.tinggi)
-    /** Pencari jalur tiap pihak: gerbang hanya terbuka untuk pemiliknya. */
+    /** Pencari jalur tiap pihak: gerbang hanya terbuka untuk pemiliknya dan yang berdamai dengannya. */
     internal val pencari: List<Jalur>
     internal val pihak: List<Pihak>
     private val saya get() = pihak[sudut]
@@ -644,6 +646,9 @@ class Permainan(
     internal val kesaktian = Kesaktian(this)
     internal val sandi = Sandi(this)
     internal val sihir = Sihir(this)
+    internal val hubungan: Hubungan
+    /** Ada yang setim, atau bisa menjadi setim: tanpa itu semua kerajaan bermusuhan sampai akhir. */
+    internal val berpihak = susunan.aturan.gantiTim || susunan.peserta.any { it.tim != Tim.NETRAL }
     val kabut: Kabut
     internal val acakPintu = Acak(17)
 
@@ -667,6 +672,8 @@ class Permainan(
             val k = peta.kerajaan.firstOrNull { it.kode == o.kerajaan }
             Pihak(i, requireNotNull(k) { "Kerajaan ${o.kerajaan} tidak ada di peta" }, o.kendali, o.kesulitan)
         }
+        hubungan = Hubungan(this)
+        peta.sahabat = hubungan.kawan
         daratan.hitung()
         perairan.hitung()
         pencari = pihak.map { Jalur(peta, it.nomor, daratan, ruang) }
@@ -738,12 +745,9 @@ class Permainan(
         kisi.sekitar(x, y, jari, aksi)
     }
 
-    /** Kerajaan [a] dan [b] saling melawan. */
-    internal fun bermusuhan(a: Int, b: Int) = a != b
-
-    /** Orang kerajaan lain yang hidup, dikenali sebagai lawan, dan sejauh paling banyak [jari] dari (x, y). */
+    /** Orang kerajaan yang bermusuhan dengan [nomor], hidup, dikenali sebagai lawan, dan sejauh paling banyak [jari] dari (x, y). */
     internal inline fun lawanSekitar(nomor: Int, x: Float, y: Float, jari: Float, aksi: (Warga, Float) -> Unit) = sekitar(x, y, jari) { o ->
-        if (bermusuhan(nomor, o.pihak) && o.nyawa > 0 && !o.tidur && !o.tersembunyi(nomor) && !o.tersamar(nomor)) {
+        if (o.pihak != nomor && bermusuhan(o.pihak, nomor) && o.nyawa > 0 && !o.tidur && !o.tersembunyi(nomor) && !o.tersamar(nomor)) {
             val jarak = hypot(o.x - x, o.y - y)
             if (jarak <= jari) aksi(o, jarak)
         }
@@ -754,6 +758,8 @@ class Permainan(
     fun profil(nomor: Int) = pihak[nomor].profil
     fun kendali(nomor: Int) = pihak[nomor].kendali
     fun kesulitan(nomor: Int) = pihak[nomor].kesulitan
+    /** Banyak tempat unit yang tersedia bagi kerajaan itu. */
+    fun kapasitas(nomor: Int) = pihak[nomor].kapasitas
     /** Tingkat lawan pertama. */
     val kesulitan get() = (pihak.firstOrNull { it !== saya } ?: saya).kesulitan
     fun zaman(nomor: Int) = pihak[nomor].zaman
@@ -803,8 +809,8 @@ class Permainan(
 
     private fun pulauKota(s: Pihak) = peta.pulau(s.kerajaan.y.toInt() * peta.lebar + s.kerajaan.x.toInt())
 
-    /** Nomor pihak lain yang sepulau dengan pihak [nomor], termasuk yang sudah kalah. */
-    fun lawanSedaratan(nomor: Int = sudut): List<Int> = pihak.filter { it.nomor != nomor && sedaratan(it, pihak[nomor]) }.map { it.nomor }
+    /** Nomor lawan yang sepulau dengan pihak [nomor], termasuk yang sudah kalah. */
+    fun lawanSedaratan(nomor: Int = sudut): List<Int> = pihak.filter { bermusuhan(it.nomor, nomor) && sedaratan(it, pihak[nomor]) }.map { it.nomor }
 
     /** Orang atau bangunan pihak [nomor] menurut nomor tetapnya. */
     internal fun wargaBerId(nomor: Int, id: Int) = pihak[nomor].unit.firstOrNull { it.id == id }
@@ -814,18 +820,21 @@ class Permainan(
 
     /** Semua unit milik pemain: warga dan prajurit. */
     val warga: List<Warga> get() = saya.unit
-    /** Orang semua kerajaan lain: tidak bisa diperintah pemain. */
+    /** Orang semua kerajaan lain, termasuk sekutu: tidak bisa diperintah pemain. */
     val musuh: List<Warga> get() = pihak.filter { it !== saya }.flatMap { it.unit }
     /** Candi (selalu pertama) dan bangunan pemain, termasuk yang sudah runtuh. */
     val bangunan: List<Bangunan> get() = saya.gedung
-    /** Bangunan lawan, termasuk yang sudah runtuh. */
+    /** Bangunan semua kerajaan lain, termasuk sekutu dan yang sudah runtuh. */
     val bangunanMusuh: List<Bangunan> get() = pihak.filter { it !== saya }.flatMap { it.gedung }
     val candi get() = saya.candi
 
     /** Lama permainan berjalan, dalam detik. */
     var waktu = 0f
         internal set
-    /** Nomor pihak yang menang: satu-satunya yang bangunan pusatnya masih berdiri. null = belum ada. */
+    /**
+     * Nomor pihak yang menang: yang terkuat di antara yang masih berdiri dan saling berdamai. null = belum
+     * ada. Sekutunya ikut menang, lihat [menang].
+     */
     var hasil: Int? = null
         internal set
     /** Lebih dari nol sesaat setelah unit atau bangunan pemain diserang. */
@@ -910,7 +919,7 @@ class Permainan(
     /** Kejadian pada [perbarui] terakhir, untuk suara. */
     val kejadian: List<Kejadian> get() = baruTerjadi
 
-    internal fun catat(bunyi: Bunyi, x: Float, y: Float, pihak: Int) = catat(Kejadian(bunyi, x, y, pihak))
+    internal fun catat(bunyi: Bunyi, x: Float, y: Float, pihak: Int, ke: Int = -1, sebab: Penolakan? = null) = catat(Kejadian(bunyi, x, y, pihak, ke = ke, sebab = sebab))
 
     internal fun catat(k: Kejadian) { baruTerjadi.add(k) }
 
@@ -1308,7 +1317,7 @@ class Permainan(
     /** Gerbang tampak terbuka selagi ada orang sendiri yang lewat. */
     fun gerbangTerbuka(b: Bangunan): Boolean {
         fun dekat(x: Float, y: Float) = abs(x - b.x - 0.5f) < 1.2f && abs(y - b.y - 0.5f) < 1.2f
-        return pihak[b.pihak].unit.any { !it.tidur && dekat(it.x, it.y) } ||
+        return pihak.any { s -> !bermusuhan(s.nomor, b.pihak) && s.unit.any { !it.tidur && dekat(it.x, it.y) } } ||
             insan.any { it.pihak == b.pihak && !it.tidur && dekat(it.x, it.y) }
     }
 
@@ -1689,11 +1698,11 @@ class Permainan(
 
     /** Suruh warga terpilih menyerang unit lawan. Mengembalikan jumlah yang berangkat. */
     fun serang(sasaran: Warga): Int =
-        if (sasaran.pihak == sudut || sasaran.tidur) 0 else suruhSerang(saya.unit.filter { it.terpilih }, sasaran, null)
+        if (!bermusuhan(sasaran.pihak, sudut) || sasaran.tidur) 0 else suruhSerang(saya.unit.filter { it.terpilih }, sasaran, null)
 
     /** Suruh warga terpilih menyerang bangunan lawan. */
     fun serang(sasaran: Bangunan): Int =
-        if (sasaran.pihak == sudut || sasaran.runtuh) 0
+        if (!bermusuhan(sasaran.pihak, sudut) || sasaran.runtuh) 0
         else suruhSerang(saya.unit.filter { it.terpilih }, null, sasaran)
 
     /** Apakah [w] bisa berjalan sampai ke samping [b]. */
@@ -2854,6 +2863,8 @@ class Permainan(
         diserang = maxOf(0f, diserang - detik)
         for (g in gugur) g.sisa -= detik
         gugur.removeAll { it.sisa <= 0f }
+        hubungan.majukan(detik)
+        if (hasil != null) return
         aturPegawai(detik)
         for (s in pihak) for (w in s.unit) maju(w, detik)
         rimba.majukan(detik)
@@ -3073,9 +3084,11 @@ class Permainan(
         tuju(w, t)
         // Dekat di peta, tetapi di balik tembok.
         if (w.jalur.size > JARI_MENEPI * 2) { w.jalur.clear(); return false }
-        // Penjaga lawan pindah pos, supaya tidak bolak-balik ke tempat yang sudah terisi.
-        w.posX = t % peta.lebar + 0.5f
-        w.posY = t / peta.lebar + 0.5f
+        // Penjaga lawan pindah pos, supaya tidak bolak-balik ke tempat yang sudah terisi. Yang posnya jauh hanya lewat.
+        if (hypot(w.posX - w.x, w.posY - w.y) <= JARI_MENEPI) {
+            w.posX = t % peta.lebar + 0.5f
+            w.posY = t / peta.lebar + 0.5f
+        }
         return w.jalur.isNotEmpty()
     }
 
@@ -3109,10 +3122,17 @@ class Permainan(
         return true
     }
 
+    /**
+     * [o] terlalu jauh dari pos jaga [w] untuk dikejar. Yang sudah dalam jangkauan tetap dilawan, supaya
+     * penjaga yang sedang pulang tidak diam saja di depan lawannya.
+     */
+    private fun diLuarPos(w: Warga, o: Warga) = w.prajurit && !w.menyerbu && berpos(w) &&
+        hypot(o.x - w.posX, o.y - w.posY) > (if (w.jenis == JenisUnit.ANJING) Sandi.JARAK_KEJAR else JARAK_KEJAR) && hypot(o.x - w.x, o.y - w.y) > jangkauan(w)
+
     /** Kejar atau pukul sasaran. false bila [w] tidak punya sasaran. */
     private fun bertarung(w: Warga, detik: Float): Boolean {
         w.incaran?.let {
-            val terlaluJauh = w.prajurit && !w.menyerbu && berpos(w) && hypot(it.x - w.posX, it.y - w.posY) > if (w.jenis == JenisUnit.ANJING) Sandi.JARAK_KEJAR else JARAK_KEJAR
+            val terlaluJauh = diLuarPos(w, it)
             // Yang mencegat sambil lewat tidak terpancing jauh dari jalannya.
             val terpancing = !w.sergapX.isNaN() && hypot(it.x - w.sergapX, it.y - w.sergapY) > JARAK_SERGAP
             if (it.nyawa <= 0 || it.tidur || it.tersembunyi(w.pihak) || it.tersamar(w.pihak) || !bermusuhan(w.pihak, it.pihak) || !cocok(w, it) || terlaluJauh || terpancing || !terjangkau(w, it) && !terpanah(w, it) && !terbidik(w, it)) {
@@ -3525,6 +3545,7 @@ class Permainan(
         (1f - Ilmu.PERISAI_PER_TINGKAT * tingkatIlmu(korban, Ilmu.PERISAI))).roundToInt()
 
     private fun lukaiOlehMenara(korban: Warga, b: Bangunan) {
+        if (!bermusuhan(korban.pihak, b.pihak)) return
         kurangi(korban, lukaMenara(b, korban))
         if (korban.nyawa <= 0) pihak[b.pihak].catatan.catatKemenangan(korban)
         if (korban.jenis.liar) return rimba.terluka(korban, null)
@@ -3535,7 +3556,8 @@ class Permainan(
     }
 
     internal fun lukai(korban: Warga, penyerang: Warga, bagian: Float = 1f) {
-        if (korban.nyawa <= 0 || korban.tidur) return
+        // Panah yang dilepas sebelum berdamai tidak lagi melukai.
+        if (korban.nyawa <= 0 || korban.tidur || !bermusuhan(korban.pihak, penyerang.pihak)) return
         if (korban.jenis.liar) {
             kurangi(korban, (kerusakan(penyerang, korban) * bagian).roundToInt())
             if (korban.nyawa <= 0) menang(penyerang, korban)
@@ -3683,7 +3705,7 @@ class Permainan(
     }
 
     internal fun gempur(b: Bangunan, penyerang: Warga) {
-        if (b.runtuh) return
+        if (b.runtuh || !bermusuhan(b.pihak, penyerang.pihak)) return
         if (b.pihak == sudut) peringatkan(b.x.toFloat(), b.y.toFloat())
         catat(Bunyi.PUKUL, b.x.toFloat(), b.y.toFloat(), b.pihak)
         pihak[b.pihak].terancam = DETIK_AMAN
@@ -3798,14 +3820,33 @@ class Permainan(
         for (w in s.unit) if (w.asal < 0) w.nyawa = 0
         s.mengintip.fill(0f)
         perkampungan.lepaskan(s.nomor)
+        hubungan.lepaskan(s.nomor)
         kota.bubar(s)
         val x = s.candi.x.toFloat()
         val y = s.candi.y.toFloat()
-        val berdiri = pihak.filter { !it.kalah }
-        if (berdiri.size == 1) {
-            hasil = berdiri[0].nomor
-            catat(if (hasil == sudut) Bunyi.MENANG else Bunyi.KALAH, x, y, sudut)
-        } else catat(if (s === saya) Bunyi.KALAH else Bunyi.KERAJAAN_RUNTUH, x, y, s.nomor)
+        if (!akhiri(x, y)) catat(if (s === saya) Bunyi.KALAH else Bunyi.KERAJAAN_RUNTUH, x, y, s.nomor)
+    }
+
+    /** Selesai bila yang masih berdiri tidak ada lagi yang bermusuhan: mereka menang bersama. */
+    private fun akhiri(x: Float, y: Float): Boolean {
+        if (hasil != null || !hubungan.usai()) return false
+        hasil = pihak.filter { !it.kalah }.maxWithOrNull(compareBy<Pihak> { kekuatan(it.nomor) }.thenByDescending { it.nomor })!!.nomor
+        catat(if (menang(sudut)) Bunyi.MENANG else Bunyi.KALAH, x, y, sudut)
+        return true
+    }
+
+    /** Kerajaan [a] dan [b] baru berdamai, atau baru bermusuhan lagi: gerbang dan perintahnya menyesuaikan. */
+    internal fun hubunganBerubah(a: Int, b: Int) {
+        daratan.segarkan()
+        for ((s, lain) in listOf(pihak[a] to b, pihak[b] to a)) {
+            for (w in s.unit) {
+                if (w.incaran?.pihak == lain && !bermusuhan(a, b)) { w.incaran = null; w.menyerang = false; w.petakKejar = -1; w.jalur.clear() }
+                if ((w.incaranAsal ?: w.incaranGedung)?.pihak == lain && !bermusuhan(a, b)) w.lepasIncaran()
+            }
+            s.komputer?.hubunganBerubah(lain)
+        }
+        alihkanJalur()
+        akhiri(pihak[a].candi.x.toFloat(), pihak[a].candi.y.toFloat())
     }
 
     /** Prajurit [s] di sekitar (x, y) datang membantu. */
@@ -3819,21 +3860,21 @@ class Permainan(
     /** Prajurit yang menganggur menyerang lawan terdekat. */
     private fun jaga(w: Warga) {
         if (!w.tempur || w.mundur || w.bertempur || w.tujuanSergap >= 0 || w.masukKe != null) return
-        w.incaran = lawanDekat(w) ?: return
+        w.incaran = lawanDekat(w, dariPos = true) ?: return
         sandi.gonggong(w)
     }
 
-    /** Lawan terdekat yang terlihat [w]; yang bersenjata didahulukan. */
-    private fun lawanDekat(w: Warga): Warga? {
+    /** Lawan terdekat yang terlihat [w]; yang bersenjata didahulukan. [dariPos] = hanya yang boleh dikejar dari pos jaganya. */
+    private fun lawanDekat(w: Warga, dariPos: Boolean = false): Warga? {
         if (puas(w)) return null
         var pilihan: Warga? = null
         var nilai = Float.MAX_VALUE
         val pandang = if (w.jenis == JenisUnit.ANJING) Sandi.PANDANG_ANJING else maxOf(JARAK_JAGA, w.jenis.jangkau + 1f)
         lawanSekitar(w.pihak, w.x, w.y, pandang) { o, jarak ->
             val n = if (w.jenis == JenisUnit.DUKUN) -sihir.harga(o) else if (o.jenis == JenisUnit.TELIK_SANDI) jarak - pandang else if (o.tempur) jarak else jarak + pandang
-            if ((n < nilai || n == nilai && o.id < pilihan!!.id) && bisaMelawan(w, o)) { nilai = n; pilihan = o }
+            if ((n < nilai || n == nilai && o.id < pilihan!!.id) && !(dariPos && diLuarPos(w, o)) && bisaMelawan(w, o)) { nilai = n; pilihan = o }
         }
-        return pilihan ?: rimba.harimauDekat(w.x, w.y, pandang)?.takeIf { bisaMelawan(w, it) }
+        return pilihan ?: rimba.harimauDekat(w.x, w.y, pandang)?.takeIf { !(dariPos && diLuarPos(w, it)) && bisaMelawan(w, it) }
     }
 
     private fun pulang(w: Warga) {

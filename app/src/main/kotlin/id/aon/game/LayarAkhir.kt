@@ -9,6 +9,8 @@ import android.graphics.RectF
 import id.aon.inti.Gelar
 import id.aon.inti.Permainan
 import id.aon.inti.lamaMain
+import id.aon.inti.menang
+import id.aon.inti.tim
 import kotlin.math.ceil
 
 /**
@@ -87,9 +89,9 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
         }
     }
 
-    /** Pemenang dan yang masih berdiri dulu, menurut kekuatannya; lalu yang paling lama bertahan. */
+    /** Para pemenang dan yang masih berdiri dulu, menurut kekuatannya; lalu yang paling lama bertahan. */
     private fun urutan() = (0 until permainan.banyakPihak).sortedWith(
-        compareByDescending<Int> { it == permainan.hasil }.thenByDescending { permainan.kekuatan(it) }.thenByDescending { permainan.catatan(it).runtuh },
+        compareByDescending<Int> { permainan.menang(it) }.thenByDescending { permainan.kekuatan(it) }.thenByDescending { permainan.catatan(it).runtuh },
     )
 
     /** Garis kekuatan tiap kerajaan. Yang berwarna hanya [Isi.tekanan] dan beberapa yang terkuat; selebihnya kelabu. */
@@ -242,9 +244,10 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
             lukis.cat.color = warna(n)
             c.drawCircle(r.left + 11 * dp, y + 12.5f * dp, 4.5f * dp, lukis.cat)
             val ruang = lebarNama - 24 * dp
-            hud.tulis(c, isi.nama(n), r.left + 20 * dp, y + 16 * dp, 12.5f, Gaya.TEKS, Paint.Align.LEFT, ruang, tebal = true)
+            val tanda = hud.tandaTim(c, permainan.tim(n), r.left + 20 * dp + ruang, y + 12.5f * dp)
+            hud.tulis(c, isi.nama(n), r.left + 20 * dp, y + 16 * dp, 12.5f, Gaya.TEKS, Paint.Align.LEFT, ruang - if (tanda > 0f) tanda + 4 * dp else 0f, tebal = true)
             val akhir = when {
-                n == permainan.hasil -> "menang"
+                permainan.menang(n) -> "menang"
                 catatan.runtuh < 0f -> "masih berdiri"
                 permainan.datuGugur(n) -> "datu gugur ${lamaMain(catatan.runtuh)}"
                 else -> "runtuh ${lamaMain(catatan.runtuh)}"
