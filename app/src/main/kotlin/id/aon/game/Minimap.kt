@@ -15,6 +15,7 @@ import id.aon.inti.Medan
 import id.aon.inti.Permainan
 import id.aon.inti.Sumber
 import id.aon.inti.kampung
+import id.aon.inti.pemilikTampak
 import id.aon.inti.tampak
 import id.aon.inti.tanpaKabut
 
@@ -171,9 +172,10 @@ class Minimap(private val permainan: Permainan, private val rupa: List<RupaKeraj
         }
         for (k in permainan.kampung) belahKetupat(c, x(k.x, k.y), y(k.x, k.y), 3f * dp, if (k.pemegang < 0) Color.WHITE else rupa[k.pemegang].warna)
         for (n in 0 until permainan.banyakPihak) {
-            cat.color = if (n == permainan.sudut) Color.WHITE else Color.rgb(255, 90, 70)
             for (w in permainan.warga(n)) {
                 if (w.tidur || !permainan.tampak(w)) continue
+                // Telik sandi lawan yang menyamar tampak seperti orang kerajaan yang ditirunya.
+                cat.color = if (permainan.pemilikTampak(w) == permainan.sudut) Color.WHITE else Color.rgb(255, 90, 70)
                 val px = x(w.x, w.y)
                 val py = y(w.x, w.y)
                 if (!kotak.contains(px, py)) continue

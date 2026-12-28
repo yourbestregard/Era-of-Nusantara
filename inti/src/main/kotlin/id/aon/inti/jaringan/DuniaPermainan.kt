@@ -11,7 +11,9 @@ import id.aon.inti.Permainan
 import id.aon.inti.Peserta
 import id.aon.inti.Sumber
 import id.aon.inti.Susunan
+import id.aon.inti.Tim
 import id.aon.inti.beli
+import id.aon.inti.bermusuhan
 import id.aon.inti.jual
 import id.aon.inti.kampung
 import id.aon.inti.kirimUpeti
@@ -52,7 +54,7 @@ class DuniaPermainan(val permainan: Permainan) : Dunia {
         /** [buatan] = isi peta yang disebut [m], bila bukan Nusantara. */
         fun susunan(m: Pesan.Mulai, buatan: PetaBuatan? = null) = Susunan(
             m.peserta.map { o ->
-                Peserta(o.kerajaan, if (o.bot) Kendali.KOMPUTER else Kendali.MANUSIA, tingkat(o.tingkat), o.titik)
+                Peserta(o.kerajaan, if (o.bot) Kendali.KOMPUTER else Kendali.MANUSIA, tingkat(o.tingkat), m.tim[o.kerajaan] ?: Tim.NETRAL, o.titik)
             },
             m.saya,
             aturan = m.aturan, petaBuatan = buatan,
@@ -111,11 +113,11 @@ internal fun Perintah.jalankan(p: Permainan, nomor: Int): Int {
     return when (jenis) {
         Perintah.Jenis.JALAN -> if (diPeta(0)) p.berangkatkan(regu, angka[0], angka[1]) else 0
         Perintah.Jenis.SERANG_UNIT -> {
-            val lawan = p.pihak.firstNotNullOfOrNull { l -> if (l === s) null else p.wargaBerId(l.nomor, angka[0]) } ?: p.rimba.berId(angka[0])
+            val lawan = p.pihak.firstNotNullOfOrNull { l -> if (!p.bermusuhan(l.nomor, nomor)) null else p.wargaBerId(l.nomor, angka[0]) } ?: p.rimba.berId(angka[0])
             if (lawan == null || lawan.tidur || lawan.nyawa <= 0 || lawan.tersembunyi(nomor)) 0 else p.suruhSerang(regu, lawan, null)
         }
         Perintah.Jenis.SERANG_GEDUNG -> {
-            val lawan = p.pihak.firstNotNullOfOrNull { l -> if (l === s) null else p.bangunanBerId(l.nomor, angka[0]) }
+            val lawan = p.pihak.firstNotNullOfOrNull { l -> if (!p.bermusuhan(l.nomor, nomor)) null else p.bangunanBerId(l.nomor, angka[0]) }
             if (lawan == null || lawan.runtuh) 0 else p.suruhSerang(regu, null, lawan)
         }
         Perintah.Jenis.KUMPULKAN -> if (diPeta(0)) p.suruhKumpul(regu, angka[0], angka[1]) else 0
@@ -157,5 +159,8 @@ internal fun Perintah.jalankan(p: Permainan, nomor: Int): Int {
         Perintah.Jenis.NIAGA -> if (angka[0] < 0) p.suruhNiaga(regu, null) else p.kampung.getOrNull(angka[0])?.let { p.suruhNiaga(regu, it) } ?: 0
         Perintah.Jenis.OBOR -> p.padamkan(regu, angka[0] != 0)
         Perintah.Jenis.TUAH -> p.kesaktian.lepaskan(s, angka[0], angka[1]).angka()
+        Perintah.Jenis.DAMAI -> p.hubungan.ajukan(nomor, angka[0]).angka()
+        Perintah.Jenis.JAWAB_DAMAI -> if (angka[0] !in 0 until p.banyakPihak) 0 else p.hubungan.jawab(nomor, angka[0], angka[1] != 0).angka()
+        Perintah.Jenis.MUSUH -> p.hubungan.musuhi(nomor, angka[0]).angka()
     }
 }

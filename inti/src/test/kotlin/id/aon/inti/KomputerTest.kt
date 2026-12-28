@@ -222,4 +222,28 @@ class KomputerTest {
             sebelum = w.x
         }
     }
+
+    /** Dua penjaga bermusuhan yang bertemu jauh dari posnya di tanah datar, terpisah [jarak] petak. */
+    private fun penjagaBertemu(jarak: Int): Pair<Permainan, List<Warga>> {
+        val kota = listOf(Kerajaan("sriwijaya", 8f, 30f), Kerajaan("majapahit", 62f, 30f))
+        val p = Permainan(
+            Peta(70, 60, Array(70 * 60) { Medan.DATARAN }, kota, kota.map { Benda("candi_${it.kode}", it.x.toInt(), it.y.toInt(), 1, 1) }),
+            Susunan(kota.map { Peserta(it.kode, Kendali.KOMPUTER, Kesulitan.MUDAH) }, -1),
+        )
+        p.pihak.forEach { it.unit.clear() }
+        return p to List(2) { i ->
+            Warga(34.5f + jarak * i, 50.5f, true, i).also { p.tambah(it); it.posX = kota[i].x + 0.5f; it.posY = 34.5f }
+        }
+    }
+
+    @Test fun penjagaYangBertemuJauhDariPosnyaTidakDiam() {
+        // Belum sejangkauan: tidak saling mengincar terus, melainkan pulang.
+        val (p, w) = penjagaBertemu(4)
+        maju(p, 40)
+        for (o in w) assertTrue(o.nyawa > 0 && hypot(o.x - o.posX, o.y - o.posY) < 2f, "masih di ${o.x}, ${o.y}")
+        // Sudah berhadapan: bertarung, bukan saling menonton.
+        val (q, v) = penjagaBertemu(1)
+        maju(q, 3)
+        assertTrue(v.all { it.nyawa < it.nyawaPenuh }, "tidak saling memukul: ${v.map { it.nyawa }}")
+    }
 }

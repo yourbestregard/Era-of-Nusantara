@@ -6,6 +6,7 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import id.aon.inti.Sumber
+import id.aon.inti.Tim
 import kotlin.math.abs
 
 /**
@@ -31,6 +32,8 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
     val tombolMenu = RectF()
     /** Tombol obrolan, hanya saat bermain bersama. */
     val tombolObrolan = RectF()
+    /** Pembuka layar statistik, di kiri jam lama bermain. */
+    val tombolStatistik = RectF()
     /** Tempat ucapan yang sedang melayang; kosong bila tidak ada. */
     val kotakUcapan = RectF()
     /** Tombol kecepatan: 0 = jeda (||), 1 = normal (1x), 2 = 2x, 3 = 3x. */
@@ -144,7 +147,7 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
         tombolObrolan.set(adu.left, atas, adu.left + 44 * dp, atas + tinggi)
         lukis.tulisan.textSize = 12 * dp
         val kiri = tombolObrolan.right + 4 * dp
-        val lebar = minOf(lukis.tulisan.measureText(status) + 22 * dp, pilLama.left - kiri - 6 * dp)
+        val lebar = minOf(lukis.tulisan.measureText(status) + 22 * dp, tombolStatistik.left - kiri - 4 * dp)
         pil.set(kiri, atas, kiri + lebar, atas + tinggi)
         kananKecepatan = pil.right
         Gaya.panel(c, lukis.cat, pil, 7 * dp, dp)
@@ -227,6 +230,19 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
         pilLama.set(adu.right - 74 * dp, atas, adu.right, atas + tinggi)
         Gaya.panel(c, lukis.cat, pilLama, 7 * dp, dp)
         tulis(c, lama, pilLama.centerX(), pilLama.centerY() + 4.5f * dp, 13f, Gaya.TEKS, Paint.Align.CENTER, pilLama.width() - 10 * dp, true)
+        tombolStatistik.set(pilLama.left - 44 * dp, atas, pilLama.left - 4 * dp, atas + tinggi)
+    }
+
+    /** Tiga batang seperti grafik; menyala selagi ada tawaran damai yang belum dijawab. */
+    fun gambarTombolStatistik(c: Canvas, adaTawaran: Boolean) {
+        val r = tombolStatistik
+        Gaya.panel(c, lukis.cat, r, 7 * dp, dp, if (adaTawaran) Gaya.UTAMA else Gaya.PANEL)
+        lukis.cat.color = Gaya.EMAS
+        val dasar = r.centerY() + 7 * dp
+        for ((i, t) in floatArrayOf(6f, 13f, 9.5f).withIndex()) {
+            val x = r.centerX() + (i - 1) * 7 * dp
+            c.drawRect(x - 2.4f * dp, dasar - t * dp, x + 2.4f * dp, dasar, lukis.cat)
+        }
     }
 
     private fun pihak(c: Canvas, nama: String, zaman: String, kekuatan: Int, x: Float, rata: Paint.Align, warna: Int, lebar: Float) {
@@ -306,6 +322,16 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
     fun gambarTombol(c: Canvas, r: RectF, isi: Int) = Gaya.panel(c, lukis.cat, r, 9 * dp, dp, isi)
 
     /** Tulisan yang dikecilkan bila melebihi [lebar]. */
+    /** Huruf tim di kotak kecil berwarna timnya, bertepi kanan di [kanan] dan bertengah di [y]; mengembalikan lebarnya, 0 bila netral. */
+    fun tandaTim(c: Canvas, tim: Int, kanan: Float, y: Float): Float {
+        if (tim == Tim.NETRAL) return 0f
+        val r = 7 * dp
+        lukis.cat.color = RupaTim.warna(tim)
+        c.drawRoundRect(kanan - 2 * r, y - r, kanan, y + r, 4 * dp, 4 * dp, lukis.cat)
+        tulis(c, Tim.huruf(tim), kanan - r, y + 4 * dp, 11f, Gaya.TEKS, tebal = true)
+        return 2 * r
+    }
+
     fun tulis(
         c: Canvas, isi: String, x: Float, y: Float, ukuran: Float, warna: Int,
         rata: Paint.Align = Paint.Align.CENTER, lebar: Float = Float.MAX_VALUE, tebal: Boolean = false,

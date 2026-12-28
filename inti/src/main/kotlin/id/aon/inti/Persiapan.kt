@@ -5,7 +5,10 @@ package id.aon.inti
  * di peta buatan titik munculnya. Layarnya ada di app; di sini hanya aturannya, dan bentuk tulisannya
  * untuk diingat HP.
  */
-class Persiapan(saya: String = "sriwijaya", lawan: Map<String, Kesulitan> = mapOf("melayu" to Kesulitan.MUDAH), var aturan: Aturan = Aturan()) {
+class Persiapan(
+    saya: String = "sriwijaya", lawan: Map<String, Kesulitan> = mapOf("melayu" to Kesulitan.MUDAH), var aturan: Aturan = Aturan(),
+    tim: Map<String, Int> = emptyMap(),
+) {
     var saya = saya
         private set
     private val isiLawan = LinkedHashMap(lawan)
@@ -42,7 +45,36 @@ class Persiapan(saya: String = "sriwijaya", lawan: Map<String, Kesulitan> = mapO
     /** Kerajaan yang memilih titik [n], atau null. */
     fun diTitik(n: Int) = isiTitik.entries.firstOrNull { it.value == n }?.key
 
-    /** Mainkan [kode] di tempat kerajaan lama. Bila tadinya lawan, keduanya bertukar tempat. */
+    private val isiTim = HashMap(tim)
+
+    /** Tim kerajaan [kode], lihat [Tim]. */
+    fun tim(kode: String) = isiTim[kode] ?: Tim.NETRAL
+
+    fun aturTim(kode: String, tim: Int) {
+        if (tim == Tim.NETRAL || kode != saya && kode !in isiLawan) isiTim.remove(kode) else isiTim[kode] = tim.coerceIn(1, Tim.BANYAK)
+    }
+
+    fun semuaNetral() = isiTim.clear()
+
+    /** Semua komputer satu tim melawan pemain. */
+    fun lawanBersatu() {
+        semuaNetral()
+        for (kode in isiLawan.keys) aturTim(kode, 1)
+    }
+
+    /** Dua tim yang sama banyak: pemain di Tim A, komputer bergantian menurut urutannya. */
+    fun duaTim() {
+        aturTim(saya, 1)
+        isiLawan.keys.forEachIndexed { i, kode -> aturTim(kode, if (i % 2 == 0) 2 else 1) }
+    }
+
+    /** Boleh saling menyerang sejak awal permainan. */
+    private fun bermusuhan(kode: String) = tim(saya).let { it == Tim.NETRAL || it != tim(kode) }
+
+    /** Komputer yang tidak setim dengan pemain. */
+    val musuh get() = isiLawan.keys.filter(::bermusuhan)
+
+    /** Mainkan [kode] di tempat kerajaan lama. Bila tadinya lawan, keduanya bertukar tempat. Tim pemain tidak berubah. */
     fun mainkan(kode: String) {
         if (kode == saya || DaftarKerajaan.dari(kode) == null) return
         val lama = isiLawan.remove(kode)
@@ -53,7 +85,12 @@ class Persiapan(saya: String = "sriwijaya", lawan: Map<String, Kesulitan> = mapO
             tempatLawan?.let { isiTitik[saya] = it }
         }
         tempat?.let { isiTitik[kode] = it }
+        val timku = tim(saya)
+        val timnya = tim(kode)
+        val dulu = saya
         saya = kode
+        aturTim(saya, timku)
+        aturTim(dulu, timnya)
     }
 
     fun tambahLawan(kode: String) {
@@ -61,7 +98,8 @@ class Persiapan(saya: String = "sriwijaya", lawan: Map<String, Kesulitan> = mapO
     }
 
     fun buangLawan(kode: String) {
-        isiLawan.remove(kode)
+        if (isiLawan.remove(kode) == null) return
+        isiTim.remove(kode)
         isiTitik.remove(kode)
     }
 
@@ -94,9 +132,9 @@ class Persiapan(saya: String = "sriwijaya", lawan: Map<String, Kesulitan> = mapO
 
     /** Lawan yang bisa didatangi lewat darat. */
     val terjangkau: List<String> get() {
-        val p = peta ?: return isiLawan.keys.filter { it in sepulau(saya) }
+        val p = peta ?: return musuh.filter { it in sepulau(saya) }
         val letak = susunan().letak
-        return isiLawan.keys.filter { p.sedaratan(letak.getValue(saya), letak.getValue(it)) }
+        return musuh.filter { p.sedaratan(letak.getValue(saya), letak.getValue(it)) }
     }
 
     /** null bila permainan bisa dimulai; selain itu alasannya. */
@@ -107,27 +145,32 @@ class Persiapan(saya: String = "sriwijaya", lawan: Map<String, Kesulitan> = mapO
         val pulau = if (peta != null) "daratanmu" else DaftarKerajaan.dari(saya)!!.pulau
         return when {
             isiLawan.isEmpty() -> "Tanpa lawan (Sandbox): bebas membangun, tidak ada yang menyerang."
+            musuh.isEmpty() -> "Semuanya setim denganmu, jadi tidak ada yang bisa diserang. Pilih tim lain untuk lawanmu."
             terjangkau.isEmpty() -> "Tidak ada lawan di $pulau. Semua serangan harus menyeberang laut dengan jung dari dermaga."
-            terjangkau.size < isiLawan.size ->
-                "${isiLawan.size - terjangkau.size} lawan ada di pulau lain. Untuk mendatanginya perlu dermaga dan jung."
+            terjangkau.size < musuh.size ->
+                "${musuh.size - terjangkau.size} lawan ada di pulau lain. Untuk mendatanginya perlu dermaga dan jung."
             else -> null
         }
     }
 
     fun susunan() = Susunan(
-        listOf(Peserta(saya, Kendali.MANUSIA, titik = isiTitik[saya] ?: -1)) +
-            isiLawan.map { (kode, t) -> Peserta(kode, Kendali.KOMPUTER, t, isiTitik[kode] ?: -1) },
+        listOf(Peserta(saya, Kendali.MANUSIA, tim = tim(saya), titik = isiTitik[saya] ?: -1)) +
+            isiLawan.map { (kode, t) -> Peserta(kode, Kendali.KOMPUTER, t, tim(kode), isiTitik[kode] ?: -1) },
         aturan = aturan, petaBuatan = peta,
     )
 
-    fun tulis() = (listOf(saya) + isiLawan.map { (kode, t) -> "$kode:${t.kode}" } + aturan.ubahan().map { (kode, nyala) -> "$ATURAN$kode:$nyala" } +
-        listOfNotNull(peta?.let { "$PETA:${it.kode}" }) + isiTitik.map { (kode, n) -> "$TITIK$kode:$n" }).joinToString(",")
+    fun tulis() = (
+        listOf(saya) + isiLawan.map { (kode, t) -> "$kode:${t.kode}" } + aturan.ubahan().map { (kode, nyala) -> "$ATURAN$kode:$nyala" } +
+            isiTim.toSortedMap().map { (kode, t) -> "$TIM$kode:$t" } +
+            listOfNotNull(peta?.let { "$PETA:${it.kode}" }) + isiTitik.map { (kode, n) -> "$TITIK$kode:$n" }
+        ).joinToString(",")
 
     companion object {
-        /** Awalan pilihan permainan di [tulis], supaya tidak tertukar dengan kode kerajaan. */
+        /** Awalan pilihan permainan, tim, peta, dan titik muncul di [tulis], supaya tidak tertukar dengan kode kerajaan. */
         private const val ATURAN = "+"
-        private const val PETA = "@peta"
-        private const val TITIK = "@titik-"
+        private const val TIM = "@"
+        private const val PETA = "#peta"
+        private const val TITIK = "#titik-"
 
         /** Kebalikan [tulis]; yang tidak dikenal dilewati. [cariPeta] mengambil peta buatan menurut kodenya. */
         fun dari(tulisan: String?, cariPeta: (String) -> PetaBuatan? = { null }): Persiapan {
@@ -139,8 +182,10 @@ class Persiapan(saya: String = "sriwijaya", lawan: Map<String, Kesulitan> = mapO
                 val t = Kesulitan.values().firstOrNull { it.kode.toString() == r.substringAfter(':') } ?: continue
                 if (kode != saya && DaftarKerajaan.dari(kode) != null) lawan[kode] = t
             }
-            return Persiapan(saya, lawan, Aturan.dari { kode -> ruas.firstOrNull { it.startsWith("$ATURAN$kode:") }?.substringAfter(':')?.toBooleanStrictOrNull() }).also { p ->
-                p.pakaiPeta(ruas.firstOrNull { it.startsWith("$PETA:") }?.let { cariPeta(it.substringAfter(':')) } ?: return@also)
+            fun isi(awal: String) = ruas.firstOrNull { it.startsWith("$awal:") }?.substringAfter(':')
+            val tim = (lawan.keys + saya).mapNotNull { kode -> isi(TIM + kode)?.toIntOrNull()?.takeIf { it in 1..Tim.BANYAK }?.let { kode to it } }.toMap()
+            return Persiapan(saya, lawan, Aturan.dari { kode -> isi(ATURAN + kode)?.toBooleanStrictOrNull() }, tim).also { p ->
+                p.pakaiPeta(isi(PETA)?.let(cariPeta) ?: return@also)
                 for (r in ruas) if (r.startsWith(TITIK)) p.tempatkan(r.substringAfter(TITIK).substringBefore(':'), r.substringAfter(':').toIntOrNull() ?: continue)
             }
         }

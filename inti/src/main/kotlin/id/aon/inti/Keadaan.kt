@@ -33,7 +33,7 @@ internal class Keadaan(private val p: Permainan) {
         for (s in p.pihak) for (w in s.unit) {
             catat(w.incaran); catat(w.incaranGedung); catat(w.incaranAsal); catat(w.proyek); catat(w.depot); catat(w.ladang)
             catat(w.pajakDari); catat(w.urusPintu); catat(w.masukKe); catat(w.didalam)
-            catat(w.naikKe); catat(w.racunDari)
+            catat(w.naikKe); catat(w.racunDari); catat(w.pengendali); catat(w.memeriksa)
         }
         for (h in p.satwa) catat(h.mangsa)
         for (a in p.terbang) { catat(a.penyerang); catat(a.sasaran); catat(a.gedung); catat(a.menara) }
@@ -48,12 +48,13 @@ internal class Keadaan(private val p: Permainan) {
             k.bulat(s.hariPajak); k.bulat(s.giliranPajak); k.pecahan(s.jedaPegawai); k.pecahan(s.jedaTukang)
             k.pecahan(s.terancam); k.benar(s.berlindung)
             k.benar(s.datuGugur); s.catatan.tulis(k); k.pecahan(s.tuah)
+            for (o in p.pihak) k.pecahan(s.mengintip[o.nomor])
             k.bulat(s.gedung.size)
             for (b in s.gedung) gedung(k, b, layar)
             k.bulat(s.unit.size)
             for (w in s.unit) unit(k, w, layar)
             k.daftar(s.pajakHariIni.map { it.id })
-            s.komputer?.let { c -> k.pecahan(c.jeda); k.pecahan(c.saatKentongan); k.bulat(c.besarGelombang); k.bulat(c.incaran); k.bulat(c.armada.tahap.ordinal); k.pecahan(c.armada.sejak); k.bulat(c.armada.tujuan); k.pecahan(c.perantau.berikut); k.bulat(c.perantau.tujuan); k.pecahan(c.juruPagar.berikut); k.daftar(c.juruPagar.kotak); k.daftar(c.juruPagar.terkepung); k.pecahan(c.pengawal.saatTerancam); k.bulat(c.himpun); k.pecahan(c.sejakHimpun); juruTuah(k, c.juruTuah) }
+            s.komputer?.let { c -> k.pecahan(c.jeda); k.pecahan(c.saatKentongan); k.bulat(c.besarGelombang); k.bulat(c.incaran); k.bulat(c.armada.tahap.ordinal); k.pecahan(c.armada.sejak); k.bulat(c.armada.tujuan); k.pecahan(c.perantau.berikut); k.bulat(c.perantau.tujuan); k.pecahan(c.juruPagar.berikut); k.daftar(c.juruPagar.kotak); k.daftar(c.juruPagar.terkepung); k.pecahan(c.pengawal.saatTerancam); k.bulat(c.himpun); k.pecahan(c.sejakHimpun); juruTuah(k, c.juruTuah); k.pecahan(c.juruDamai.berikut); k.bulat(c.juruDamai.dibantu); k.pecahan(c.juruSandi.berikut); k.bulat(c.juruSandi.dikirim) }
         }
         k.bulat(gedungLain.size)
         for (b in gedungLain.values) gedung(k, b, layar)
@@ -76,6 +77,7 @@ internal class Keadaan(private val p: Permainan) {
             k.bulat(t.pihak); k.bulat(t.jenis.ordinal); k.pecahan(t.x); k.pecahan(t.y); k.pecahan(t.ux); k.pecahan(t.uy)
             k.pecahan(t.umur); k.bulat(t.pulsa); k.bulat(t.disadari)
         }
+        p.hubungan.tulis(k)
     }
 
     private fun tuah(k: Pembaca) {
@@ -119,7 +121,7 @@ internal class Keadaan(private val p: Permainan) {
         k.daftar(b.orangDalam.map { it.id })
         k.bulat(b.puingDi); k.benar(b.puingBersih)
         if (b.jenis.pesisir) { k.bulat(b.cukai); k.daftar(b.sudahBayar) }
-        k.bulat(b.dikenal)
+        k.bulat(b.dikenal); k.pecahan(b.kacau)
         val c = b.kawanan
         k.benar(c != null)
         if (c == null) return
@@ -147,6 +149,7 @@ internal class Keadaan(private val p: Permainan) {
         if (versi >= ALUN) { b.puingDi = k.bulat(); b.puingBersih = k.benar() }
         if (versi >= KAMPUNG && jenis.pesisir) { b.cukai = k.bulat(); b.sudahBayar.addAll(k.daftar()) }
         if (versi >= KAMPUNG) b.dikenal = k.bulat()
+        if (versi >= SANDI) b.kacau = k.pecahan()
         b.gambar?.let { p.peta.geserBenda(it, b.x, b.y) }
         if (k.benar()) {
             val c = Kawanan(jenis.ternak!!, 0)
@@ -185,7 +188,7 @@ internal class Keadaan(private val p: Permainan) {
         if (w.jenis.laut) { k.bulat(w.mendarat); k.bulat(w.titikDarat); k.pecahan(w.lamaTurun) }
         if (w.jenis.dagang) k.bulat(w.niaga)
         k.pecahan(w.racun); k.bulat(w.dayaRacun); k.pecahan(w.tertahan); k.pecahan(w.lari); k.bulat(w.tabuh); k.bulat(w.tangkisan)
-        k.benar(w.padam); k.pecahan(w.ketahuan); k.pecahan(w.tersorot); k.bulat(w.tampakOleh); k.bulat(w.dikenal); k.benar(w.berburu)
+        k.benar(w.padam); k.pecahan(w.ketahuan); k.pecahan(w.tersorot); k.bulat(w.tampakOleh); k.bulat(w.dikenal); k.benar(w.berburu); k.bulat(w.asal); k.pecahan(w.jedaGonggong)
     }
 
     private fun unit(k: Pembaca): Warga {
@@ -220,12 +223,14 @@ internal class Keadaan(private val p: Permainan) {
         if (versi >= KHAS) { w.racun = k.pecahan(); w.dayaRacun = k.bulat(); w.tertahan = k.pecahan(); w.lari = k.pecahan(); w.tabuh = k.bulat(); w.tangkisan = k.bulat() }
         if (versi >= KAMPUNG) { w.padam = k.benar(); w.ketahuan = k.pecahan(); w.tersorot = k.pecahan(); w.tampakOleh = k.bulat(); w.dikenal = k.bulat(); w.berburu = k.benar() }
         else w.dikenal = 1 shl nomor
+        if (versi >= SANDI) { w.asal = k.bulat(); w.jedaGonggong = k.pecahan() }
+        if (w.asal >= 0) w.sifat = p.pihak[w.asal].kelebihan
         return w
     }
 
     /** Yang ditunjuk [w], ditulis sesudah semua orang dan bangunan dikenal. */
     private fun rujukan(k: Penulis, w: Warga) {
-        k.bulat(w.incaran?.id ?: 0); k.bulat(w.naikKe?.id ?: 0); k.bulat(w.racunDari?.id ?: 0)
+        k.bulat(w.incaran?.id ?: 0); k.bulat(w.naikKe?.id ?: 0); k.bulat(w.racunDari?.id ?: 0); k.bulat(w.pengendali?.id ?: 0); k.bulat(w.memeriksa?.id ?: 0)
         if (w.jenis.muat > 0) k.daftar(w.dalamKapal.map { it.id })
         for (b in arrayOf(w.incaranGedung, w.incaranAsal, w.proyek, w.depot, w.ladang, w.pajakDari, w.urusPintu, w.masukKe, w.didalam)) k.bulat(b?.id ?: 0)
     }
@@ -258,7 +263,8 @@ internal class Keadaan(private val p: Permainan) {
             s.tempa = Ilmu.values().getOrNull(k.bulat()); s.lamaTempa = k.pecahan()
             s.hariPajak = k.bulat(); s.giliranPajak = k.bulat(); s.jedaPegawai = k.pecahan(); s.jedaTukang = k.pecahan()
             s.terancam = k.pecahan(); s.berlindung = k.benar()
-            if (versi >= KAMPUNG) { s.datuGugur = k.benar(); s.catatan.baca(k); s.tuah = k.pecahan() }
+            if (versi >= KAMPUNG) { s.datuGugur = k.benar(); s.catatan.baca(k, versi >= SANDI); s.tuah = k.pecahan() }
+            if (versi >= SANDI) for (o in p.pihak) s.mengintip[o.nomor] = k.pecahan()
             s.gedung.clear()
             repeat(k.bulat()) { s.gedung.add(bacaGedung()) }
             s.unit.clear()
@@ -270,6 +276,8 @@ internal class Keadaan(private val p: Permainan) {
                 c.jeda = k.pecahan(); c.saatKentongan = k.pecahan(); c.besarGelombang = k.bulat(); c.incaran = k.bulat()
                 if (versi >= KAPAL) { c.armada.tahap = Armada.Tahap.values()[k.bulat()]; c.armada.sejak = k.pecahan(); c.armada.tujuan = k.bulat() }
                 if (versi >= KAMPUNG) { c.perantau.berikut = k.pecahan(); c.perantau.tujuan = k.bulat(); c.juruPagar.berikut = k.pecahan(); c.juruPagar.kotak = k.daftar(); c.juruPagar.terkepung.addAll(k.daftar()); c.pengawal.saatTerancam = k.pecahan(); c.himpun = k.bulat(); c.sejakHimpun = k.pecahan(); juruTuah(k, c.juruTuah) }
+                if (versi >= TIM) { c.juruDamai.berikut = k.pecahan(); c.juruDamai.dibantu = k.bulat() }
+                if (versi >= SANDI) { c.juruSandi.berikut = k.pecahan(); c.juruSandi.dikirim = k.bulat() }
             }
         }
         repeat(k.bulat()) { bacaGedung() }
@@ -280,6 +288,7 @@ internal class Keadaan(private val p: Permainan) {
             w.incaran = unit[k.bulat()]
             if (versi >= KAPAL) w.naikKe = unit[k.bulat()]
             if (versi >= KHAS) w.racunDari = unit[k.bulat()]
+            if (versi >= SANDI) { w.pengendali = unit[k.bulat()]?.also { it.kendalian = w }; w.memeriksa = unit[k.bulat()] }
             if (w.jenis.muat > 0) for (n in k.daftar()) unit[n]?.let { w.dalamKapal.add(it); it.diKapal = w }
             w.incaranGedung = gedung[k.bulat()]; w.incaranAsal = gedung[k.bulat()]; w.proyek = gedung[k.bulat()]; w.depot = gedung[k.bulat()]
             w.ladang = gedung[k.bulat()]; w.pajakDari = gedung[k.bulat()]; w.urusPintu = gedung[k.bulat()]; w.masukKe = gedung[k.bulat()]; w.didalam = gedung[k.bulat()]
@@ -291,6 +300,7 @@ internal class Keadaan(private val p: Permainan) {
         }
         p.kota.baca(k, versi < ALUN) { gedung[it] }
         if (versi >= KAMPUNG) { kampung(k); p.cukai.jeda = k.pecahan(); p.kabut.baca(k); p.riwayat.selang = k.pecahan(); p.riwayat.jeda = k.pecahan(); tuah(k) }
+        if (versi >= TIM) p.hubungan.baca(k)
         for ((w, t) in sumurKotor) w.bersihSumur = p.kota.sumur.firstOrNull { it.y * p.peta.lebar + it.x == t }
         if (versi < ALUN) sesuaikanAlun()
         return true
@@ -307,7 +317,7 @@ internal class Keadaan(private val p: Permainan) {
     }
 
     companion object {
-        const val VERSI = 13
+        const val VERSI = 15
         private const val VERSI_TERTUA = 8
         /** Sejak versi ini ada kapal. */
         private const val KAPAL = 10
@@ -317,6 +327,10 @@ internal class Keadaan(private val p: Permainan) {
         private const val ALUN = 12
         /** Sejak versi ini ada kampung merdeka di peta dan pedagang. */
         const val KAMPUNG = 13
+        /** Sejak versi ini ada tim dan perdamaian. */
+        const val TIM = 14
+        /** Sejak versi ini ada telik sandi, anjing penjaga, dan dukun. */
+        private const val SANDI = 15
 
         /** Simpanan [versi] masih bisa dibuka. */
         fun terbaca(versi: Int) = versi in VERSI_TERTUA..VERSI

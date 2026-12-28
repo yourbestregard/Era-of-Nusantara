@@ -4,6 +4,7 @@ import id.aon.inti.DaftarKerajaan
 import id.aon.inti.Kesulitan
 import id.aon.inti.Persiapan
 import id.aon.inti.Peta
+import id.aon.inti.Tim
 
 /** Yang ditentukan pemilik room untuk satu kerajaan. [kode] dipakai dalam pesan ke server. */
 enum class Izin(val kode: String, val nama: String) {
@@ -70,6 +71,15 @@ object AturanRoom {
 
     fun tingkatSemuaBot(kursi: List<Kursi>, tingkat: Kesulitan): List<Ubahan> =
         kursi.filter { it.bot }.map { Ubahan(it.kerajaan, Izin.BOT, tingkat.kode) }
+
+    /** Dua tim yang sama banyak: pemain dibagi rata lebih dulu, lalu bot, lalu kerajaan yang masih terbuka. */
+    fun duaTim(kursi: List<Kursi>): Map<String, Int> =
+        kursi.sortedBy { if (it.orang != 0) 0 else if (it.bot) 1 else 2 }.mapIndexed { i, k -> k.kerajaan to 1 + i % 2 }.toMap()
+
+    /** Semua pemain di Tim A, semua bot di Tim B. */
+    fun pemainLawanBot(kursi: List<Kursi>): Map<String, Int> = kursi.associate { it.kerajaan to if (it.bot) 2 else 1 }
+
+    fun semuaNetral(): Map<String, Int> = DaftarKerajaan.semua.associate { it.kode to Tim.NETRAL }
 
     fun tingkat(kode: Int) = Kesulitan.values().firstOrNull { it.kode == kode } ?: Kesulitan.SEDANG
 }

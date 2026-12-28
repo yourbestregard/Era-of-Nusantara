@@ -211,6 +211,51 @@ class PetaBuatanTest {
         assertNull(Simpanan.baca(berkas.copyOf(300)))
     }
 
+    @Test fun `tim dan titik muncul diingat bersama`() {
+        val p = Persiapan("gowa", mapOf("bali" to Kesulitan.MUDAH, "luwu" to Kesulitan.SULIT))
+        p.pakaiPeta(PetaBawaan.dari("bawaan-sabana"))
+        p.tempatkan("gowa", 1)
+        p.tempatkan("bali", 2)
+        p.aturTim("gowa", 1)
+        p.aturTim("bali", 1)
+        p.aturTim("luwu", 3)
+        assertEquals(listOf("luwu"), p.terjangkau)
+        val q = Persiapan.dari(p.tulis(), PetaBawaan::dari)
+        for (k in listOf("gowa", "bali", "luwu")) assertEquals(p.tim(k) to p.titik[k], q.tim(k) to q.titik[k], k)
+        // Bertukar kerajaan dengan bot: tempat dan tim pemain tetap di tangan pemain.
+        p.aturTim("bali", 2)
+        p.mainkan("bali")
+        assertEquals(listOf(1 to 1, 2 to 2), listOf("bali", "gowa").map { p.tim(it) to p.titik[it] })
+        val s = p.susunan()
+        assertEquals(listOf(Triple("bali", 1, 1), Triple("gowa", 2, 2), Triple("luwu", 3, -1)), s.peserta.sortedBy { it.kerajaan }.map { Triple(it.kerajaan, it.tim, it.titik) })
+        p.buangLawan("gowa")
+        assertEquals(Tim.NETRAL to null, p.tim("gowa") to p.titik["gowa"])
+        // Tidak muat di peta yang titiknya lebih sedikit: tim dan titiknya ikut dilupakan.
+        p.tambahLawan("kutai")
+        p.aturTim("kutai", 4)
+        p.pakaiPeta(PetaBawaan.dari("bawaan-duel"))
+        assertEquals(listOf("luwu"), p.lawan.keys.toList())
+        assertEquals(Tim.NETRAL, p.tim("kutai"))
+    }
+
+    @Test fun `tim ikut disimpan bersama petanya dan menang bersama`() {
+        val p = PetaBawaan.dari("bawaan-sabana")!!
+        val s = Susunan(
+            listOf(Peserta("luwu", Kendali.MANUSIA, tim = 1, titik = 3), Peserta("kutai", Kendali.KOMPUTER, tim = 1), Peserta("bali", Kendali.KOMPUTER, tim = 2, titik = 0)),
+            petaBuatan = p,
+        )
+        val g = Permainan(s.buatPeta(), s)
+        repeat(100) { g.perbarui(0.1f) }
+        val i = Simpanan.baca(Simpanan.tulis(floatArrayOf(), g))!!
+        assertEquals(s.letak, i.susunan.letak)
+        assertEquals(listOf(1, 1, 2), i.susunan.peserta.map { it.tim })
+        val g2 = Permainan(i.peta(), i.susunan)
+        assertTrue(g2.pulihkan(i.data))
+        repeat(100) { g.perbarui(0.1f); g2.perbarui(0.1f) }
+        assertEquals(g.cap(), g2.cap())
+        assertEquals(listOf(false, true, true), listOf(g2.bermusuhan(0, 1), g2.bermusuhan(0, 2), g2.bermusuhan(1, 2)))
+    }
+
     @Test fun `persiapan menempatkan kerajaan di titik`() {
         val p = Persiapan("gowa", mapOf("bali" to Kesulitan.MUDAH, "luwu" to Kesulitan.SULIT, "kutai" to Kesulitan.MUDAH, "pasai" to Kesulitan.MUDAH))
         assertNull(p.alasanTidakBisaMulai())

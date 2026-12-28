@@ -76,6 +76,10 @@ class Sambungan(
     /** Titik muncul untuk kerajaan sendiri, atau untuk bot [kerajaan] bila pemilik room. */
     fun pilihTitik(titik: Int, kerajaan: String? = null) =
         if (kerajaan == null) kirim("titik", "titik" to titik) else kirim("titik", "titik" to titik, "kerajaan" to kerajaan)
+    /** Hanya pemilik room: ganti tim sebagian kerajaan. [lama] = tim semuanya sebelum diganti. */
+    fun aturTim(lama: Map<String, Int>, ubah: Map<String, Int>) {
+        if (ubah.isNotEmpty()) kirim("ubah", "aturan" to TimRoom.tulis(lama, ubah))
+    }
     fun aturSlot(slot: Int) = kirim("ubah", "slot" to slot)
     fun keluarkan(orang: Int) = kirim("keluarkan", "id" to orang)
     fun siap(siap: Boolean) = kirim("siap", "siap" to siap)

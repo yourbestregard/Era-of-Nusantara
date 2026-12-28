@@ -19,6 +19,7 @@ import id.aon.inti.DaftarKerajaan
 import id.aon.inti.Kesulitan
 import id.aon.inti.Persiapan
 import id.aon.inti.PetaBuatan
+import id.aon.inti.Tim
 import id.aon.inti.jaringan.AturanRoom
 import id.aon.inti.jaringan.IsiRuang
 import id.aon.inti.jaringan.Izin
@@ -70,6 +71,9 @@ class HalamanRoom(
     private var tertata = false
     /** Tingkat untuk bot yang baru ditambahkan. */
     private var tingkat = Kesulitan.SEDANG
+    /** Tim yang baru diganti pemilik room dan belum dijawab server, supaya ketukan berikutnya tidak menimpanya. */
+    private val timBaru = HashMap<String, Int>()
+    private val timKini get() = if (r.akuTuan) r.tim + timBaru else r.tim
 
     init {
         // Bentuknya sama dengan titik di peta: berlubang, penuh, dan kelabu.
@@ -99,6 +103,7 @@ class HalamanRoom(
     fun segarkan() {
         r = bersama.ruang ?: return
         aku = r.aku ?: return
+        timBaru.entries.removeAll { (kode, t) -> !r.akuTuan || tim(kode, r.tim) == t }
         // Yang baru masuk langsung diperlihatkan kerajaan yang masih bisa ia ambil.
         if (!tertata && !r.akuTuan && r.kursiku == null) r.kursi.firstOrNull(::bebas)?.let { dilihat = it.kerajaan }
         tertata = true
@@ -221,7 +226,30 @@ class HalamanRoom(
 
     private fun atur(kode: String, izin: Izin, t: Kesulitan = tingkat) {
         if (izin == Izin.BOT) tingkat = t
+        if (izin == Izin.TUTUP) aturTim(mapOf(kode to Tim.NETRAL))
         server?.ubah(listOf(Ubahan(kode, izin, if (izin == Izin.BOT) t.kode else 0)))
+    }
+
+    private fun tim(kode: String, semua: Map<String, Int> = timKini) = semua[kode] ?: Tim.NETRAL
+
+    /** Server lama tidak menyimpan pilihan, jadi tidak mengenal tim. */
+    private val adaTim get() = r.aturan != null
+
+    private fun aturTim(ubah: Map<String, Int>) {
+        val beda = ubah.filter { (kode, t) -> t != tim(kode) }
+        if (beda.isEmpty()) return
+        server?.aturTim(timKini, beda)
+        timBaru.putAll(beda)
+        segarkan()
+    }
+
+    private fun pilihTim(kode: String) = RupaTim.pilih(layar, DaftarKerajaan.nama(kode), tim(kode)) { aturTim(mapOf(kode to it)) }
+
+    /** Tim kerajaan [kode] di sebuah baris: tombol bagi pemilik room, tanda saja bagi yang lain. */
+    private fun tandaTim(b: LinearLayout, kode: String, lebar: Int = 52) {
+        if (!adaTim) return
+        if (r.akuTuan) RupaTim.tombol(alat, b, DaftarKerajaan.nama(kode), tim(kode), lebar) { pilihTim(kode) }
+        else if (tim(kode) != Tim.NETRAL) b.addView(RupaTim.cap(alat, tim(kode)), LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { marginStart = px(8) })
     }
 
     private fun mainkan(kode: String) {
@@ -246,7 +274,10 @@ class HalamanRoom(
             izin == Izin.TERBUKA -> "Boleh dipilih pemain, belum ada yang mengambil."
             else -> "Tidak ikut bermain."
         }
-        kotak.addView(alat.teks(keadaan, 13f, Gaya.EMAS).apply { setPadding(0, px(8), 0, 0) })
+        val barisKeadaan = LinearLayout(layar).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(0, px(8), 0, 0) }
+        barisKeadaan.addView(alat.teks(keadaan, 13f, Gaya.EMAS), LayoutParams(0, WRAP_CONTENT, 1f))
+        if (k != null) tandaTim(barisKeadaan, dilihat, 84)
+        kotak.addView(barisKeadaan)
         if (pemakai != null) return
         if (!aku.penonton && (r.akuTuan || izin == Izin.TERBUKA)) alat.tombol("Mainkan kerajaan ini", utama = true, wadah = kotak) { mainkan(dilihat) }
         if (!r.akuTuan) return
@@ -371,6 +402,17 @@ class HalamanRoom(
                 server?.ubah(AturanRoom.tingkatSemuaBot(r.kursi, t[it]))
             }
         }
+        if (adaTim && r.kursi.size > 1) {
+            alat.bagian("Tim", cepat)
+            alat.deret(cepat, listOf("Semua netral", "Dua tim", "Pemain lawan bot"), ukuran = 12f) {
+                aturTim(when (it) {
+                    0 -> AturanRoom.semuaNetral()
+                    1 -> AturanRoom.duaTim(r.kursi)
+                    else -> AturanRoom.pemainLawanBot(r.kursi)
+                })
+            }
+            cepat.addView(alat.teks(RupaTim.ARTI, 12f, Gaya.REDUP).apply { setPadding(0, px(5), 0, 0) })
+        }
         cepat.addView(alat.teks(if (titik == null) "Ketuk satu kerajaan di peta untuk mengaturnya sendiri." else "Ketuk satu kerajaan di deret atas untuk mengaturnya sendiri.", 12f, Gaya.REDUP).apply { setPadding(0, px(6), 0, 0) })
     }
 
@@ -390,19 +432,28 @@ class HalamanRoom(
         nama.addView(alat.teks(when {
             r.peta == null -> p.pulau
             k.titik >= 0 -> "Titik ${k.titik + 1}"
-            k.bot -> "Titik acak"
+            k.bot -> "Titik otomatis"
             k.orang != 0 -> "Belum memilih titik"
             else -> p.pulau
         }, 11.5f, Gaya.REDUP))
         b.addView(nama, LayoutParams(0, WRAP_CONTENT, 1f))
         val pemakai = r.orangDi(k)
         val t = AturanRoom.tingkat(k.tingkat)
+        tandaTim(b, p.kode)
         when {
-            pemakai != null -> b.addView(alat.teks(if (pemakai.id == r.saya) "Kamu" else pemakai.nama, 13f, Gaya.EMAS).apply { typeface = Typeface.DEFAULT_BOLD })
-            k.bot && r.akuTuan -> alat.kecil(b, "Bot: ${t.nama}", 118) { atur(p.kode, Izin.BOT, Kesulitan.values()[(t.ordinal + 1) % Kesulitan.values().size]) }
-            k.bot -> b.addView(alat.teks("Bot, ${t.nama}", 13f, Gaya.REDUP))
-            aku.penonton -> b.addView(alat.teks("Boleh dipilih", 12f, Gaya.REDUP))
-            else -> alat.kecil(b, "Mainkan", 84, utama = r.kursiku == null) { mainkan(p.kode) }
+            pemakai != null -> b.addView(alat.teks(if (pemakai.id == r.saya) "Kamu" else pemakai.nama, 13f, Gaya.EMAS).apply {
+                typeface = Typeface.DEFAULT_BOLD
+                maxLines = 1
+                maxWidth = px(if (r.akuTuan) 158 else 130)
+                ellipsize = TextUtils.TruncateAt.END
+                setPadding(px(10), 0, 0, 0)
+                // Selebar kedua tombol di baris lain, supaya timnya berbaris lurus.
+                if (r.akuTuan) { width = px(112 + 40 + 6); gravity = Gravity.CENTER }
+            })
+            k.bot && r.akuTuan -> alat.kecil(b, "Bot: ${t.nama}", 112) { atur(p.kode, Izin.BOT, Kesulitan.values()[(t.ordinal + 1) % Kesulitan.values().size]) }
+            k.bot -> b.addView(alat.teks("Bot, ${t.nama}", 13f, Gaya.REDUP).apply { setPadding(px(10), 0, 0, 0) })
+            aku.penonton -> b.addView(alat.teks("Boleh dipilih", 12f, Gaya.REDUP).apply { setPadding(px(10), 0, 0, 0) })
+            else -> alat.kecil(b, "Mainkan", if (r.akuTuan) 112 else 84, utama = r.kursiku == null) { mainkan(p.kode) }
         }
         if (r.akuTuan && pemakai == null) alat.kecil(b, "✕", 40) { atur(p.kode, Izin.TUTUP) }.contentDescription = "Keluarkan ${p.nama}"
         b.minimumHeight = px(44)
