@@ -2,6 +2,15 @@
 
 Terakhir diperbarui: 2026-12-28
 
+## Dikerjakan: tahap 27, telik sandi, anjing penjaga, dan dukun (permintaan pemilik 2026-12-28 18:14)
+**Cabang:** `claude/project-thread-livhfg`, dari `main` sesudah PR #15. Berjalan bersamaan dengan tiga pekerjaan lain (peta komunitas, tim dan diplomasi, usulan tampilan); yang bersinggungan: `Permainan`, `Keadaan` (versi simpanan), `Perintah`, `Komputer`.
+
+- [ ] 27a `inti/`: aturan telik sandi (menyamar, menyusup), anjing penjaga (mencium, menerkam, paling banyak 5), dukun (merapal, mengendalikan satu orang), penangkalnya, simpanan, uji
+- [ ] 27b Komputer memakai dan melawan ketiganya menurut tingkatnya; angka diseimbangkan lewat simulasi
+- [ ] 27c Gambar, bunyi, tampilan (samaran, garis sihir, pemberitahuan), panduan, README, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
+- [ ] APK dirakit di PR
+- [ ] Dicoba di HP
+
 ## Di `main` (PR #15, build 264), menunggu dicoba di HP: tahap 22-26, kampung sampai tuah candi (permintaan pemilik 2026-12-28 05:09)
 **Cabang:** `claude/project-thread-c1opn1`, dari `main` sesudah PR #14. Pemilik meminta semuanya dikerjakan berurutan, jadi tidak berhenti di antara tahap. Digabung atas pilihan pemilik (2026-12-28 12:54). Rancangan: `RANCANGAN.md`.
 
