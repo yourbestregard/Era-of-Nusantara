@@ -6,6 +6,16 @@ YANG BARU
 - Layar awal baru: nama game, peta Nusantara, dan jung yang digores di daun lontar. Keterangan tiap kerajaan ada di layar sebelum bermain.
 - Saat HP mendatar, persediaan dan kekuatan menyatu dalam satu baris, jadi medan terlihat lebih luas.
 - Ikon baru: jung dan matahari di daun lontar.
+- Baru: telik sandi, sejak Zaman Kedatuan. Ia menyamar sebagai prajurit lawan, lalu menyusup sekali jalan: mencuri emas dari pusat kota, lumbung, atau pasar, menghentikan barak 45 detik, atau mengintip kota dari rumahnya. Curigai prajurit yang berjalan sendirian ke lumbungmu.
+- Baru: anjing penjaga. Ia mengendus telik sandi dan pasukan yang memadamkan obornya, menggonggong, dan menerkam telik sandi dengan sekali gigit. Dilatih di barak, paling banyak lima.
+- Baru: dukun, sejak Zaman Kemaharajaan, dilatih di balai tabib. Mantranya membuat satu orang lawan menurut kepadamu selama ia hidup. Ikuti cahaya hijau untuk menemukan dukun lawan; orang di dekat balai tabibnya sendiri kebal.
+- Lawan bertingkat Sedang ke atas memakai telik sandi dan anjing penjaga, dan yang Sulit ke atas juga memakai dukun.
+- Dibetulkan: penjaga lawan komputer yang bertemu jauh dari kotanya kini bertarung atau pulang, tidak lagi saling menonton sampai serangannya berhenti.
+- Baru: tim. Sebelum bermain, tiap kerajaan bisa dibuat netral atau masuk Tim A sampai H, di Main sendiri maupun di room. Yang setim tidak saling menyerang, berbagi pandangan dan gerbang, dan menang bersama.
+- Baru: tombol statistik di sebelah lama bermain. Isinya zaman, tempat unit, pasukan, kekuatan, tim, dan hubungan tiap kerajaan denganmu.
+- Baru: pilihan "Boleh berganti tim". Selama bermain, kerajaan bisa mengajukan damai, yang berlaku bila disetujui, atau menyatakan bermusuhan. Lawan komputer juga menimbang, menawarkan, dan kadang mengingkarinya.
+- Baru: editor peta. Lukis petamu sendiri lewat "Peta buatan" di layar awal, lalu kirim ke komunitas dari dalam game. Petanya langsung bisa dimainkan semua orang.
+- Baru: sembilan peta selain Nusantara, dari Sabana Sumba sampai Gugus Pulau. Pilih lewat "Ganti peta" sebelum bermain, sendiri maupun di room, lalu ketuk titik tempat kerajaanmu muncul.
 - Baru: tuah candi, kekuatan pamungkas 21 kerajaan sejak Zaman Kemaharajaan. Contohnya Kutukan Telaga Batu Sriwijaya, amukan gajah rimba Melayu, dan badai Ternate. Ketuk lambangnya di tepi kanan bila sudah siap; hitungan mundur semua kerajaan terlihat, dan lawan juga memakainya. Bisa dimatikan sebelum bermain.
 - Baru: pilihan "Lindungi Datu" di layar sebelum bermain. Penguasa tiap kerajaan turun ke medan dan menyemangati pasukan di dekatnya; bila ia gugur, kerajaannya runtuh.
 - Baru: layar akhir dengan grafik kekuatan tiap kerajaan, hasil yang dikumpulkan, lawan yang dikalahkan, dan gelar untukmu.

@@ -2,6 +2,9 @@ package id.aon.inti.jaringan
 
 import id.aon.inti.DaftarKerajaan
 import id.aon.inti.Kesulitan
+import id.aon.inti.PetaBawaan
+import id.aon.inti.Pilihan
+import id.aon.inti.Tim
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -57,6 +60,28 @@ class RoomTest {
         assertTrue(AturanRoom.sisanyaBot(penuh, slot = 1, acuan = "majapahit", tingkat = Kesulitan.SULIT).isEmpty())
     }
 
+    @Test fun botMengisiTitikYangTersisa() {
+        val semua = DaftarKerajaan.semua.map { Kursi(it.kode, orang = if (it.kode == "majapahit") 1 else 0) }
+        val baru = semua.dengan(AturanRoom.penuhiTitik(semua, slot = 2, titik = 6, tingkat = Kesulitan.SULIT))
+        assertEquals(4, baru.yang(Izin.BOT).size)
+        assertEquals(1, baru.first { it.kerajaan == "majapahit" }.orang)
+        assertTrue(AturanRoom.penuhiTitik(baru, slot = 2, titik = 6, tingkat = Kesulitan.SULIT).isEmpty())
+        assertTrue(AturanRoom.penuhiTitik(baru, slot = 5, titik = 6, tingkat = Kesulitan.SULIT).isEmpty())
+    }
+
+    @Test fun titikMunculWajibDipilihDiPetaBuatan() {
+        val orang = listOf(Orang(1, "Ayu", false, false, true))
+        fun ruang(vararg k: Kursi) = IsiRuang("A", "A", false, 1, 1, 1, k.toList(), orang, 2, peta = RingkasPeta("k", "Padang", "Ayu", 2), kenalPeta = true)
+        val bot = Kursi("bali", bot = true)
+        assertTrue("kerajaanmu" in ruang(Kursi("gowa"), bot).alasanTidakBisaMulai()!!)
+        assertTrue("titik di peta" in ruang(Kursi("gowa", orang = 1), bot).alasanTidakBisaMulai()!!)
+        assertEquals(null, ruang(Kursi("gowa", orang = 1, titik = 1), bot).alasanTidakBisaMulai())
+        assertTrue("2 titik" in ruang(Kursi("gowa", orang = 1, titik = 1), bot, Kursi("luwu", bot = true)).alasanTidakBisaMulai()!!)
+        val pulau = PetaBawaan.dari("bawaan-gugus")!!
+        assertTrue("jung" in ruang(Kursi("gowa", orang = 1, titik = 1), bot).peringatan(pulau)!!)
+        assertEquals(null, ruang(Kursi("gowa", orang = 1), bot).peringatan(pulau))
+    }
+
     private fun ucapan(no: Int, dari: Int) = Ucapan(no, dari, "O$dari", false, "", "ke-$no")
 
     @Test fun obrolanMenghitungYangBelumDibaca() {
@@ -107,4 +132,34 @@ class RoomTest {
     }
 
     @Test fun ucapanCepatMuatDalamSatuKiriman() = assertTrue(Obrolan.CEPAT.all { it.length <= Obrolan.PANJANG })
+
+    @Test fun `tim dititipkan di pilihan yang diteruskan server`() {
+        val semua = DaftarKerajaan.semua.mapIndexed { i, p -> p.kode to (i * 5 + 3) % (Tim.BANYAK + 1) }.toMap()
+        val isi = TimRoom.tulis(emptyMap(), semua)
+        assertEquals(semua.filterValues { it != 0 }, TimRoom.baca { isi[it] })
+        // Batas server: nama pendek, nilai sampai 1000, dan 16 pilihan termasuk yang lain.
+        assertTrue(isi.all { (nama, n) -> nama.matches(Regex("[a-z0-9_]{1,16}")) && n in 0..1000 })
+        assertTrue(isi.size + Pilihan.values().size <= 16)
+        // Mengganti satu kerajaan hanya mengirim kelompoknya, tanpa mengubah tetangganya.
+        val satu = TimRoom.tulis(semua, mapOf("bali" to 8))
+        assertEquals(1, satu.size)
+        assertEquals((semua + ("bali" to 8)).filterValues { it != 0 }, TimRoom.baca { satu[it] ?: isi[it] })
+        assertTrue(TimRoom.baca { null }.isEmpty())
+        assertTrue(TimRoom.baca { -5 }.isEmpty())
+    }
+
+    @Test fun `tim sekaligus untuk seluruh room`() {
+        val kursi = listOf(Kursi("mataram", bot = true), Kursi("bali"), Kursi("majapahit", orang = 1), Kursi("gowa", orang = 2), Kursi("luwu", bot = true))
+        val dua = AturanRoom.duaTim(kursi)
+        assertTrue(dua["majapahit"] != dua["gowa"] && dua["mataram"] != dua["luwu"])
+        assertEquals(mapOf("mataram" to 2, "bali" to 1, "majapahit" to 1, "gowa" to 1, "luwu" to 2), AturanRoom.pemainLawanBot(kursi))
+        assertTrue(TimRoom.baca { TimRoom.tulis(dua, AturanRoom.semuaNetral())[it] }.isEmpty())
+    }
+
+    @Test fun `room memperingatkan bila semuanya setim`() {
+        fun ruang(tim: Map<String, Int>) = IsiRuang("A", "a", false, 1, 1, 1, listOf(Kursi("mataram", orang = 1), Kursi("bali", bot = true), Kursi("majapahit", bot = true)), emptyList(), tim = tim)
+        assertTrue("Bali" in ruang(emptyMap()).peringatan()!!)
+        assertTrue("setim" in ruang(mapOf("mataram" to 1, "bali" to 1, "majapahit" to 1)).peringatan()!!)
+        assertTrue("berbeda" in ruang(mapOf("mataram" to 1, "bali" to 2, "majapahit" to 1)).peringatan()!!)
+    }
 }

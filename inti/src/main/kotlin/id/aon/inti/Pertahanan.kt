@@ -123,7 +123,7 @@ internal class Pertahanan(private val p: Permainan) {
 
     fun majukanMenara(detik: Float) {
         for (s in p.pihak) for (b in s.gedung) {
-            if (b.jenis != JenisBangunan.MENARA || b.runtuh || !b.selesai) continue
+            if (b.jenis != JenisBangunan.MENARA || b.runtuh || !b.selesai || b.kacau > 0f) continue
             b.lamaTembak = minOf(JEDA_MENARA, b.lamaTembak + detik)
             if (b.lamaTembak < JEDA_MENARA) continue
             val jangkau = jangkauan(b, s.nomor)
@@ -208,7 +208,7 @@ internal class Pertahanan(private val p: Permainan) {
     fun kentongan(s: Pihak, nyala: Boolean) {
         if (s.berlindung == nyala) return
         s.berlindung = nyala
-        s.unit.filter { !it.prajurit && !it.pegawai }.forEach { w ->
+        s.unit.filter { !it.prajurit && !it.pegawai && it.asal < 0 }.forEach { w ->
             if (nyala) {
                 if (w.didalam != null) return@forEach
                 w.lindung = true

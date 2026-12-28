@@ -6,11 +6,12 @@
 //     if (nusantara.naik(req, soket, awal)) return;   // hanya mengambil alamat /ws-nusantara
 //     ...
 //   });
-//   nusantara.kesehatan();                            // { versi, kursi, rooms, online, aturan } untuk /health
+//   nusantara.kesehatan();                            // { versi, kursi, rooms, online, aturan, peta } untuk /health
 //   nusantara.tutup();                                // menghentikan pewaktunya
 const { randomInt } = require('node:crypto');
 const { jabatTangan } = require('./soket.js');
 const { Ruang, Anggota, Galat, SELANG, KURSI_MAKS, rapikan } = require('./ruang.js');
+const { GudangPeta } = require('./peta.js');
 
 const PROTOKOL = 2;
 const PROTOKOL_LAMA = 1;       // build 234: tanpa slot pemain dan tanpa obrolan
@@ -22,9 +23,13 @@ const POTRET_MAKS = 8 * 1024 * 1024;
 const TERTUNDA_MAKS = 16 * 1024 * 1024;
 const PING = 10_000;
 const DIAM_MAKS = 30_000;
+const TAMU_MAKS = 60_000;      // sambungan yang hanya melihat atau mengirim peta, tanpa berkenalan
+const SIMPAN_PETA = 60_000;
 const HURUF = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
-function buat({ kini = Date.now, catat = (t) => console.log(`[nusantara] ${t}`), pewaktu = true } = {}) {
+/** [folderPeta] = tempat peta komunitas disimpan; bawaannya folder `nusantara-peta` di samping modul ini. */
+function buat({ kini = Date.now, catat = (t) => console.log(`[nusantara] ${t}`), pewaktu = true, folderPeta } = {}) {
+  const gudang = new GudangPeta({ folder: folderPeta, kini, catat });
   const sambungan = new Set();
   const ruang = new Map();
   const pemilik = new Map(); // kunci rahasia HP -> { anggota, ruang }
@@ -36,6 +41,8 @@ function buat({ kini = Date.now, catat = (t) => console.log(`[nusantara] ${t}`),
     acak: (n) => randomInt(1, n),
     berubah: () => { daftarBerubah = true; },
     lepas: (a) => { if (pemilik.get(a.kunci)?.anggota === a) pemilik.delete(a.kunci); },
+    peta: (kode) => gudang.ambil(kode),
+    dimainkan: (kode) => gudang.dimainkan(kode),
   };
 
   const daftar = () => ({ t: 'daftar', ruang: [...ruang.values()].map((r) => r.ringkas()), online: sambungan.size });
@@ -51,6 +58,7 @@ function buat({ kini = Date.now, catat = (t) => console.log(`[nusantara] ${t}`),
       this.soket = soket;
       this.sejak = Date.now();
       this.kunci = null;
+      this.tamu = false;
       this.nama = '';
       this.versi = 0;
       this.protokol = PROTOKOL;
@@ -106,6 +114,7 @@ function buat({ kini = Date.now, catat = (t) => console.log(`[nusantara] ${t}`),
 
     olah(p) {
       if (p.t === 'halo') return this.halo(p);
+      if (String(p.t).startsWith('peta_')) return this.peta(p);
       if (!this.kunci) throw new Galat('Belum berkenalan');
       if (p.t === 'buat') return this.buat(p);
       if (p.t === 'masuk') return this.masuk(p);
@@ -121,7 +130,8 @@ function buat({ kini = Date.now, catat = (t) => console.log(`[nusantara] ${t}`),
         case 'peran': return r.gantiPeran(a, p.peran === 'penonton' ? 'penonton' : 'pemain');
         case 'kerajaan': return r.pilihKerajaan(a, p.kerajaan);
         case 'atur': return r.atur(a, p.kursi);
-        case 'ubah': return r.ubah(a, p.kerajaan, p.slot, p.aturan);
+        case 'ubah': return r.ubah(a, p.kerajaan, p.slot, p.aturan, p.peta);
+        case 'titik': return r.pilihTitik(a, p.titik, p.kerajaan);
         case 'keluarkan': return this.keluarkan(r, a, p.id);
         case 'obrolan': return r.ucapkan(a, p.isi);
         case 'siap': return r.siapkan(a, p.siap === true);
@@ -134,6 +144,23 @@ function buat({ kini = Date.now, catat = (t) => console.log(`[nusantara] ${t}`),
           if (typeof p.cap === 'string' && p.cap.length <= 40) r.terimaCap(a, p.n, p.s, p.cap);
           return;
         case 'usai': return r.terimaUsai(a, p.pemenang);
+        default: throw new Galat('Pesan tidak dikenal. Perbarui game kamu');
+      }
+    }
+
+    /** Peta komunitas; tidak perlu berkenalan, jadi bisa dibuka tanpa meninggalkan room atau dari main sendiri. */
+    peta(p) {
+      this.tamu = true;
+      switch (p.t) {
+        case 'peta_daftar': return this.kirim(gudang.daftar(p));
+        case 'peta_ambil': {
+          // Peta yang sedang dipakai sebuah room tetap bisa diunduh walau pembuatnya sudah menghapusnya.
+          const isi = gudang.ambil(p.kode) ?? [...ruang.values()].find((r) => r.peta?.kode === p.kode && r.peta.isi)?.peta;
+          if (!isi) throw new Galat('Peta itu sudah tidak ada');
+          return this.kirim({ t: 'peta_isi', ...isi });
+        }
+        case 'peta_kirim': return this.kirim(gudang.kirim(p));
+        case 'peta_hapus': return this.kirim(gudang.hapus(p));
         default: throw new Galat('Pesan tidak dikenal. Perbarui game kamu');
       }
     }
@@ -224,18 +251,18 @@ function buat({ kini = Date.now, catat = (t) => console.log(`[nusantara] ${t}`),
   function periksaSambungan() {
     const t = Date.now();
     for (const k of [...sambungan]) {
-      if (t - k.soket.terakhir > DIAM_MAKS || !k.kunci && t - k.sejak > PING) k.soket.putus();
+      if (t - k.soket.terakhir > DIAM_MAKS || !k.kunci && t - k.sejak > (k.tamu ? TAMU_MAKS : PING)) k.soket.putus();
       else k.soket.ping();
     }
   }
 
-  const jadwal = pewaktu ? [setInterval(detak, SELANG / 4), setInterval(siarkanDaftar, 500), setInterval(periksaSambungan, PING)] : [];
+  const jadwal = pewaktu ? [setInterval(detak, SELANG / 4), setInterval(siarkanDaftar, 500), setInterval(periksaSambungan, PING), setInterval(() => gudang.simpan(), SIMPAN_PETA)] : [];
   for (const j of jadwal) j.unref();
 
   return {
     ALAMAT,
     detak, siarkanDaftar,
-    kesehatan: () => ({ versi: PROTOKOL, kursi: KURSI_MAKS, rooms: ruang.size, online: sambungan.size, aturan: true }),
+    kesehatan: () => ({ versi: PROTOKOL, kursi: KURSI_MAKS, rooms: ruang.size, online: sambungan.size, aturan: true, peta: gudang.peta.size }),
     daftar,
     /** Ambil alih permintaan WebSocket ke [ALAMAT]; false bila bukan untuk game ini. */
     naik(req, soket, awal) {
@@ -250,6 +277,7 @@ function buat({ kini = Date.now, catat = (t) => console.log(`[nusantara] ${t}`),
     },
     tutup() {
       jadwal.forEach(clearInterval);
+      gudang.simpan();
       for (const k of [...sambungan]) k.soket.tutup(1001);
     },
   };

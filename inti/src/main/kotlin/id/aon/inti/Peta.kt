@@ -216,6 +216,12 @@ class Peta(
 
     fun pulau(p: Int) = nomorPulau[p]
 
+    /** Hanya untuk kanvas editor ([Rancangan]): petak [p] menjadi [m] dengan endapan [s]. */
+    internal fun lukis(p: Int, m: Medan, s: Sumber?) {
+        if (petak[p] != m) { petak[p] = m; berubah.add(p) }
+        endapan[p] = s
+    }
+
     /** Tandai petak-petak yang ditempati bangunan. */
     internal fun tutup(x: Int, y: Int, setengahX: Int, setengahY: Int) {
         for (dy in -setengahY..setengahY) for (dx in -setengahX..setengahX) tertutup[(y + dy) * lebar + x + dx] = true
@@ -246,9 +252,15 @@ class Peta(
         return m != Medan.LAUT && m != Medan.GUNUNG && !tertutup[i] && endapan[i] == null && !bersumur[i]
     }
 
-    /** Seperti di atas, tetapi gerbang yang sudah berdiri hanya terbuka untuk pemiliknya. */
+    /** Seperti di atas, tetapi gerbang yang sudah berdiri hanya terbuka untuk pemiliknya dan sahabatnya. */
     fun bisaDilalui(x: Int, y: Int, pihak: Int): Boolean =
-        bisaDilalui(x, y) && gerbang[y * lebar + x].let { it <= 0 || it == pihak + 1 }
+        bisaDilalui(x, y) && gerbang[y * lebar + x].let { it <= 0 || dibukakan(it - 1, pihak) }
+
+    /** Satu bit untuk tiap kerajaan yang berdamai dengan pihak itu, lihat [Hubungan]; kosong = semua sendiri-sendiri. */
+    internal var sahabat = IntArray(0)
+
+    /** Gerbang milik [pemilik] terbuka bagi [pihak]. */
+    internal fun dibukakan(pemilik: Int, pihak: Int) = pemilik == pihak || pihak in sahabat.indices && sahabat[pihak] ushr pemilik and 1 != 0
 
     /** Bisa dilalui siapa pun: gerbang yang sudah berdiri dianggap tertutup. */
     internal fun bisaDilaluiSemua(x: Int, y: Int) = bisaDilalui(x, y) && gerbang[y * lebar + x] <= 0

@@ -383,3 +383,61 @@ test('obrolan tidak menyentuh giliran, dan pemilik room yang pergi digantikan', 
   assert.equal(d.r.tuan, b);
   assert.deepEqual(b.ambil('obrolan').slice(-2).map((u) => u.isi), ['Ayu keluar', 'Bima sekarang pemilik room']);
 });
+
+const PETA = { abcdefgh: { kode: 'abcdefgh', judul: 'Padang', pembuat: 'Ayu', titik: 3, isi: 'x' } };
+
+test('titik muncul: dipilih pemain, bertukar dengan bot, dan ikut saat berganti kerajaan', () => {
+  const d = siapkan([{ kerajaan: 'a' }, { kerajaan: 'b' }, { kerajaan: 'c' }, { kerajaan: 'd', bot: true }], 2);
+  const main = [];
+  Object.assign(d.r.alat, { peta: (k) => PETA[k] ?? null, dimainkan: (k) => main.push(k) });
+  const a = d.orang('Ayu'), b = d.orang('Bima');
+  d.r.masuk(a, 'pemain');
+  d.r.masuk(b, 'pemain');
+  d.r.pilihKerajaan(a, 'a');
+  d.r.pilihKerajaan(b, 'b');
+  assert.throws(() => d.r.pilihTitik(a, 0), /Nusantara/);
+  assert.throws(() => d.r.ubah(b, undefined, undefined, undefined, { kode: 'abcdefgh' }), /pemilik room/);
+  d.r.siapkan(b, true);
+  d.r.ubah(a, undefined, undefined, undefined, { kode: 'abcdefgh' });
+  assert.equal(b.siap, false);
+  assert.throws(() => d.r.siapkan(b, true), /titik munculmu/);
+  assert.throws(() => d.r.pilihTitik(a, 3), /tidak ada/);
+  d.r.pilihTitik(a, 0);
+  assert.throws(() => d.r.pilihTitik(b, 0), /pemain lain/);
+  d.r.pilihTitik(a, 1, 'd');
+  assert.throws(() => d.r.pilihTitik(a, 2, 'b'), /sendiri/);
+  assert.throws(() => d.r.pilihTitik(b, 2, 'd'), /pemilik room/);
+  d.r.pilihTitik(b, 2);
+  d.r.pilihTitik(b, 1); // bot pindah ke titik lama Bima
+  const titik = () => Object.fromEntries(d.r.kursi.map((k) => [k.kerajaan, k.titik]));
+  assert.deepEqual(titik(), { a: 0, b: 1, c: -1, d: 2 });
+  d.r.pilihKerajaan(b, 'c');
+  assert.deepEqual(titik(), { a: 0, b: -1, c: 1, d: 2 });
+  // Mengubah kerajaan lain atau tingkat bot tidak menghapus titik yang sudah dipilih.
+  d.r.ubah(a, [{ kerajaan: 'b', izin: 'tutup' }, { kerajaan: 'd', izin: 'bot', tingkat: 3 }, { kerajaan: 'e', izin: 'bot' }]);
+  assert.deepEqual(titik(), { a: 0, c: 1, d: 2, e: -1 });
+  d.r.siapkan(b, true);
+  assert.throws(() => d.r.mulai(a), /3 titik muncul/);
+  d.r.ubah(a, [{ kerajaan: 'e', izin: 'tutup' }]);
+  d.r.mulai(a);
+  const m = b.ambil('mulai')[0];
+  assert.deepEqual(m.peta, { kode: 'abcdefgh', judul: 'Padang', pembuat: 'Ayu', titik: 3 });
+  assert.deepEqual(m.peserta.map((p) => [p.kerajaan, p.titik]), [['a', 0], ['c', 1], ['d', 2]]);
+  assert.deepEqual(main, ['abcdefgh']);
+  assert.equal(d.r.ringkas().peta, 'Padang');
+});
+
+test('peta bawaan cukup disebut namanya, dan kembali ke Nusantara menghapus titik', () => {
+  const d = siapkan([{ kerajaan: 'a' }, { kerajaan: 'b', bot: true }], 1);
+  const a = d.orang('Ayu');
+  d.r.masuk(a, 'pemain');
+  d.r.pilihKerajaan(a, 'a');
+  const ganti = (p) => d.r.ubah(a, undefined, undefined, undefined, p);
+  assert.throws(() => ganti({ kode: 'bawaan-duel', titik: 99 }), Galat);
+  ganti({ kode: 'bawaan-duel', judul: 'Duel\n', pembuat: 'Claude', titik: 2 });
+  d.r.pilihTitik(a, 1);
+  ganti(null);
+  assert.equal(d.r.kursi[0].titik, -1);
+  d.r.mulai(a);
+  assert.equal(a.ambil('mulai')[0].peta, null);
+});

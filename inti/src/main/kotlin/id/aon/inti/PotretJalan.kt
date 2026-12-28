@@ -39,6 +39,9 @@ class PotretJalan internal constructor(peta: Peta, jalan: Set<Int>, val ujung: L
     }
 
     companion object {
+        /** Peta yang belum punya jalan, mis. di editor. */
+        fun kosong(peta: Peta) = PotretJalan(peta, emptySet(), emptyList())
+
         /** Delapan arah mulai (1, 0) memutar ke (0, 1), sama dengan urutan gambar jembatan. */
         val ARAH = listOf(1 to 0, 1 to 1, 0 to 1, -1 to 1, -1 to 0, -1 to -1, 0 to -1, 1 to -1)
     }

@@ -72,4 +72,39 @@ class PersiapanTest {
             DaftarKerajaan.dari(a.kode)!!.pulau == DaftarKerajaan.dari(b.kode)!!.pulau, pulau(a) == pulau(b), "${a.nama} dan ${b.nama}",
         )
     }
+
+    @Test fun `tim diatur, ditukar, dan diingat`() {
+        val p = Persiapan("sriwijaya", mapOf("melayu" to Kesulitan.SULIT, "pasai" to Kesulitan.MUDAH, "bali" to Kesulitan.MUDAH))
+        assertEquals(3, p.musuh.size)
+        p.aturTim("gowa", 2) // tidak ikut bermain
+        assertEquals(0, p.tim("gowa"))
+        p.duaTim()
+        assertEquals(listOf(1, 2, 1, 2), listOf("sriwijaya", "melayu", "pasai", "bali").map(p::tim))
+        assertEquals(listOf("melayu", "bali"), p.musuh)
+        assertEquals(listOf(1, 2, 1, 2), p.susunan().peserta.map { it.tim })
+        // Berganti kerajaan tidak mengganti tim sendiri; yang digantikan mengambil tim lawannya.
+        p.mainkan("melayu")
+        assertEquals(1, p.tim("melayu")); assertEquals(2, p.tim("sriwijaya"))
+        p.mainkan("gowa")
+        assertEquals(1, p.tim("gowa")); assertEquals(0, p.tim("melayu"))
+        val q = Persiapan.dari(p.tulis())
+        assertEquals(p.susunan().peserta, q.susunan().peserta)
+        p.lawanBersatu()
+        assertEquals(0, p.tim("gowa"))
+        assertTrue(p.lawan.keys.all { p.tim(it) == 1 })
+        p.buangLawan("bali"); p.tambahLawan("bali")
+        assertEquals(0, p.tim("bali"))
+        p.semuaNetral()
+        assertTrue("@" !in p.tulis())
+        // Tim yang rusak di catatan HP diabaikan.
+        assertEquals(0, Persiapan.dari("gowa,luwu:1,@luwu:99,@gowa:x").tim("luwu"))
+    }
+
+    @Test fun `peringatan hanya menghitung yang bermusuhan`() {
+        val p = Persiapan("majapahit", mapOf("mataram" to Kesulitan.MUDAH, "gowa" to Kesulitan.MUDAH))
+        p.aturTim("majapahit", 1); p.aturTim("mataram", 1)
+        assertTrue("Jawa" in p.peringatan()!!)
+        p.aturTim("gowa", 1)
+        assertTrue("setim" in p.peringatan()!!)
+    }
 }

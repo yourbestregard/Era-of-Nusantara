@@ -157,7 +157,7 @@ internal class Kesaktian(private val p: Permainan) {
 
     private fun terasa(t: TuahAktif) {
         for (s in p.pihak) {
-            if (s.kalah || (s.nomor == t.pihak) == t.jenis.merugikanLawan) continue
+            if (s.kalah || p.bermusuhan(s.nomor, t.pihak) != t.jenis.merugikanLawan) continue
             for (w in s.unit) {
                 if (w.nyawa <= 0 || w.tidur || !t.mengenai(w.x, w.y)) continue
                 when (t.jenis) {
@@ -190,7 +190,7 @@ internal class Kesaktian(private val p: Permainan) {
     fun laju(nomor: Int, x: Float, y: Float) = if (aktif.isEmpty()) 1f else if (kena(JenisTuah.BADAI, nomor, x, y)) LAJU_BADAI else if (kena(JenisTuah.KUTUKAN, nomor, x, y)) LAJU_KUTUKAN else 1f
 
     private fun kena(jenis: JenisTuah, nomor: Int, x: Float, y: Float): Boolean {
-        for (i in aktif.indices) aktif[i].let { t -> if (t.jenis == jenis && (t.pihak != nomor) == jenis.merugikanLawan && t.mengenai(x, y)) return true }
+        for (i in aktif.indices) aktif[i].let { t -> if (t.jenis == jenis && p.bermusuhan(t.pihak, nomor) == jenis.merugikanLawan && t.mengenai(x, y)) return true }
         return false
     }
 
@@ -244,4 +244,4 @@ val Permainan.tuahAktif: List<TuahAktif> get() = kesaktian.aktif
 fun Permainan.lepaskanTuah(x: Int, y: Int): Boolean = kesaktian.lepaskan(pihak[sudut], x, y)
 
 /** Pengaruh tuah pada [w] sekarang, untuk tandanya; null bila tidak ada. */
-fun Permainan.pengaruhTuah(w: Warga): JenisTuah? = tuahAktif.firstOrNull { t -> t.jenis != JenisTuah.AMUK && (t.pihak != w.pihak) == t.jenis.merugikanLawan && !w.jenis.liar && t.mengenai(w.x, w.y) }?.jenis
+fun Permainan.pengaruhTuah(w: Warga): JenisTuah? = tuahAktif.firstOrNull { t -> t.jenis != JenisTuah.AMUK && bermusuhan(t.pihak, w.pihak) == t.jenis.merugikanLawan && !w.jenis.liar && t.mengenai(w.x, w.y) }?.jenis

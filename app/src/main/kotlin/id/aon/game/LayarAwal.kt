@@ -22,6 +22,7 @@ class LayarAwal(
     private val lanjutkan: () -> Unit,
     private val baru: () -> Unit,
     private val panduan: () -> Unit,
+    private val daftarPeta: () -> Unit,
     private val pengaturan: () -> Unit,
 ) : View(context) {
     private val dp = resources.displayMetrics.density
@@ -35,7 +36,7 @@ class LayarAwal(
     private val tombolLanjut = RectF()
     private val tombolBaru = RectF()
     /** Sebaris di bawah kedua tombol besar. */
-    private val tombolKecil = listOf(Triple(RectF(), "Cara bermain", panduan), Triple(RectF(), "Pengaturan", pengaturan))
+    private val tombolKecil = listOf(Triple(RectF(), "Cara bermain", panduan), Triple(RectF(), "Peta buatan", daftarPeta), Triple(RectF(), "Pengaturan", pengaturan))
     private var atasAman = 0f
 
     /** Keterangan permainan yang bisa dilanjutkan; null bila tidak ada. */
@@ -121,8 +122,10 @@ class LayarAwal(
         val keterangan = lanjutan
         if (keteranganSendiri && keterangan != null && banyak > 3) {
             akhir--
-            hud.tulis(c, "Permainan terakhir", x, tengah(akhir) - 6 * dp, 13f, Gaya.REDUP, lebar = lebar)
-            hud.tulis(c, keterangan, x, tengah(akhir) + 13 * dp, 16f, Gaya.TEKS, lebar = lebar)
+            val baris = duaBaris(keterangan, 16f, lebar)
+            val y = tengah(akhir) - (baris.size - 1) * 10 * dp
+            hud.tulis(c, "Permainan terakhir", x, y - 6 * dp, 13f, Gaya.REDUP, lebar = lebar)
+            for ((i, t) in baris.withIndex()) hud.tulis(c, t, x, y + (13 + 19 * i) * dp, 16f, Gaya.TEKS, lebar = lebar)
         }
         if (akhir - berikut >= 2) {
             gores(c, gambarPeta, x, lebar, tepiAtas(berikut), tepiAtas(berikut) + langkah - CELAH * dp)
@@ -166,8 +169,16 @@ class LayarAwal(
     private fun besar(c: Canvas, r: RectF, judul: String, bawah: String?, isi: Int) {
         Gaya.panel(c, lukis.cat, r, dp, isi)
         val warna = Gaya.diAtas(isi)
-        hud.tulis(c, judul, r.centerX(), r.centerY() + (if (bawah == null) 8 else 0) * dp, 24f, warna, lebar = r.width() - 40 * dp, huruf = Huruf.JUDUL)
-        if (bawah != null) hud.tulis(c, bawah, r.centerX(), r.centerY() + 22 * dp, 14f, warna, lebar = r.width() - 24 * dp)
+        val ruang = r.width() - 24 * dp
+        val baris = if (bawah == null) emptyList() else duaBaris(bawah, 14f, ruang)
+        hud.tulis(c, judul, r.centerX(), r.centerY() + (8 - 8 * baris.size) * dp, 24f, warna, lebar = r.width() - 40 * dp, huruf = Huruf.JUDUL)
+        for ((i, t) in baris.withIndex()) hud.tulis(c, t, r.centerX(), r.centerY() + (30 - 8 * baris.size + 16 * i) * dp, 14f, warna, lebar = ruang)
+    }
+
+    /** [isi] dalam satu baris selebar [lebar], atau dua bila jauh lebih panjang. */
+    private fun duaBaris(isi: String, ukuran: Float, lebar: Float): List<String> {
+        lukis.tulisan.textSize = ukuran * dp
+        return if (lukis.tulisan.measureText(isi) > lebar * 1.1f) hud.bungkus(isi, lebar, lebar, 2) else listOf(isi)
     }
 
     private companion object {

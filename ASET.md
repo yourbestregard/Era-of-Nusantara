@@ -1,6 +1,6 @@
 # Aset dan lisensi
 
-Sprite di `app/src/main/assets/gambar/` dibuat sendiri oleh `tools/buat_gambar.py`, `tools/gambar_kerajaan.py`, `tools/gambar_kota.py`, `tools/gambar_kapal.py`, `tools/gambar_kampung.py`, `tools/gambar_satwa.py`, `tools/gambar_datu.py`, `tools/gambar_tuah.py`, dan `tools/gambar_khas.py` (lisensi mengikuti proyek). Satu aset gambar dari luar:
+Sprite di `app/src/main/assets/gambar/` dibuat sendiri oleh `tools/buat_gambar.py`, `tools/gambar_kerajaan.py`, `tools/gambar_kota.py`, `tools/gambar_kapal.py`, `tools/gambar_kampung.py`, `tools/gambar_satwa.py`, `tools/gambar_datu.py`, `tools/gambar_tuah.py`, `tools/gambar_sandi.py`, dan `tools/gambar_khas.py` (lisensi mengikuti proyek). Satu aset gambar dari luar:
 
 | Berkas | Dipakai untuk | Sumber | Pembuat | Lisensi |
 |---|---|---|---|---|
@@ -17,7 +17,7 @@ Dibuat dari dua keluarga huruf bebas oleh `tools/buat_huruf.py`: hanya huruf Lat
 | `judul.ttf` (asal Yatra One) | judul dan nama game | https://github.com/google/fonts/tree/main/ofl/yatraone | The Yatra Project Authors | SIL OFL 1.1 |
 
 ## Suara
-Dirakit oleh `tools/buat_suara.py` (dipotong, dicampur, diubah tinggi nada, disusun menjadi lagu; komposisinya sendiri). Rekaman mentah tidak disimpan di repositori. Bunyi panah (`panah_N.ogg`), kentongan (`kentongan_0.ogg`, `kentongan_aman_0.ogg`), laut (`cetbang_N.ogg`, `jaring_N.ogg`, `karam_N.ogg`), uang cukai (`cukai_N.ogg`), auman harimau (`harimau_N.ogg`), guntur (`musim_0.ogg`), hujan (`hujan_0.ogg`), serta tuah candi (`tuah_*_0.ogg`) dibuat sendiri tanpa rekaman (lisensi mengikuti proyek).
+Dirakit oleh `tools/buat_suara.py` (dipotong, dicampur, diubah tinggi nada, disusun menjadi lagu; komposisinya sendiri). Rekaman mentah tidak disimpan di repositori. Bunyi panah (`panah_N.ogg`), kentongan (`kentongan_0.ogg`, `kentongan_aman_0.ogg`), laut (`cetbang_N.ogg`, `jaring_N.ogg`, `karam_N.ogg`), uang cukai (`cukai_N.ogg`), auman harimau (`harimau_N.ogg`), guntur (`musim_0.ogg`), hujan (`hujan_0.ogg`), tuah candi (`tuah_*_0.ogg`), serta telik sandi, anjing penjaga, dan dukun (`susup_0.ogg`, `telik_terbongkar_0.ogg`, `gonggong_N.ogg`, `sihir_0.ogg`, `sihir_lepas_0.ogg`) dibuat sendiri tanpa rekaman (lisensi mengikuti proyek).
 
 | Dipakai untuk | Sumber | Pembuat | Lisensi |
 |---|---|---|---|

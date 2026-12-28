@@ -4,17 +4,22 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
 const net = require('node:net');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 const { buat, ALAMAT } = require('../nusantara');
+const { contoh } = require('./contoh-peta.js');
 
 const KURSI = [{ kerajaan: 'sriwijaya' }, { kerajaan: 'melayu' }, { kerajaan: 'kutai', bot: true, tingkat: 2 }];
 const kunci = (h) => h.repeat(20);
 
 async function nyalakan(t) {
-  const n = buat({ catat() {} });
+  const folderPeta = fs.mkdtempSync(path.join(os.tmpdir(), 'peta-'));
+  const n = buat({ catat() {}, folderPeta });
   const server = http.createServer((q, r) => r.end('game lain'));
   server.on('upgrade', (req, soket, awal) => { if (!n.naik(req, soket, awal)) soket.destroy(); });
   await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
-  t.after(() => { n.tutup(); server.closeAllConnections(); server.close(); });
+  t.after(() => { n.tutup(); server.closeAllConnections(); server.close(); fs.rmSync(folderPeta, { recursive: true }); });
   return { n, port: server.address().port };
 }
 
@@ -56,7 +61,7 @@ test('dari daftar room sampai bermain, menonton, terputus, dan kembali', async (
   a.kirim({ t: 'buat', nama: 'Room Ayu', kursi: KURSI });
   const { kode } = await a.tunggu('ruang');
   const d = await b.tunggu('daftar', (p) => p.ruang.length === 1);
-  assert.deepEqual({ ...d.ruang[0] }, { kode, nama: 'Room Ayu', status: 'menunggu', versi: 5, tuan: 'Ayu', kursi: 3, pemain: 1, slot: 2, terbuka: 1, bot: 1, penonton: 0, menit: 0 });
+  assert.deepEqual({ ...d.ruang[0] }, { kode, nama: 'Room Ayu', status: 'menunggu', versi: 5, tuan: 'Ayu', kursi: 3, pemain: 1, slot: 2, terbuka: 1, bot: 1, penonton: 0, menit: 0, peta: '' });
 
   b.kirim({ t: 'masuk', kode, peran: 'pemain' });
   const r = await b.tunggu('ruang');
@@ -199,4 +204,36 @@ test('bingkai tanpa topeng ditolak', async (t) => {
   assert.match(kepala, /s3pPLMBiTxaQ9kYGzzhZRbK\+xOo=/);
   s.write(Buffer.from([0x81, 0x01, 0x41]));
   await new Promise((ok) => s.once('close', ok));
+});
+
+test('peta komunitas: tamu mengirim dan mengunduh, lalu dipakai di room', async (t) => {
+  const { n, port } = await nyalakan(t);
+  const tamu = new WebSocket(`ws://127.0.0.1:${port}${ALAMAT}`);
+  await new Promise((ok) => { tamu.onopen = ok; });
+  const tanya = (p) => new Promise((ok) => { tamu.onmessage = (e) => ok(JSON.parse(e.data)); tamu.send(JSON.stringify(p)); });
+  assert.match((await tanya({ t: 'peta_kirim', kunci: kunci('a'), judul: 'Uji', pembuat: 'Ayu', isi: contoh({ titik: [[20, 20]] }) })).pesan, /titik muncul/);
+  const { t: jenis, kode: peta } = await tanya({ t: 'peta_kirim', kunci: kunci('a'), judul: 'Padang Uji', pembuat: 'Ayu', isi: contoh() });
+  assert.equal(jenis, 'peta_terkirim');
+  assert.equal(n.kesehatan().peta, 1);
+  assert.equal((await tanya({ t: 'peta_daftar' })).isi[0].judul, 'Padang Uji');
+  assert.match((await tanya({ t: 'masuk', kode: 'ABCD' })).pesan, /Belum berkenalan/);
+
+  const a = await sambung(port, 'Ayu', kunci('a'), 5, 2);
+  a.kirim({ t: 'buat', nama: 'Room Ayu', kursi: [{ kerajaan: 'gowa' }, { kerajaan: 'bali', bot: true }], slot: 2, kerajaan: 'gowa' });
+  await a.tunggu('ruang', (p) => p.kursi[0].orang);
+  a.kirim({ t: 'ubah', peta: { kode: 'tidakada' } });
+  assert.match((await a.tunggu('galat')).pesan, /sudah tidak ada/);
+  a.kirim({ t: 'ubah', peta: { kode: peta } });
+  const r = await a.tunggu('ruang', (p) => p.peta);
+  assert.deepEqual(r.peta, { kode: peta, judul: 'Padang Uji', pembuat: 'Ayu', titik: 2 });
+  a.kirim({ t: 'mulai' });
+  assert.match((await a.tunggu('galat')).pesan, /titik munculmu/);
+  a.kirim({ t: 'titik', titik: 1 });
+  // Pembuatnya menghapus petanya: room yang sudah memakainya tetap bisa bermain di sana.
+  assert.equal((await tanya({ t: 'peta_hapus', kunci: kunci('a'), kode: peta })).t, 'peta_terhapus');
+  assert.equal((await tanya({ t: 'peta_ambil', kode: peta })).isi, contoh());
+  a.kirim({ t: 'mulai' });
+  const m = await a.tunggu('mulai');
+  assert.deepEqual([m.peta.kode, m.peserta.map((p) => p.titik)], [peta, [1, -1]]);
+  tamu.close();
 });

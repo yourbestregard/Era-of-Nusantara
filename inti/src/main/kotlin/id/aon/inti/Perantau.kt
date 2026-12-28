@@ -76,8 +76,8 @@ internal class Perantau(private val permainan: Permainan, private val s: Pihak) 
     private fun kirimPasukan(siaga: List<Warga>) {
         val lama = permainan.kampung.getOrNull(tujuan)
         if (lama != null) {
-            val selesai = lama.pemegang == s.nomor && lama.perebut < 0
-            val regu = s.unit.filter { it.tempur && it.jenis != JenisUnit.DATU && hypot(it.posX - lama.x, it.posY - lama.y) <= Kampung.JARI }
+            val selesai = lama.pemegang >= 0 && !permainan.bermusuhan(lama.pemegang, s.nomor) && lama.perebut < 0
+            val regu = s.unit.filter { it.berbaris && hypot(it.posX - lama.x, it.posY - lama.y) <= Kampung.JARI }
             if (!selesai && s.terancam <= 0f && regu.isNotEmpty()) return
             for (w in regu) { w.posX = s.candi.x + 0.5f; w.posY = s.candi.y + s.candi.setengahY + 1.5f }
             tujuan = -1
@@ -86,11 +86,11 @@ internal class Perantau(private val permainan: Permainan, private val s: Pihak) 
         fun bisa(k: Kampung) = permainan.lewatDarat(s, k)
         val penuh = milik.size >= tingkat.kampung
         val k = terdekat { bisa(it) && it.pemegang == s.nomor && it.perebut >= 0 }
-            ?: terdekat { bisa(it) && jauh(it) <= JAUH_PASUKAN && it.pemegang >= 0 && it.pemegang != s.nomor }
+            ?: terdekat { bisa(it) && jauh(it) <= JAUH_PASUKAN && it.pemegang >= 0 && permainan.bermusuhan(it.pemegang, s.nomor) }
             ?: (if (penuh) null else terdekat { bisa(it) && jauh(it) <= JAUH_PASUKAN / 2 && it.pemegang < 0 && it.utusan[s.nomor] < 0f })
             ?: return
         var musuh = 0
-        permainan.lawanSekitar(s.nomor, k.x, k.y, Kampung.JARI + 2f) { o, _ -> if (o.tempur) musuh++ }
+        permainan.lawanSekitar(s.nomor, k.x, k.y, Kampung.JARI + 2f) { o, _ -> if (o.berbaris) musuh++ }
         val banyak = maxOf(REGU, musuh + 2)
         if (siaga.size < banyak + PENJAGA) return
         for (w in siaga.sortedWith(compareBy<Warga> { hypot(it.x - k.x, it.y - k.y) }.thenBy { it.id }).take(banyak)) { w.posX = k.x + DEPAN_BALAI; w.posY = k.y }

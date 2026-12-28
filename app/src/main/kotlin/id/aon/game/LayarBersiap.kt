@@ -22,6 +22,7 @@ import id.aon.inti.Contoh
 import id.aon.inti.DaftarKerajaan
 import id.aon.inti.JenisUnit
 import id.aon.inti.Nusantara
+import id.aon.inti.PetaBuatan
 import id.aon.inti.Tuah
 
 /**
@@ -163,6 +164,36 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
         })
         return kotak
     }
+
+    /** Semua kerajaan dalam satu deret, untuk peta yang bukan Nusantara. */
+    protected fun deretKerajaan(ketuk: (String) -> Unit) = DeretKerajaan(layar, alat, { kode, jadi ->
+        val ada = PUSAT[kode]
+        if (ada != null) jadi(ada) else LapisTanah.diLatar {
+            val b = Cuplikan(layar.assets, kode).pusat()
+            post { PUSAT[kode] = b; jadi(b) }
+        }
+    }, ketuk)
+
+    // ---- Peta ----
+
+    /** Peta tempat bermain beserta tombol menggantinya; [ganti] null = hanya bisa dilihat. [p] null = Nusantara. */
+    protected fun kartuPeta(p: PetaBuatan?, judul: String = p?.judul ?: "Nusantara", keterangan: String = keteranganPeta(p), ganti: (() -> Unit)?) = LinearLayout(layar).apply {
+        gravity = Gravity.CENTER_VERTICAL
+        background = alat.kartu()
+        setPadding(px(10), px(8), px(10), px(8))
+        val kecil = bingkaiPeta(layar, alat, p?.let(LukisanPeta::dari))
+        if (p == null && judul == "Nusantara") LapisTanah.diLatar { PetaNusantara.lukisan.let { b -> post { kecil.setImageBitmap(b) } } }
+        addView(kecil, LayoutParams(px(if (p == null) 72 else 48), px(48)).apply { marginEnd = px(10) })
+        val tulisan = wadah()
+        tulisan.addView(alat.teks("Peta: $judul", 15f, tebal = true))
+        tulisan.addView(alat.teks(keterangan, 12f, Gaya.REDUP))
+        addView(tulisan, LayoutParams(0, WRAP_CONTENT, 1f))
+        if (ganti != null) alat.kecil(this, "Ganti peta", 96) { ganti() }
+        layoutParams = LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = px(6) }
+    }
+
+    protected fun keteranganPeta(p: PetaBuatan?) =
+        if (p == null) "Seluruh kepulauan, tiap kerajaan di tempat aslinya" else "Oleh ${p.pembuat} · ${p.titik.size} titik muncul · ${ukuranPeta(p.lebar, p.tinggi)}"
 
     /** Gambar, nama, dan kemampuan satuan khas kerajaan [kode]. */
     private fun satuanKhas(kode: String, j: JenisUnit) = barisKhas(

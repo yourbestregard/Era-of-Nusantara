@@ -35,7 +35,13 @@ open class Perabot(private val konteks: Context) {
     }
 
     /** Latar tombol: menggelap sekejap di tempat yang ditekan. */
-    private fun latarTombol(isi: Int): Drawable = RippleDrawable(ColorStateList.valueOf(Color.argb(60, 58, 34, 18)), latar(isi), null)
+    private fun latarTombol(isi: Int, bingkai: Int = Gaya.tepi(isi)): Drawable = RippleDrawable(ColorStateList.valueOf(Color.argb(60, 58, 34, 18)), latar(isi, bingkai), null)
+
+    /** Ganti warna tombol [t] beserta tulisannya. */
+    fun warnai(t: TextView, isi: Int, bingkai: Int = Gaya.tepi(isi)) {
+        t.background = latarTombol(isi, bingkai)
+        t.setTextColor(if (isi == Gaya.MATI) Gaya.REDUP else Gaya.diAtas(isi))
+    }
 
     fun teks(tulisan: String, ukuran: Float = 13f, warna: Int = Gaya.TEKS, tebal: Boolean = false) = TextView(konteks).apply {
         text = tulisan
@@ -55,9 +61,7 @@ open class Perabot(private val konteks: Context) {
             isAllCaps = false
             textSize = 14f
             typeface = Huruf.TEBAL
-            val isi = if (utama) Gaya.UTAMA else Gaya.TOMBOL
-            setTextColor(Gaya.diAtas(isi))
-            background = latarTombol(isi)
+            warnai(this, if (utama) Gaya.UTAMA else Gaya.TOMBOL)
             stateListAnimator = null
             minHeight = px(42)
             minimumHeight = px(42)
@@ -119,17 +123,23 @@ open class Perabot(private val konteks: Context) {
     /** Tombol yang belum bisa ditekan. */
     fun matikan(tombol: Button) = tombol.run {
         isEnabled = false
-        background = latar(Gaya.MATI)
-        setTextColor(Gaya.REDUP)
+        warnai(this, Gaya.MATI)
     }
 
     /** Keterangan singkat berlatar warna, mis. "Siap". */
-    fun cap(tulisan: String, warna: Int) = teks(tulisan, 11.5f, Gaya.diAtas(warna), tebal = true).apply {
-        background = GradientDrawable().apply {
+    fun cap(tulisan: String, warna: Int) = teks(tulisan, 11.5f, tebal = true).apply {
+        setPadding(px(8), px(3), px(8), px(3))
+        isiCap(this, tulisan, warna)
+    }
+
+    /** Ganti isi [t] buatan [cap]. */
+    fun isiCap(t: TextView, tulisan: String, warna: Int) {
+        t.text = tulisan
+        t.setTextColor(Gaya.diAtas(warna))
+        t.background = GradientDrawable().apply {
             setColor(warna)
             cornerRadius = 3 * dp
         }
-        setPadding(px(8), px(3), px(8), px(3))
     }
 
     fun bulatan(warna: Int) = View(konteks).apply {

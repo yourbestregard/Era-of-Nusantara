@@ -3,7 +3,7 @@
 Terakhir diperbarui: 2026-12-29
 
 ## Dikerjakan: tahap 28, editor peta dan peta komunitas (permintaan pemilik 2026-12-28 18:14)
-**Cabang:** `claude/project-thread-wp5avb`, dari `main` sesudah PR #15. Berjalan bersamaan dengan tahap 27 (unit baru), tim dan diplomasi, dan usulan tampilan. Menyentuh `Peta`, `Susunan`, `Persiapan`, `Simpanan`, `jaringan/`, `server/`, layar sebelum bermain, dan layar room. `Keadaan.VERSI` tidak dinaikkan: petanya ditulis di kepala simpanan.
+**Cabang:** `claude/project-thread-wp5avb`, PR #19, dari `main` sesudah PR #15 dan **sudah berisi cabang PR #17 dan PR #18**. Urutan menggabungkan: PR #17, PR #18, lalu PR #19, supaya ketiganya terbit bersama. Berjalan bersamaan dengan tahap 27 (unit baru), tim dan diplomasi, dan usulan tampilan. Menyentuh `Peta`, `Susunan`, `Persiapan`, `Simpanan`, `jaringan/`, `server/`, layar sebelum bermain, dan layar room. `Keadaan.VERSI` tidak dinaikkan: petanya ditulis di kepala simpanan.
 
 Rancangan:
 - Peta buatan (`PetaBuatan`) = medan tiap petak, endapan, kampung, dan 2 sampai 16 titik muncul yang umum. Isinya ditulis ringkas menjadi satu teks, sama di HP, simpanan, dan server.
@@ -11,14 +11,16 @@ Rancangan:
 - Server menyimpan peta sebagai berkas dan langsung menyiarkannya; pembuatnya bisa memperbarui dan menghapus miliknya. Peta yang pernah diunduh tersimpan di HP dan bisa dimainkan tanpa internet. **Modul server berubah dan harus dipasang ulang di Altare.**
 - Di peta selain Nusantara tiap pemain memilih titik munculnya sendiri; titik bot boleh diatur, dan yang belum diatur diisi sendiri.
 
-- [ ] 28a `inti/`: `PetaBuatan`, pemeriksa, pelengkap, pembangkit, titik muncul di susunan permainan, simpanan, uji
-- [ ] 28b Beberapa peta bawaan buatan Claude, terinspirasi gaya peta Age of Empires 2, diuji dengan bot
-- [ ] 28c Server dan jaringan: menyimpan, mendaftar, mengunduh, memperbarui, dan menghapus peta; peta dan titik di room; uji
-- [ ] 28d Layar editor: kuas, cermin, urungkan, periksa, coba main, simpan, kirim
-- [ ] 28e Memilih peta dan titik muncul di main sendiri dan di room
-- [ ] 28f Panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
-- [ ] APK dirakit di PR
-- [ ] Modul server baru dipasang di Altare
+- [x] 28a `inti/`: `PetaBuatan`, pemeriksa, pelengkap, pembangkit, titik muncul di susunan permainan, simpanan, uji
+- [x] 28b Beberapa peta bawaan buatan Claude, terinspirasi gaya peta Age of Empires 2, diuji dengan bot
+- [x] 28c Server dan jaringan: menyimpan, mendaftar, mengunduh, memperbarui, dan menghapus peta; peta dan titik di room; uji
+- [x] 28d Layar editor: kuas, cermin, urungkan, periksa, coba main, simpan, kirim
+- [x] 28e Memilih peta dan titik muncul di main sendiri dan di room
+- [x] 28f Panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
+- [x] 28g Disatukan dengan tahap 27 dan 29: tim dan titik muncul dipilih bersama, diingat, dan disimpan; 516 uji lulus
+- [x] APK gabungan dirakit di PR #19 (85 MB), bersama tahap 27 dan 29
+- [ ] Satukan sekali lagi begitu unit tabib (27e) selesai di PR #18
+- [ ] Modul server baru dipasang di Altare (`nusantara-server-versi2-peta.zip`)
 - [ ] Dicoba di HP
 
 ## Dikerjakan: tahap 29, tim, perdamaian, dan statistik (permintaan pemilik 2026-12-28 18:14)
@@ -29,28 +31,30 @@ Rancangan:
 - Pilihan **Boleh berganti tim** (bawaannya mati). Bila menyala: damai diajukan satu pihak dan berlaku sesudah pihak lain setuju; bermusuhan cukup dinyatakan satu pihak dan berlaku 30 detik kemudian, supaya pasukan di dalam kota sahabat tidak menyerang tiba-tiba.
 - Bot ikut mengajukan, menerima, dan menolak damai menurut keadaannya, tetapi tidak mau berdamai dengan lawan terakhirnya.
 - Di room, tim diatur pemilik room lewat pilihan permainan yang sudah diteruskan server, jadi modul server di Altare tidak perlu dipasang ulang.
-- [ ] 29a `inti/`: tim, hubungan antar kerajaan, kemenangan bersama, damai dan bermusuhan, simpanan, uji
-- [ ] 29b Komputer: membela sekutu, tidak mengincarnya, dan memutuskan damai
-- [ ] 29c Memilih tim di main sendiri dan di room
-- [ ] 29d Tombol dan layar statistik, tawaran damai di layar, layar akhir per tim
-- [ ] 29e Panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
-- [ ] APK dirakit di PR
+- [x] 29a `inti/`: tim, hubungan antar kerajaan, kemenangan bersama, damai dan bermusuhan, simpanan, uji
+- [x] 29b Komputer: membela sekutu, tidak mengincarnya, dan memutuskan damai
+- [x] 29c Memilih tim di main sendiri dan di room
+- [x] 29d Tombol dan layar statistik, tawaran damai di layar, layar akhir per tim
+- [x] 29e Panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
+- [x] APK dirakit di PR #17 (84 MB), 454 uji lulus. Pemilik memilih menunggu unit baru (tahap 27) dan editor peta (tahap 28), lalu ketiganya terbit bersama (2026-12-28 19:00)
 - [ ] Dicoba di HP
 
 ## Dikerjakan: tahap 27, telik sandi, anjing penjaga, dan dukun (permintaan pemilik 2026-12-28 18:14)
-**Cabang:** `claude/project-thread-livhfg`, dari `main` sesudah PR #15. Berjalan bersamaan dengan tiga pekerjaan lain (peta komunitas, tim dan diplomasi, usulan tampilan); yang bersinggungan: `Permainan`, `Keadaan` (versi simpanan), `Perintah`, `Komputer`.
+**Cabang:** `claude/project-thread-livhfg`, PR #18, dari `main` sesudah PR #15 dan **sudah berisi cabang tim dan perdamaian (PR #17)**. Urutan menggabungkan: PR #17, PR #18, lalu editor peta (tahap 28), supaya ketiganya terbit bersama. Simpanan versi 15.
 
-- [ ] 27a `inti/`: aturan telik sandi (menyamar, menyusup), anjing penjaga (mencium, menerkam, paling banyak 5), dukun (merapal, mengendalikan satu orang), penangkalnya, simpanan, uji
-- [ ] 27b Komputer memakai dan melawan ketiganya menurut tingkatnya; angka diseimbangkan lewat simulasi
-- [ ] 27c Gambar, bunyi, tampilan (samaran, garis sihir, pemberitahuan), panduan, README, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
+- [x] 27a `inti/`: aturan telik sandi (menyamar, menyusup), anjing penjaga (mencium, menerkam, paling banyak 5), dukun (merapal, mengendalikan satu orang), penangkalnya, simpanan, uji
+- [x] 27b Komputer memakai dan melawan ketiganya menurut tingkatnya; angka diseimbangkan lewat simulasi
+- [x] 27c Gambar, bunyi, tampilan (samaran, garis sihir, pemberitahuan), panduan, README, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
+- [x] 27d Disatukan dengan tahap 29: sekutu mengenali telik sandi, tidak bisa disusupi atau disihir, dan berbagi penciuman anjing serta hasil mengintip; 498 uji lulus
 - [ ] 27e **Tabib** (permintaan pemilik 2026-12-29 05:30), dilatih di balai tabib, paling banyak 3, tidak bisa menyerang:
   - orang sendiri sejauh 4 petak darinya kebal dari mantra dukun, juga jauh dari kota
   - selama ia berhenti, yang terluka di sekitarnya pulih sesudah pertempuran reda, lebih lambat daripada di balai tabib
   - berdiri beberapa detik di dekat orang sendiri yang dikendalikan dukun membebaskannya
   - bot melatih dan memakainya; angkanya diseimbangkan lewat simulasi supaya dukun tetap berguna
   - gambar, tampilan, panduan, README, situs, catatan rilis; dipotret lewat Robolectric
-- [ ] APK dirakit di PR
+- [x] APK dirakit di PR #18 (85 MB), bersama tahap 29. Menunggu editor peta (tahap 28), lalu ketiganya terbit bersama
 - [ ] Dicoba di HP
+
 ## Tahap 30: gaya Lontar (dipilih pemilik 2026-12-28 18:45)
 **Cabang:** `claude/project-thread-szxhhv`, di PR 16 bersama nama dan ikon baru; pemilik memilih menunggu gaya ini selesai sebelum PR-nya digabung (19:03). Contohnya di kanvas usulan (tautannya di bagian berikut) dan `/mnt/project-files/usulan-gaya/gaya-lontar.jpg`. Tahap 27, 28, dan 29 dikerjakan thread lain; layar barunya ikut berganti rupa sendiri selama memakai `Gaya`, `Perabot`, dan `Panel`.
 
@@ -63,7 +67,9 @@ Rancangan:
 - [x] 30d Warna tanah, laut, jalan, dan pohon (dibakar ke gambarnya oleh `tools/buat_gambar.py tanah`)
 - [x] 30e Situs, panduan, foto lewat Robolectric, dan beban gambarnya
 - [x] APK dirakit di PR 16
-- [ ] Sesudah tahap 27, 28, dan 29 bertemu gaya ini: `Gaya.EMAS` dan `Gaya.DASAR` sengaja dihapus, dan `Gaya.panel` serta `Perabot.latar` tidak lagi memakai `sudut`, supaya layar yang belum disesuaikan gagal dirakit dan tidak terbit dengan tulisan yang tidak terbaca. `TampilanPeta` menjadi `LayarAwal`
+- [x] Kode PR #17, #18 (sampai `e3717745`), dan #19 sudah disatukan ke cabang ini, dan semua layar barunya memakai gaya Lontar: pilihan peta dan titik muncul, tim, statistik dan damai, room, editor peta, serta tanda telik sandi, anjing penjaga, dan dukun. `Gaya.EMAS`, `Gaya.DASAR`, dan `sudut` pada `Gaya.panel` dan `Perabot.latar` sengaja tidak ada lagi, supaya layar yang belum disesuaikan gagal dirakit dan tidak terbit dengan tulisan yang tidak terbaca
+- [ ] Unit Tabib (tahap 27e, dikerjakan di cabang PR #18): satukan dan sesuaikan sesudah selesai
+- [ ] Digabung ke `main` paling akhir, sesudah PR #17, #18, dan #19 (pilihan pemilik 2026-12-29 05:31)
 - [ ] Dicoba di HP
 
 ## Usulan gaya tampilan dan nama baru (permintaan pemilik 2026-12-28 18:14)
@@ -818,17 +824,27 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 | Lingkungan kerja AI tidak punya Android SDK dan tidak bisa mengunduh paket | APK dibangun di GitHub Actions. Logika `inti/` bisa diuji lokal dengan `kotlin-compiler-embeddable` dari folder `lib` Gradle. |
 | Rilis gagal di `main`: "no git remotes found" (kode diambil lewat `git fetch` tanpa remote) | `GH_REPO` diisi pada langkah penerbitan. Langkah ini tidak diuji oleh build PR; cek hasil build `main` setelah menggabungkan. |
 | `gh release view` (GraphQL) ditolak di sesi Claude Code | Pakai `gh api repos/yourbestregard/era-of-nusantara/releases/tags/uji`. |
+| PR tidak dirakit sesudah push: GitHub melewatkan kirimannya, sehingga PR #19 tertinggal di commit lama (2026-12-28 23:44) | Sesudah push, cocokkan `gh api repos/yourbestregard/era-of-nusantara/pulls/N --jq .head.sha` dengan `git rev-parse HEAD`. Bila berbeda, build-nya belum berjalan; kiriman berikutnya menyusulkannya. |
 
 ## Keterbatasan yang diketahui
+- Perang dua komputer yang sama kuat, tanpa campur tangan pemain, bisa berlangsung lebih dari dua jam begitu kota keduanya penuh; mereka tetap saling menyerang. Diukur 2026-12-28 dengan Lindungi Datu: 4 dari 19 perang tingkat Sulit dan Sangat sulit dengan telik sandi, anjing, dan dukun, 1 dari 16 tanpa ketiganya. Mengurangi anjing atau dukunnya saat perang berlarut sudah dicoba dan tidak membantu.
 - Lag saat zoom out dikerjakan lagi di PR #1 (2026-12-26; pemilik memastikan lagnya di Motorola Edge 60 Fusion), belum dicoba di HP. Riwayat: (laporan pemilik 2026-12-24, Poco X8 Pro Max). PR #23 belum cukup (dicoba pemilik di build 87): masih lag, terutama saat digeser dalam keadaan zoom out. Ditunda; penyebab belum diukur, ukur dulu sebelum mengubah lagi.
 - AI belum bisa menjalankan tampilan di HP atau emulator; pengujian tampilan dilakukan pemilik.
 - Garis pantai disederhanakan; pulau kecil banyak yang tidak ada.
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): Gaya Lontar disatukan dengan tahap 27, 28, dan 29. Tombol dan cap kini lewat `Perabot.warnai` dan `isiCap`, jadi warna tulisannya selalu mengikuti warna latarnya. Bilah atas dan palet editor berada di atas bilah daun; "Terima damai" hijau di kartu maupun di layar statistik. Baris panjang di kartu bangunan, pesan, dan keterangan permainan tersimpan disambung ke baris berikutnya, tidak lagi dikecilkan sampai sulit dibaca. Peta buatan di layar persiapan tidak lagi terpotong saat mendatar. 516 uji `inti/` lulus; semua layar dipotret tegak dan mendatar di komputer. Belum dicoba di HP.
 - **2026-12-28** (Claude Opus 5.6): Tahap 30, gaya Lontar. Semua warna, huruf, dan panel diambil dari `Gaya`; urat daunnya ubin 8 KB yang diulang. Layar awal menjadi naskah lontar diam (`LayarAwal`); peta kota yang bisa digeser di sana dihapus karena isinya sama dengan peta di layar persiapan, begitu juga `Kamera` yang hanya dipakai olehnya. Saat mendatar dua bilah atas menyatu dan deret tombol bangunan berhenti sebelum tombol regu. Merah kini hanya untuk satu pilihan utama. Tepi hutan di dataran memakai bayangan (`tepi_teduh_*`), jadi garis lurus di sambungannya hilang; bayangan 21 bangunan pusat yang terpotong lurus juga diperbaiki. Dipotret lewat Robolectric tegak dan mendatar: layar awal, pengaturan, panduan, persiapan, room, obrolan, permainan siang dan malam, kartu bangunan, memindahkan, datu, tuah, peta besar, dan layar akhir. Beban gambar di komputer (400×890 dp, median 9 putaran): satu bingkai 37,8 ms sebelum dan 39,3 ms sesudah, perekaman perintah gambarnya 1,0 dan 1,1 ms; **belum diukur di HP**. 431 uji `inti/` lulus (dua uji `Kamera` ikut dihapus). Situs memakai warna, huruf, dan urat daun yang sama; diperiksa di lebar 1280 dan 390 piksel tanpa gambar rusak atau geser ke samping.
 - **2026-12-28** (Claude Opus 5.6): Ikon baru, jung dan matahari di daun lontar (`tools/buat_logo.py`): ikon adaptif dua lapis yang aman dipotong bulat, lapisan satu warna untuk HP yang mewarnai ikon mengikuti tema, serta lambang di layar awal dan situs. Belum dilihat di HP.
 - **2026-12-28** (Claude Opus 5.6): Nama game menjadi Kedatuan. Nama dan teks asal-usul di `inti/Tentang.kt`; `TentangTest` memeriksa nama di `strings.xml` dan kalimat yang sama di README dan situs. `applicationId` dan simpanan tetap bernama lama supaya versi yang terpasang bisa diperbarui; rilis `uji` memuat `Kedatuan.apk` dan salinannya bernama lama. Komentar kepala `server/nusantara/index.js` dibiarkan supaya sama persis dengan yang terpasang di Altare. 433 uji `inti/` lulus; layar awal dan Pengaturan dipotret lewat Robolectric, tegak dan mendatar; situs diperiksa di lebar 1280 dan 390 piksel.
+- **2026-12-28** (Claude Opus 5.6): Tahap 28 disatukan dengan tahap 27 dan 29 (cabang PR #18, yang berisi PR #17). Simpanan tetap versi 15. `Peserta` kini menyimpan `tim` dan `titik`; peringatan lawan yang harus diseberangi laut menghitung daratan peta buatannya dan melewati yang setim. Satu kesalahan ditemukan dan dibetulkan: `Susunan.bagikan` menyusun kerajaan menurut urutan ditempatkan, bukan urutan peserta, sehingga permainan yang dimuat dari simpanan berbeda sidik jarinya bila bot di tengah daftar ditempatkan game. Baris kerajaan di layar persiapan kini menyebut titik yang akan dipilihkan game ("Titik 1, otomatis"), sama dengan yang tampak di peta. Komputer tingkat Sulit memainkan lagi kesembilan peta dengan satuan baru, delapan di antaranya dalam dua tim: tujuh selesai dalam 13 sampai 37 menit permainan; Simpang Sungai dan Gugus Pulau belum selesai di menit ke-50. Layar persiapan, room, editor, dan permainannya dipotret ulang lewat Robolectric, portrait dan landscape. 516 uji `inti/` lulus; server tidak berubah sejak 42 ujinya lulus. Belum dicoba di HP.
+- **2026-12-28** (Claude Opus 5.6): Tahap 27 disatukan dengan tahap 29 (cabang PR #17). Simpanan menjadi versi 15 (14 = tim, 15 = telik sandi dan dukun); versi 8 sampai 14 tetap terbaca (simpanan 13 dan 14 sungguhan sudah dicoba terbuka dan berlanjut). Terhadap sekutu: samaran hanya menipu yang bermusuhan, penciuman anjing dan hasil mengintip ikut dibagi, penyusupan batal bila keduanya sudah berdamai, dan orang yang disihir kembali begitu berdamai. Dua kesalahan ditemukan dan dibetulkan. Pertama, dukun yang korbannya lepas karena berdamai mengira masih memegangnya (`Sihir.lepaskan`). Kedua, penjaga komputer yang bertemu lawan jauh dari posnya mengincarnya lalu melepasnya lagi di setiap langkah, sehingga kedua pihak diam berhadapan dan kotanya dianggap terkepung terus; kini penjaga hanya mengincar yang boleh dikejarnya atau yang sudah dalam jangkauannya (`Permainan.diLuarPos`), selain itu pulang. Uji barunya gagal pada kode lama. 498 uji `inti/` lulus; layarnya dipotret ulang lewat Robolectric, portrait dan landscape. Belum dicoba di HP.
+- **2026-12-28** (Claude Opus 5.6): Tahap 27, tampilannya. Ketiga satuan digambar sekali untuk semua kerajaan (`tools/gambar_sandi.py`, 448 gambar, 1,2 MB), kain merahnya diwarnai `RupaKerajaan.pewarnaMerah`. Siapa yang tampak sebagai siapa selalu ditanyakan ke `Permainan.pemilikTampak`, juga oleh minimap; penonton dan yang sudah kalah melihat yang sebenarnya. Tanda samaran, cahaya mantra, tulisan bangunan yang dikacaukan, dan panel mengintip ada di `LukisSandi`. Pasukan yang disuruh memeriksa prajurit mencurigakan kini mengikutinya bila ia berjalan (`Warga.memeriksa`) dan langsung menyerang begitu dikenali. Bunyinya dibuat tanpa rekaman (`tools/buat_suara.py sandi`). 469 uji `inti/` lulus; dipotret lewat Robolectric, portrait dan landscape. Belum dicoba di HP.
+- **2026-12-28** (Claude Opus 5.6): Tahap 27, logikanya. Tiga satuan `khusus` di `Pasukan.kt` dengan batas jumlah (`Latihan.batas`); mereka tidak ikut `berbaris` (gelombang komputer, merebut kampung, naik pangkat). `Sandi.kt`: telik sandi dianggap bukan lawan selama `Warga.tersamar(nomor)`, dan menyusup lewat perintah menyerang bangunan yang sudah ada, jadi tidak ada `Perintah` baru. `Sihir.kt`: `Warga.pihak` kini bisa berganti; pemilik aslinya di `Warga.asal`, dan pergantiannya selalu dilakukan sesudah semua orang bergerak supaya daftar unit tidak berubah di tengah jalan. `JuruSandi.kt` menjalankannya untuk komputer. Lawan atau bukan kini ditanyakan ke `Permainan.bermusuhan`. "Biksu" di usulan belum ada di game, jadi pelindung dari sihir adalah balai tabib. Simpanan versi 14; versi 8 sampai 13 tetap terbaca. Komputer Sulit ke atas kini boleh membangun balai tabib tanpa istana sejak Kemaharajaan, sebab istananya sering baru jadi sesudah 35 menit. Angkanya dari simulasi: dukun seharga 170 seimbang dalam regu kecil, unggul melawan gajah dan pemanah, dan kalah oleh gerombolan prajurit seharga sama.
+- **2026-12-28** (Claude Opus 5.6): Tahap 29, tampilannya. Tim dipilih lewat tombol berwarna di daftar kerajaan dan di kartunya (`RupaTim`), dengan pilihan sekaligus: Semua netral, Dua tim, Semua melawanku, dan di room Pemain lawan bot. Tombol statistik ada di sebelah lama bermain dan membuka `PanelStatistik`, yang diperbarui terus selama permainan berjalan; layar lebar memakai dua kolom. Tawaran damai tampil sebagai kartu di kiri atas (`TampilanWilayah.gambarTawaran`). Bila damai akan mengakhiri permainan, pemain ditanya dulu. Garis nyawa sekutu biru, mengetuk sekutu tidak lagi menyerangnya, dan baris atas hanya menampilkan lawan. Yang kerajaannya runtuh tetapi timnya masih bertarung melihat "Runtuh", bukan "Kalah", dan ikut menang bila timnya menang. Dipotret lewat Robolectric di layar tegak dan mendatar; belum dicoba di HP, dan tim di room belum dicoba dengan dua HP.
+- **2026-12-28** (Claude Opus 5.6): Tahap 29, logikanya. Kebenarannya ada di `Hubungan.kawan` (satu bit tiap kerajaan yang berdamai, dua arah); tim hanya sebutannya. Semua yang dulu bertanya "bukan milikku?" kini bertanya `Permainan.bermusuhan(a, b)`: sasaran, gerbang (`Peta.dibukakan`), kabut (pandangan dibagi dengan menulis bit sekutu), tuah, kampung, cukai, dan syarat menang. Permusuhan yang dinyatakan baru berlaku 30 detik kemudian; tawaran damai hangus sesudah 60 detik dan yang ditolak menunggu 90 detik. Komputernya di `JuruDamai` (menjawab, mengajukan, mengingkari, membantu sekutu). Simpanan versi 14; versi 13 sudah dicoba terbuka dan berlanjut. Di room, tim dititipkan di pilihan yang sudah diteruskan server (`TimRoom`), jadi server tidak perlu dipasang ulang. Prajurit penjaga komputer yang hanya lewat tidak lagi memindahkan pos jaganya saat berdesakan (`Permainan.menepi`).
+- **2026-12-28** (Claude Opus 5.6): Tahap 28, editor peta dan peta komunitas. Halaman "Peta buatan" (`LayarPeta`) memuat peta bawaan, kiriman pemain, dan buatan sendiri; `LayarEditor` dengan `KanvasEditor` menggambar petanya sama seperti di permainan bila dekat, dan satu bitmap miring bila jauh supaya tetap lancar. Jari kedua yang menyusul dalam 0,22 detik membatalkan goresan, jadi mencubit tidak meninggalkan coretan. Pekerjaan yang belum disimpan ditulis ke draf 0,5 detik sesudah tiap perubahan. Isi peta di server tidak pernah berubah: memperbarui peta memberinya kode baru, sehingga HP yang menyimpan isi lama tidak berselisih di room. Peta ditulis di kepala simpanan (`AONP`), jadi `Keadaan.VERSI` tetap. Danau tidak bisa dilayari (kapal hanya berjalan di laut terluas), maka syarat "saling terjangkau" juga hanya menghitung laut terluas. Bot tingkat Sulit memainkan kesembilan peta bawaan: tujuh selesai dalam 13 sampai 46 menit permainan, Simpang Sungai dan Rawa Seribu Kubangan belum selesai di menit ke-50 walau sudah ada kerajaan yang runtuh. Diperiksa dengan aplikasi asli lewat Robolectric, portrait dan landscape: melukis, mencubit, melengkapi, mengirim ke server lokal, draf, main sendiri, simpan dan lanjutkan, serta room berisi dua pemain di peta komunitas yang diunduh pemain kedua (tanpa selisih). 455 uji `inti` dan 42 uji server lulus. Belum dicoba di HP, dan modul server baru belum dipasang di Altare; sebelum itu tab Komunitas dan peta di room belum bisa dipakai.
 - **2026-12-28** (Claude Opus 5.6): Usulan gaya tampilan, nama, dan ikon baru selesai dibuat sebagai gambar contoh, menunggu pilihan pemilik. Hanya catatan yang berubah; kode, nama, dan tautan belum disentuh.
 - **2026-12-28** (Claude Opus 5.6): Situs mengikuti tahap 22 sampai 26, diperiksa di lebar 1280 dan 390 piksel tanpa gambar rusak atau geser ke samping. `/health` modul server kini memuat `"aturan":true`, jadi bisa dilihat apakah server sudah meneruskan pilihan permainan; 32 uji server lulus. Modulnya disiapkan untuk dipasang pemilik di Altare. APK sekarang 88 MB (dari 66 MB), terutama karena gambar datu, kampung, dan kawanan liar.
 - **2026-12-28** (Claude Opus 5.6): Tahap 26, tampilannya. Semua rupa tuah digambar `LukisTuah` dari gumpalan bergradasi, garis, dan lambang kerajaannya yang rebah di tanah, jadi tidak perlu sprite baru selain lambang dan kawanan liar. Geraknya mengikuti `TuahAktif.umur`, bukan jam HP, sehingga berhenti saat dijeda. Daerahnya hanya tampak bila tuahnya sendiri atau pusatnya sedang terlihat; hitung mundur dan kabar pelepasannya tampil untuk semua. Selagi membidik (`TampilanWilayah.bidikan`), ketukan di peta memindah sasaran, dan perintahnya baru dikirim lewat `Penyuruh.tuah` saat Lepaskan ditekan. Tombol samping kini tujuh; di layar yang pendek sisanya pindah ke deret kedua di sebelah kirinya. Belum dicoba di HP.

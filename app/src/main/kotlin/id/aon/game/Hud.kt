@@ -7,6 +7,7 @@ import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Typeface
 import id.aon.inti.Sumber
+import id.aon.inti.Tim
 import kotlin.math.abs
 
 /**
@@ -32,6 +33,8 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
     val tombolMenu = RectF()
     /** Tombol obrolan, hanya saat bermain bersama. */
     val tombolObrolan = RectF()
+    /** Pembuka layar statistik, di kiri jam lama bermain. */
+    val tombolStatistik = RectF()
     /** Tempat ucapan yang sedang melayang; kosong bila tidak ada. */
     val kotakUcapan = RectF()
     /** Tombol kecepatan: 0 = jeda (||), 1 = normal (1x), 2 = 2x, 3 = 3x. */
@@ -162,7 +165,7 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
         lukis.tulisan.textSize = 12 * dp
         val kiri = tombolObrolan.right + 4 * dp
         // Di layar lebar lamanya menempel sesudah status; selain itu di ujung kanan.
-        val lebar = minOf(lukis.tulisan.measureText(status) + 22 * dp, bar.right - (LEBAR_LAMA + 6) * dp - kiri)
+        val lebar = minOf(lukis.tulisan.measureText(status) + 22 * dp, bar.right - (LEBAR_LAMA + LEBAR_STATISTIK + 12) * dp - kiri)
         pil.set(kiri, atas, kiri + lebar, atas + tinggi)
         kananKecepatan = pil.right
         Gaya.panel(c, lukis.cat, pil, dp)
@@ -245,10 +248,24 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
 
     private fun gambarLama(c: Canvas, lama: String, atas: Float) {
         // Di ujung kanan bilahnya; bila bilahnya sangat lebar, cukup di sebelah tombol kecepatan.
-        val kanan = if (adu.top == bar.top) kananKecepatan + (LEBAR_LAMA + 6) * dp else bar.right
+        val kanan = if (adu.top == bar.top) kananKecepatan + (LEBAR_LAMA + LEBAR_STATISTIK + 12) * dp else bar.right
         pilLama.set(kanan - LEBAR_LAMA * dp, atas, kanan, atas + TINGGI_KEDUA * dp)
         Gaya.panel(c, lukis.cat, pilLama, dp)
         tulis(c, lama, pilLama.centerX(), pilLama.centerY() + 5 * dp, 14f, Gaya.TEKS, Paint.Align.CENTER, pilLama.width() - 10 * dp, true)
+        tombolStatistik.set(pilLama.left - (LEBAR_STATISTIK + 6) * dp, atas, pilLama.left - 6 * dp, pilLama.bottom)
+    }
+
+    /** Tiga batang seperti grafik; merah selagi ada tawaran damai yang belum dijawab. */
+    fun gambarTombolStatistik(c: Canvas, adaTawaran: Boolean) {
+        val r = tombolStatistik
+        val isi = if (adaTawaran) Gaya.UTAMA else Gaya.PANEL
+        Gaya.panel(c, lukis.cat, r, dp, isi)
+        lukis.cat.color = Gaya.diAtas(isi)
+        val dasar = r.centerY() + 8 * dp
+        for ((i, t) in floatArrayOf(7f, 16f, 11.5f).withIndex()) {
+            val x = r.centerX() + (i - 1) * 8 * dp
+            c.drawRect(x - 2.7f * dp, dasar - t * dp, x + 2.7f * dp, dasar, lukis.cat)
+        }
     }
 
     private fun pihak(c: Canvas, nama: String, zaman: String, kekuatan: Int, x: Float, rata: Paint.Align, warna: Int, lebar: Float) {
@@ -277,6 +294,8 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
             // Dipotong di spasi yang paling dekat ke tengah.
             val potong = pesan.indices.filter { pesan[it] == ' ' }.minByOrNull { abs(it - pesan.length / 2) }
             if (potong != null) baris = listOf(pesan.take(potong), pesan.drop(potong + 1))
+            val isi = ruang - 16 * dp
+            if (baris.any { lukis.tulisan.measureText(it) > isi * 1.1f }) baris = bungkus(pesan, isi, isi, 4)
         }
         val lebar = minOf(baris.maxOf { lukis.tulisan.measureText(it) } + 22 * dp, ruang)
         val kanan = minOf((lebarLayar + lebar) / 2, batas)
@@ -369,6 +388,16 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
     }
 
     /** Tulisan yang dikecilkan bila melebihi [lebar]. */
+    /** Huruf tim di kotak kecil berwarna timnya, bertepi kanan di [kanan] dan bertengah di [y]; mengembalikan lebarnya, 0 bila netral. */
+    fun tandaTim(c: Canvas, tim: Int, kanan: Float, y: Float): Float {
+        if (tim == Tim.NETRAL) return 0f
+        val r = 7 * dp
+        lukis.cat.color = RupaTim.warna(tim)
+        c.drawRoundRect(kanan - 2 * r, y - r, kanan, y + r, 4 * dp, 4 * dp, lukis.cat)
+        tulis(c, Tim.huruf(tim), kanan - r, y + 4 * dp, 11f, Gaya.diAtas(RupaTim.warna(tim)), tebal = true)
+        return 2 * r
+    }
+
     fun tulis(
         c: Canvas, isi: String, x: Float, y: Float, ukuran: Float, warna: Int,
         rata: Paint.Align = Paint.Align.CENTER, lebar: Float = Float.MAX_VALUE, tebal: Boolean = false,
@@ -498,5 +527,6 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
         const val TINGGI_KEDUA = 34
         const val TINGGI_PILIHAN = 50
         const val LEBAR_LAMA = 74
+        const val LEBAR_STATISTIK = 48
     }
 }

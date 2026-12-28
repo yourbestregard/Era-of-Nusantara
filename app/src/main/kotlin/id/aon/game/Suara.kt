@@ -92,6 +92,7 @@ class Suara(private val konteks: Context) {
             Bunyi.CETBANG -> 0.9f
             Bunyi.KENTONGAN, Bunyi.KENTONGAN_AMAN, Bunyi.HARIMAU -> 0.9f
             Bunyi.MUSIM -> 0.7f
+            Bunyi.GONGGONG, Bunyi.SIHIR, Bunyi.SIHIR_LEPAS -> 0.75f
             else -> 1f
         }
         // Nada sedikit diacak agar ulangan tidak terdengar sama persis.
@@ -102,7 +103,9 @@ class Suara(private val konteks: Context) {
             Bunyi.DEWASA, Bunyi.PANGKAT -> Bunyi.UNIT_JADI
             Bunyi.KERAJAAN_RUNTUH -> Bunyi.ZAMAN
             Bunyi.TEMPA, Bunyi.KAMPUNG_DIRANGKUL, Bunyi.KAMPUNG_DIREBUT -> Bunyi.BANGUNAN_SELESAI
-            Bunyi.KAMPUNG_DISERANG, Bunyi.KAMPUNG_LEPAS -> Bunyi.DISERANG
+            Bunyi.KAMPUNG_DISERANG, Bunyi.KAMPUNG_LEPAS, Bunyi.DAMAI_RETAK, Bunyi.BERMUSUHAN -> Bunyi.DISERANG
+            Bunyi.DAMAI_DIAJUKAN, Bunyi.DAMAI_DITOLAK -> Bunyi.UNIT_JADI
+            Bunyi.DAMAI -> Bunyi.ZAMAN
             Bunyi.CUKAI_DIBAYAR -> Bunyi.CUKAI
             else -> null
         }
@@ -136,7 +139,7 @@ class Suara(private val konteks: Context) {
         Bunyi.TERNAK, Bunyi.TERNAK_AYAM, Bunyi.TERNAK_DOMBA -> 4000L
         Bunyi.PUKUL, Bunyi.PANAH -> 140L
         Bunyi.GUGUR, Bunyi.ROBOH, Bunyi.KARAM, Bunyi.CETBANG -> 250L
-        Bunyi.JARING, Bunyi.CUKAI, Bunyi.CUKAI_DIBAYAR -> 1500L
+        Bunyi.JARING, Bunyi.CUKAI, Bunyi.CUKAI_DIBAYAR, Bunyi.GONGGONG -> 1500L
         else -> 0L
     }
 

@@ -136,7 +136,7 @@ class HalamanDaftar(
         atas.addView(alat.teks(r.nama, 17f, tebal = true), LayoutParams(0, WRAP_CONTENT, 1f))
         atas.addView(if (r.bermain) alat.cap("Bermain ${r.menit} mnt", BERMAIN) else alat.cap("Menunggu", Perabot.SIAP))
         kotak.addView(atas, LayoutParams(MATCH_PARENT, WRAP_CONTENT))
-        kotak.addView(alat.teks("Pemilik: ${r.tuan}", 13f).apply { setPadding(0, px(2), 0, 0) })
+        kotak.addView(alat.teks("Pemilik: ${r.tuan}" + if (r.peta.isNotEmpty()) "  ·  Peta: ${r.peta}" else "", 13f).apply { setPadding(0, px(2), 0, 0) })
         val isi = listOfNotNull(
             "Pemain ${r.pemain} dari ${r.slot}".takeIf { !r.bermain } ?: "${r.pemain} pemain",
             "${r.bot} bot".takeIf { r.bot > 0 }, "${r.penonton} penonton".takeIf { r.penonton > 0 },

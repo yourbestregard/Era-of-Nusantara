@@ -9,18 +9,25 @@ import android.view.WindowInsetsController
 import android.os.Build
 import id.aon.inti.DaftarKerajaan
 import id.aon.inti.Kendali
-import id.aon.inti.Nusantara
 import id.aon.inti.Permainan
 import id.aon.inti.Peta
 import id.aon.inti.Persiapan
 import id.aon.inti.Susunan
+import id.aon.inti.PetaBuatan
+import id.aon.inti.Rancangan
+import id.aon.inti.Tim
+import id.aon.inti.jaringan.AturanRoom
 import id.aon.inti.jaringan.DuniaPermainan
+import id.aon.inti.jaringan.RingkasPeta
 
 class MainActivity : Activity() {
     private lateinit var awal: LayarAwal
     private var wilayah: TampilanWilayah? = null
     private var persiapan: LayarPersiapan? = null
-    private enum class Tampak { AWAL, PERSIAPAN, WILAYAH, ROOM, BERSAMA }
+    private var daftarPeta: LayarPeta? = null
+    private var editor: LayarEditor? = null
+    private val koleksi by lazy { KoleksiPeta(this) }
+    private enum class Tampak { AWAL, PERSIAPAN, WILAYAH, ROOM, BERSAMA, PETA, EDITOR }
     private var tampak = Tampak.AWAL
     private val diWilayah get() = tampak == Tampak.WILAYAH
     // Sprite dimuat sekali saja, juga saat memulai permainan baru.
@@ -47,7 +54,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         pakaiRefreshTertinggi()
         Gaya.siapkan(assets)
-        awal = LayarAwal(this, { lanjutkan() }, { siapkan() }, { bukaPanduan() }) {
+        awal = LayarAwal(this, { lanjutkan() }, { siapkan() }, { bukaPanduan() }, { bukaPeta { bukaAwal() } }) {
             Pengaturan(this, suara, diAwal = true, { muatWilayah()?.permainan }).tampilkan()
         }
         if (savedInstanceState?.getBoolean("diWilayah") == true && muatWilayah() != null) lanjutkan() else bukaAwal()
@@ -65,6 +72,7 @@ class MainActivity : Activity() {
         berkala.removeCallbacks(simpanBerkala)
         suara.putarMusik(null)
         simpanGame()
+        editor?.takeIf { tampak == Tampak.EDITOR }?.amankan()
         super.onPause()
     }
 
@@ -81,7 +89,7 @@ class MainActivity : Activity() {
 
     private fun musik(layar: TampilanWilayah) = RupaKerajaan.dari(layar.permainan.kerajaan.kode).rumpun
 
-    private fun buatWilayah(susunan: Susunan, peta: Peta = Nusantara.buat()) = TampilanWilayah(
+    private fun buatWilayah(susunan: Susunan, peta: Peta = susunan.buatPeta()) = TampilanWilayah(
         this, gambar, suara, Permainan(peta, susunan),
         menu = { bukaMenu() }, keluar = { bukaAwal() }, mainLagi = { siapkan() },
     )
@@ -163,29 +171,79 @@ class MainActivity : Activity() {
         simpanGame()
         suara.putarMusik(null)
         tampak = Tampak.PERSIAPAN
+        daftarPeta = null
+        editor = null
         persiapan = LayarPersiapan(
-            this, adaLama = judulLanjutan() != null,
+            this, adaLama = judulLanjutan() != null, koleksi,
             mulai = { susunan ->
                 simpanan.hapus()
                 bukaWilayah(buatWilayah(susunan).also { wilayah = it })
             },
             bersama = { mainBersama() },
+            gantiPeta = { bukaPeta { siapkan() } },
             kembali = { if (dariWilayah) lanjutkan() else bukaAwal() },
         )
         setContentView(persiapan)
+    }
+
+    /** Semua peta dan editornya. Peta yang dipilih langsung dipakai di layar sebelum bermain. */
+    private fun bukaPeta(tab: LayarPeta.Tab = LayarPeta.Tab.BAWAAN, kembali: () -> Unit) {
+        simpanGame()
+        suara.putarMusik(null)
+        tampak = Tampak.PETA
+        persiapan = null
+        editor = null
+        daftarPeta = LayarPeta(this, koleksi, untukRoom = false, tab, ::mainkanPeta, { r, asal -> sunting(r, asal, kembali) }, kembali)
+        setContentView(daftarPeta)
+    }
+
+    private fun mainkanPeta(p: PetaBuatan?) {
+        daftarPeta = null
+        editor = null
+        siapkan()
+        persiapan?.pakaiPeta(p)
+    }
+
+    /** Editor peta; [kembali] = tujuan tombol kembali di halaman peta sesudahnya. */
+    private fun sunting(r: Rancangan, asal: PetaBuatan, kembali: () -> Unit) {
+        // Permainan yang sudah tersimpan tidak ikut memakan memori; nanti dimuat lagi.
+        if (simpanGame()) wilayah = null
+        tampak = Tampak.EDITOR
+        daftarPeta = null
+        editor = LayarEditor(this, gambar, koleksi, r, asal, ::mainkanPeta) { bukaPeta(LayarPeta.Tab.BUATANKU, kembali) }
+        setContentView(editor)
+    }
+
+    /** Pemilik room memilih peta. Roomnya tetap tersambung selama memilih. */
+    private fun bukaPetaRoom() {
+        val b = bersama ?: return
+        tampak = Tampak.PETA
+        daftarPeta = LayarPeta(this, koleksi, untukRoom = true, pakai = { p ->
+            val r = b.ruang
+            if (r != null && r.akuTuan) b.server?.aturPeta(
+                p?.let(::RingkasPeta),
+                // Di peta buatan kerajaan mana pun boleh muncul di titik mana pun, jadi semuanya dibuka.
+                if (p == null) emptyList() else AturanRoom.bukaHanya(r.kursi, DaftarKerajaan.semua.map { it.kode }.toSet()),
+            )
+            bukaRoom()
+        }, bukaEditor = { _, _ -> }, kembali = { bukaRoom() })
+        setContentView(daftarPeta)
     }
 
     /** Bermain dengan pemain lain lewat internet: daftar room, isi room, lalu permainannya. */
     private fun mainBersama() {
         @Suppress("DEPRECATION")
         val versi = packageManager.getPackageInfo(packageName, 0).versionCode
-        val b = Bersama(this, versi) { m, potret -> DuniaPermainan.buat(m, potret, Nusantara.buat()) }
+        val b = Bersama(this, versi) { m, potret -> DuniaPermainan.buat(m, potret, koleksi::cariAtauUnduh) }
         b.pendengar = object : Bersama.Pendengar {
             override fun berubah() {
                 // Room ditutup server, mis. karena server dinyalakan ulang.
                 if (tampak == Tampak.BERSAMA && b.ruang == null && wilayahBersama?.permainan?.hasil == null) {
                     bukaRoom()
                     layarRoom?.kabar("Permainannya sudah tidak ada di server")
+                } else if (tampak == Tampak.PETA) {
+                    // Room ditutup atau berpindah pemilik selagi memilih peta.
+                    if (b.ruang?.akuTuan != true) bukaRoom()
                 } else if (tampak == Tampak.ROOM) layarRoom?.susun()
                 else wilayahBersama?.invalidate()
             }
@@ -203,7 +261,7 @@ class MainActivity : Activity() {
         }
         bersama = b
         val awal = Persiapan.dari(getSharedPreferences("persiapan", MODE_PRIVATE).getString("terakhir", null))
-        layarRoom = LayarRoom(this, b, awal.saya, versi, obrolan = { bukaObrolan() }) { tutupBersama() }
+        layarRoom = LayarRoom(this, b, awal.saya, versi, koleksi, gantiPeta = { bukaPetaRoom() }, obrolan = { bukaObrolan() }) { tutupBersama() }
         bukaRoom()
         b.sambungkan()
     }
@@ -220,6 +278,7 @@ class MainActivity : Activity() {
     private fun bukaRoom() {
         val layar = layarRoom ?: return
         tampak = Tampak.ROOM
+        daftarPeta = null
         persiapan = null
         wilayahBersama = null
         suara.putarMusik(null)
@@ -300,18 +359,22 @@ class MainActivity : Activity() {
 
     private fun keterangan(s: Susunan, detik: Float): String {
         val saya = s.peserta[s.saya.coerceAtLeast(0)]
-        val lawan = s.peserta.filter { it !== saya }
-        val siapa = when (lawan.size) {
+        val sekutu = s.peserta.count { it !== saya && it.tim != Tim.NETRAL && it.tim == saya.tim }
+        val lawan = s.peserta.filter { it !== saya && (it.tim == Tim.NETRAL || it.tim != saya.tim) }
+        val siapa = (if (sekutu > 0) "bersama $sekutu sekutu " else "") + when (lawan.size) {
             0 -> "tanpa lawan"
             1 -> "melawan ${DaftarKerajaan.nama(lawan[0].kerajaan)}" + if (lawan[0].kendali == Kendali.KOMPUTER) " (${lawan[0].kesulitan.nama})" else ""
             else -> "melawan ${lawan.size} kerajaan"
         }
-        return "${DaftarKerajaan.nama(saya.kerajaan)} $siapa, ${(detik / 60).toInt()} menit"
+        val dimana = s.petaBuatan?.let { " di ${it.judul}" } ?: ""
+        return "${DaftarKerajaan.nama(saya.kerajaan)} $siapa$dimana, ${(detik / 60).toInt()} menit"
     }
 
     private fun bukaAwal() {
         tampak = Tampak.AWAL
         persiapan = null
+        daftarPeta = null
+        editor = null
         suara.putarMusik(null)
         awal.lanjutan = judulLanjutan()
         setContentView(awal)
@@ -325,6 +388,8 @@ class MainActivity : Activity() {
             Tampak.BERSAMA -> if (wilayahBersama?.tutupPeta() != true) if (wilayahBersama?.tamat == true) selesaiBersama() else menuBersama()
             Tampak.ROOM -> layarRoom?.mundur()
             Tampak.PERSIAPAN -> persiapan?.kembali?.invoke()
+            Tampak.PETA -> daftarPeta?.kembali?.invoke()
+            Tampak.EDITOR -> editor?.keluar()
             Tampak.AWAL -> super.onBackPressed()
         }
     }

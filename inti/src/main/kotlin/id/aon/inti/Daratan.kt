@@ -3,7 +3,7 @@ package id.aon.inti
 /**
  * Petak mana saja yang saling tersambung lewat darat. Dihitung sekali untuk semua kerajaan dengan
  * gerbang dianggap tertutup; gerbang milik suatu pihak lalu menyambung daratan di kedua sisinya
- * hanya bagi pihak itu. Perubahan kecil (pohon habis, bangunan berdiri) hanya menghitung ulang
+ * hanya bagi pihak itu dan yang berdamai dengannya. Perubahan kecil (pohon habis, bangunan berdiri) hanya menghitung ulang
  * yang perlu, sebab petanya besar.
  */
 internal class Daratan(private val peta: Peta) {
@@ -67,14 +67,19 @@ internal class Daratan(private val peta: Peta) {
         val s = sambungan[pihak]
         if (s.versi != versi) sambung(s, pihak)
         if (d >= 0) return if (s.induk.isEmpty()) d else s.akar(d)
-        return if (peta.pemilikGerbang(petak) == pihak) s.akar(n + petak) else -1
+        return if (dibukakan(petak, pihak)) s.akar(n + petak) else -1
     }
+
+    private fun dibukakan(gerbang: Int, pihak: Int) = peta.pemilikGerbang(gerbang).let { it >= 0 && peta.dibukakan(it, pihak) }
+
+    /** Gerbang yang terbuka bagi suatu pihak berubah karena ia berdamai atau bermusuhan. */
+    fun segarkan() { versi++ }
 
     private fun sambung(s: Sambungan, pihak: Int) {
         s.versi = versi
         s.induk.clear()
         for (g in peta.daftarGerbang) {
-            if (peta.pemilikGerbang(g) != pihak) continue
+            if (!dibukakan(g, pihak)) continue
             val x = g % lebar
             val y = g / lebar
             for (dy in -1..1) for (dx in -1..1) {
