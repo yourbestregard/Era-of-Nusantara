@@ -54,6 +54,8 @@ Rancangan:
 ## Tahap 30: gaya Lontar (dipilih pemilik 2026-12-28 18:45)
 **Cabang:** `claude/project-thread-szxhhv`, dimulai sesudah nama baru digabung. Contohnya di kanvas usulan (tautannya di bagian berikut) dan `/mnt/project-files/usulan-gaya/gaya-lontar.jpg`. Tahap 27, 28, dan 29 dikerjakan thread lain; layar barunya ikut berganti rupa sendiri selama memakai `Gaya`, `Perabot`, dan `Panel`.
 
+**2026-12-29 05:31:** pemilik memilih PR 16 (nama, ikon, dan gaya Lontar) digabung paling akhir, sesudah PR 17, 18 (termasuk Tabib), dan 19. Isinya sudah selesai di cabangnya; sekarang cabang itu digabungkan dengan `claude/project-thread-wp5avb` (sudah berisi PR 17 dan 18) dan semua layar barunya disesuaikan di sana, jadi cabang lain tidak perlu mengubah warnanya sendiri.
+
 - [ ] 30a Dasar bersama: warna di `Gaya`, ubin daun lontar, huruf Yatra One dan Mukta (OFL, catat di `ASET.md`), `Perabot`, `Panel`, dan semua dialog
 - [ ] 30b Layar awal, persiapan, dan main bersama
 - [ ] 30c Layar permainan (`Hud`, `Minimap`, kartu, regu), tegak dan mendatar
