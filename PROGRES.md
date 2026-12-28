@@ -54,7 +54,7 @@ Rancangan:
 - [x] 30c Layar permainan (`Hud`, `Minimap`, kartu, regu), tegak dan mendatar
 - [x] 30d Warna tanah, laut, jalan, dan pohon (dibakar ke gambarnya oleh `tools/buat_gambar.py tanah`)
 - [x] 30e Situs, panduan, foto lewat Robolectric, dan beban gambarnya
-- [ ] APK dirakit di PR
+- [x] APK dirakit di PR 16
 - [ ] Sesudah tahap 27, 28, dan 29 bertemu gaya ini: `Gaya.EMAS` dan `Gaya.DASAR` sengaja dihapus, dan `Gaya.panel` serta `Perabot.latar` tidak lagi memakai `sudut`, supaya layar yang belum disesuaikan gagal dirakit dan tidak terbit dengan tulisan yang tidak terbaca. `TampilanPeta` menjadi `LayarAwal`
 - [ ] Dicoba di HP
 
