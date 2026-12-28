@@ -50,7 +50,7 @@ Rancangan:
   - berdiri beberapa detik di dekat orang sendiri yang dikendalikan dukun membebaskannya
   - bot melatih dan memakainya; angkanya diseimbangkan lewat simulasi supaya dukun tetap berguna
   - gambar, tampilan, panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape; 508 uji lulus
-- [ ] APK dirakit lagi di PR #18, bersama tahap 29. Menunggu editor peta (tahap 28), lalu semuanya terbit bersama
+- [x] APK dirakit lagi di PR #18, bersama tahap 29 dan tabib (2026-12-29). Menunggu editor peta (tahap 28), lalu semuanya terbit bersama
 - [ ] Dicoba di HP
 
 ## Tahap 30: gaya Lontar (dipilih pemilik 2026-12-28 18:45)
