@@ -2,6 +2,13 @@
 
 Terakhir diperbarui: 2026-12-28
 
+## Usulan gaya tampilan dan nama baru (permintaan pemilik 2026-12-28 18:14)
+**Cabang:** `claude/project-thread-szxhhv`. Baru usulan; tidak ada kode, nama, atau tautan yang berubah sebelum pemilik memilih.
+
+- [ ] Beberapa arah gaya beserta gambar contoh, portrait dan landscape, digambar dari sprite game sendiri
+- [ ] Nama baru, diperiksa dulu apakah sudah dipakai game lain
+- [ ] Pilihan pemilik dicatat, lalu disusun rencana pengerjaannya
+
 ## Di `main` (PR #15, build 264), menunggu dicoba di HP: tahap 22-26, kampung sampai tuah candi (permintaan pemilik 2026-12-28 05:09)
 **Cabang:** `claude/project-thread-c1opn1`, dari `main` sesudah PR #14. Pemilik meminta semuanya dikerjakan berurutan, jadi tidak berhenti di antara tahap. Digabung atas pilihan pemilik (2026-12-28 12:54). Rancangan: `RANCANGAN.md`.
 
