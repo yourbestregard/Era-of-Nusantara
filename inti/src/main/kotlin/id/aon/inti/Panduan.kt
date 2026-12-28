@@ -25,7 +25,7 @@ object Panduan {
     val bab: List<Bab> by lazy {
         listOf(
             menangKalah(), langkahAwal(), kerajaan(), kendali(), layar(), sumberDaya(), bangunan(), kampung(), pasukan(), kapal(), satuanKhas(),
-            zaman(), tuahCandi(), kehidupanKota(), alam(), bertahan(), menyerang(), tingkatLawan(), mainBersama(), kalauBingung(), istilah(),
+            zaman(), tuahCandi(), kehidupanKota(), alam(), bertahan(), menyerang(), tingkatLawan(), petaBuatan(), mainBersama(), kalauBingung(), istilah(),
         )
     }
 
@@ -629,6 +629,40 @@ object Panduan {
         },
     )
 
+    private fun petaBuatan() = Bab(
+        "Peta lain dan editor peta", "Bermain di luar Nusantara, atau melukis petamu sendiri",
+        listOf(
+            Butir(
+                "Memilih peta",
+                "Tekan \"Ganti peta\" di layar Permainan baru, atau \"Peta buatan\" di layar awal. Ada ${PetaBawaan.RESEP.size} peta bawaan selain Nusantara, peta kiriman para pemain di Komunitas, dan buatanmu sendiri.",
+                "Peta bawaan tidak perlu internet. Peta komunitas diunduh sekali saat dipakai, lalu bisa dimainkan lagi tanpa internet.",
+            ),
+            Butir(
+                "Memilih titik muncul",
+                "Di peta selain Nusantara, kerajaan mana pun boleh muncul di titik mana pun. Ketuk satu titik bernomor untuk tempatmu; tanpa itu permainan belum bisa dimulai.",
+                "Untuk menempatkan lawan, ketuk kerajaannya di deret bawah peta, lalu ketuk titiknya. Yang tidak ditempatkan mendapat titik sendiri.",
+                contoh = Contoh.Gedung(JenisBangunan.CANDI),
+            ),
+            Butir(
+                "Melukis peta",
+                "Tekan \"Buat peta baru\", lalu pilih ukuran dan dasarnya: tanah kosong, laut kosong, atau salah satu dari ${GayaPeta.values().size} gaya yang disusun game.",
+                "Satu jari melukis dengan alat yang dipilih, dua jari menggeser dan memperbesar. \"Cermin\" melukis di sisi lain sekaligus, supaya semua pemain mendapat tanah yang sama.",
+                "Taruh titik muncul dengan alat \"Titik\", ${StandarPeta.TITIK_MIN} sampai ${StandarPeta.TITIK_MAKS} buah. Kampung merdeka boleh ada, boleh tidak. Ketuk titik atau kampung yang sudah ada untuk menghapusnya.",
+            ),
+            Butir(
+                "Syarat minimum",
+                "Tiap titik muncul perlu tanah kering, lahan membangun, paling sedikit ${StandarPeta.BAHAN.getValue(Sumber.KAYU)} petak pohon, ${StandarPeta.BAHAN.getValue(Sumber.MAKANAN)} semak makanan, ${StandarPeta.BAHAN.getValue(Sumber.EMAS)} emas, dan ${StandarPeta.BAHAN.getValue(Sumber.BATU)} batu di sekitarnya, dan semua titik harus bisa saling didatangi.",
+                "Tombol di kanan atas editor menunjukkan yang masih kurang. \"Lengkapi otomatis\" menambahkannya, dan hasilnya bisa diurungkan.",
+                contoh = Contoh.Hasil(Sumber.KAYU),
+            ),
+            Butir(
+                "Mengirim ke komunitas",
+                "Buka menu editor, pilih \"Kirim ke komunitas\", lalu isi judul dan nama pembuatnya. Petanya langsung bisa dimainkan semua orang, sendiri maupun bersama.",
+                "Semua orang membaca judul dan nama itu, jadi jangan menulis data pribadi. Petamu bisa diperbarui atau dihapus kapan saja lewat Buatanku.",
+            ),
+        ),
+    )
+
     private fun mainBersama() = Bab(
         "Main bersama", "Bermain dengan orang lain lewat internet",
         listOf(
@@ -642,6 +676,7 @@ object Panduan {
                 "Membuat room",
                 "Pembuatnya menjadi pemilik room. Ia mengatur banyaknya slot pemain, kerajaan yang boleh dipilih, kerajaan yang dimainkan komputer (bot), dan tingkat bot.",
                 "Ketuk sebuah kerajaan di peta untuk mengaturnya: boleh dipilih, bot, atau tidak ikut. Pilihan permainan, seperti kabut perang, juga diatur olehnya.",
+                "\"Ganti peta\" memindahkan room ke peta bawaan atau peta komunitas. Pemain lain mengunduhnya sendiri, dan tiap pemain memilih titik munculnya di peta.",
                 "Pemilik room bisa mengeluarkan orang dengan tombol ✕ di samping namanya. Bila pemiliknya pergi, orang lain di room menggantikannya.",
             ),
             Butir(

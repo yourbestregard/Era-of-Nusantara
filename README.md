@@ -17,11 +17,13 @@
 
 **Age of Nusantara** adalah game strategi real-time orisinal untuk perangkat Android yang terinspirasi oleh gim strategi klasik era *Age of Empires II*. Pemain memilih satu dari 21 kerajaan Nusantara, membangun pemukiman, mengelola sumber daya, bertani dan beternak, meneliti zaman baru, serta memimpin pasukan melawan satu sampai dua puluh kerajaan komputer di peta seluruh kepulauan.
 
-Seluruh antarmuka dan teks dalam gim berbahasa Indonesia, serta dirancang untuk berjalan **sepenuhnya offline** saat main sendiri (koneksi internet hanya dipakai untuk *Main bersama* dan tombol *Periksa pembaruan* di menu Pengaturan).
+Seluruh antarmuka dan teks dalam gim berbahasa Indonesia, serta dirancang untuk berjalan **sepenuhnya offline** saat main sendiri (koneksi internet hanya dipakai untuk *Main bersama*, peta komunitas, dan tombol *Periksa pembaruan* di menu Pengaturan).
 
 ### Fitur Utama
 - **Panduan Cara Bermain** — Tombol *Cara bermain* di layar awal dan menu jeda menjelaskan kapan menang dan kalah, kendali, bangunan, pasukan, dan jawaban untuk masalah yang sering muncul. Pemain baru dituntun 11 langkah pertama dengan lingkaran di tempat yang perlu diketuk; petunjuk ini bisa ditutup.
 - **Peta Seluruh Nusantara (756 × 320 petak)** — Dari Aceh sampai Papua dalam tampilan isometrik 2× tajam, dengan gunung, danau, dan sungai besar tiap pulau. Peta kecil menampilkan sekitar kamera; tombol *Peta* membuka seluruh kepulauan dan daftar kerajaannya.
+- **Editor Peta & Peta Komunitas** — Lukis peta sendiri di dalam game dengan kuas tanah, hutan, gunung, sungai, laut, dan bahan, lengkap dengan cermin, urungkan, dan pemeriksa syarat minimum. Kirim dengan judul dan nama pembuatnya, dan petanya langsung bisa dimainkan semua orang. Tersedia juga sembilan peta bawaan, dari padang terbuka sampai gugus pulau.
+- **Titik Muncul Bebas** — Di peta selain Nusantara, tiap pemain memilih titik munculnya sendiri dan kerajaan mana pun boleh muncul di mana pun, saat main sendiri maupun di room.
 - **Layar Sebelum Bermain** — Pilih kerajaan sendiri di peta, kerajaan mana saja yang menjadi lawan (sepulau, semua, atau satu per satu), dan tingkat tiap lawan. Pilihan terakhir diingat.
 - **Main Bersama Lewat Internet** — Buat room dan beri nama, atau masuk ke room yang tersedia untuk bermain atau menonton. Pemilik room mengatur slot pemain, kerajaan yang boleh dipilih, serta bot dan tingkatnya; pemain lain memilih kerajaannya sendiri. Ada obrolan di room dan di dalam permainan. Pemain yang terputus bisa kembali ke kerajaannya, dan selama itu komputer menggantikannya.
 - **Lawan Komputer Cerdas** — Empat tingkat (*Mudah*, *Sedang*, *Sulit*, *Sangat Sulit*) dengan modal dan kecepatan kerja yang sama dengan pemain; bedanya hanya kecerdasan. Komputer mengumpulkan sumber daya, membangun, bertani, memagari kotanya, naik zaman, dan menyerang bergelombang, juga terhadap sesama komputer. Bisa juga bermain tanpa lawan.

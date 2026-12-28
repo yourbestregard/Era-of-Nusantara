@@ -1,6 +1,8 @@
 YANG BARU
 
 28 Desember 2026
+- Baru: editor peta. Lukis petamu sendiri lewat "Peta buatan" di layar awal, lalu kirim ke komunitas dari dalam game. Petanya langsung bisa dimainkan semua orang.
+- Baru: sembilan peta selain Nusantara, dari Sabana Sumba sampai Gugus Pulau. Pilih lewat "Ganti peta" sebelum bermain, sendiri maupun di room, lalu ketuk titik tempat kerajaanmu muncul.
 - Baru: tuah candi, kekuatan pamungkas 21 kerajaan sejak Zaman Kemaharajaan. Contohnya Kutukan Telaga Batu Sriwijaya, amukan gajah rimba Melayu, dan badai Ternate. Ketuk lambangnya di tepi kanan bila sudah siap; hitungan mundur semua kerajaan terlihat, dan lawan juga memakainya. Bisa dimatikan sebelum bermain.
 - Baru: pilihan "Lindungi Datu" di layar sebelum bermain. Penguasa tiap kerajaan turun ke medan dan menyemangati pasukan di dekatnya; bila ia gugur, kerajaannya runtuh.
 - Baru: layar akhir dengan grafik kekuatan tiap kerajaan, hasil yang dikumpulkan, lawan yang dikalahkan, dan gelar untukmu.
