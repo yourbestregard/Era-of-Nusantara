@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Typeface
@@ -22,6 +23,7 @@ import id.aon.inti.Contoh
 import id.aon.inti.DaftarKerajaan
 import id.aon.inti.JenisUnit
 import id.aon.inti.Nusantara
+import id.aon.inti.Tuah
 
 /**
  * Kerangka semua layar sebelum bermain, sendiri maupun bersama: kepala dengan tombol kembali, isi yang
@@ -127,6 +129,7 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
         atas.addView(judul, LayoutParams(0, WRAP_CONTENT, 1f))
         kotak.addView(atas)
         for (j in JenisUnit.semuaKhas(kode)) kotak.addView(satuanKhas(kode, j))
+        Tuah.dari(kode)?.let { kotak.addView(tuahCandi(it)) }
         kotak.addView(alat.teks("${p.sejarah} Bangunan pusatnya: ${p.pusat}.", 12.5f).apply {
             setPadding(0, px(8), 0, 0)
             setLineSpacing(0f, 1.1f)
@@ -135,17 +138,28 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
     }
 
     /** Gambar, nama, dan kemampuan satuan khas kerajaan [kode]. */
-    private fun satuanKhas(kode: String, j: JenisUnit) = LinearLayout(layar).apply {
+    private fun satuanKhas(kode: String, j: JenisUnit) = barisKhas(
+        KHAS.getOrPut(j) { Cuplikan(layar.assets, kode).ambil(Contoh.Orang(j)) },
+        "Satuan khas: ${j.nama}", "${j.khas!!.asal} Kemampuannya: ${j.khas!!.teks}.",
+    )
+
+    /** Lambang, kisah, dan pengaruh tuah kerajaan ini. */
+    private fun tuahCandi(t: Tuah) = barisKhas(
+        LAMBANG.getOrPut(t.kode) { layar.assets.open("gambar/tuah_${t.kode}.webp").use { BitmapFactory.decodeStream(it) } },
+        "Tuah candi: ${t.nama}", "${t.kisah} Terbuka di Zaman ${Tuah.ZAMAN.nama}: ${t.jenis.arti}.",
+    )
+
+    private fun barisKhas(gambar: Bitmap?, judul: String, isi: String) = LinearLayout(layar).apply {
         gravity = Gravity.CENTER_VERTICAL
         background = alat.latar(BARIS_KHAS, 10)
         setPadding(px(8), px(6), px(10), px(6))
         addView(ImageView(layar).apply {
-            setImageBitmap(KHAS.getOrPut(j) { Cuplikan(layar.assets, kode).ambil(Contoh.Orang(j)) })
+            setImageBitmap(gambar)
             scaleType = ImageView.ScaleType.FIT_CENTER
         }, LayoutParams(px(60), px(60)).apply { marginEnd = px(10) })
         val tulisan = wadah()
-        tulisan.addView(alat.teks("Satuan khas: ${j.nama}", 13.5f, Gaya.EMAS).apply { typeface = Typeface.DEFAULT_BOLD })
-        tulisan.addView(alat.teks("${j.khas!!.asal} Kemampuannya: ${j.khas!!.teks}.", 12.5f).apply { setLineSpacing(0f, 1.08f) })
+        tulisan.addView(alat.teks(judul, 13.5f, Gaya.EMAS).apply { typeface = Typeface.DEFAULT_BOLD })
+        tulisan.addView(alat.teks(isi, 12.5f).apply { setLineSpacing(0f, 1.08f) })
         addView(tulisan, LayoutParams(0, WRAP_CONTENT, 1f))
         layoutParams = LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = px(8) }
     }
@@ -217,6 +231,7 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
         /** Gambar bangunan pusat yang sudah pernah dilihat, dipakai semua layar. */
         val PUSAT = HashMap<String, Bitmap?>()
         val KHAS = HashMap<JenisUnit, Bitmap?>()
+        val LAMBANG = HashMap<String, Bitmap>()
         val BARIS_KHAS = Color.rgb(68, 50, 34)
     }
 }

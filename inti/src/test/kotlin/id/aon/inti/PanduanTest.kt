@@ -20,6 +20,7 @@ class PanduanTest {
             Ilmu.values().map { it.nama } + Kesulitan.values().map { it.nama } + DaftarKerajaan.semua.map { it.nama } + Pangkat.values().map { it.nama }
         for (n in nama) assertTrue(semua.contains(n, ignoreCase = true), "$n belum dijelaskan di panduan")
         for (k in Nusantara.kampung) assertTrue(k.nama in semua && k.hasil in semua.lowercase(), "${k.nama} belum dijelaskan di panduan")
+        for (t in Tuah.semua) assertTrue(t.nama in semua && t.jenis.arti in semua.replace("\n${t.jenis.arti.first().uppercase()}", "\n${t.jenis.arti.first()}"), "${t.nama} belum dijelaskan di panduan")
         for (l in Langkah.values()) assertTrue(l.petunjuk() in semua, "${l.name} tidak ada di panduan")
     }
 

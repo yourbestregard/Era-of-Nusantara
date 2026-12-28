@@ -7,6 +7,7 @@ sealed interface Contoh {
     class Gedung(val jenis: JenisBangunan) : Contoh
     class Orang(val jenis: JenisUnit) : Contoh
     class Hasil(val jenis: Sumber) : Contoh
+    class Lambang(val tuah: Tuah) : Contoh
 }
 
 /**

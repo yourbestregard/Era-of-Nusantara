@@ -1189,17 +1189,19 @@ SERUDUK = ((0, 0.0, 0.1), (0.15, 0.05, 0.08), (0.5, 0.8, -0.02), (0.75, 1.0, -0.
 
 def gajah(kerajaan, jalan=None, serang=None, rebah=0.0):
     """Gajah perang menghadap +x, berpelana kain kerajaan dan membawa seorang prajurit bertombak.
-    jalan/serang = saat (0..1) dalam satu putaran; rebah = 0..1 roboh ke samping (tanpa penunggang)."""
+    jalan/serang = saat (0..1) dalam satu putaran; rebah = 0..1 roboh ke samping (tanpa penunggang).
+    kerajaan None = gajah liar: tanpa pelana dan penunggang, berlari dengan belalai terangkat."""
     m = Model()
+    liar = kerajaan is None
     sri = kerajaan == 'sriwijaya'
-    kain, selempang, _, ikat = PAKAIAN[kerajaan]
+    kain, selempang, _, ikat = PAKAIAN[kerajaan or 'melayu']
     logam = (236, 188, 70) if sri else (214, 214, 224)
     kulit, gelap, muda, gading = (134, 124, 122), (92, 84, 86), (168, 146, 140), (246, 238, 214)
     ayun = 0 if jalan is None else jalan * math.tau
     naik = 0 if jalan is None else 0.012 * abs(math.sin(ayun))
-    angkat, maju = kurva(SERUDUK, serang) if serang is not None else (0, 0)
+    angkat, maju = kurva(SERUDUK, serang) if serang is not None else (0.55 + 0.3 * math.sin(ayun), 0.04 * math.sin(ayun)) if liar else (0, 0)
     for x, y, fase in ((0.27, 0.15, 0), (0.27, -0.15, math.pi), (-0.28, 0.15, math.pi * 1.5), (-0.28, -0.15, math.pi * 0.5)):
-        langkah = 0 if jalan is None else 0.1 * math.sin(ayun + fase)
+        langkah = 0 if jalan is None else (0.15 if liar else 0.1) * math.sin(ayun + fase)
         naik_kaki = 0 if jalan is None else 0.05 * max(0, math.cos(ayun + fase))
         lutut = (x + langkah * 0.4, y, 0.24 + naik_kaki * 0.6)
         m.batang((x, y, 0.52), lutut, 0.098, kulit, 10)
@@ -1218,14 +1220,14 @@ def gajah(kerajaan, jalan=None, serang=None, rebah=0.0):
         return np.array((x, ry * math.cos(sudut), cz + naik + rz * math.sin(sudut)))
     kolom = [-0.26 + 0.42 * i / 7 for i in range(8)]
     baris = [-0.35 + (math.pi + 0.7) * k / 16 for k in range(17)]
-    for x0, x1 in zip(kolom, kolom[1:]):
+    for x0, x1 in [] if liar else zip(kolom, kolom[1:]):
         for a0, a1 in zip(baris, baris[1:]):
             m.segiempat(punggung(x0, a0), punggung(x1, a0), punggung(x1, a1), punggung(x0, a1), kain)
         for a in (baris[0], baris[-1]):
             m.batang(punggung(x0, a), punggung(x1, a), 0.018, logam, 5)
             bawah = punggung((x0 + x1) / 2, a)
             m.batang(bawah, bawah + (0, 0, -0.08), 0.014, selempang, 5)       # rumbai
-    for x in (kolom[0], kolom[-1]):
+    for x in () if liar else (kolom[0], kolom[-1]):
         for a0, a1 in zip(baris, baris[1:]):
             m.batang(punggung(x, a0), punggung(x, a1), 0.018, logam, 5)
     # kepala
@@ -1234,8 +1236,9 @@ def gajah(kerajaan, jalan=None, serang=None, rebah=0.0):
     m.bola(hx, 0, hz, 0.17, 0.155, 0.18, kulit, 14, 10)
     m.bola(hx - 0.01, 0.065, hz + 0.1, 0.1, 0.075, 0.085, kulit, 10, 7)    # dahi berbelah dua
     m.bola(hx - 0.01, -0.065, hz + 0.1, 0.1, 0.075, 0.085, kulit, 10, 7)
-    m.bola(hx + 0.03, 0, hz + 0.125, 0.1, 0.07, 0.07, ikat, 10, 6)         # hiasan dahi
-    m.bola(hx + 0.12, 0, hz + 0.09, 0.03, 0.036, 0.045, logam, 8, 5)
+    if not liar:            # hiasan dahi
+        m.bola(hx + 0.03, 0, hz + 0.125, 0.1, 0.07, 0.07, ikat, 10, 6)
+        m.bola(hx + 0.12, 0, hz + 0.09, 0.03, 0.036, 0.045, logam, 8, 5)
     kipas = 0.05 * math.sin(ayun) + 0.08 * angkat
     for s in (-1, 1):
         # telinga lebar: lempeng membuka ke belakang
@@ -1250,7 +1253,7 @@ def gajah(kerajaan, jalan=None, serang=None, rebah=0.0):
         gx = hx + 0.13
         t = [np.array((gx, s * 0.085, hz - 0.1)), np.array((gx + 0.11, s * 0.115, hz - 0.15)), np.array((gx + 0.22, s * 0.1, hz - 0.12 + 0.04 * angkat))]
         m.batang(t[0], t[1], 0.028, gading, 8); m.batang(t[1], t[2], 0.018, gading, 8)
-        m.batang(t[0] + (0.02, 0, -0.008), t[0] + (0.045, 0.006 * s, -0.02), 0.034, logam, 8)
+        if not liar: m.batang(t[0] + (0.02, 0, -0.008), t[0] + (0.045, 0.006 * s, -0.02), 0.034, logam, 8)
     # belalai: menjuntai saat berjalan, terangkat saat menyeruduk
     ayunan = 0.04 * math.sin(ayun)
     turun = [(0.13, 0, -0.04), (0.2, 0, -0.2), (0.21, 0, -0.38), (0.2 + ayunan, 0, -0.53), (0.27 + ayunan, 0, -0.6)]
@@ -1262,6 +1265,7 @@ def gajah(kerajaan, jalan=None, serang=None, rebah=0.0):
     kibas = 0.06 * math.sin(ayun)
     m.batang((-0.45, 0, 0.72 + naik), (-0.53, kibas, 0.42), 0.02, gelap)
     m.bola(-0.535, kibas * 1.1, 0.38, 0.026, 0.026, 0.05, (40, 34, 36), 8, 5)
+    if liar: return m.skala(0.86, 0.86)
     # rengga: panggung kecil berpagar di punggung
     kayu = (150, 98, 54)
     m.kotak(-0.23, -0.16, 0.89 + naik, 0.13, 0.16, 0.925 + naik, kayu)

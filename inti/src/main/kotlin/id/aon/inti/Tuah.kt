@@ -78,7 +78,10 @@ class TuahAktif internal constructor(val pihak: Int, val jenis: JenisTuah, val x
     /** Sejauh mana kawanan [JenisTuah.AMUK] sudah berlari dari ujung jalurnya, dalam petak. */
     val muka get() = umur * JenisTuah.LAJU
 
-    /** Titik itu [jarak] petak dari ujung jalur, dihitung sepanjang arah larinya. */
+    /** Arah hadap kawanannya, 0..7 seperti arah orang. */
+    val arah get() = arahKe(ux, uy)
+
+    /** Sejauh mana titik itu dari ujung jalur, dalam petak, dihitung sepanjang arah larinya. */
     fun sepanjang(px: Float, py: Float) = (px - x) * ux + (py - y) * uy + JenisTuah.PANJANG / 2
 
     /** Titik itu di dalam daerahnya; [lebih] = kelonggaran dalam petak. */

@@ -32,6 +32,7 @@ Seluruh antarmuka dan teks dalam gim berbahasa Indonesia, serta dirancang untuk 
 - **Malam, Harimau & Musim** — Malam hari pandangan menyusut; pasukan bisa memadamkan obornya untuk menyergap, dan harimau mengincar warga yang masih di luar. Musim hujan membuat sawah lebih cepat dipanen tetapi sungai meluap, sehingga jembatan menjadi rebutan.
 - **Berburu Rusa** — Kawanan rusa merumput di tepi hutan, lari bila diserang, dan berkembang biak selama masih tersisa sepasang.
 - **Lindungi Datu** — Pilihan sebelum bermain: penguasa tiap kerajaan, bermahkota dan berpayung kebesaran, turun ke medan dan menyemangati pasukan di dekatnya. Bila ia gugur, kerajaannya runtuh. Komputer pun menjaga datunya sendiri dan mengincar datumu.
+- **Tuah Candi** — Kekuatan pamungkas tiap kerajaan sejak Kemaharajaan, dari *Kutukan Telaga Batu* Sriwijaya, amukan gajah rimba Melayu, sampai badai Ternate. Terisi dalam 6 menit dengan hitung mundur yang terlihat semua pemain, lalu diarahkan ke tempat pilihanmu. Komputer pun memakainya dan menyingkir darinya. Bisa dimatikan sebelum bermain.
 - **Layar Akhir Bergrafik** — Sesudah permainan selesai tampil grafik kekuatan tiap kerajaan dari waktu ke waktu, hasil bumi, lawan yang dikalahkan, dan gelar menurut cara bermainmu.
 - **Menata Kota** — Bangunan bisa dipindahkan atau dibongkar, puingnya bisa dibersihkan, dan rancangan bangunan baru bisa diseret dengan kotak hijau dan merah sebagai penunjuk letak. Warga bisa dikirim ke sebuah bangunan langsung dari kartunya.
 - **Istana & Pegawai Kerajaan** — Istana mempercepat kerja dan menambah penduduk. Pegawainya menarik pajak dari rumah ke rumah, menyalakan obor, berpatroli, memperbaiki bangunan, dan ikut bertahan.
@@ -193,6 +194,20 @@ Sejak Kedatuan tiap kerajaan bisa melatih satu satuan yang tidak dimiliki keraja
 
 ---
 
+## Tuah Candi
+
+Terbuka di Zaman Kemaharajaan, siap sesudah 6 menit, dan terisi lagi setiap kali dipakai. Sesudah dilepas ada aba-aba 4 detik. Bangunan pusat dan datu tidak pernah habis nyawanya karena tuah. Dasar sejarah tiap nama ada di [`RANCANGAN.md`](RANCANGAN.md).
+
+| Jenis | Pengaruh | Kerajaan |
+| --- | --- | --- |
+| **Kutukan** | Lawan sejauh 7 petak menyerang 40% lebih lemah dan berjalan lebih lambat, 30 detik | Sriwijaya (*Kutukan Telaga Batu*), Wehali (*Lulik Wehali*), Tanjungpura (*Kabut Ipoh*), Sahulau (*Bisik Nunusaku*) |
+| **Amukan** | Kawanan liar menerjang jalur 32 petak: orang luka parah, pagar jebol, bangunan lain rusak hampir separuh | Melayu (*Amuk Gajah Rimba*), Bima (*Derap Jara Mbojo*), Umalulu (*Lari Kuda Sandel*), Kutai (*Kawanan Waprakeswara*) |
+| **Perisai** | Orang dan bangunan sendiri sejauh 8 petak hanya menerima 40% kerusakan, 30 detik | Gowa (*Benteng Somba Opu*), Negara Dipa (*Pagar Ulin Candi Agung*), Mataram Kuno (*Penjaga Seribu Candi*), Pajajaran (*Kabuyutan Pakuan*), Luwu (*Pamor Sawerigading*), Selaparang (*Tameng Rinjani*) |
+| **Pemulihan** | Orang dan kapal sendiri sejauh 7 petak mendapat kembali 72% nyawanya dalam 12 detik | Majapahit (*Sumpah Palapa*), Bali (*Tirta Empul*), Jailolo (*Orom Sasadu*) |
+| **Badai** | Kapal, orang, dan bangunan lawan sejauh 7 petak diterpa badai 20 detik; kapal yang paling parah | Samudera Pasai (*Angin Barat Samudera*), Ternate (*Badai Gapi*), Larantuka (*Arus Gonsalu*), Onin (*Badai Teluk Berau*) |
+
+---
+
 ## Tiga Zaman & Tingkat Kesulitan
 
 ### Perkembangan Zaman
@@ -202,7 +217,7 @@ Diteliti di **Candi** untuk meningkatkan efisiensi kerja dan kekuatan seluruh un
 | --- | --- | --- | --- | --- | --- | --- |
 | **Wanua** | *(Awal)* | — | 1,0× | 25 / 2 | 60 / 9 | Prajurit |
 | **Kedatuan** | 300 makanan, 100 emas | 40 detik | 1,2× | 30 / 3 | 80 / 12 | Pemanah, Pendekar, Bengkel (tempaan tingkat 1), Benteng bata, Balai tabib |
-| **Kemaharajaan** | 600 makanan, 300 emas | 60 detik | 1,4× | 35 / 4 | 100 / 15 | Gajah perang, tempaan tingkat 2 |
+| **Kemaharajaan** | 600 makanan, 300 emas | 60 detik | 1,4× | 35 / 4 | 100 / 15 | Gajah perang, tempaan tingkat 2, tuah candi |
 
 ### Tingkat Kesulitan Lawan AI
 
@@ -260,6 +275,7 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 - **Dua jari** — Geser peta dan cubit untuk zoom.
 - **Ketuk minimap** — Melompat langsung ke lokasi tersebut. Tombol **Peta** di bawahnya membuka peta seluruh Nusantara; ketuk sebuah kerajaan untuk melihat kotanya.
 - **Ketuk nama lawan di baris atas** — Mengganti lawan yang ditampilkan, bila lebih dari satu.
+- **Ketuk lambang tuah** *(tepi kanan)* — Membidik tuah candi yang sudah siap: ketuk atau seret ke tempatnya, lalu tekan *Lepaskan*. Lambang kerajaan lain di kiri atas menyebutkan nama tuahnya.
 - **Ketuk kampung** — Membaca hasilnya, mengirim upeti, atau memilih pedagang. Dengan pasukan terpilih: datang merebutnya. Dengan pedagang terpilih: berdagang ke sana.
 - **Ketuk bangunan** — Melihat kartu keterangan (biaya, lama bangun, hasil), melatih unit, meneliti zaman, berdagang di pasar, atau mengatur pintu kandang. Tombol *Pindah*, *Bongkar*, *Kirim warga*, dan *Alihkan warga* juga ada di sini.
 - **Memilih letak bangunan** — Seret rancangannya atau ketuk tanah, lalu tekan *Letakkan*. Kotak hijau boleh menjadi tengah bangunan, yang merah tidak.
@@ -271,7 +287,7 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 
 ```text
 Era-of-Nusantara/
-├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 424 uji unit
+├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 439 uji unit
 ├── app/                     # Aplikasi Android (tampilan isometrik, sentuhan, suara, pembaruan)
 │   └── src/main/assets/     # Sprite WebP (2×), suara OGG, logo, dan catatan_rilis.txt
 ├── situs/                   # Website statis resmi (diterbitkan otomatis ke GitHub Pages)
@@ -282,6 +298,7 @@ Era-of-Nusantara/
 │   ├── gambar_kampung.py    # Balai kampung, barang dagangan, pedagang, dan kapal dagang
 │   ├── gambar_kapal.py      # Kapal, dermaga, dan ikan
 │   ├── gambar_datu.py       # Penguasa 21 kerajaan dan payung kebesarannya
+│   ├── gambar_tuah.py       # Lambang tuah 21 kerajaan, kawanan gajah dan kuda liar
 │   ├── gambar_satwa.py      # Rusa, harimau, dan warga yang berburu
 │   ├── gambar_khas.py       # Satuan khas tiap kerajaan
 │   ├── buat_suara.py        # Perakit seluruh efek & musik CC0 (memerlukan numpy & ffmpeg)

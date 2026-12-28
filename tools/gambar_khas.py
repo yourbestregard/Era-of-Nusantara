@@ -489,8 +489,8 @@ PENUNGGANG = {
 # Kuda saat menyerang: (saat, badan depan terangkat 0..1)
 ANGKAT = ((0, 0.0), (0.2, 0.1), (0.55, 0.9), (0.75, 1.0), (1, 0.0))
 
-def kuda(kode, jalan=None, serang=None, rebah=0.0):
-    """Penunggang kuda pasir. jalan = 0..1 dalam satu derap."""
+def kuda(kode, jalan=None, serang=None, rebah=0.0, liar=False):
+    """Penunggang kuda pasir. jalan = 0..1 dalam satu derap; liar = tanpa pelana, kekang, dan penunggang."""
     g = PENUNGGANG[kode]
     kain, logam, bulu = WARNA[kode], g['logam'], g['bulu']
     surai = HITAM if kode == 'bima' else (92, 70, 52)
@@ -512,13 +512,14 @@ def kuda(kode, jalan=None, serang=None, rebah=0.0):
     m.bola(*k, 0.075, 0.055, 0.062, bulu, 10, 8); m.batang(k + (0.02, 0, -0.01), k + (0.15, 0, -0.09), 0.044, bulu, 9); m.bola(*(k + (0.155, 0, -0.092)), 0.042, 0.038, 0.038, warnai(bulu, 0.7), 8, 6)
     for s in (-1, 1):
         m.kerucut(k[0] - 0.02, s * 0.03, k[2] + 0.045, 0.02, 0.002, 0.06, bulu, 6); m.bola(k[0] + 0.05, s * 0.048, k[2] + 0.012, 0.012, 0.009, 0.012, HITAM, 6, 4)
-        m.batang(k + (0.11, s * 0.043, -0.06), (0.12, s * 0.06, 0.66 + naik), 0.008, (110, 40, 34), 4)      # tali kekang
-    m.batang(k + (0.09, -0.044, -0.03), k + (0.09, 0.044, -0.03), 0.012, kain, 5); m.bola(*(k + (0.07, 0, 0.035)), 0.016, 0.018, 0.016, logam, 6, 4)
+        if not liar: m.batang(k + (0.11, s * 0.043, -0.06), (0.12, s * 0.06, 0.66 + naik), 0.008, (110, 40, 34), 4)      # tali kekang
+    if not liar: m.batang(k + (0.09, -0.044, -0.03), k + (0.09, 0.044, -0.03), 0.012, kain, 5); m.bola(*(k + (0.07, 0, 0.035)), 0.016, 0.018, 0.016, logam, 6, 4)
     for i in range(8):
         f = i / 7
         p = np.array((0.16 + 0.27 * f, 0, 0.6 + 0.2 * f + naik)); m.batang(p, p + (-0.05, 0.03 * (-1) ** i, -0.03), 0.026, surai, 5)
     kibas = 0.05 * math.sin(a)
     m.batang((-0.31, 0, 0.5 + naik), (-0.4, kibas, 0.42), 0.03, surai, 6); m.batang((-0.4, kibas, 0.42), (-0.45, kibas * 1.6, 0.2), 0.036, surai, 6)
+    if liar: return m
     # kain pelana dan rumbai
     for i in range(8):
         for j in range(12):

@@ -25,7 +25,7 @@ object Panduan {
     val bab: List<Bab> by lazy {
         listOf(
             menangKalah(), langkahAwal(), kerajaan(), kendali(), layar(), sumberDaya(), bangunan(), kampung(), pasukan(), kapal(), satuanKhas(),
-            zaman(), kehidupanKota(), alam(), bertahan(), menyerang(), tingkatLawan(), mainBersama(), kalauBingung(), istilah(),
+            zaman(), tuahCandi(), kehidupanKota(), alam(), bertahan(), menyerang(), tingkatLawan(), mainBersama(), kalauBingung(), istilah(),
         )
     }
 
@@ -99,7 +99,7 @@ object Panduan {
                 "Di layar sebelum bermain, ketuk sebuah kerajaan di peta untuk membaca kelebihannya, lalu tekan Mainkan kerajaan ini atau Jadikan lawan.",
                 "Lawan bisa dipilih sekaligus: Sepulau, Semua kerajaan, atau Tanpa lawan. Yang sepulau berjalan kaki kepadamu; yang di pulau lain harus menyeberang dengan kapal.",
                 "Tiap lawan punya tingkatnya sendiri; ketuk tingkatnya di daftar untuk mengganti. Pakai ${Kesulitan.MUDAH.nama} untuk pertama kali, atau tanpa lawan supaya bisa belajar tanpa diserang.",
-                "Di bagian Pilihan permainan, ${Pilihan.values().joinToString(" dan ") { it.nama.lowercase() }} bisa dinyalakan atau dimatikan. Semua pilihanmu diingat untuk permainan berikutnya.",
+                "Di bagian Pilihan permainan, ${Pilihan.values().dropLast(1).joinToString { it.nama.lowercase() }}, dan ${Pilihan.values().last().nama.lowercase()} bisa dinyalakan atau dimatikan. Semua pilihanmu diingat untuk permainan berikutnya.",
                 "Di dalam permainan, kartu petunjuk menuntunmu melewati langkah-langkah di bawah ini.",
             ),
         ) + Langkah.values().mapIndexed { i, l -> Butir("${i + 1}. ${l.judul}", l.petunjuk(), contoh = l.contoh) },
@@ -194,6 +194,7 @@ object Panduan {
                 "Tombol di tepi kanan",
                 "Kentongan: semua warga berlindung. Ketuk lagi bila sudah aman.",
                 "Gambar warga dengan angka: banyaknya warga yang menganggur. Ketuk untuk menemukannya.",
+                "Lambang bulat dengan hitungan mundur: tuah candimu, sejak Zaman ${Tuah.ZAMAN.nama}. Lambang kerajaan lain berderet di kiri atas.",
                 "Angka 1, 2, 3: regu. Pilih pasukan lalu tahan tombolnya untuk menyimpan; ketuk untuk memanggilnya; ketuk dua kali untuk melihat ke sana.",
             ),
             Butir(
@@ -425,7 +426,8 @@ object Panduan {
         ) + Zaman.values().filter { it != Zaman.WANUA }.map { z ->
             val baru = Latihan.values().filter { it.zaman == z && it.unit.khas == null }.map { it.nama } +
                 listOfNotNull("satuan khas kerajaanmu".takeIf { z == Zaman.KEDATUAN }) +
-                JenisBangunan.values().filter { it.zaman == z && !it.gerbang }.map { it.nama.lowercase() }
+                JenisBangunan.values().filter { it.zaman == z && !it.gerbang }.map { it.nama.lowercase() } +
+                listOfNotNull("tuah candi".takeIf { z == Tuah.ZAMAN })
             Butir(
                 "Zaman ${z.nama}",
                 "Biaya: ${biaya(listOf(Sumber.MAKANAN to z.makanan, Sumber.EMAS to z.emas))}, ${z.lama.roundToInt()} detik.",
@@ -438,6 +440,43 @@ object Panduan {
                 "Tingkat 2 memerlukan Zaman ${Ilmu.BILAH.zaman(2).nama}.",
             Contoh.Gedung(JenisBangunan.BENGKEL),
         ),
+    )
+
+    private fun tuahCandi() = Bab(
+        "Tuah candi", "Kekuatan pamungkas tiap kerajaan",
+        listOf(
+            Butir(
+                "Apa itu tuah",
+                "Tiap kerajaan punya satu tuah. Tuahnya terbuka di Zaman ${Tuah.ZAMAN.nama}, siap sesudah ${menit(Tuah.LAMA_ISI)} menit, lalu terisi lagi setiap kali dipakai.",
+                "Tuah membantu memenangkan pertempuran, bukan menggantikannya: candi dan datu tidak pernah habis nyawanya karena tuah.",
+                "Bisa dimatikan di bagian Pilihan permainan sebelum mulai. Lawan juga memakainya.",
+            ),
+            Butir(
+                "Melepas tuah",
+                "Ketuk lambangnya di tepi kanan. Bila sudah siap, latarnya keemasan; bila belum, artinya dan sisa waktunya dijelaskan.",
+                "Ketuk atau seret ke tempat yang dituju, lalu tekan Lepaskan. Tombolnya menyebut berapa yang akan terkena.",
+                "Hanya tempat yang pernah didatangi yang bisa dituju.",
+            ),
+            Butir(
+                "Bersiap menghadapi tuah lawan",
+                "Hitungan mundur tuah semua kerajaan tampil di kiri atas. Yang merah bertulisan Siap! bisa dilepas kapan saja; ketuk lambangnya untuk membaca namanya.",
+                "Sesudah dilepas ada aba-aba ${Tuah.ABA_ABA.toInt()} detik: lingkaran atau jalurnya sudah tampak di tanah. Bawa pasukanmu keluar dari sana.",
+                "Jangan mengumpulkan semua pasukan di satu tempat bila tuah lawan sudah siap.",
+            ),
+        ) + JenisTuah.values().map { j ->
+            val milik = Tuah.semua.filter { it.jenis == j }
+            Butir(
+                "Tuah ${j.nama}",
+                listOf(besar(j.arti) + ".", when (j) {
+                    JenisTuah.KUTUKAN -> "Lepaskan ke pasukan yang menyerbu kotamu, atau ke pembela kota lawan sebelum kamu menyerbu. Menara lawan juga melemah."
+                    JenisTuah.AMUK -> "Kawanannya berlari menjauhi kotamu, sepanjang ${JenisTuah.PANJANG.toInt()} petak. Pakai untuk menjebol pagar dan membubarkan barisan."
+                    JenisTuah.PERISAI -> "Lepaskan ke kota yang sedang diserbu, atau ke pasukanmu yang sedang merobohkan bangunan lawan."
+                    JenisTuah.PEMULIHAN -> "Lepaskan di tengah pertempuran ke pasukan yang banyak terluka. Racun pada mereka juga hilang."
+                    JenisTuah.BADAI -> "Paling berguna terhadap armada yang berkumpul dan kota di tepi laut."
+                }) + milik.map { "• ${DaftarKerajaan.dari(it.kode)!!.nama}: ${it.nama}" },
+                Contoh.Lambang(milik.first()),
+            )
+        },
     )
 
     private fun kehidupanKota() = Bab(

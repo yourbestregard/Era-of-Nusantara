@@ -26,7 +26,7 @@ class Cuplikan(private val aset: AssetManager, kerajaan: String) {
     private fun warna(contoh: Contoh) = when (contoh) {
         is Contoh.Gedung -> rupa.warnaGedung(contoh.jenis)
         is Contoh.Orang -> rupa.pewarna.takeIf { contoh.jenis.khas == null && !contoh.jenis.liar }
-        is Contoh.Hasil -> null
+        is Contoh.Hasil, is Contoh.Lambang -> null
     }
 
     private fun nama(contoh: Contoh) = when (contoh) {
@@ -42,6 +42,7 @@ class Cuplikan(private val aset: AssetManager, kerajaan: String) {
             Sumber.EMAS -> "emas_0"
             Sumber.BATU -> "batu_0"
         }
+        is Contoh.Lambang -> "tuah_${contoh.tuah.kode}"
     }
 
     private fun muat(nama: String, pewarna: Pewarna?): Bitmap? {
