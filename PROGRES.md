@@ -807,6 +807,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 | Lingkungan kerja AI tidak punya Android SDK dan tidak bisa mengunduh paket | APK dibangun di GitHub Actions. Logika `inti/` bisa diuji lokal dengan `kotlin-compiler-embeddable` dari folder `lib` Gradle. |
 | Rilis gagal di `main`: "no git remotes found" (kode diambil lewat `git fetch` tanpa remote) | `GH_REPO` diisi pada langkah penerbitan. Langkah ini tidak diuji oleh build PR; cek hasil build `main` setelah menggabungkan. |
 | `gh release view` (GraphQL) ditolak di sesi Claude Code | Pakai `gh api repos/yourbestregard/era-of-nusantara/releases/tags/uji`. |
+| PR tidak dirakit sesudah push: GitHub melewatkan kirimannya, sehingga PR #19 tertinggal di commit lama (2026-12-28 23:44) | Sesudah push, cocokkan `gh api repos/yourbestregard/era-of-nusantara/pulls/N --jq .head.sha` dengan `git rev-parse HEAD`. Bila berbeda, build-nya belum berjalan; kiriman berikutnya menyusulkannya. |
 
 ## Keterbatasan yang diketahui
 - Perang dua komputer yang sama kuat, tanpa campur tangan pemain, bisa berlangsung lebih dari dua jam begitu kota keduanya penuh; mereka tetap saling menyerang. Diukur 2026-12-28 dengan Lindungi Datu: 4 dari 19 perang tingkat Sulit dan Sangat sulit dengan telik sandi, anjing, dan dukun, 1 dari 16 tanpa ketiganya. Mengurangi anjing atau dukunnya saat perang berlarut sudah dicoba dan tidak membantu.
