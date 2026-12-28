@@ -148,17 +148,22 @@ Nama kampung diambil dari bandar, negeri, dan daerah yang dikenal dalam sejarah 
 - **Pagar komputer.** Sejak tingkat Sedang komputer memagari inti kotanya beberapa petak sekali, dengan gerbang di jalan dan tiap 11 petak; sejak Sulit pagarnya diganti benteng bata di Zaman Kedatuan.
 - **Ditunda atas permintaan pemilik:** musik khas tiap kerajaan.
 
-## Tahap 26: tuah candi (dipilih pemilik 2026-12-28), dan usulan lama jati diri kerajaan
+## Tahap 26: tuah candi (dipilih pemilik 2026-12-28)
+★ **Tuah candi** meniru senjata pamungkas RA2: terbuka di Kemaharajaan, terisi dalam 6 menit, dan **hitung mundurnya terlihat semua pemain**. Pemain memilih tempatnya di peta; sesudah dilepas ada aba-aba 4 detik supaya yang di sana sempat menyingkir. Bisa dimatikan sebelum bermain (bawaannya menyala).
 
-| | Sriwijaya | Melayu |
+Tuah membantu memenangkan pertempuran, bukan menjatuhkan kota: bangunan pusat dan datu paling parah tersisa satu nyawa.
+
+| Jenis | Pengaruhnya | Kerajaan |
 |---|---|---|
-| Keunggulan | Pedagang membawa 25% lebih banyak; orang berenang dan (nanti) berlayar lebih cepat | Emas ditambang 20% lebih cepat; bangunan bata lebih kuat |
-| Satuan khas | **Puhawang**: pelaut bertombak lempar, tidak melambat di sungai | **Pengawal Batanghari**: berperisai besar, kuat menjaga bangunan |
-| ★ Tuah candi | **Kutukan Telaga Batu**: lawan di satu daerah melemah 30 detik | **Amuk gajah rimba**: kawanan gajah liar menerjang satu jalur |
+| Kutukan | lawan sejauh 7 petak menyerang 40% lebih lemah (menara juga) dan berjalan 30% lebih lambat, 30 detik | Sriwijaya *Kutukan Telaga Batu*, Wehali *Lulik Wehali*, Tanjungpura *Kabut Ipoh*, Sahulau *Bisik Nunusaku* |
+| Amukan | kawanan liar menerjang jalur sepanjang 32 petak: orang kehilangan sekitar dua pertiga nyawanya, pagar jebol, bangunan lain rusak hampir separuh | Melayu *Amuk Gajah Rimba*, Bima *Derap Jara Mbojo*, Umalulu *Lari Kuda Sandel*, Kutai *Kawanan Waprakeswara* |
+| Perisai | orang dan bangunan sendiri sejauh 8 petak hanya menerima 40% kerusakan, 30 detik | Gowa *Benteng Somba Opu*, Negara Dipa *Pagar Ulin Candi Agung*, Mataram *Penjaga Seribu Candi*, Pajajaran *Kabuyutan Pakuan*, Luwu *Pamor Sawerigading*, Selaparang *Tameng Rinjani* |
+| Pemulihan | orang dan kapal sendiri sejauh 7 petak mendapat 72% nyawanya kembali dalam 12 detik, racun hilang | Majapahit *Sumpah Palapa*, Bali *Tirta Empul*, Jailolo *Orom Sasadu* |
+| Badai | kapal lawan sejauh 7 petak kehilangan 80% nyawanya dalam 20 detik, orang 60%, bangunan 30%; semuanya melambat | Samudera Pasai *Angin Barat Samudera*, Ternate *Badai Gapi*, Larantuka *Arus Gonsalu*, Onin *Badai Teluk Berau* |
 
-★ **Tuah candi** meniru senjata pamungkas RA2: butuh Kemaharajaan, mengisi sekitar 6 menit, dan **hitung mundurnya terlihat kedua pihak**. Bisa dimatikan saat memulai permainan.
+Kejadiannya rekaan, namanya punya dasar: Prasasti Telaga Batu dan ketujuh kepala naganya; Waprakeswara dan sedekah sapi di yupa Kutai; Sumpah Palapa di Pararaton; mata air Tirta Empul (abad ke-10); makan adat orom sasadu orang Sahu; Nunusaku sebagai asal-usul orang Seram; lulik (keramat) dalam bahasa Tetun; kabuyutan dalam Amanat Galunggung; dongeng seribu candi di Prambanan; pamor Luwu dan Sawerigading dari La Galigo; benteng Somba Opu; Gapi, nama lama Ternate; arus Selat Gonsalu di Larantuka; kuda sandel Sumba dan kuda Bima (*jara*). Kabut Ipoh, Pagar Ulin, Tameng Rinjani, Angin Barat, dan Badai Teluk Berau disusun dari kekayaan alam daerahnya.
 
-Nama dan satuan sengaja dibuat berbeda dari peradaban Malay di AoE II (Karambit Warrior dan Harbor), supaya tetap orisinal.
+**Komputer** memakai tuahnya di semua tingkat (Mudah lebih jarang menimbang dan menunggu gerombolan yang lebih besar): menyerang gerombolan atau kota yang sedang diserbunya, melindungi kota atau penyerbunya, atau memulihkan yang banyak terluka. Bila perang sudah berlarut, tuahnya disimpan untuk menembus kota lawan. Tingkat Sulit ke atas menyingkirkan pasukannya selama aba-aba.
 
 ## Tahap 24: kabut, malam, dan musim (dipilih pemilik 2026-12-28)
 - **Kabut perang** seperti AoE II: yang belum didatangi gelap, yang sudah ditinggalkan meredup dengan bangunan yang pernah dilihat. Letak semua kerajaan dan kampung tetap tertulis di peta besar, sebab pemain memilih lawannya sendiri dari sana. Komputer memakai kabut yang sama: ia hanya menyerang yang pernah dilihatnya. Bisa dimatikan sebelum bermain.

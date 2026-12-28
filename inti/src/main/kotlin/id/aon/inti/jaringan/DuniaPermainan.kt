@@ -144,5 +144,6 @@ internal fun Perintah.jalankan(p: Permainan, nomor: Int): Int {
         Perintah.Jenis.UPETI -> p.kampung.getOrNull(angka[0])?.let { p.kirimUpeti(s, it).angka() } ?: 0
         Perintah.Jenis.NIAGA -> if (angka[0] < 0) p.suruhNiaga(regu, null) else p.kampung.getOrNull(angka[0])?.let { p.suruhNiaga(regu, it) } ?: 0
         Perintah.Jenis.OBOR -> p.padamkan(regu, angka[0] != 0)
+        Perintah.Jenis.TUAH -> p.kesaktian.lepaskan(s, angka[0], angka[1]).angka()
     }
 }

@@ -221,7 +221,7 @@ enum class Zaman(val nama: String, val makanan: Int, val emas: Int, val lama: Fl
 }
 
 /** Hal yang baru terjadi dan perlu terdengar. */
-enum class Bunyi { TEBANG, TAMBANG, PETIK, TERNAK, TERNAK_AYAM, TERNAK_DOMBA, BANGUN, PUKUL, GUGUR, ROBOH, BANGUNAN_SELESAI, UNIT_JADI, DISERANG, ZAMAN, MENANG, KALAH, KOKOK, DEWASA, PANAH, PANGKAT, TEMPA, KENTONGAN, KENTONGAN_AMAN, KERAJAAN_RUNTUH, CETBANG, KARAM, JARING, KAMPUNG_DIRANGKUL, KAMPUNG_DIREBUT, KAMPUNG_DISERANG, KAMPUNG_LEPAS, CUKAI, CUKAI_DIBAYAR, HARIMAU, MUSIM }
+enum class Bunyi { TEBANG, TAMBANG, PETIK, TERNAK, TERNAK_AYAM, TERNAK_DOMBA, BANGUN, PUKUL, GUGUR, ROBOH, BANGUNAN_SELESAI, UNIT_JADI, DISERANG, ZAMAN, MENANG, KALAH, KOKOK, DEWASA, PANAH, PANGKAT, TEMPA, KENTONGAN, KENTONGAN_AMAN, KERAJAAN_RUNTUH, CETBANG, KARAM, JARING, KAMPUNG_DIRANGKUL, KAMPUNG_DIREBUT, KAMPUNG_DISERANG, KAMPUNG_LEPAS, CUKAI, CUKAI_DIBAYAR, HARIMAU, MUSIM, TUAH_SIAP, TUAH_DILEPAS, TUAH_KUTUKAN, TUAH_AMUK, TUAH_PERISAI, TUAH_PEMULIHAN, TUAH_BADAI }
 
 class Kejadian(val bunyi: Bunyi, val x: Float, val y: Float, val pihak: Int)
 
@@ -512,6 +512,8 @@ internal class Pihak(val nomor: Int, val kerajaan: Kerajaan, var kendali: Kendal
     var zaman = Zaman.WANUA
     /** Detik penelitian zaman berikutnya; kurang dari nol bila tidak sedang diteliti. */
     var naik = -1f
+    /** Detik pengisian tuahnya, sampai [Tuah.LAMA_ISI]. */
+    var tuah = 0f
     /** Tingkat tiap [Ilmu], yang sedang ditempa, dan detik pengerjaannya. */
     val ilmu = IntArray(Ilmu.values().size)
     var tempa: Ilmu? = null
@@ -595,6 +597,7 @@ class Permainan(
     internal val cukai: Cukai
     internal val rimba: Rimba
     internal val riwayat = Riwayat(this)
+    internal val kesaktian = Kesaktian(this)
     val kabut: Kabut
     internal val acakPintu = Acak(17)
 
@@ -2783,6 +2786,7 @@ class Permainan(
         pulihkanPasukan(detik)
         perkampungan.majukan(detik)
         cukai.majukan(detik)
+        kesaktian.majukan(detik)
         for (s in pihak) {
             // Pegawai yang gugur baru diganti sesudah jeda panjang.
             if (s.unit.any { it.pegawai && !it.tukang && it.nyawa <= 0 }) s.jedaPegawai = DETIK_GANTI_PEGAWAI
@@ -3201,6 +3205,7 @@ class Permainan(
         }
         satuanKhas(w)?.let { if (it.khas!!.semangat != 1f && didampingi(w, it, w.pihak)) n *= it.khas.semangat }
         if (disemangati(w)) n *= Datu.SEMANGAT
+        if (!w.jenis.liar) n *= kesaktian.serangan(w.pihak, w.x, w.y)
         satuanKhas(korban)?.let { if (it.khas!!.gentar != 1f && didampingi(w, it, korban.pihak)) n *= it.khas.gentar }
         return n
     }
@@ -3220,6 +3225,7 @@ class Permainan(
             if (k.tahanKota != 1f && pihak[w.pihak].gedung.any { it.selesai && !it.runtuh && jarakKe(w, it) <= Khas.JARI_KOTA }) n *= k.tahanKota
         }
         satuanKhas(w)?.let { if (it.khas!!.lindungi != 1f && didampingi(w, it, w.pihak)) n *= it.khas.lindungi }
+        if (!w.jenis.liar) n *= kesaktian.tahanan(w.pihak, w.x, w.y)
         return n
     }
 
@@ -3412,7 +3418,7 @@ class Permainan(
         if (k.pulihMenang > 0f && w.nyawa > 0) w.nyawa = minOf(w.nyawaPenuh, w.nyawa + (w.nyawaPenuh * k.pulihMenang).roundToInt())
     }
 
-    private fun lukaMenara(b: Bangunan, korban: Warga) = (pertahanan.daya(b) * tahananKhas(korban, true) * (if (korban.jenis.laut) MENARA_KE_KAPAL else JenisUnit.PEMANAH.unggul(korban.jenis)) *
+    private fun lukaMenara(b: Bangunan, korban: Warga) = (pertahanan.daya(b) * kesaktian.serangan(b.pihak, b.x + 0.5f, b.y + 0.5f) * tahananKhas(korban, true) * (if (korban.jenis.laut) MENARA_KE_KAPAL else JenisUnit.PEMANAH.unggul(korban.jenis)) *
         (1f - Ilmu.PERISAI_PER_TINGKAT * tingkatIlmu(korban, Ilmu.PERISAI))).roundToInt()
 
     private fun lukaiOlehMenara(korban: Warga, b: Bangunan) {
@@ -3478,9 +3484,28 @@ class Permainan(
         return korban.tangkisan == 0
     }
 
-    private fun kurangi(korban: Warga, luka: Int) {
+    /** Terkena tuah pihak [nomor]. Datu tidak pernah gugur karenanya. */
+    internal fun lukaiOlehTuah(korban: Warga, luka: Float, nomor: Int) {
+        val terasa = (luka * kesaktian.tahanan(korban.pihak, korban.x, korban.y)).roundToInt()
+        if (korban.jenis == JenisUnit.DATU && korban.nyawa <= maxOf(1, terasa)) korban.nyawa = 1
+        else kurangi(korban, terasa, terdengar = false)
+        if (korban.nyawa <= 0) pihak[nomor].catatan.catatKemenangan(korban)
+    }
+
+    /** Bangunan [b] terkena tuah pihak [nomor]. Bangunan pusat tidak pernah roboh karenanya. */
+    internal fun gempurOlehTuah(b: Bangunan, luka: Float, nomor: Int) {
+        if (b.pihak == sudut) peringatkan(b.x.toFloat(), b.y.toFloat())
+        pihak[b.pihak].terancam = DETIK_AMAN
+        val sisa = b.nyawa - maxOf(1, (luka * kesaktian.tahanan(b.pihak, b.x + 0.5f, b.y + 0.5f)).roundToInt())
+        b.nyawa = maxOf(if (b.jenis == JenisBangunan.CANDI) 1 else 0, sisa)
+        if (!b.runtuh) return
+        pihak[nomor].catatan.merobohkan++
+        runtuhkan(b)
+    }
+
+    private fun kurangi(korban: Warga, luka: Int, terdengar: Boolean = true) {
         if (korban.pihak == sudut) peringatkan(korban.x, korban.y)
-        catat(Bunyi.PUKUL, korban.x, korban.y, korban.pihak)
+        if (terdengar) catat(Bunyi.PUKUL, korban.x, korban.y, korban.pihak)
         korban.kena = DETIK_KEDIP
         korban.lamaTenang = 0f
         korban.nyawa -= maxOf(1, luka)
@@ -3558,7 +3583,8 @@ class Permainan(
         pihak[b.pihak].terancam = DETIK_AMAN
         ungkap(penyerang)
         val luka = penyerang.daya * penyerang.jenis.gempur * (if (penyerang.jenis.golongan == JenisUnit.GAJAH) 1f else b.jenis.tahan) * (1f + Ilmu.BILAH_PER_TINGKAT * tingkatIlmu(penyerang, Ilmu.BILAH)) *
-            if (disemangati(penyerang)) Datu.SEMANGAT else 1f
+            (if (disemangati(penyerang)) Datu.SEMANGAT else 1f) *
+            kesaktian.serangan(penyerang.pihak, penyerang.x, penyerang.y) * kesaktian.tahanan(b.pihak, b.x + 0.5f, b.y + 0.5f)
         b.nyawa = maxOf(0, b.nyawa - maxOf(1, luka.roundToInt()))
         if (!pihak[b.pihak].manusia && penyerang.nyawa > 0) panggil(pihak[b.pihak], b.x + 0.5f, b.y + 0.5f, penyerang)
         if (!b.runtuh) return
@@ -3701,6 +3727,8 @@ class Permainan(
     }
 
     private fun pulang(w: Warga) {
+        // Posnya sedang diterjang tuah lawan: tunggu sampai reda.
+        if (pihak[w.pihak].komputer?.juruTuah?.sedangMenyingkir(w) == true) return
         if (hypot(w.posX - w.x, w.posY - w.y) < 0.8f) {
             w.mundur = false
             return
@@ -3726,7 +3754,8 @@ class Permainan(
 
     /** Petak per detik: di jalan kecepatan jalan kaki biasa, di tanah dan rumput lebih pelan. */
     // Di sungai orang berenang, kecuali di atas jembatan.
-    private fun laju(w: Warga) = lajuMedan(w) * (if (w.tertahan > 0f) Khas.LAJU_TERTAHAN else 1f) * if (w.padam) Sergapan.LAJU else 1f
+    private fun laju(w: Warga) = lajuMedan(w) * (if (w.tertahan > 0f) Khas.LAJU_TERTAHAN else 1f) * (if (w.padam) Sergapan.LAJU else 1f) *
+        if (w.jenis.liar) 1f else kesaktian.laju(w.pihak, w.x, w.y)
 
     private fun lajuMedan(w: Warga) = if (w.jenis.laut) w.laju * LAJU_LAUT else w.laju * if (peta.jalanTanah[petak(w)]) LAJU_DI_JALAN
     else LAJU_DI_JALAN / Jalur.LAJU_JALAN * when (peta.medan(w.x.toInt(), w.y.toInt())) {

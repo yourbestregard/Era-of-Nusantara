@@ -12,6 +12,7 @@ import id.aon.inti.Warga
 import id.aon.inti.alasanTidakBisaBeli
 import id.aon.inti.alasanTidakBisaJual
 import id.aon.inti.alasanTidakBisaPindah
+import id.aon.inti.alasanTidakBisaTuah
 import id.aon.inti.alasanTidakBisaUpeti
 import id.aon.inti.bisaBerdagang
 import id.aon.inti.bisaPadamkanObor
@@ -118,5 +119,6 @@ class Penyuruh(private val p: Permainan, private val kirim: ((String) -> Unit)? 
 
     fun naikZaman() = p.alasanTidakBisaNaik() == null && suruh(Perintah.Jenis.NAIK_ZAMAN)
     fun tempa(i: Ilmu) = p.alasanTidakBisaTempa(i) == null && suruh(Perintah.Jenis.TEMPA, i.ordinal)
+    fun tuah(x: Int, y: Int) = p.alasanTidakBisaTuah() == null && p.alasanTidakBisaTuah(x, y) == null && suruh(Perintah.Jenis.TUAH, x, y)
     fun kentongan() = suruh(Perintah.Jenis.KENTONGAN, if (p.berlindung) 0 else 1)
 }

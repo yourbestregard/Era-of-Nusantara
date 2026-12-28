@@ -61,6 +61,8 @@ class Perintah(val jenis: Jenis, val unit: List<Int> = emptyList(), vararg val a
         NIAGA("ng", 1),
         /** 1 = padamkan, 0 = nyalakan */
         OBOR("ob", 1),
+        /** petak yang dituju tuahnya */
+        TUAH("tu", 2, false),
     }
 
     fun tulis() = "${jenis.kode};${unit.joinToString(",")};${angka.joinToString(",")}"
