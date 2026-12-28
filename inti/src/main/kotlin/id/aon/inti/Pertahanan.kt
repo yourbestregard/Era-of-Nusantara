@@ -130,7 +130,7 @@ internal class Pertahanan(private val p: Permainan) {
             val cx = b.x + 0.5f
             val cy = b.y + 0.5f
             val sasaran = ArrayList<Warga>()
-            p.lawanSekitar(s.nomor, cx, cy, jangkau) { o, _ -> sasaran.add(o) }
+            p.lawanSekitar(s.nomor, cx, cy, jangkau) { o, _ -> if (o.asal != s.nomor || !p.pengobatan.ditahan(o)) sasaran.add(o) }
             // Yang bersenjata lebih dulu, lalu yang terdekat.
             sasaran.sortWith(compareBy<Warga> { hypot(it.x - cx, it.y - cy) + if (it.tempur) 0f else jangkau }.thenBy { it.id })
             if (sasaran.isEmpty()) sasaran.add(p.rimba.harimauDekat(cx, cy, jangkau) ?: continue)

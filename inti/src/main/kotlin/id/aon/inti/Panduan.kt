@@ -383,11 +383,12 @@ object Panduan {
     }
 
     private fun tipuDaya() = Bab(
-        "Telik sandi, anjing, dan dukun", "Menyusup, menjaga, dan menyihir",
+        "Telik sandi, dukun, dan tabib", "Menyusup, menjaga, menyihir, dan menyembuhkan",
         listOf(
             Butir(
                 "Bertugas sendiri-sendiri",
-                "Ketiganya tidak ikut terpilih dengan tombol Pasukan, tidak merebut kampung, dan tidak masuk menara. Ketuk orangnya untuk memilihnya.",
+                "Telik sandi, anjing, dan dukun tidak ikut terpilih dengan tombol Pasukan: ketuk orangnya untuk memilihnya. Tabib ikut, supaya selalu mengiringi pasukanmu.",
+                "Keempatnya tidak merebut kampung dan tidak masuk menara.",
                 "Korbannya selalu diberi tahu: siapa yang mencuri, siapa yang menyihir, dan di mana.",
             ),
             satuan(Latihan.TELIK_SANDI),
@@ -423,8 +424,16 @@ object Panduan {
                 "Melawan dukun",
                 "Ikuti cahaya hijau dari orangmu yang disihir: di ujungnya ada dukun itu. Begitu ia gugur, orangmu langsung kembali.",
                 "Pemanah dan menara menjangkaunya lebih jauh daripada mantranya. Ia juga kewalahan bila didatangi beberapa orang sekaligus.",
-                "Orang sejauh ${Permainan.JARI_TABIB.toInt()} petak dari balai tabib kerajaannya sendiri kebal dari mantra.",
+                "Orang sejauh ${Permainan.JARI_TABIB.toInt()} petak dari balai tabib kerajaannya sendiri kebal dari mantra. Jauh dari kota, tabiblah yang melindungi mereka.",
                 contoh = Contoh.Gedung(JenisBangunan.BALAI_TABIB),
+            ),
+            satuan(Latihan.TABIB),
+            Butir(
+                "Memakai tabib",
+                "Bawa ia bersama pasukanmu: orang sejauh ${JARI_PENGOBATAN.toInt()} petak darinya tidak mempan disihir. Saat pasukanmu menyerang, ia menunggu di belakang mereka.",
+                "Selama ia berhenti, yang terluka di sekitarnya pulih sesudah pertempuran reda, lebih lambat daripada di dekat candi atau balai tabib.",
+                "Orangmu sudah telanjur disihir? Pilih tabibmu, lalu ketuk orang itu. Sesudah ${Pengobatan.LAMA_BEBAS.toInt()} detik didampingi, ia bebas, dan selama itu kalian tidak saling menyerang.",
+                "Ia lambat dan tidak bersenjata, jadi incar tabib lawan lebih dulu bila kamu memakai dukun.",
             ),
         ),
     )
@@ -685,6 +694,7 @@ object Panduan {
                     "Menyesuaikan jumlah dan jenis pasukannya dengan pasukanmu.".takeIf { k.imbangi },
                     "Menjaga lumbungnya dengan anjing dan sesekali mengirim telik sandi.".takeIf { k.anjing > 0 && k.dukun == 0 },
                     "Memakai anjing penjaga, telik sandi, dan dukun, serta memeriksa prajurit yang mencurigakan di kotanya.".takeIf { k.dukun > 0 },
+                    "Melatih tabib begitu mengenal dukun lawan.".takeIf { k.tabib > 0 },
                     "Langsung mengincar candimu, menyerang saat kamu lengah, dan mundur bila kalah jumlah.".takeIf { k.cerdik },
                 ),
             )

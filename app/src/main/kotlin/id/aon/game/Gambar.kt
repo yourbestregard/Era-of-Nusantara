@@ -133,6 +133,7 @@ class Gambar(private val aset: AssetManager) {
             JenisUnit.TELIK_SANDI to khusus("telik_sandi") { _, a -> "telik_sandi_0_$a" },
             JenisUnit.ANJING to khusus("anjing") { f, a -> "serang_anjing_${f}_$a" },
             JenisUnit.DUKUN to khusus("dukun") { f, a -> "serang_dukun_${f}_$a" },
+            JenisUnit.TABIB to khusus("tabib") { f, a -> "serang_tabib_${f}_$a" },
         ) + datu() + khas(laut = false) { k, j ->
             Pasukan(
                 asli(9) { f, a -> "${k}_${f}_$a" }, asli(if (Postur.dari(j) == Postur.ORANG) 12 else 8) { f, a -> "serang_${k}_${f}_$a" },

@@ -307,7 +307,7 @@ def badan(m, g, kain, z0, kulit, langkah):
             m.batang((0.076 * math.cos(a), 0.076 * math.sin(a), 0.21 + z0), (0.105 * math.cos(a), 0.105 * math.sin(a), 0.105 + z0 + 0.01 * (k % 3)), 0.011, warnai(SABUT, 0.8 + 0.13 * (k % 3)), 4)
     else:                       # celana dengan kain pendek di pinggang
         m.kerucut(0, 0, 0.135 + z0, 0.09, 0.077, 0.09, kain, 12); m.kerucut(0, 0, 0.135 + z0, 0.093, 0.091, 0.011, logam, 12)
-    kulit_dada = {'jubah': kain, 'baju': (56, 50, 58) if g.get('gelap') else kain, 'rantai': (132, 136, 148)}.get(atas, kulit)
+    kulit_dada = {'jubah': kain, 'baju': (56, 50, 58) if g.get('gelap') else g.get('baju', kain), 'rantai': (132, 136, 148)}.get(atas, kulit)
     m.kerucut(0, 0, 0.215 + z0, 0.076 * lebar, 0.09 * lebar, 0.12, kulit_dada, 12)
     m.kerucut(0, 0, 0.215 + z0, 0.081 * lebar, 0.081 * lebar, 0.028, logam if atas == 'zirah' else gelap, 12)
     m.bola(0.09 * lebar, 0, 0.228 + z0, 0.018, 0.024, 0.02, logam, 8, 5)
@@ -428,7 +428,7 @@ def orang(kode, fase=0, serang=None, duduk=False, tangan=None):
         m.bola(a * 0.86, s, 0.045, 0.033, 0.033, 0.009, logam, 8, 4)
     pinggang = len(m.tri)
     badan(m, g, kain, z, kulit, langkah if fase else 0.5)
-    lengan = {'jubah': kain, 'baju': (56, 50, 58) if g.get('gelap') else kain, 'rantai': (132, 136, 148)}.get(g['atas'])
+    lengan = {'jubah': kain, 'baju': (56, 50, 58) if g.get('gelap') else g.get('baju', kain), 'rantai': (132, 136, 148)}.get(g['atas'])
     for s, ujung in ((-1, kanan), (1, kiri)):
         bahu = np.array((0, s * 0.093 * g.get('gemuk', 1.0), 0.312 + z)); u = np.array(ujung, float)
         siku = bahu + (u - bahu) * 0.5

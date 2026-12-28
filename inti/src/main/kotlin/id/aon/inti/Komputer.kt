@@ -40,9 +40,10 @@ enum class Kesulitan(
     val pedagang: Int = 1,
     /** Kelipatan waktu serangan pertama ketika kotanya mulai dipagari; 0 = tidak pernah. */
     val pagar: Float = 0f,
-    /** Anjing penjaga dan dukun yang ingin dimilikinya. */
+    /** Anjing penjaga, dukun, dan tabib yang ingin dimilikinya; tabib hanya sesudah ia mengenal dukun lawan. */
     val anjing: Int = 0,
     val dukun: Int = 0,
+    val tabib: Int = 0,
     /** Detik antara dua telik sandi yang dikirimnya; 0 = tidak pernah. */
     val telik: Float = 0f,
     /** Sekian detik seorang telik sandi di dekat pasukannya sebelum ia curiga; 0 = tidak pernah curiga sendiri. */
@@ -51,10 +52,10 @@ enum class Kesulitan(
     // Modal dan kecepatan kerja semua tingkat sama dengan pemain; bedanya hanya kecerdasan.
     MUDAH(1, "Mudah", 720f, 3, 6, 9, 2, 1, 1, 2f, 780f, 1500f),
     SEDANG(0, "Sedang", 420f, 5, 12, 12, 3, 1, 2, 1.5f, 480f, 900f, membela = true, menara = 1, perahu = 1, kapalPerang = 1, kampung = 2, pedagang = 2, pagar = 1.6f, anjing = 1, telik = 330f),
-    SULIT(2, "Sulit", 330f, 5, 18, 18, 4, 2, 3, 0.5f, 360f, 720f, membela = true, imbangi = true, menara = 2, perahu = 2, kapalPerang = 3, kampung = 3, pedagang = 3, pagar = 1.5f, anjing = 2, dukun = 1, telik = 240f, curiga = 14f),
+    SULIT(2, "Sulit", 330f, 5, 18, 18, 4, 2, 3, 0.5f, 360f, 720f, membela = true, imbangi = true, menara = 2, perahu = 2, kapalPerang = 3, kampung = 3, pedagang = 3, pagar = 1.5f, anjing = 2, dukun = 1, tabib = 1, telik = 240f, curiga = 14f),
     SANGAT_SULIT(
         3, "Sangat Sulit", 240f, 6, 24, 20, 5, 3, 4, 0.25f, 300f, 600f, tambahGelombang = 4,
-        membela = true, imbangi = true, cerdik = true, menara = 3, perahu = 3, kapalPerang = 5, kampung = 5, pedagang = 4, pagar = 1.7f, anjing = 3, dukun = 2, telik = 170f, curiga = 8f,
+        membela = true, imbangi = true, cerdik = true, menara = 3, perahu = 3, kapalPerang = 5, kampung = 5, pedagang = 4, pagar = 1.7f, anjing = 3, dukun = 2, tabib = 2, telik = 170f, curiga = 8f,
     ),
 }
 

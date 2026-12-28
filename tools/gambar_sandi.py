@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Telik sandi, dukun, dan anjing penjaga.
+"""Telik sandi, dukun, tabib, dan anjing penjaga.
 
 Satu gambar untuk semua kerajaan: kainnya merah Sriwijaya, lalu diganti game menjadi warna pemiliknya
 (`RupaKerajaan.pewarnaMerah`). Dukunnya diilhami tongkat dan kalung taring para datu dan balian; susunannya
-rekaan. Telik sandi yang sedang menyamar tidak punya gambar sendiri: ia digambar sebagai prajurit lawannya.
+rekaan. Tabibnya memercikkan air dengan seikat daun, seperti orang menepung tawar. Telik sandi yang sedang menyamar tidak punya gambar sendiri: ia digambar sebagai prajurit lawannya.
 Dari akar repositori: python3 tools/gambar_sandi.py [awal nama ...], sekitar setengah menit untuk semuanya
 """
 import math, multiprocessing, os, sys
@@ -11,11 +11,12 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from buat_gambar import JALAN, KELUAR, R, REBAH, Model, kurva, render, warnai
-from gambar_khas import EMAS, GADING, HITAM, PUTIH, WARNA, orang, tergeletak
+from gambar_khas import EMAS, GADING, HITAM, PUTIH, ROTAN, WARNA, orang, tergeletak
 
 KAIN = WARNA['sriwijaya']
 MALAM = (52, 48, 60)
 SIHIR = 8       # bingkai satu putaran merapal
+RAWAT = 8       # bingkai satu putaran memercikkan air
 GIGIT = 8       # bingkai satu gigitan; 0 = giginya mengenai lawan
 
 def merunduk(m, condong):
@@ -96,6 +97,60 @@ def dukun(fase=0, sihir=None, rebah=0.0):
     merunduk(m, 0.2 if sihir is None else 0.05)
     return tergeletak(m, rebah) if rebah else m
 
+# ---------- tabib ----------
+TABIB = dict(bawah='kain', atas='baju', kepala='ikat', senjata='kosong', gerak='pukul', logam=EMAS, kain=KAIN, baju=(238, 232, 214))
+DAUN = ((78, 150, 62), (106, 176, 74), (58, 122, 58))
+# Memercikkan: (saat, daun maju, daun terangkat, air di udara 0..1); daunnya dicelupkan ke bokor, diangkat, lalu dikibaskan
+PERCIK = ((0, 0.0, 0.0, 0.0), (0.2, 0.0, -0.3, 0.0), (0.5, -0.1, 1.0, 0.0), (0.68, 1.0, 0.55, 0.3), (0.85, 0.8, 0.2, 1.0), (1, 0.0, 0.0, 1.0))
+
+def seikat_daun(m, h, condong, panjang=0.13):
+    """Daun obat yang digenggam di [h]; [condong] = miringnya ke depan."""
+    h = np.array(h, float)
+    d = np.array((math.sin(condong), 0, math.cos(condong)))
+    m.batang(h - d * 0.03, h + d * 0.05, 0.012, (112, 92, 52), 5)
+    for k in range(-2, 3):
+        q = h + d * (panjang - abs(k) * 0.018) + (0, k * 0.036, 0)
+        m.batang(h + d * 0.03, h + (q - h) * 0.7, 0.012, DAUN[2], 4); m.bola(*(h + (q - h) * 0.82), 0.022, 0.019, 0.032, DAUN[k % 2], 7, 5)
+
+def tabib(fase=0, rawat=None, rebah=0.0):
+    """Berbaju putih dengan selempang sewarna kerajaannya, menggendong bakul daun obat dan membawa bokor air;
+    [rawat] = saat (0..1) dalam satu putaran memercikkan air."""
+    langkah = 2 * math.pi * (fase - 1) / JALAN if fase else 0
+    z = 0.012 * abs(math.sin(langkah)) if fase else 0
+    ayun = 0.05 * math.cos(langkah) if fase else 0
+    air = 0.0
+    if rawat is None: kanan, kiri, condong = (0.09 - ayun * 0.8, -0.13, 0.25 + z), (0.13, 0.075, 0.27 + z), 0.35
+    else:
+        maju, naik, air = kurva(PERCIK, rawat)
+        kanan, kiri, condong = (0.17 + 0.09 * maju, -0.05 - 0.02 * naik, 0.33 + 0.13 * naik), (0.17, 0.07, 0.27), 0.5 + 0.9 * maju - 0.5 * naik
+    m = orang(TABIB, fase, tangan=(kanan, kiri))
+    # selempang dan ikat pinggang lebar sewarna kerajaannya
+    for x in (0.086, -0.086): m.batang((x, -0.066, 0.325 + z), (x * 0.95, 0.06, 0.23 + z), 0.026, KAIN, 6)
+    m.kerucut(0, 0, 0.21 + z, 0.087, 0.084, 0.034, KAIN, 14)
+    m.batang((0.06, 0.06, 0.215 + z), (0.085, 0.085, 0.12 + z), 0.018, KAIN, 5)
+    # janggut tipis beruban
+    kz = 0.395 + z
+    for k in range(3): m.batang((0.054, (k - 1) * 0.014, kz - 0.04), (0.07, (k - 1) * 0.008, kz - 0.085), 0.011, (150, 146, 146), 5)
+    # bakul rotan di punggung, penuh daun obat
+    m.kerucut(-0.135, 0, 0.19 + z, 0.05, 0.075, 0.13, ROTAN, 12)
+    for k in range(3): m.kerucut(-0.135, 0, 0.2 + k * 0.042 + z, 0.057 + k * 0.007, 0.059 + k * 0.007, 0.01, warnai(ROTAN, 0.7), 12)
+    m.kerucut(-0.135, 0, 0.312 + z, 0.08, 0.08, 0.014, warnai(ROTAN, 1.15), 12)
+    for k in range(9):
+        a = k * 2.4; r = 0.02 + 0.045 * (k % 3) / 2
+        m.bola(-0.135 + r * math.cos(a), r * math.sin(a), 0.345 + 0.016 * ((k * 2) % 3) + z, 0.032, 0.026, 0.03, DAUN[k % 3], 7, 5)
+    for s in (-1, 1): m.batang((-0.1, s * 0.055, 0.31 + z), (0.03, s * 0.075, 0.338 + z), 0.01, warnai(ROTAN, 0.7), 5)
+    # bokor kuningan berisi air di tangan kiri
+    b = np.array(kiri) + (0.035, -0.012, 0.012)
+    m.kerucut(*(b - (0, 0, 0.012)), 0.026, 0.056, 0.04, EMAS, 12); m.kerucut(*(b + (0, 0, 0.026)), 0.049, 0.049, 0.004, (150, 214, 236), 12)
+    seikat_daun(m, kanan, condong)
+    if 0 < air < 1:             # butir air berjatuhan di depannya
+        for k in range(7):
+            s = (k - 3) * 0.17
+            jauh = 0.3 + 0.16 * air + 0.03 * (k % 3)
+            m.bola(jauh * math.cos(s), jauh * math.sin(s) - 0.03, 0.42 - 0.26 * air ** 1.5 + 0.03 * (k % 2), 0.013, 0.013, 0.017, (176, 230, 246), 6, 4)
+    if rawat is not None: merunduk(m, 0.12)
+    return tergeletak(m, rebah) if rebah else m
+
 # ---------- anjing penjaga ----------
 # (saat, badan depan terangkat, kepala terjulur, mulut menganga)
 TERKAM = ((0, 0.35, 1.0, 0.35), (0.18, 0.1, 0.7, 0.1), (0.45, 0.0, 0.0, 0.0), (0.72, 0.8, 0.35, 0.9), (0.9, 0.7, 0.9, 1.0), (1, 0.35, 1.0, 0.35))
@@ -160,6 +215,7 @@ def anjing(lari=None, gigit=None, duduk=False, rebah=0.0):
 UKURAN = {
     'telik': dict(lebar=84, tinggi=80, ax=42, ay=66, bayang=0.28, derau=0),
     'dukun': dict(lebar=108, tinggi=112, ax=54, ay=86, bayang=0.3, derau=0),
+    'tabib': dict(lebar=96, tinggi=84, ax=48, ay=66, bayang=0.3, derau=0),
     'anjing': dict(lebar=96, tinggi=78, ax=48, ay=54, bayang=0.32, derau=0),
     'roboh': dict(lebar=112, tinggi=96, ax=56, ay=70, bayang=0.28, derau=0),
 }
@@ -170,11 +226,13 @@ def daftar():
     for a in range(8):
         for f in range(JALAN + 1):
             t += [(f'telik_sandi_{f}_{a}', 'telik', dict(fase=f), a, 'telik'), (f'dukun_{f}_{a}', 'dukun', dict(fase=f), a, 'dukun'),
+                  (f'tabib_{f}_{a}', 'tabib', dict(fase=f), a, 'tabib'),
                   (f'anjing_{f}_{a}', 'anjing', dict(lari=(f - 1) / JALAN) if f else {}, a, 'anjing')]
         t += [(f'serang_dukun_{f}_{a}', 'dukun', dict(sihir=f / SIHIR), a, 'dukun') for f in range(SIHIR)]
+        t += [(f'serang_tabib_{f}_{a}', 'tabib', dict(rawat=f / RAWAT), a, 'tabib') for f in range(RAWAT)]
         t += [(f'serang_anjing_{f}_{a}', 'anjing', dict(gigit=f / GIGIT), a, 'anjing') for f in range(GIGIT)]
         t += [(f'anjing_duduk_{a}', 'anjing', dict(duduk=True), a, 'anjing')]
-        for j, buat, u in (('telik_sandi', 'telik', 'roboh'), ('dukun', 'dukun', 'roboh'), ('anjing', 'anjing', 'anjing')):
+        for j, buat, u in (('telik_sandi', 'telik', 'roboh'), ('dukun', 'dukun', 'roboh'), ('tabib', 'tabib', 'roboh'), ('anjing', 'anjing', 'anjing')):
             t += [(f'rebah_{j}_{f}_{a}' if f < REBAH else f'jasad_{j}_{a}', buat, dict(rebah=(f + 1) / (REBAH + 1)), a, u) for f in range(REBAH + 1)]
     return t
 

@@ -39,20 +39,20 @@ Rancangan:
 - [x] APK dirakit di PR #17 (84 MB), 454 uji lulus. Pemilik memilih menunggu unit baru (tahap 27) dan editor peta (tahap 28), lalu ketiganya terbit bersama (2026-12-28 19:00)
 - [ ] Dicoba di HP
 
-## Dikerjakan: tahap 27, telik sandi, anjing penjaga, dan dukun (permintaan pemilik 2026-12-28 18:14)
+## Dikerjakan: tahap 27, telik sandi, anjing penjaga, dukun, dan tabib (permintaan pemilik 2026-12-28 18:14)
 **Cabang:** `claude/project-thread-livhfg`, PR #18, dari `main` sesudah PR #15 dan **sudah berisi cabang tim dan perdamaian (PR #17)**. Urutan menggabungkan: PR #17, PR #18, lalu editor peta (tahap 28), supaya ketiganya terbit bersama. Simpanan versi 15.
 
 - [x] 27a `inti/`: aturan telik sandi (menyamar, menyusup), anjing penjaga (mencium, menerkam, paling banyak 5), dukun (merapal, mengendalikan satu orang), penangkalnya, simpanan, uji
 - [x] 27b Komputer memakai dan melawan ketiganya menurut tingkatnya; angka diseimbangkan lewat simulasi
 - [x] 27c Gambar, bunyi, tampilan (samaran, garis sihir, pemberitahuan), panduan, README, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
 - [x] 27d Disatukan dengan tahap 29: sekutu mengenali telik sandi, tidak bisa disusupi atau disihir, dan berbagi penciuman anjing serta hasil mengintip; 498 uji lulus
-- [ ] 27e **Tabib** (permintaan pemilik 2026-12-29 05:30), dilatih di balai tabib, paling banyak 3, tidak bisa menyerang:
+- [x] 27e **Tabib** (permintaan pemilik 2026-12-29 05:30), dilatih di balai tabib, paling banyak 3, tidak bisa menyerang:
   - orang sendiri sejauh 4 petak darinya kebal dari mantra dukun, juga jauh dari kota
   - selama ia berhenti, yang terluka di sekitarnya pulih sesudah pertempuran reda, lebih lambat daripada di balai tabib
   - berdiri beberapa detik di dekat orang sendiri yang dikendalikan dukun membebaskannya
   - bot melatih dan memakainya; angkanya diseimbangkan lewat simulasi supaya dukun tetap berguna
-  - gambar, tampilan, panduan, README, situs, catatan rilis; dipotret lewat Robolectric
-- [x] APK dirakit di PR #18 (85 MB), bersama tahap 29. Menunggu editor peta (tahap 28), lalu ketiganya terbit bersama
+  - gambar, tampilan, panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape; 508 uji lulus
+- [ ] APK dirakit lagi di PR #18, bersama tahap 29. Menunggu editor peta (tahap 28), lalu semuanya terbit bersama
 - [ ] Dicoba di HP
 
 ## Tahap 30: gaya Lontar (dipilih pemilik 2026-12-28 18:45)
@@ -68,7 +68,7 @@ Rancangan:
 - [x] 30e Situs, panduan, foto lewat Robolectric, dan beban gambarnya
 - [x] APK dirakit di PR 16
 - [x] Kode PR #17, #18 (sampai `e3717745`), dan #19 sudah disatukan ke cabang ini, dan semua layar barunya memakai gaya Lontar: pilihan peta dan titik muncul, tim, statistik dan damai, room, editor peta, serta tanda telik sandi, anjing penjaga, dan dukun. `Gaya.EMAS`, `Gaya.DASAR`, dan `sudut` pada `Gaya.panel` dan `Perabot.latar` sengaja tidak ada lagi, supaya layar yang belum disesuaikan gagal dirakit dan tidak terbit dengan tulisan yang tidak terbaca
-- [ ] Unit Tabib (tahap 27e, dikerjakan di cabang PR #18): satukan dan sesuaikan sesudah selesai
+- [x] Unit Tabib (tahap 27e, PR #18 `827ea6e9`) disatukan dan disesuaikan
 - [ ] Digabung ke `main` paling akhir, sesudah PR #17, #18, dan #19 (pilihan pemilik 2026-12-29 05:31)
 - [ ] Dicoba di HP
 
@@ -834,7 +834,8 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
-- **2026-12-29** (Claude Opus 5.6): Gaya Lontar disatukan dengan tahap 27, 28, dan 29. Tombol dan cap kini lewat `Perabot.warnai` dan `isiCap`, jadi warna tulisannya selalu mengikuti warna latarnya. Bilah atas dan palet editor berada di atas bilah daun; "Terima damai" hijau di kartu maupun di layar statistik. Baris panjang di kartu bangunan, pesan, dan keterangan permainan tersimpan disambung ke baris berikutnya, tidak lagi dikecilkan sampai sulit dibaca. Nama panjang di tombol bergambar ("Pengawal Batanghari", "Zaman Kemaharajaan") ditulis dua baris. Peta buatan di layar persiapan tidak lagi terpotong saat mendatar. 516 uji `inti/` lulus; semua layar dipotret tegak dan mendatar di komputer. Belum dicoba di HP.
+- **2026-12-29** (Claude Opus 5.6): Gaya Lontar disatukan dengan tahap 27, 28, dan 29. Tombol dan cap kini lewat `Perabot.warnai` dan `isiCap`, jadi warna tulisannya selalu mengikuti warna latarnya. Bilah atas dan palet editor berada di atas bilah daun; "Terima damai" hijau di kartu maupun di layar statistik. Baris panjang di kartu bangunan, pesan, dan keterangan permainan tersimpan disambung ke baris berikutnya, tidak lagi dikecilkan sampai sulit dibaca. Nama panjang di tombol bergambar ("Pengawal Batanghari", "Zaman Kemaharajaan") ditulis dua baris. Peta buatan di layar persiapan tidak lagi terpotong saat mendatar. Tabib (tahap 27e) ikut disatukan; panduan, kartu balai tabib, dan lingkarannya di medan sudah terbaca tanpa diubah. 526 uji `inti/` lulus; semua layar dipotret tegak dan mendatar di komputer. Belum dicoba di HP.
+- **2026-12-29** (Claude Opus 5.6): Tahap 27e, tabib. Aturannya di `Pengobatan.kt`: kekebalan ditanyakan `Sihir.kebal`, lama didampingi disimpan di `Warga.bebas` (masih simpanan versi 15), dan lepasnya memakai `Kejadian` yang sudah ada (`SIHIR_LEPAS` dengan `jumlah = 1`), jadi tidak ada `Perintah` atau bunyi baru. Selama didampingi, orang yang dikendalikan dan kerajaannya sendiri tidak bisa saling melawan (`gencatan`), termasuk menara. Bila pasukan dan tabib terpilih bersama lalu orang yang disihir diketuk, hanya tabib yang berangkat. Tombol Pasukan mengikutkan tabib, dan saat menyerang ia berhenti 4,5 petak di belakang sasaran. Komputer Sulit ke atas baru melatihnya sesudah mengenal dukun lawan (`JuruSandi.waspada`). Pertarungan percobaan (168 kali): tabib menghapus keuntungan dukun dengan biaya kira-kira sama dan sedikit merugikan bila lawan tidak punya dukun; angkanya di `RANCANGAN.md`. Tujuh perang antarkomputer berakhir seperti sebelumnya, satu di antaranya tetap belum selesai sesudah dua jam. Belum dicoba di HP.
 - **2026-12-28** (Claude Opus 5.6): Tahap 30, gaya Lontar. Semua warna, huruf, dan panel diambil dari `Gaya`; urat daunnya ubin 8 KB yang diulang. Layar awal menjadi naskah lontar diam (`LayarAwal`); peta kota yang bisa digeser di sana dihapus karena isinya sama dengan peta di layar persiapan, begitu juga `Kamera` yang hanya dipakai olehnya. Saat mendatar dua bilah atas menyatu dan deret tombol bangunan berhenti sebelum tombol regu. Merah kini hanya untuk satu pilihan utama. Tepi hutan di dataran memakai bayangan (`tepi_teduh_*`), jadi garis lurus di sambungannya hilang; bayangan 21 bangunan pusat yang terpotong lurus juga diperbaiki. Dipotret lewat Robolectric tegak dan mendatar: layar awal, pengaturan, panduan, persiapan, room, obrolan, permainan siang dan malam, kartu bangunan, memindahkan, datu, tuah, peta besar, dan layar akhir. Beban gambar di komputer (400×890 dp, median 9 putaran): satu bingkai 37,8 ms sebelum dan 39,3 ms sesudah, perekaman perintah gambarnya 1,0 dan 1,1 ms; **belum diukur di HP**. 431 uji `inti/` lulus (dua uji `Kamera` ikut dihapus). Situs memakai warna, huruf, dan urat daun yang sama; diperiksa di lebar 1280 dan 390 piksel tanpa gambar rusak atau geser ke samping.
 - **2026-12-28** (Claude Opus 5.6): Ikon baru, jung dan matahari di daun lontar (`tools/buat_logo.py`): ikon adaptif dua lapis yang aman dipotong bulat, lapisan satu warna untuk HP yang mewarnai ikon mengikuti tema, serta lambang di layar awal dan situs. Belum dilihat di HP.
 - **2026-12-28** (Claude Opus 5.6): Nama game menjadi Kedatuan. Nama dan teks asal-usul di `inti/Tentang.kt`; `TentangTest` memeriksa nama di `strings.xml` dan kalimat yang sama di README dan situs. `applicationId` dan simpanan tetap bernama lama supaya versi yang terpasang bisa diperbarui; rilis `uji` memuat `Kedatuan.apk` dan salinannya bernama lama. Komentar kepala `server/nusantara/index.js` dibiarkan supaya sama persis dengan yang terpasang di Altare. 433 uji `inti/` lulus; layar awal dan Pengaturan dipotret lewat Robolectric, tegak dan mendatar; situs diperiksa di lebar 1280 dan 390 piksel.

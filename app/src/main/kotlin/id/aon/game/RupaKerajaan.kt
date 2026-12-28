@@ -13,7 +13,7 @@ import kotlin.math.sqrt
  */
 class RupaKerajaan private constructor(val kode: String, val rumpun: String, val warna: Int) {
     val pewarna = if (kode == rumpun) null else Pewarna(rumpun, warna)
-    /** Untuk gambar yang hanya ada satu dan berkain merah Sriwijaya, apa pun rumpunnya: telik sandi, dukun, dan anjing. */
+    /** Untuk gambar yang hanya ada satu dan berkain merah Sriwijaya, apa pun rumpunnya: telik sandi, dukun, tabib, dan anjing. */
     val pewarnaMerah = if (kode == "sriwijaya") null else Pewarna("sriwijaya", warna)
 
     /** Nama gambar bangunan [jenis] yang sudah jadi; [ragam] = pilihan rumah, zaman istana dan pasar, menara berisi, atau sisi darat dermaga. */
@@ -44,7 +44,7 @@ class RupaKerajaan private constructor(val kode: String, val rumpun: String, val
         JenisUnit.PRAJURIT -> "prajurit${if (rumpun == "sriwijaya") "" else "_$rumpun"}_0_1"
         JenisUnit.DATU -> "datu_${kode}_0_1"
         JenisUnit.PEDAGANG -> "pedagang_penuh_${rumpun}_0_1"
-        JenisUnit.TELIK_SANDI, JenisUnit.DUKUN -> "${jenis.name.lowercase()}_0_1"
+        JenisUnit.TELIK_SANDI, JenisUnit.DUKUN, JenisUnit.TABIB -> "${jenis.name.lowercase()}_0_1"
         JenisUnit.ANJING -> "anjing_duduk_0"
         // Kapal tampak dari samping; jung dengan layar terkembang.
         JenisUnit.PERAHU, JenisUnit.LANCARAN -> "${jenis.name.lowercase()}_${rumpun}_0_7"
