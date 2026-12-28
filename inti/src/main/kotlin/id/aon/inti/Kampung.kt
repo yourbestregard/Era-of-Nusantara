@@ -123,7 +123,7 @@ internal class Perkampungan(private val p: Permainan) {
             k.sisaHasil += k.letak.semenit * detik / 60f
             val n = k.sisaHasil.toInt()
             k.sisaHasil -= n
-            p.pihak[k.pemegang].stok[jenis.ordinal] += n
+            p.pihak[k.pemegang].terima(jenis, n)
         }
         if (periksa) jeda = 0f
     }
@@ -155,6 +155,7 @@ internal class Perkampungan(private val p: Permainan) {
     private fun rangkul(k: Kampung, nomor: Int, bunyi: Bunyi) {
         val lama = k.pemegang
         k.pemegang = nomor
+        p.pihak[nomor].catatan.kampung++
         k.perebut = -1
         k.kemajuan = 0f
         k.sisaHasil = 0f
@@ -281,7 +282,7 @@ internal fun Permainan.berdagang(w: Warga, detik: Float) {
         w.lamaTaruh += detik
         if (w.lamaTaruh < Niaga.DETIK_BONGKAR) return
         w.lamaTaruh = 0f
-        s.stok[Sumber.EMAS.ordinal] += w.muatan
+        s.terima(Sumber.EMAS, w.muatan, niaga = true)
         w.muatan = 0
         w.jenisMuatan = null
         w.mengantar = false

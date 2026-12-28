@@ -110,7 +110,7 @@ class Cukai internal constructor(private val p: Permainan) {
     }
 
     private fun terima(s: Pihak, b: Bangunan, emas: Int) {
-        s.stok[Sumber.EMAS.ordinal] += emas
+        s.terima(Sumber.EMAS, emas, niaga = true)
         b.cukai += emas
         b.cukaiTerakhir = emas
         p.catat(Bunyi.CUKAI, b.x + 0.5f, b.y + 0.5f, s.nomor)

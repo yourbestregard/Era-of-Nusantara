@@ -120,7 +120,7 @@ internal fun Perintah.jalankan(p: Permainan, nomor: Int): Int {
             else p.suruhPagar(s, j, angka[1], angka[2], angka[3], angka[4], regu).angka()
         }
         Perintah.Jenis.ISI_MENARA -> milik()?.let { p.suruhIsi(regu, it) } ?: 0
-        Perintah.Jenis.KOSONGKAN_MENARA -> milik()?.takeIf { it.jenis == JenisBangunan.MENARA }?.let { p.kosongkanMenara(it); 1 } ?: 0
+        Perintah.Jenis.KOSONGKAN_MENARA -> milik()?.takeIf { it.jenis == JenisBangunan.MENARA || it.jenis == JenisBangunan.CANDI }?.let { p.kosongkanMenara(it); 1 } ?: 0
         Perintah.Jenis.GERBANG -> milik()?.let { (p.suruhGerbang(s, it) != null).angka() } ?: 0
         Perintah.Jenis.BONGKAR -> milik()?.let { p.suruhBongkar(s, it).angka() } ?: 0
         Perintah.Jenis.PINTU -> milik()?.let { p.suruhPintu(it).angka() } ?: 0

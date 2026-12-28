@@ -145,7 +145,11 @@ enum class JenisUnit(
     /** Diburu warga untuk dagingnya; lari bila terluka. */
     RUSA("rusa", 14, 0, 0, 0, jeda = 1f, laju = 1f),
     /** Keluar dari hutan di malam hari, mengincar yang tidak bersenjata dan jauh dari api. */
-    HARIMAU("harimau", 90, 20, 11, 2, jeda = 1.3f, laju = 1f);
+    HARIMAU("harimau", 90, 20, 11, 2, jeda = 1.3f, laju = 1f),
+
+    // ---------- pilihan Lindungi Datu ----------
+    /** Penguasa kerajaan, seorang saja. Tangguh, tetapi kerajaannya runtuh bila ia gugur; lihat [Datu]. */
+    DATU("datu", 320, 80, 15, 4, jeda = 1.2f, laju = 1.1f);
 
     /** Satuan biasa yang paling mirip dengannya; satuan biasa bergolongan dirinya sendiri. */
     val golongan: JenisUnit = golongan ?: this
@@ -195,6 +199,7 @@ enum class JenisUnit(
         PEMANAH -> 0.15f
         JUNG_PERANG -> 1f
         LANCARAN -> 0.1f
+        DATU -> 0.5f
         else -> 0f
     }
 
@@ -213,6 +218,7 @@ enum class JenisUnit(
         KAPAL_DAGANG -> "berdagang ke kampung sahabat di tepi laut"
         RUSA -> "sekali berburu ${Rimba.DAGING} makanan"
         HARIMAU -> "keluar malam hari, takut api dan pasukan"
+        DATU -> "pasukan sejauh ${Datu.JARI.toInt()} petak darinya menyerang lebih kuat; bila ia gugur, kerajaannya runtuh"
         else -> khas!!.teks
     }
 

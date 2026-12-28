@@ -498,7 +498,7 @@ internal class Pihak(val nomor: Int, val kerajaan: Kerajaan, var kendali: Kendal
     val manusia get() = kendali == Kendali.MANUSIA
     /** Yang memutuskan bila [kendali] = KOMPUTER. */
     var komputer: Komputer? = null
-    /** Bangunan pusatnya sudah roboh. */
+    /** Bangunan pusatnya sudah roboh, atau datunya gugur. */
     var kalah = false
     /** Cheat: semua biaya tidak memotong stok, dan bangunan tanpa biaya. */
     var takTerbatas = false
@@ -530,7 +530,12 @@ internal class Pihak(val nomor: Int, val kerajaan: Kerajaan, var kendali: Kendal
             it.jenis == JenisBangunan.RUMAH && it.gambar == null && it.selesai && !it.runtuh
         } * Permainan.PER_RUMAH,
     )
-    val penduduk get() = unit.sumOf { if (it.pegawai) 0 else it.jenis.tempat }
+    val penduduk get() = unit.sumOf { if (it.pegawai || it.jenis == JenisUnit.DATU) 0 else it.jenis.tempat }
+    /** Penguasanya, hanya bila pilihan Lindungi Datu menyala. */
+    var datu: Warga? = null
+    /** Kerajaannya runtuh karena datunya gugur, bukan karena bangunan pusatnya roboh. */
+    var datuGugur = false
+    val catatan = Catatan()
     /** Unit hidup ditambah yang sedang dilatih. */
     val terisi get() = penduduk + gedung.sumOf { b -> b.daftarLatih.sumOf { it.unit.tempat } }
     val istana get() = gedung.firstOrNull { it.jenis == JenisBangunan.ISTANA && it.selesai && !it.runtuh }
@@ -589,6 +594,7 @@ class Permainan(
     internal val perkampungan: Perkampungan
     internal val cukai: Cukai
     internal val rimba: Rimba
+    internal val riwayat = Riwayat(this)
     val kabut: Kabut
     internal val acakPintu = Acak(17)
 
@@ -630,8 +636,10 @@ class Permainan(
             val x = s.kerajaan.x.toInt()
             val y = s.kerajaan.y.toInt() + 2
             val banyak = if (penjaga) WARGA_LAWAN + PRAJURIT_LAWAN else jumlahWarga
-            pencari[s.nomor].tujuanSekitar(x, y, pencari[s.nomor].nomorDaratan(y * peta.lebar + x), banyak).forEachIndexed { i, t ->
-                daftarkan(Warga(t % peta.lebar + 0.5f, t / peta.lebar + 0.5f, prajurit = penjaga && i >= WARGA_LAWAN, pihak = s.nomor))
+            val berdatu = if (susunan.aturan.datu) 1 else 0
+            pencari[s.nomor].tujuanSekitar(x, y, pencari[s.nomor].nomorDaratan(y * peta.lebar + x), banyak + berdatu).forEachIndexed { i, t ->
+                val jenis = if (i == banyak) JenisUnit.DATU else if (penjaga && i >= WARGA_LAWAN) JenisUnit.PRAJURIT else JenisUnit.WARGA
+                daftarkan(Warga(t % peta.lebar + 0.5f, t / peta.lebar + 0.5f, jenis, s.nomor))
             }
             s.stok[Sumber.KAYU.ordinal] = modalKayu
             s.stok[Sumber.MAKANAN.ordinal] = modalMakanan
@@ -660,6 +668,7 @@ class Permainan(
         w.nyawa += w.nyawaPenuh - biasa
         w.dikenal = 1 shl w.pihak
         s.unit.add(w)
+        if (w.jenis == JenisUnit.DATU) s.datu = w
         if (kisi.segar) kisi.tambah(w)
     }
 
@@ -696,8 +705,17 @@ class Permainan(
     /** Tingkat lawan pertama. */
     val kesulitan get() = (pihak.firstOrNull { it !== saya } ?: saya).kesulitan
     fun zaman(nomor: Int) = pihak[nomor].zaman
-    /** Bangunan pusat kerajaan itu sudah roboh. */
+    /** Kerajaan itu sudah runtuh: bangunan pusatnya roboh, atau [datuGugur]. */
     fun kalah(nomor: Int) = pihak[nomor].kalah
+    /** Penguasa kerajaan itu, bila pilihan Lindungi Datu menyala dan ia masih hidup. */
+    fun datu(nomor: Int = sudut) = pihak[nomor].datu?.takeIf { it.nyawa > 0 }
+    fun datuGugur(nomor: Int) = pihak[nomor].datuGugur
+    /** Mis. "Dapunta Hyang Sriwijaya". */
+    fun sebutanDatu(nomor: Int) = "${pihak[nomor].profil?.penguasa ?: "Datu"} ${pihak[nomor].kerajaan.nama}"
+    /** Yang sudah dikerjakan kerajaan itu sepanjang permainan. */
+    fun catatan(nomor: Int) = pihak[nomor].catatan
+    /** Detik antara dua titik di [Catatan.kekuatan]. */
+    val selangRiwayat get() = riwayat.selang
     fun warga(nomor: Int): List<Warga> = pihak[nomor].unit
     fun bangunan(nomor: Int): List<Bangunan> = pihak[nomor].gedung
     fun penduduk(nomor: Int) = pihak[nomor].penduduk
@@ -929,6 +947,7 @@ class Permainan(
      */
     fun kekuatan(nomor: Int): Int {
         val s = pihak[nomor]
+        if (s.kalah) return 0
         return s.unit.sumOf { ((it.nyawa.coerceAtLeast(0) + it.daya / it.jedaSerang * 5) / 5).toInt() } +
             s.gedung.filter { it.selesai && !it.runtuh && !it.jenis.dinding }.sumOf { it.nyawaPenuh / 100 } +
             s.zaman.ordinal * 50
@@ -1193,13 +1212,14 @@ class Permainan(
         kota.bangunkan(b, x, y)
     }
 
-    /** Suruh unit terpilih mengisi menara [b]. Mengembalikan jumlah yang berangkat. */
+    /** Suruh unit terpilih mengisi menara [b], atau datu berlindung di bangunan pusatnya. Mengembalikan jumlah yang berangkat. */
     fun isiMenara(b: Bangunan): Int = if (b.pihak != sudut) 0 else suruhIsi(saya.unit.filter { it.terpilih }, b)
 
     internal fun suruhIsi(calon: List<Warga>, b: Bangunan): Int {
-        if (b.jenis != JenisBangunan.MENARA || !b.selesai || b.runtuh) return 0
+        val pusat = b.jenis == JenisBangunan.CANDI
+        if (b.jenis != JenisBangunan.MENARA && !pusat || !b.selesai || b.runtuh) return 0
         val muat = b.jenis.tampung - b.orangDalam.size - pihak[b.pihak].unit.count { it.masukKe === b }
-        val regu = calon.filter { it.pihak == b.pihak && it.jenis.muatMenara && it.diKapal == null && it.didalam !== b }
+        val regu = calon.filter { it.pihak == b.pihak && it.jenis.muatMenara && (!pusat || it.jenis == JenisUnit.DATU) && it.diKapal == null && it.didalam !== b }
             .sortedBy { hypot(it.x - b.x, it.y - b.y) }.sortedByDescending { it.jenis.jarakJauh }.take(maxOf(0, muat))
         for (w in regu) {
             w.berhenti()
@@ -1209,8 +1229,11 @@ class Permainan(
         return regu.size
     }
 
-    /** Semua yang mengisi menara [b] keluar. */
-    fun kosongkanMenara(b: Bangunan) = pertahanan.kosongkan(b)
+    /** Semua yang mengisi menara [b] keluar; dari bangunan pusat hanya datunya, sebab yang lain menunggu kentongan. */
+    fun kosongkanMenara(b: Bangunan) {
+        if (b.jenis == JenisBangunan.CANDI) b.orangDalam.firstOrNull { it.jenis == JenisUnit.DATU }?.let(pertahanan::keluar)
+        else pertahanan.kosongkan(b)
+    }
 
     /** Jarak panah menara [b] sekarang, atau menara kosong, dalam petak. */
     fun jangkauanMenara(b: Bangunan? = null) = pertahanan.jangkauan(b, b?.pihak ?: sudut)
@@ -1696,6 +1719,7 @@ class Permainan(
             daftarkan(w)
             b.daftarLatih.removeFirst()
             b.lamaLatih = 0f
+            s.catatan.dilatih++
             catat(Bunyi.UNIT_JADI, b.x.toFloat(), b.y.toFloat(), s.nomor)
             if (w.jenis == JenisUnit.PERAHU && b.kumpul < 0) melaut(w) else if (!w.jenis.dagang) keTitikKumpul(w, b)
         }
@@ -2091,6 +2115,7 @@ class Permainan(
                 alihkanJalur()
             }
             // Ruas pagar banyak: tanda bunyinya hanya untuk yang terakhir.
+            if (!b.jenis.dinding) pihak[b.pihak].catatan.membangun++
             if (!b.jenis.dinding || pertahanan.ruasBerikut(w, b) == null) catat(Bunyi.BANGUNAN_SELESAI, b.x.toFloat(), b.y.toFloat(), b.pihak)
             usaiMembangun(w, b)
         }
@@ -2155,8 +2180,8 @@ class Permainan(
     private fun setor(w: Warga) {
         val s = pihak[w.pihak]
         val jenis = w.jenisMuatan ?: return
-        s.stok[jenis.ordinal] += w.muatan
-        if (s.kelebihan.rempah > 0 && w.asalMuatan == JenisBangunan.KEBUN) s.stok[Sumber.EMAS.ordinal] += w.muatan * s.kelebihan.rempah / 10
+        s.terima(jenis, w.muatan)
+        if (s.kelebihan.rempah > 0 && w.asalMuatan == JenisBangunan.KEBUN) s.terima(Sumber.EMAS, w.muatan * s.kelebihan.rempah / 10)
     }
 
     /** Antar muatan ke candi atau lumbung. false bila sudah disetor atau tidak bisa dicapai. */
@@ -2366,7 +2391,7 @@ class Permainan(
             w.lamaTaruh += detik
             if (w.lamaTaruh < DETIK_TARUH) return
             w.lamaTaruh = 0f
-            s.stok[Sumber.EMAS.ordinal] += w.muatan
+            s.terima(Sumber.EMAS, w.muatan)
             w.muatan = 0
             w.jenisMuatan = null
         }
@@ -2762,8 +2787,14 @@ class Permainan(
             // Pegawai yang gugur baru diganti sesudah jeda panjang.
             if (s.unit.any { it.pegawai && !it.tukang && it.nyawa <= 0 }) s.jedaPegawai = DETIK_GANTI_PEGAWAI
             if (s.unit.any { it.tukang && it.nyawa <= 0 }) s.jedaTukang = DETIK_TUKANG
+            if (!s.kalah) s.catatan.gugur += s.unit.count { it.nyawa <= 0 && !it.pegawai }
+            if (!s.kalah && hasil == null && s.datu?.let { it.nyawa <= 0 } == true) {
+                s.datuGugur = true
+                kalahkan(s)
+            }
             s.unit.removeAll { it.nyawa <= 0 }
         }
+        riwayat.majukan(detik)
         majukanLatihan(detik)
         majukanIsiUlang(detik)
         majukanKawanan(detik)
@@ -3169,8 +3200,15 @@ class Permainan(
             n *= 1f + k.amuk * (1f - w.nyawa.toFloat() / w.nyawaPenuh).coerceIn(0f, 1f)
         }
         satuanKhas(w)?.let { if (it.khas!!.semangat != 1f && didampingi(w, it, w.pihak)) n *= it.khas.semangat }
+        if (disemangati(w)) n *= Datu.SEMANGAT
         satuanKhas(korban)?.let { if (it.khas!!.gentar != 1f && didampingi(w, it, korban.pihak)) n *= it.khas.gentar }
         return n
+    }
+
+    /** Datunya sendiri berada di dekat [w]. */
+    fun disemangati(w: Warga): Boolean {
+        val d = pihak.getOrNull(w.pihak)?.datu ?: return false
+        return d !== w && w.tempur && d.nyawa > 0 && d.diKapal == null && d.didalam == null && hypot(d.x - w.x, d.y - w.y) <= Datu.JARI
     }
 
     /** Pengali kerusakan yang diterima [w] dari kemampuannya sendiri dan kawan yang melindunginya. */
@@ -3363,12 +3401,14 @@ class Permainan(
 
     /** [w] baru saja menumbangkan [korban]. */
     private fun menang(w: Warga, korban: Warga) {
+        if (w.jenis.liar) return
+        pihak[w.pihak].catatan.catatKemenangan(korban)
         // Bawaan pedagang yang dicegat menjadi rampasan.
-        if (!w.jenis.liar && korban.jenis.dagang && korban.jenisMuatan == Sumber.EMAS) pihak[w.pihak].stok[Sumber.EMAS.ordinal] += korban.muatan
-        if (w.jenis.liar || !korban.tempur && (!korban.pegawai || korban.tukang)) return
+        if (korban.jenis.dagang && korban.jenisMuatan == Sumber.EMAS) pihak[w.pihak].terima(Sumber.EMAS, korban.muatan)
+        if (!korban.tempur && (!korban.pegawai || korban.tukang)) return
         naikkanPangkat(w)
         val k = w.jenis.khas ?: return
-        if (k.upeti > 0) pihak[w.pihak].stok[Sumber.EMAS.ordinal] += k.upeti
+        if (k.upeti > 0) pihak[w.pihak].terima(Sumber.EMAS, k.upeti)
         if (k.pulihMenang > 0f && w.nyawa > 0) w.nyawa = minOf(w.nyawaPenuh, w.nyawa + (w.nyawaPenuh * k.pulihMenang).roundToInt())
     }
 
@@ -3377,6 +3417,7 @@ class Permainan(
 
     private fun lukaiOlehMenara(korban: Warga, b: Bangunan) {
         kurangi(korban, lukaMenara(b, korban))
+        if (korban.nyawa <= 0) pihak[b.pihak].catatan.catatKemenangan(korban)
         if (korban.jenis.liar) return rimba.terluka(korban, null)
         if (korban.nyawa <= 0 || b.runtuh || !korban.tempur) return
         // Pasukan yang sedang tidak disuruh apa-apa mendatangi menaranya.
@@ -3392,6 +3433,7 @@ class Permainan(
             return rimba.terluka(korban, penyerang)
         }
         val mengejutkan = menyergap(penyerang)
+        if (mengejutkan) pihak[penyerang.pihak].catatan.sergapan++
         ungkap(penyerang)
         if (tertangkis(korban, penyerang)) catat(Bunyi.PUKUL, korban.x, korban.y, korban.pihak)
         else {
@@ -3515,10 +3557,13 @@ class Permainan(
         catat(Bunyi.PUKUL, b.x.toFloat(), b.y.toFloat(), b.pihak)
         pihak[b.pihak].terancam = DETIK_AMAN
         ungkap(penyerang)
-        val luka = penyerang.daya * penyerang.jenis.gempur * (if (penyerang.jenis.golongan == JenisUnit.GAJAH) 1f else b.jenis.tahan) * (1f + Ilmu.BILAH_PER_TINGKAT * tingkatIlmu(penyerang, Ilmu.BILAH))
+        val luka = penyerang.daya * penyerang.jenis.gempur * (if (penyerang.jenis.golongan == JenisUnit.GAJAH) 1f else b.jenis.tahan) * (1f + Ilmu.BILAH_PER_TINGKAT * tingkatIlmu(penyerang, Ilmu.BILAH)) *
+            if (disemangati(penyerang)) Datu.SEMANGAT else 1f
         b.nyawa = maxOf(0, b.nyawa - maxOf(1, luka.roundToInt()))
         if (!pihak[b.pihak].manusia && penyerang.nyawa > 0) panggil(pihak[b.pihak], b.x + 0.5f, b.y + 0.5f, penyerang)
-        if (b.runtuh) runtuhkan(b)
+        if (!b.runtuh) return
+        pihak[penyerang.pihak].catatan.merobohkan++
+        runtuhkan(b)
     }
 
     val tempa: Ilmu? get() = saya.tempa
@@ -3603,9 +3648,10 @@ class Permainan(
         if (b.jenis == JenisBangunan.CANDI && !pihak[b.pihak].kalah) kalahkan(pihak[b.pihak])
     }
 
-    /** Bangunan pusat [s] roboh: orangnya bubar, kotanya ditinggalkan. Yang terakhir berdiri menang. */
+    /** Bangunan pusat [s] roboh atau datunya gugur: orangnya bubar, kotanya ditinggalkan. Yang terakhir berdiri menang. */
     private fun kalahkan(s: Pihak) {
         s.kalah = true
+        s.catatan.runtuh = waktu
         s.berlindung = false
         for (b in s.gedung) {
             pertahanan.kosongkan(b)

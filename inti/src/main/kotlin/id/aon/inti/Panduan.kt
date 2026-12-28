@@ -45,6 +45,7 @@ object Panduan {
                 "Bila kerajaan lain masih bertarung, kamu boleh terus melihat dengan tombol Tonton.",
                 "Candi yang rusak bisa diperbaiki gratis: pilih warga, lalu ketuk candi.",
             ),
+            lindungiDatu(),
             Butir(
                 "Selama candi berdiri, kamu belum kalah",
                 "Kehilangan rumah, warga, atau seluruh pasukan belum berarti kalah. Latih lagi warga dari candi, lalu bangun kembali.",
@@ -53,6 +54,7 @@ object Panduan {
                 "Yang tidak menentukan menang",
                 "Angka di sebelah gambar pedang hanya perbandingan kekuatan, bukan nilai akhir.",
                 "Tidak ada batas waktu dan tidak ada seri.",
+                "Gelar di layar akhir hanya kenang-kenangan dari cara bermainmu.",
                 "Keluar saat main sendiri bukan berarti kalah: permainanmu tersimpan dan bisa dilanjutkan.",
             ),
             Butir(
@@ -65,6 +67,15 @@ object Panduan {
                 "Bila tidak ada kerajaan lain yang ikut, tidak ada menang atau kalah. Cocok untuk belajar membangun kota.",
             ),
         ),
+    )
+
+    private fun lindungiDatu() = Butir(
+        "Pilihan \"Lindungi Datu\"",
+        "Bila dinyalakan sebelum bermain, tiap kerajaan punya seorang datu di medan, bermahkota dan berpayung. Kerajaan yang datunya gugur langsung runtuh, meskipun candinya masih berdiri.",
+        "Pasukan sejauh ${Datu.JARI.toInt()} petak dari datu menyerang ${((Datu.SEMANGAT - 1) * 100).roundToInt()}% lebih kuat. Datu juga bisa bertarung, tetapi tidak bisa dilatih lagi.",
+        "Tombol bergambar datu di tepi kanan memilihnya, dan memerah saat ia diserang. Tekan Berlindung untuk menyembunyikannya di candi; di sana ia aman selama candinya berdiri, tetapi tidak menyemangati siapa pun.",
+        "Ia juga bisa mengisi menara. Tombol Pasukan tidak ikut memilih datu, supaya ia tidak terbawa menyerbu.",
+        contoh = Contoh.Orang(JenisUnit.DATU),
     )
 
     private fun kerajaan() = Bab(
@@ -554,6 +565,7 @@ object Panduan {
             Butir(
                 "Penentu kemenangan",
                 "Arahkan pasukan ke candi lawan. Begitu candi itu roboh, kamu menang.",
+                "Dengan pilihan Lindungi Datu, mengalahkan datunya sama saja. Ia biasanya di dekat candi, atau berlindung di dalamnya.",
                 contoh = Contoh.Gedung(JenisBangunan.CANDI),
             ),
         ),
@@ -661,6 +673,7 @@ object Panduan {
                 Zaman.values().joinToString(", ") { it.nama },
                 "Nama tiga zaman di game ini, dari permukiman kecil, pusat kekuasaan seorang datu, sampai kerajaan besar.",
             ),
+            Butir("Datu", "Pemimpin sebuah kedatuan. Di game ini berarti penguasa kerajaan mana pun, walaupun gelarnya berbeda-beda, seperti Dapunta Hyang, Sultan, atau Somba."),
             Butir("Alun-alun", "Lapangan di depan pusat kota, tempat orang berkumpul."),
             Butir("Upeti", "Pemberian emas sebagai tanda persahabatan."),
             Butir("Kentongan", "Alat bunyi dari kayu atau bambu yang dipukul sebagai tanda bahaya."),

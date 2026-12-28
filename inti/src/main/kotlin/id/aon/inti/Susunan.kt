@@ -12,11 +12,13 @@ data class Peserta(val kerajaan: String, val kendali: Kendali, val kesulitan: Ke
  */
 enum class Pilihan(val kode: String, val nama: String, val arti: String, val bawaan: Boolean) {
     KABUT("kabut", "Kabut perang", "Tanah yang belum didatangi gelap, dan lawan hanya tampak di dekat orang atau bangunanmu.", true),
+    DATU("datu", "Lindungi Datu", "Rajamu ikut turun ke medan dan menyemangati pasukan di dekatnya. Bila ia gugur, kamu kalah.", false),
 }
 
 /** Pilihan yang berlaku selama satu permainan, sama untuk semua pemainnya. */
 data class Aturan(val nyala: Set<Pilihan> = BAWAAN) {
     val kabut get() = Pilihan.KABUT in nyala
+    val datu get() = Pilihan.DATU in nyala
 
     /** Aturan yang sama dengan [p] dinyalakan atau dimatikan. */
     fun dengan(p: Pilihan, nyala: Boolean) = Aturan(if (nyala) this.nyala + p else this.nyala - p)

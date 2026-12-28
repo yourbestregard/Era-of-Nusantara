@@ -8,6 +8,7 @@ import id.aon.inti.JenisUnit
  */
 enum class Postur(val tengah: Float, val lebar: Float, val tinggi: Float, val langkah: Float) {
     ORANG(0.22f, 0.25f, 0.68f, 14f),
+    DATU(0.26f, 0.3f, 0.86f, 14f),
     /** Langkah gajah dan derap kuda panjang, jadi kakinya berayun lebih pelan. */
     GAJAH(0.6f, 0.55f, 1.55f, 7f),
     BERKUDA(0.5f, 0.42f, 1.25f, 7f),
@@ -20,6 +21,7 @@ enum class Postur(val tengah: Float, val lebar: Float, val tinggi: Float, val la
             j.khas?.berkuda == true -> BERKUDA
             j == JenisUnit.PENDOBRAK -> REGU
             j == JenisUnit.GAJAH -> GAJAH
+            j == JenisUnit.DATU -> DATU
             j == JenisUnit.HARIMAU -> HARIMAU
             else -> ORANG
         }

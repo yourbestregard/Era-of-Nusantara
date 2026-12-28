@@ -31,6 +31,8 @@ Seluruh antarmuka dan teks dalam gim berbahasa Indonesia, serta dirancang untuk 
 - **Kabut Perang** — Tanah yang belum didatangi gelap, yang ditinggalkan meredup, dan lawan hanya tampak di dekat orang atau bangunan sendiri. Komputer pun hanya menyerang yang pernah dilihatnya. Bisa dimatikan sebelum bermain.
 - **Malam, Harimau & Musim** — Malam hari pandangan menyusut; pasukan bisa memadamkan obornya untuk menyergap, dan harimau mengincar warga yang masih di luar. Musim hujan membuat sawah lebih cepat dipanen tetapi sungai meluap, sehingga jembatan menjadi rebutan.
 - **Berburu Rusa** — Kawanan rusa merumput di tepi hutan, lari bila diserang, dan berkembang biak selama masih tersisa sepasang.
+- **Lindungi Datu** — Pilihan sebelum bermain: penguasa tiap kerajaan, bermahkota dan berpayung kebesaran, turun ke medan dan menyemangati pasukan di dekatnya. Bila ia gugur, kerajaannya runtuh. Komputer pun menjaga datunya sendiri dan mengincar datumu.
+- **Layar Akhir Bergrafik** — Sesudah permainan selesai tampil grafik kekuatan tiap kerajaan dari waktu ke waktu, hasil bumi, lawan yang dikalahkan, dan gelar menurut cara bermainmu.
 - **Menata Kota** — Bangunan bisa dipindahkan atau dibongkar, puingnya bisa dibersihkan, dan rancangan bangunan baru bisa diseret dengan kotak hijau dan merah sebagai penunjuk letak. Warga bisa dikirim ke sebuah bangunan langsung dari kartunya.
 - **Istana & Pegawai Kerajaan** — Istana mempercepat kerja dan menambah penduduk. Pegawainya menarik pajak dari rumah ke rumah, menyalakan obor, berpatroli, memperbaiki bangunan, dan ikut bertahan.
 - **Jalan, Jembatan & Sumur** — Pegawai tukang menyambung jalan sampai ke depan pintu tiap bangunan, membuat jembatan kayu yang melengkung mengikuti jalannya, menggali sumur, dan membongkar ruas lama yang tidak dipakai. Jalur yang sering dilewati orang ikut dijadikan jalan, sungai yang sering direnangi diberi jembatan, dan jalur yang lama sepi dibongkar lagi. Bila senggang, tukang memungut puing, menguras sumur kotor, dan menyapu alun-alun. Orang berjalan lebih cepat di jalan.
@@ -269,7 +271,7 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 
 ```text
 Era-of-Nusantara/
-├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 413 uji unit
+├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 424 uji unit
 ├── app/                     # Aplikasi Android (tampilan isometrik, sentuhan, suara, pembaruan)
 │   └── src/main/assets/     # Sprite WebP (2×), suara OGG, logo, dan catatan_rilis.txt
 ├── situs/                   # Website statis resmi (diterbitkan otomatis ke GitHub Pages)
@@ -279,6 +281,7 @@ Era-of-Nusantara/
 │   ├── gambar_kota.py       # Alun-alun, pasar, dan gerak orang di kota (dipanggil juga oleh buat_gambar.py)
 │   ├── gambar_kampung.py    # Balai kampung, barang dagangan, pedagang, dan kapal dagang
 │   ├── gambar_kapal.py      # Kapal, dermaga, dan ikan
+│   ├── gambar_datu.py       # Penguasa 21 kerajaan dan payung kebesarannya
 │   ├── gambar_satwa.py      # Rusa, harimau, dan warga yang berburu
 │   ├── gambar_khas.py       # Satuan khas tiap kerajaan
 │   ├── buat_suara.py        # Perakit seluruh efek & musik CC0 (memerlukan numpy & ffmpeg)

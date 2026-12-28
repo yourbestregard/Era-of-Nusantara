@@ -1,6 +1,9 @@
 YANG BARU
 
 28 Desember 2026
+- Baru: pilihan "Lindungi Datu" di layar sebelum bermain. Penguasa tiap kerajaan turun ke medan dan menyemangati pasukan di dekatnya; bila ia gugur, kerajaannya runtuh.
+- Baru: layar akhir dengan grafik kekuatan tiap kerajaan, hasil yang dikumpulkan, lawan yang dikalahkan, dan gelar untukmu.
+- Lawan bertingkat Sulit ke atas menyatukan serangannya bila perang sudah lama, dan membelanjakan emasnya di pasar.
 - Baru: kabut perang. Tanah yang belum didatangi gelap, dan lawan hanya tampak di dekat orang atau bangunanmu. Bisa dimatikan di layar sebelum bermain; di room, pemiliknya yang mengatur.
 - Baru: rusa merumput di luar kota. Pilih warga lalu ketuk rusanya untuk berburu; seekor memberi 120 makanan.
 - Baru: malam hari pasukan bisa memadamkan obornya untuk menyergap. Lawan bertingkat Sulit ke atas juga melakukannya.

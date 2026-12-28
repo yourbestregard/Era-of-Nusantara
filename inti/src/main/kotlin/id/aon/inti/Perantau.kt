@@ -77,7 +77,7 @@ internal class Perantau(private val permainan: Permainan, private val s: Pihak) 
         val lama = permainan.kampung.getOrNull(tujuan)
         if (lama != null) {
             val selesai = lama.pemegang == s.nomor && lama.perebut < 0
-            val regu = s.unit.filter { it.tempur && hypot(it.posX - lama.x, it.posY - lama.y) <= Kampung.JARI }
+            val regu = s.unit.filter { it.tempur && it.jenis != JenisUnit.DATU && hypot(it.posX - lama.x, it.posY - lama.y) <= Kampung.JARI }
             if (!selesai && s.terancam <= 0f && regu.isNotEmpty()) return
             for (w in regu) { w.posX = s.candi.x + 0.5f; w.posY = s.candi.y + s.candi.setengahY + 1.5f }
             tujuan = -1

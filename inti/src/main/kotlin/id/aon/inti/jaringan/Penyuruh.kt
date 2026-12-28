@@ -73,9 +73,11 @@ class Penyuruh(private val p: Permainan, private val kirim: ((String) -> Unit)? 
         p.alasanTidakBisaPagar(p.rencanaPagar(jenis, x0, y0, x1, y1)) == null &&
             suruh(Perintah.Jenis.PAGAR, wargaTerpilih, jenis.ordinal, x0, y0, x1, y1) > 0
 
+    /** Naik ke menara [b], atau datu berlindung di bangunan pusatnya. */
     fun isiMenara(b: Bangunan): Int {
-        if (!milikku(b) || b.jenis != JenisBangunan.MENARA || !b.selesai) return 0
-        val regu = terpilih.filter { it.jenis.muatMenara }
+        val pusat = b.jenis == JenisBangunan.CANDI
+        if (!milikku(b) || !pusat && b.jenis != JenisBangunan.MENARA || !b.selesai) return 0
+        val regu = terpilih.filter { it.jenis.muatMenara && (!pusat || it.jenis == JenisUnit.DATU) }
         val muat = maxOf(0, b.jenis.tampung - b.penghuni)
         return if (muat == 0) 0 else suruh(Perintah.Jenis.ISI_MENARA, regu, b.id, perkiraan = minOf(regu.size, muat))
     }

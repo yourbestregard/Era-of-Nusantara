@@ -40,6 +40,7 @@ class RupaKerajaan private constructor(val kode: String, val rumpun: String, val
     fun orang(jenis: JenisUnit) = if (jenis == JenisUnit.PADEWAKANG) "padewakang_1_7" else jenis.khas?.let { "khas_${it.kerajaan}_0_${Postur.arahIkon(jenis)}" } ?: when (jenis) {
         JenisUnit.WARGA -> "warga_${rumpun}_1_0"
         JenisUnit.PRAJURIT -> "prajurit${if (rumpun == "sriwijaya") "" else "_$rumpun"}_0_1"
+        JenisUnit.DATU -> "datu_${kode}_0_1"
         JenisUnit.PEDAGANG -> "pedagang_penuh_${rumpun}_0_1"
         // Kapal tampak dari samping; jung dengan layar terkembang.
         JenisUnit.PERAHU, JenisUnit.LANCARAN -> "${jenis.name.lowercase()}_${rumpun}_0_7"

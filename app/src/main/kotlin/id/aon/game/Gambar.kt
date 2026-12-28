@@ -129,11 +129,21 @@ class Gambar(private val aset: AssetManager) {
             JenisUnit.PEMANAH to pasukan("pemanah", 12),
             JenisUnit.PENDEKAR to pasukan("pendekar", 12),
             JenisUnit.GAJAH to pasukan("gajah", 8),
-        ) + khas(laut = false) { k, j ->
+        ) + datu() + khas(laut = false) { k, j ->
             Pasukan(
                 asli(9) { f, a -> "${k}_${f}_$a" }, asli(if (Postur.dari(j) == Postur.ORANG) 12 else 8) { f, a -> "serang_${k}_${f}_$a" },
                 asli(3) { f, a -> "rebah_${k}_${f}_$a" }, Array(8) { this@Gambar["jasad_${k}_$it"] },
             )
+        }
+
+        /** Penguasa kerajaan ini, sudah berwarna kerajaannya; kampung merdeka tidak punya. */
+        private fun datu(): Map<JenisUnit, Pasukan> {
+            if (rupa === RupaKerajaan.MERDEKA) return emptyMap()
+            val k = "datu_${rupa.kode}"
+            return mapOf(JenisUnit.DATU to Pasukan(
+                asli(9) { f, a -> "${k}_${f}_$a" }, asli(8) { f, a -> "serang_${k}_${f}_$a" },
+                asli(3) { f, a -> "rebah_${k}_${f}_$a" }, Array(8) { this@Gambar["jasad_${k}_$it"] },
+            ))
         }
 
         /** Satuan khas kerajaan ini; gambarnya sudah berwarna kerajaannya, jadi tidak diwarnai lagi. */

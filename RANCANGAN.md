@@ -169,7 +169,12 @@ Nama dan satuan sengaja dibuat berbeda dari peradaban Malay di AoE II (Karambit 
 - Belum dibuat: nelayan yang mencari ikan di sungai. Perahu tetap hanya berlayar di laut.
 
 ## Tahap 25: cara menang lain (dipilih pemilik 2026-12-28)
-Lindungi Datu dan layar akhir dikerjakan di tahap 25. **Ditunda atas permintaan pemilik:** Kisah Nusantara (2026-12-27) dan Mahligai Agung (2026-12-28).
+**Ditunda atas permintaan pemilik:** Kisah Nusantara (2026-12-27) dan Mahligai Agung (2026-12-28).
+
+- ★ **Lindungi Datu** (mode raja AoE II), pilihan sebelum bermain yang bawaannya mati. Tiap kerajaan punya satu datu: 320 nyawa (+80 tiap zaman), daya 15, dan pasukan sejauh 6 petak darinya menyerang 20% lebih kuat. Bila gugur, kerajaannya runtuh. Ia bisa berlindung di bangunan pusat atau menara, tetapi dari sana tidak menyemangati siapa pun. Komputer menahannya di dekat pusat kota, menyembunyikannya saat lemah atau kalah jumlah, dan mengincar datu lawan yang terlihat.
+- Sebutan penguasa mengikuti daerahnya: Sultan (Pasai), Maharaja (Melayu, Dipa, Kutai), Dapunta Hyang (Sriwijaya), Prabu (Pajajaran), Rakai (Mataram), Sri Maharaja (Majapahit), Dalem (Bali), Datu (Selaparang, Luwu), Sangaji (Bima), Maramba (Umalulu), Raja (Larantuka, Tanjungpura, Onin), Liurai (Wehali), Somba (Gowa), Kolano (Ternate, Jailolo), Latu (Sahulau). Pakaian dan mahkotanya rekaan yang diilhami arca dan pusaka daerahnya; payung kebesaran dipakai semua.
+- **Layar akhir**: grafik kekuatan dari awal sampai akhir (paling banyak empat garis berwarna, selebihnya kelabu), hasil bumi, lawan yang dikalahkan, orang yang gugur, bangunan yang dirobohkan, kampung, dan gelar menurut yang paling menonjol (Senapati Agung, Penakluk Kota, Saudagar Agung, Pengayom Kampung, Pembangun Negeri, Pengisi Lumbung, Penakluk Harimau, Bayangan Malam, Pemersatu Nusantara, Cakrawartin).
+- Perang komputer yang berlarut (lebih dari 25 menit, tingkat Sulit ke atas): penyerbunya berkumpul dulu di luar kota lawan, gajahnya diperbanyak, dan emas yang menumpuk dibelikan makanan dan kayu di pasar. Tanpa ini sebagian perang setara tidak pernah selesai.
 
 - **Kisah Nusantara** (kampanye): dipilih dari peta Nusantara yang sekarang baru satu wilayahnya bisa dimainkan. Usulan babak:
   1. *Perjalanan Jaya* (abad ke-7): membawa 1.312 orang (diperkecil) lewat darat dan mendirikan kota, dari Prasasti Kedukan Bukit.
@@ -177,8 +182,6 @@ Lindungi Datu dan layar akhir dikerjakan di tahap 25. **Ditunda atas permintaan 
   3. *Badai dari Seberang* (1025): bertahan dari serbuan Chola ke Palembang.
   4. *Pamalayu* (1275): sebagai Melayu, menghadapi atau merangkul utusan Singhasari.
 - **Mahligai Agung** (keajaiban dunia AoE II): bangunan raksasa; bertahan 10 menit setelah berdiri berarti menang.
-- **Lindungi Datu** (mode raja AoE II): rajamu turun ke peta sebagai pahlawan yang menyemangati pasukan; bila gugur, kalah.
-- **Layar akhir**: grafik kekuatan sepanjang permainan, hasil kumpul, lawan yang dikalahkan, dan gelar.
 
 ## Ditunda atas permintaan pemilik (2026-12-28)
 - **Pusaka** (relik AoE II): tiga pusaka di reruntuhan candi. Dibawa ke candi sendiri, menghasilkan emas; memegang ketiganya selama 5 menit berarti menang.

@@ -85,12 +85,12 @@ internal class Armada(private val permainan: Permainan, private val s: Pihak) {
         if (hanyaKayu && l.biaya.any { it.first != Sumber.KAYU }) return false
         if (permainan.latih(b, l)) return false
         // Jung ditunggu, sebab tanpanya pasukan yang sudah siap tidak bisa berangkat; begitu pula pengawal pertamanya.
-        return (l == Latihan.JUNG || l == gesit && tanpaPengawal(lawan)) && s.unit.count { it.tempur && !it.jenis.laut } >= gelombang && s.terisi + l.unit.tempat <= s.kapasitas
+        return (l == Latihan.JUNG || l == gesit && tanpaPengawal(lawan)) && s.unit.count { it.tempur && !it.jenis.laut && it.jenis != JenisUnit.DATU } >= gelombang && s.terisi + l.unit.tempat <= s.kapasitas
     }
 
     /** Pasukan yang tertinggal di pulau yang bukan pulaunya dan bukan pulau kerajaan yang sedang diserang. */
     fun terdampar(): List<Warga> = s.unit.filter {
-        it.tempur && !it.jenis.laut && it.nyawa > 0 && !it.pegawai && it.diKapal == null && it.naikKe == null && it.incaran == null && it.incaranGedung == null &&
+        it.tempur && !it.jenis.laut && it.jenis != JenisUnit.DATU && it.nyawa > 0 && !it.pegawai && it.diKapal == null && it.naikKe == null && it.incaran == null && it.incaranGedung == null &&
             pulau(it) != pulauSendiri && permainan.pihak.none { o -> o !== s && !o.kalah && pulau(o) == pulau(it) }
     }
 

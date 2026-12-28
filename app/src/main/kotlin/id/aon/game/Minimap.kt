@@ -176,7 +176,15 @@ class Minimap(private val permainan: Permainan, private val rupa: List<RupaKeraj
                 if (w.tidur || !permainan.tampak(w)) continue
                 val px = x(w.x, w.y)
                 val py = y(w.x, w.y)
-                if (kotak.contains(px, py)) c.drawCircle(px, py, (if (w.jenis.laut && w.jenis != JenisUnit.PERAHU) 2.4f else 1.5f) * dp, cat)
+                if (!kotak.contains(px, py)) continue
+                if (w.jenis == JenisUnit.DATU) {
+                    // Datu ditandai bulatan emas; tepinya putih atau merah menurut pihaknya.
+                    val warna = cat.color
+                    c.drawCircle(px, py, 4.4f * dp, cat)
+                    cat.color = Gaya.EMAS
+                    c.drawCircle(px, py, 3f * dp, cat)
+                    cat.color = warna
+                } else c.drawCircle(px, py, (if (w.jenis.laut && w.jenis != JenisUnit.PERAHU) 2.4f else 1.5f) * dp, cat)
             }
         }
 

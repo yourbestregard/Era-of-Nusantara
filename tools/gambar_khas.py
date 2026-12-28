@@ -217,6 +217,27 @@ def penutup_kepala(m, jenis, z, kain, logam, langkah, kulit):
             m.segitiga((0.074 * math.cos(a - 0.17), 0.074 * math.sin(a - 0.17), z + 0.042), (0.074 * math.cos(a + 0.17), 0.074 * math.sin(a + 0.17), z + 0.042), (0.076 * math.cos(a), 0.076 * math.sin(a), z + (0.098 if k == 2 else 0.076)), logam)
         m.bola(-0.045, 0, z + 0.085, 0.036, 0.036, 0.034, HITAM, 8, 6); m.kerucut(-0.045, 0, z + 0.064, 0.036, 0.034, 0.014, kain, 9)
         for s in (-1, 1): m.batang((0.0, s * 0.068, z + 0.0), (-0.03, s * 0.085, z + 0.06), 0.012, logam, 5)
+    elif jenis == 'kirita':     # mahkota raja: jamang bersulur dan puncak emas bersusun
+        m.kerucut(0, 0, z + 0.014, 0.08, 0.077, 0.034, logam, 16)
+        for k in range(8):
+            a = k * math.tau / 8
+            m.segitiga((0.078 * math.cos(a - 0.3), 0.078 * math.sin(a - 0.3), z + 0.045), (0.078 * math.cos(a + 0.3), 0.078 * math.sin(a + 0.3), z + 0.045), (0.082 * math.cos(a), 0.082 * math.sin(a), z + (0.112 if k == 0 else 0.085)), logam)
+        for k, (r, t) in enumerate(((0.062, 0.03), (0.05, 0.028), (0.037, 0.026), (0.025, 0.026))):
+            m.kerucut(-0.006, 0, z + 0.044 + k * 0.028, r, r * 0.86, t, logam if k % 2 == 0 else warnai(logam, 0.78), 12)
+        m.bola(-0.006, 0, z + 0.168, 0.016, 0.016, 0.024, logam, 7, 5); m.bola(0.081, 0, z + 0.05, 0.012, 0.018, 0.02, (200, 44, 50), 6, 4)
+        for s in (-1, 1): m.batang((0.0, s * 0.072, z + 0.0), (-0.035, s * 0.096, z + 0.075), 0.013, logam, 5)     # sumping
+    elif jenis == 'salokoa':    # mahkota emas berkelopak teratai
+        m.kerucut(0, 0, z + 0.014, 0.078, 0.08, 0.024, logam, 14); m.bola(-0.004, 0, z + 0.05, 0.062, 0.062, 0.036, warnai(kain, 0.8), 10, 6)
+        for k in range(9):
+            a = k * math.tau / 9
+            m.segitiga((0.078 * math.cos(a - 0.33), 0.078 * math.sin(a - 0.33), z + 0.034), (0.078 * math.cos(a + 0.33), 0.078 * math.sin(a + 0.33), z + 0.034), (0.104 * math.cos(a), 0.104 * math.sin(a), z + 0.1), logam if k % 2 else warnai(logam, 0.85))
+        m.batang((-0.004, 0, z + 0.07), (-0.004, 0, z + 0.15), 0.011, logam, 6); m.bola(-0.004, 0, z + 0.155, 0.02, 0.02, 0.022, (200, 44, 50), 7, 5)
+    elif jenis == 'tajuk':      # destar tinggi berhias tajuk emas
+        m.kerucut(0, 0, z + 0.014, 0.077, 0.074, 0.036, kain, 12); m.kerucut(0, 0, z + 0.013, 0.08, 0.08, 0.012, logam, 14)
+        for k in range(8):
+            a, b = k * math.tau / 8, (k + 1) * math.tau / 8
+            m.segitiga((0.072 * math.cos(a), 0.072 * math.sin(a), z + 0.046), (0.072 * math.cos(b), 0.072 * math.sin(b), z + 0.046), (-0.03, 0, z + 0.15), warnai(kain, 1.0 if k % 2 else 0.85))
+        m.segitiga((0.07, -0.05, z + 0.03), (0.07, 0.05, z + 0.03), (0.088, 0, z + 0.14), logam); m.bola(0.084, 0, z + 0.06, 0.01, 0.016, 0.018, (200, 44, 50), 6, 4)
     elif jenis == 'tanduk':     # hiasan dahi bulan sabit perak khas Timor
         m.kerucut(0, 0, z + 0.012, 0.076, 0.071, 0.034, kain, 12)
         titik = [np.array((0.062, 0.115 * math.sin(a), z + 0.075 - 0.075 * math.cos(a) + 0.02)) for a in np.linspace(-1.9, 1.9, 11)]
@@ -327,6 +348,20 @@ def badan(m, g, kain, z0, kulit, langkah):
         k = 0.05 * math.sin(langkah)
         m.segiempat((-0.088, -0.05, 0.32 + z0), (-0.088, 0.05, 0.32 + z0), (-0.17 - k, 0.075, 0.12), (-0.17 - k, -0.06, 0.12), kain)
         m.segiempat((-0.17 - k, -0.06, 0.12), (-0.17 - k, 0.075, 0.12), (-0.175 - k, 0.076, 0.1), (-0.175 - k, -0.061, 0.1), logam)
+    if 'jubah_raja' in hias:    # jubah panjang bertepi emas sampai ke betis
+        k = 0.045 * math.sin(langkah)
+        lapis = ((-0.07, 0.085, 0.335 + z0), (-0.1, 0.1, 0.24 + z0), (-0.13 - k * 0.5, 0.115, 0.15), (-0.165 - k, 0.125, 0.06))
+        for (x0, l0, a0), (x1, l1, a1) in zip(lapis, lapis[1:]):
+            m.segiempat((x0, -l0, a0), (x0, l0, a0), (x1, l1, a1), (x1, -l1, a1), kain)
+            for s in (-1, 1): m.batang((x0, s * l0, a0), (x1, s * l1, a1), 0.011, logam, 5)
+        m.batang((lapis[-1][0], -0.125, 0.06), (lapis[-1][0], 0.125, 0.06), 0.013, logam, 5)
+        for s in (-1, 1): m.bola(0, s * 0.09, 0.332 + z0, 0.038, 0.032, 0.02, logam, 8, 5)
+    if 'kalung' in hias:        # kalung kebesaran tiga susun
+        for k in range(3):
+            for j in range(-3, 4):
+                a = j * (0.27 - k * 0.03)
+                m.bola((0.083 + k * 0.002) * math.cos(a), (0.083 + k * 0.002) * math.sin(a), 0.316 - k * 0.022 - 0.008 * (3 - abs(j)) + z0, 0.011, 0.011, 0.011, logam, 5, 4)
+        m.bola(0.092, 0, 0.246 + z0, 0.012, 0.022, 0.024, logam, 8, 5); m.bola(0.102, 0, 0.246 + z0, 0.006, 0.011, 0.012, (200, 44, 50), 6, 4)
     if 'lukis' in hias:         # lukisan badan putih
         for s in (-1, 1):
             for k in range(3): m.batang((0.082 + k * 0.003, s * 0.012, 0.25 + k * 0.026 + z0), (0.066 + k * 0.004, s * 0.056, 0.262 + k * 0.026 + z0), 0.006, PUTIH, 4)
