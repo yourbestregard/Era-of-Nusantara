@@ -34,7 +34,7 @@ Rancangan:
 - [x] 29c Memilih tim di main sendiri dan di room
 - [x] 29d Tombol dan layar statistik, tawaran damai di layar, layar akhir per tim
 - [x] 29e Panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
-- [ ] APK dirakit di PR
+- [x] APK dirakit di PR #17 (84 MB), 454 uji lulus; menunggu izin pemilik untuk digabung
 - [ ] Dicoba di HP
 
 ## Dikerjakan: tahap 27, telik sandi, anjing penjaga, dan dukun (permintaan pemilik 2026-12-28 18:14)
