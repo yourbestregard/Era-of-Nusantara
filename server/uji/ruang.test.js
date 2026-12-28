@@ -324,6 +324,13 @@ test('pemilik room membuka, menutup, dan memberi bot pada sebagian kerajaan saja
   assert.throws(() => d.r.ubah(a, undefined, 1), /Sudah ada 2 pemain/);
   assert.throws(() => d.r.ubah(a, [{ kerajaan: '../x', izin: 'bot' }]), /tidak sah/);
   assert.throws(() => d.r.ubah(a, [null]), Galat);
+  d.r.ubah(a, undefined, undefined, { kabut: false });
+  d.r.ubah(a, undefined, undefined, { datu: true });
+  assert.deepStrictEqual(d.r.lengkap().aturan, { kabut: false, datu: true });
+  assert.throws(() => d.r.ubah(b, undefined, undefined, { kabut: true }), /Hanya pemilik room/);
+  for (const buruk of [{ 'A B': true }, { kabut: 'x' }, Object.fromEntries([...Array(20)].map((_, i) => [`p${i}`, true]))]) {
+    assert.throws(() => d.r.ubah(a, undefined, undefined, buruk), /Pilihan permainan tidak sah/);
+  }
   assert.throws(() => d.r.ubah(a, 'x'), Galat);
 });
 

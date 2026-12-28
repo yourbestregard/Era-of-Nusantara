@@ -48,11 +48,13 @@ class PetaNusantara(private val dp: Float, private val lukis: Lukis) {
         return if (jarak(titik[i]) < 30 * dp) i else -1
     }
 
-    fun gambar(c: Canvas, dasar: Bitmap?, titik: List<Titik>, dipilih: Int) {
+    /** [lapisan] digambar di atas [dasar], di bawah semua titik. */
+    fun gambar(c: Canvas, dasar: Bitmap?, titik: List<Titik>, dipilih: Int, lapisan: () -> Unit = {}) {
         val cat = lukis.cat
         cat.color = LAUT
         c.drawRect(kotak, cat)
         if (dasar != null) c.drawBitmap(dasar, null, kotak, catPeta)
+        lapisan()
         for ((i, t) in titik.withIndex()) {
             val x = keLayarX(t.x)
             val y = keLayarY(t.y)

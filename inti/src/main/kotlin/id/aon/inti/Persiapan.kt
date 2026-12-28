@@ -4,7 +4,7 @@ package id.aon.inti
  * Pilihan sebelum bermain: kerajaan sendiri, kerajaan mana yang dimainkan komputer, dan tingkatnya.
  * Layarnya ada di app; di sini hanya aturannya, dan bentuk tulisannya untuk diingat HP.
  */
-class Persiapan(saya: String = "sriwijaya", lawan: Map<String, Kesulitan> = mapOf("melayu" to Kesulitan.MUDAH)) {
+class Persiapan(saya: String = "sriwijaya", lawan: Map<String, Kesulitan> = mapOf("melayu" to Kesulitan.MUDAH), var aturan: Aturan = Aturan()) {
     var saya = saya
         private set
     private val isiLawan = LinkedHashMap(lawan)
@@ -65,11 +65,15 @@ class Persiapan(saya: String = "sriwijaya", lawan: Map<String, Kesulitan> = mapO
 
     fun susunan() = Susunan(
         listOf(Peserta(saya, Kendali.MANUSIA)) + isiLawan.map { (kode, t) -> Peserta(kode, Kendali.KOMPUTER, t) },
+        aturan = aturan,
     )
 
-    fun tulis() = (listOf(saya) + isiLawan.map { (kode, t) -> "$kode:${t.kode}" }).joinToString(",")
+    fun tulis() = (listOf(saya) + isiLawan.map { (kode, t) -> "$kode:${t.kode}" } + aturan.ubahan().map { (kode, nyala) -> "$ATURAN$kode:$nyala" }).joinToString(",")
 
     companion object {
+        /** Awalan pilihan permainan di [tulis], supaya tidak tertukar dengan kode kerajaan. */
+        private const val ATURAN = "+"
+
         /** Kebalikan [tulis]; yang tidak dikenal dilewati. */
         fun dari(tulisan: String?): Persiapan {
             val ruas = tulisan?.split(',') ?: return Persiapan()
@@ -80,7 +84,7 @@ class Persiapan(saya: String = "sriwijaya", lawan: Map<String, Kesulitan> = mapO
                 val t = Kesulitan.values().firstOrNull { it.kode.toString() == r.substringAfter(':') } ?: continue
                 if (kode != saya && DaftarKerajaan.dari(kode) != null) lawan[kode] = t
             }
-            return Persiapan(saya, lawan)
+            return Persiapan(saya, lawan, Aturan.dari { kode -> ruas.firstOrNull { it.startsWith("$ATURAN$kode:") }?.substringAfter(':')?.toBooleanStrictOrNull() })
         }
 
         /** Kerajaan lain di pulau yang sama dengan [kode]. */

@@ -161,12 +161,12 @@ Nama kampung diambil dari bandar, negeri, dan daerah yang dikenal dalam sejarah 
 Nama dan satuan sengaja dibuat berbeda dari peradaban Malay di AoE II (Karambit Warrior dan Harbor), supaya tetap orisinal.
 
 ## Tahap 24: kabut, malam, dan musim (dipilih pemilik 2026-12-28)
-- **Kabut perang** seperti AoE II: yang belum didatangi gelap, yang sudah ditinggalkan meredup.
-- ★ **Malam mengubah perang**: jarak pandang menyusut dan obor meneranginya. Pasukan bisa **memadamkan obor** untuk menyergap, tetapi berjalan lebih lambat.
-- ★ **Harimau** berkeliaran di hutan pada malam hari dan mengincar warga yang masih di luar. Rusa bisa diburu dan nelayan mencari ikan di sungai.
-- ★ **Musim hujan dan kemarau**: hujan membuat sawah lebih banyak hasilnya tetapi sungai terlalu deras untuk direnangi, jadi jembatan menjadi rebutan.
-
-Dikerjakan sesudah lag zoom out dipastikan beres di HP, karena kabut dan hujan menambah beban gambar.
+- **Kabut perang** seperti AoE II: yang belum didatangi gelap, yang sudah ditinggalkan meredup dengan bangunan yang pernah dilihat. Letak semua kerajaan dan kampung tetap tertulis di peta besar, sebab pemain memilih lawannya sendiri dari sana. Komputer memakai kabut yang sama: ia hanya menyerang yang pernah dilihatnya. Bisa dimatikan sebelum bermain.
+- ★ **Malam mengubah perang**: jarak pandang menyusut menjadi 65%, dan pasukan berobor terlihat dari jauh. Pasukan bisa **memadamkan obor** untuk menyergap: baru ketahuan dalam 3 petak atau di dekat obor dan menara lawan, serangan pertamanya 50% lebih kuat, tetapi berjalan 20% lebih lambat. Komputer Sulit ke atas ikut memakainya.
+- ★ **Harimau** keluar dari hutan sejak malam kedua dan mengincar warga yang masih di luar. Takut api dan pasukan. Tidak lebih dari satu untuk tiap kerajaan dalam semalam.
+- **Rusa** (AoE II): dua kawanan di sekitar tiap kota, 120 makanan seekor. Lari bila diserang, dan berkembang biak selama masih tersisa sepasang.
+- ★ **Musim hujan dan kemarau**, dua hari permainan masing-masing: di musim hujan sawah dipanen 35% lebih cepat, tetapi sungai meluap sehingga berenang jauh lebih pelan dan terluka. Jembatan menjadi rebutan.
+- Belum dibuat: nelayan yang mencari ikan di sungai. Perahu tetap hanya berlayar di laut.
 
 ## Tahap 25: cara menang lain (dipilih pemilik 2026-12-28)
 Lindungi Datu dan layar akhir dikerjakan di tahap 25. **Ditunda atas permintaan pemilik:** Kisah Nusantara (2026-12-27) dan Mahligai Agung (2026-12-28).

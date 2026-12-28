@@ -17,7 +17,7 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
         /** Kayu, makanan, emas, batu (urutan [id.aon.inti.Sumber]), lalu penduduk. */
         val stok: List<String>,
         val waktu: String,
-        /** "siang" atau "malam", di bawah waktu. */
+        /** Siang atau malam dan musimnya, di bawah waktu. */
         val paruhHari: String,
         val kita: String,
         val zamanKita: String,

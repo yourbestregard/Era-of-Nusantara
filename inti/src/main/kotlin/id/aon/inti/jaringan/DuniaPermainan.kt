@@ -43,6 +43,7 @@ class DuniaPermainan(val permainan: Permainan) : Dunia {
                 Peserta(o.kerajaan, if (o.bot) Kendali.KOMPUTER else Kendali.MANUSIA, tingkat(o.tingkat))
             },
             m.saya,
+            aturan = m.aturan,
         )
 
         private fun tingkat(kode: Int) = Kesulitan.values().firstOrNull { it.kode == kode } ?: Kesulitan.SEDANG

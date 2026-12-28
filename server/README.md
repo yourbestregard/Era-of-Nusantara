@@ -27,6 +27,7 @@ Sudah terpasang bila `/health` memuat `"nusantara":{"versi":2,"kursi":32,...}`. 
 ## Cara kerja singkat
 
 - Pemilik room mengatur tiap kerajaan: boleh dipilih pemain, dimainkan bot, atau tidak ikut. Slot pemain dihitung terpisah, dan yang masuk memilih kerajaannya sendiri.
+- Pilihan permainan (kabut perang, dan yang menyusul) juga diatur pemilik room dan dikirim ke semua HP saat mulai. Server hanya meneruskan nama dan nilainya, jadi pilihan baru tidak memerlukan pembaruan server.
 - Obrolan diteruskan langsung, di luar giliran, jadi tidak memengaruhi permainan. Server mengingat 60 ucapan terakhir selama roomnya ada, lalu membuangnya.
 - Tiap 100 ms server menutup satu giliran: semua perintah yang masuk diberi nomor giliran yang sama dan dikirim ke semua orang. Tiap HP menjalankan giliran itu dalam 6 langkah tetap (60 langkah per detik).
 - Pemain yang tertinggal lebih dari 4 detik ditunggu; sesudah 20 detik ia dianggap terputus.

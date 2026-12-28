@@ -161,6 +161,8 @@ class Gambar(private val aset: AssetManager) {
 
         /** Satu pukulan warga; bingkai 0 = saat menghantam. */
         val pukul = deret(12) { f, a -> "pukul_${kerajaan}_${f}_$a" }
+        /** Melempar lembing ke rusa; bingkai 0 = saat lembingnya dilepas. */
+        val buru = deret(8) { f, a -> "buru_${kerajaan}_${f}_$a" }
         val rebah = deret(3) { f, a -> "rebah_${kerajaan}_${f}_$a" }
         val jasad = Array(8) { ambil("jasad_${kerajaan}_$it") }
         /** Menurut urutan [Sumber]. */

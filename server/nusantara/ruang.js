@@ -19,6 +19,7 @@ const POTRET_TUNGGU = 10_000;
 const CAP_SELANG = 50;         // giliran antara dua sidik keadaan
 const CATATAN_MAKS = 200_000;  // perintah yang disimpan per permainan
 const OBROLAN_MAKS = 60;       // ucapan yang diingat untuk yang baru masuk
+const ATURAN_MAKS = 16;        // pilihan permainan yang diingat tiap room
 const UCAPAN_MAKS = 200;       // huruf dalam satu ucapan
 const UCAPAN_BERUNTUN = 6;     // sesudah ini harus menunggu JEDA_UCAPAN untuk tiap ucapan
 const JEDA_UCAPAN = 1500;
@@ -79,6 +80,7 @@ class Ruang {
     this.obrolan = [];
     this.nomorUcapan = 0;
     this.ditolak = new Set();
+    this.aturan = {};
     this.anggota = [];
     this.tuan = null;
     this.status = 'menunggu';
@@ -97,6 +99,12 @@ class Ruang {
       kode.add(k.kerajaan);
       return { kerajaan: k.kerajaan, bot: k.bot === true, tingkat: bilangan(k.tingkat, 0, 9) ? k.tingkat : 0, orang: null };
     });
+  }
+
+  static periksaAturan(aturan) {
+    const isi = Object.entries(aturan);
+    if (isi.length > ATURAN_MAKS || isi.some(([k, v]) => !/^[a-z0-9_]{1,16}$/.test(k) || (typeof v !== 'boolean' && !bilangan(v, 0, 1000)))) throw new Galat('Pilihan permainan tidak sah');
+    return Object.fromEntries(isi);
   }
 
   pasangKursi(daftar) {
@@ -233,11 +241,14 @@ class Ruang {
   /**
    * Pemilik room mengubah sebagian: [kerajaan] berisi { kerajaan, izin, tingkat } dengan izin
    * 'terbuka' (boleh dipilih pemain), 'bot', atau 'tutup' (tidak ikut); [slot] = banyaknya slot pemain.
+   * [aturan] = pilihan permainan, mis. { kabut: false }; artinya hanya dikenal gamenya, jadi pilihan baru
+   * tidak perlu server baru.
    * Yang tidak disebut tidak berubah, jadi dua ubahan yang hampir bersamaan tidak saling menghapus.
    */
-  ubah(a, kerajaan, slot) {
+  ubah(a, kerajaan, slot, aturan) {
     this.wajibMenunggu();
     this.wajibTuan(a);
+    if (aturan !== undefined) this.aturan = Ruang.periksaAturan({ ...this.aturan, ...aturan });
     if (slot !== undefined) {
       if (!bilangan(slot, 1, KURSI_MAKS)) throw new Galat('Banyaknya slot pemain tidak sah');
       if (slot < this.pemain.length) throw new Galat(`Sudah ada ${this.pemain.length} pemain di room`);
@@ -411,7 +422,7 @@ class Ruang {
     a.maju = p ? p.n : 0;
     a.mengejar = this.n - a.maju > MENGEJAR_USAI;
     a.kirim({
-      t: 'mulai', s: a.sesi, benih: this.benih, peserta: this.peserta, saya: a.pihak,
+      t: 'mulai', s: a.sesi, benih: this.benih, peserta: this.peserta, saya: a.pihak, aturan: this.aturan,
       selang: SELANG, langkah: LANGKAH, cap: CAP_SELANG, potret: p ? p.n : 0,
     });
     if (p) {
@@ -555,6 +566,7 @@ class Ruang {
     return {
       t: 'ruang', kode: this.kode, nama: this.nama, status: this.status, versi: this.versi, tuan: this.tuan?.id ?? 0,
       slot: this.pemain.length + this.slotKosong,
+      aturan: this.aturan,
       kursi: this.kursi.map((k) => ({ kerajaan: k.kerajaan, bot: k.bot, tingkat: k.tingkat, orang: k.orang?.id ?? 0 })),
       orang: this.anggota.map((a) => ({ id: a.id, nama: a.nama, peran: a.peran, siap: a.siap, hadir: a.hadir })),
     };

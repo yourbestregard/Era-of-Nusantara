@@ -68,7 +68,8 @@ class PetaBesar(
         // Tegak: daftar di bawah peta. Mendatar: di sebelah kanannya.
         if (mendatar) peta.atur(10 * dp, isi, lebar * 0.62f, tinggi - 14 * dp)
         else peta.atur(6 * dp, isi, lebar - 6 * dp, isi + lebar * 0.5f)
-        peta.gambar(c, minimap.medan, titik(), -1)
+        // Pulau dan letak kotanya diketahui semua orang, jadi kabutnya hanya tipis di sini.
+        peta.gambar(c, minimap.medan, titik(), -1) { minimap.gambarKabut(c, peta.kotak, 150) }
         c.save()
         c.clipRect(peta.kotak)
         val cat = lukis.cat

@@ -13,6 +13,7 @@ import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.LinearLayout
+import id.aon.inti.Aturan
 import id.aon.inti.DaftarKerajaan
 import id.aon.inti.Kesulitan
 import id.aon.inti.Persiapan
@@ -47,6 +48,7 @@ class HalamanRoom(
     private val orang = wadah()
     private val cepat = wadah()
     private val daftar = wadah()
+    private val aturan = wadah()
     private val barisObrolan = LinearLayout(layar)
     private var kepalaKini = ""
     private var tertata = false
@@ -74,8 +76,8 @@ class HalamanRoom(
     }
 
     override fun kepala() = kepala("‹ Keluar", r.nama, bawahJudul()) { keluar() }
-    override fun satuKolom() = emptyList<View>() to listOf<View>(peta, tanda, rincian, orang, cepat, daftar)
-    override fun duaKolom() = listOf<View>(peta, tanda, rincian, cepat) to listOf<View>(orang, daftar)
+    override fun satuKolom() = emptyList<View>() to listOf<View>(peta, tanda, rincian, orang, cepat, daftar, aturan)
+    override fun duaKolom() = listOf<View>(peta, tanda, rincian, cepat, aturan) to listOf<View>(orang, daftar)
 
     fun segarkan() {
         r = bersama.ruang ?: return
@@ -106,6 +108,7 @@ class HalamanRoom(
         isiOrang()
         isiCepat()
         isiDaftar()
+        isiAturan()
         isiKaki()
     }
 
@@ -307,6 +310,14 @@ class HalamanRoom(
         if (r.akuTuan && pemakai == null) alat.kecil(b, "✕", 40) { atur(p.kode, Izin.TUTUP) }.contentDescription = "Keluarkan ${p.nama}"
         b.minimumHeight = px(44)
         daftar.addView(b, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = px(2) })
+    }
+
+    /** Diatur pemilik room, terlihat oleh semua. Server lama tidak mengenalnya: yang berlaku bawaannya. */
+    private fun isiAturan() {
+        aturan.removeAllViews()
+        val berlaku = r.aturan
+        alat.aturan(aturan, berlaku ?: Aturan(), if (r.akuTuan && berlaku != null) { p, nyala -> server?.aturPilihan(p, nyala) } else null)
+        if (r.akuTuan && berlaku == null) aturan.addView(alat.teks("Server ini belum bisa menyimpan pilihan, jadi berlaku bawaannya.", 12f, Gaya.REDUP).apply { setPadding(0, px(6), 0, 0) })
     }
 
     // ---- Obrolan dan tombol mulai ----

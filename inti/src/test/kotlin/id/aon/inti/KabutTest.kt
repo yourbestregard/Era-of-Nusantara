@@ -9,7 +9,7 @@ import kotlin.test.assertTrue
 
 class KabutTest {
     private fun permainan(vararg kode: String = arrayOf("sriwijaya", "melayu"), kabut: Boolean = true, saya: Int = 0) =
-        Permainan(Nusantara.buat(), Susunan(kode.map { Peserta(it, Kendali.MANUSIA) }, saya, aturan = Aturan(kabut)))
+        Permainan(Nusantara.buat(), Susunan(kode.map { Peserta(it, Kendali.MANUSIA) }, saya, aturan = Aturan().dengan(Pilihan.KABUT, kabut)))
 
     private fun Permainan.jalan(detik: Float) = apply { repeat((detik * 10).toInt()) { perbarui(0.1f) } }
 

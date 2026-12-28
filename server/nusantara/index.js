@@ -121,7 +121,7 @@ function buat({ kini = Date.now, catat = (t) => console.log(`[nusantara] ${t}`),
         case 'peran': return r.gantiPeran(a, p.peran === 'penonton' ? 'penonton' : 'pemain');
         case 'kerajaan': return r.pilihKerajaan(a, p.kerajaan);
         case 'atur': return r.atur(a, p.kursi);
-        case 'ubah': return r.ubah(a, p.kerajaan, p.slot);
+        case 'ubah': return r.ubah(a, p.kerajaan, p.slot, p.aturan);
         case 'keluarkan': return this.keluarkan(r, a, p.id);
         case 'obrolan': return r.ucapkan(a, p.isi);
         case 'siap': return r.siapkan(a, p.siap === true);

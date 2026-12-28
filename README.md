@@ -28,6 +28,9 @@ Seluruh antarmuka dan teks dalam gim berbahasa Indonesia, serta dirancang untuk 
 - **Siklus Alam & Pangan Hidup** — Pohon dan semak buah tumbuh kembali setelah 7 menit; gunung berisi emas/batu (2.500 per petak). Ladang meliputi Kebun, Sawah, Kandang Kerbau, Kandang Ayam, dan Kandang Domba dengan pintu pagar yang dibuka-tutup warga serta hewan yang bergerak dan beranimasi.
 - **Alun-alun & Pasar** — Tiap kota punya alun-alun dengan tugu, balai, dan hiasan khas kerajaannya yang berganti tiap zaman; warga baru berkumpul di sana. Di pasar, kayu, makanan, dan batu ditukar dengan emas dengan harga yang naik turun mengikuti jual beli. Penduduk berbelanja di siang hari, dan malamnya pasar tutup.
 - **Kampung Merdeka, Upeti & Pedagang** — 52 kampung di letak sejarahnya, dari Haru sampai Marind, memberi hasil terus-menerus kepada kerajaan yang dipihaknya. Rangkul dengan upeti atau rebut dengan pasukan, lalu kirim pedagang dan kapal dagang untuk membawa pulang emas. Komputer ikut memperebutkannya.
+- **Kabut Perang** — Tanah yang belum didatangi gelap, yang ditinggalkan meredup, dan lawan hanya tampak di dekat orang atau bangunan sendiri. Komputer pun hanya menyerang yang pernah dilihatnya. Bisa dimatikan sebelum bermain.
+- **Malam, Harimau & Musim** — Malam hari pandangan menyusut; pasukan bisa memadamkan obornya untuk menyergap, dan harimau mengincar warga yang masih di luar. Musim hujan membuat sawah lebih cepat dipanen tetapi sungai meluap, sehingga jembatan menjadi rebutan.
+- **Berburu Rusa** — Kawanan rusa merumput di tepi hutan, lari bila diserang, dan berkembang biak selama masih tersisa sepasang.
 - **Menata Kota** — Bangunan bisa dipindahkan atau dibongkar, puingnya bisa dibersihkan, dan rancangan bangunan baru bisa diseret dengan kotak hijau dan merah sebagai penunjuk letak. Warga bisa dikirim ke sebuah bangunan langsung dari kartunya.
 - **Istana & Pegawai Kerajaan** — Istana mempercepat kerja dan menambah penduduk. Pegawainya menarik pajak dari rumah ke rumah, menyalakan obor, berpatroli, memperbaiki bangunan, dan ikut bertahan.
 - **Jalan, Jembatan & Sumur** — Pegawai tukang menyambung jalan sampai ke depan pintu tiap bangunan, membuat jembatan kayu yang melengkung mengikuti jalannya, menggali sumur, dan membongkar ruas lama yang tidak dipakai. Jalur yang sering dilewati orang ikut dijadikan jalan, sungai yang sering direnangi diberi jembatan, dan jalur yang lama sepi dibongkar lagi. Bila senggang, tukang memungut puing, menguras sumur kotor, dan menyapu alun-alun. Orang berjalan lebih cepat di jalan.
@@ -107,6 +110,14 @@ Setiap bangunan menempati lahan `3 × 3` petak, kecuali menara, pagar, benteng, 
 | **Kandang Domba** | 80 kayu, 10 batu | 25 detik | 300 | 540 makanan/isi, laju 1,5×, domba bergerak & mengembik (isi ulang 25 detik) |
 
 Memindahkan bangunan memakan 70% biayanya dan ia dibangun ulang di tempat baru; membongkar mengembalikan separuh bahannya, atau kurang bila bangunannya rusak. Candi tidak bisa dipindahkan atau dibongkar; dermaga, menara, dan pagar hanya bisa dibongkar.
+
+### Berburu, malam, dan musim
+
+- **Rusa:** 120 makanan seekor, dipikul 20 sekali jalan. Sekali terkena lembing seluruh kawanan lari; kawanan bertambah selama masih tersisa dua ekor.
+- **Pandangan** di siang hari 13 petak dari candi dan menara, 10 dari istana, dermaga, kapal perang, dan penunggang kuda, 9 dari pemanah, 8 dari pasukan lain, 7 dari warga dan bangunan biasa. Malam hari menjadi 65%-nya.
+- **Obor padam:** pasukan baru terlihat dalam 3 petak (atau di dekat obor dan menara lawan), berjalan 20% lebih lambat, dan serangan pertamanya 50% lebih kuat.
+- **Harimau** keluar sejak malam kedua dan mengincar yang tidak dijaga api atau pasukan; pagi hari kembali ke hutan.
+- **Musim** berganti tiap dua hari, dimulai dari kemarau. Musim hujan: panen sawah 35% lebih cepat, berenang jauh lebih pelan dan terluka.
 
 ### Pasukan
 
@@ -237,6 +248,8 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 - **Pagar dan benteng** — Pilih warga, buka *Pertahanan*, pilih pagarnya, lalu tarik dengan satu jari dari titik ke titik (dua jari menggeser peta) dan tekan *Letakkan*. Ketuk satu petak pagar untuk menjadikannya gerbang atau membongkarnya.
 - **Naik kapal** — Pilih orang lalu ketuk jung; jung merapat sendiri untuk menjemput. Mendarat: pilih jung yang berisi lalu ketuk daratan, atau tekan *Turunkan* untuk menurunkan semuanya di pantai terdekat.
 - **Menangkap ikan** — Pilih perahu nelayan lalu ketuk ikan di laut.
+- **Berburu** — Pilih warga lalu ketuk rusa.
+- **Padamkan obor** *(pasukan terpilih, sejak hari mulai gelap)* — Mengendap untuk menyergap; ketuk lagi untuk menyalakannya.
 - **Mengisi menara** — Pilih orang lalu ketuk menara; ketuk menaranya untuk mengeluarkan mereka.
 - **Ketuk tanah / seret ke tujuan** — Memerintahkan unit berjalan. Pasukan melawan musuh yang ditemui di jalan; yang diperintah saat sedang bertempur akan mundur.
 - **Kumpul** *(di kartu candi atau barak)* — Menentukan tempat berkumpul bagi yang baru dilatih. Warga yang dikumpulkan di pohon atau tambang langsung bekerja.
@@ -256,7 +269,7 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 
 ```text
 Era-of-Nusantara/
-├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 359 uji unit
+├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 413 uji unit
 ├── app/                     # Aplikasi Android (tampilan isometrik, sentuhan, suara, pembaruan)
 │   └── src/main/assets/     # Sprite WebP (2×), suara OGG, logo, dan catatan_rilis.txt
 ├── situs/                   # Website statis resmi (diterbitkan otomatis ke GitHub Pages)
@@ -264,8 +277,9 @@ Era-of-Nusantara/
 │   ├── buat_gambar.py       # Generator seluruh sprite (memerlukan numpy & Pillow)
 │   ├── gambar_kerajaan.py   # Bangunan khas tiap kerajaan (dipanggil juga oleh buat_gambar.py)
 │   ├── gambar_kota.py       # Alun-alun, pasar, dan gerak orang di kota (dipanggil juga oleh buat_gambar.py)
-│   ├── gambar_kampung.py   # Balai kampung, barang dagangan, pedagang, dan kapal dagang
+│   ├── gambar_kampung.py    # Balai kampung, barang dagangan, pedagang, dan kapal dagang
 │   ├── gambar_kapal.py      # Kapal, dermaga, dan ikan
+│   ├── gambar_satwa.py      # Rusa, harimau, dan warga yang berburu
 │   ├── gambar_khas.py       # Satuan khas tiap kerajaan
 │   ├── buat_suara.py        # Perakit seluruh efek & musik CC0 (memerlukan numpy & ffmpeg)
 │   ├── buat_logo.py         # Generator logo Jung Sriwijaya & ikon adaptif Android

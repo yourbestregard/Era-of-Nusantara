@@ -1,6 +1,11 @@
 YANG BARU
 
 28 Desember 2026
+- Baru: kabut perang. Tanah yang belum didatangi gelap, dan lawan hanya tampak di dekat orang atau bangunanmu. Bisa dimatikan di layar sebelum bermain; di room, pemiliknya yang mengatur.
+- Baru: rusa merumput di luar kota. Pilih warga lalu ketuk rusanya untuk berburu; seekor memberi 120 makanan.
+- Baru: malam hari pasukan bisa memadamkan obornya untuk menyergap. Lawan bertingkat Sulit ke atas juga melakukannya.
+- Baru: harimau keluar dari hutan di malam hari dan mengincar warga yang masih di luar. Obor dan pasukan menakutinya.
+- Baru: musim kemarau dan musim hujan. Saat hujan sawah lebih cepat dipanen, tetapi sungai meluap dan berbahaya direnangi.
 - Baru: kapal saudagar dari Cina dan Teluk Persia hilir mudik di selat-selat Nusantara. Dermaga di tepi selat memungut cukai dari tiap kapal yang lewat.
 - Baru: padewakang, kapal dagang khas Gowa. Muatannya lebih banyak dan meriamnya menembak sambil berlayar.
 - Lawan bertingkat Sedang ke atas kini memagari kotanya.

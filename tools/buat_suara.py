@@ -8,7 +8,7 @@ Rekaman mentah tidak disimpan di repositori. Ambil dulu ke satu folder:
   git clone --depth 1 https://github.com/karolpiczak/ESC-50 esc   (hanya klip berlisensi CC0)
 lalu, dari akar repositori (perlu numpy dan ffmpeg):
   python3 tools/buat_suara.py FOLDER
-Bunyi panah, kentongan, laut, dan uang dibuat sendiri tanpa rekaman: python3 tools/buat_suara.py panah (atau kentongan, laut, uang)
+Bunyi panah, kentongan, laut, uang, dan rimba dibuat sendiri tanpa rekaman: python3 tools/buat_suara.py panah (atau kentongan, laut, uang, rimba)
 """
 import functools, glob, os, subprocess, sys
 import numpy as np
@@ -227,6 +227,54 @@ def uang():
             isi.append((mulai, keping(2050 * 1.19 ** acak.integers(-2, 3)), 0.9 - 0.12 * k))
             mulai += acak.uniform(0.05, 0.11)
         simpan(f'cukai_{i}', potong(campur(isi), 0.8, 0.3), 0.45)
+
+
+def rimba():
+    """Auman harimau, guntur penanda musim hujan, dan hujan yang diputar berulang; tanpa rekaman."""
+    acak = np.random.default_rng(110)
+    def saring(s, *bentuk):
+        """Jumlah beberapa pita: (frekuensi tengah, lebar dalam oktaf, kuat)."""
+        f = np.maximum(np.fft.rfftfreq(len(s), 1 / R), 1)
+        w = sum(k * np.exp(-(np.log2(f / c) / lebar) ** 2) for c, lebar, k in bentuk)
+        return np.fft.irfft(np.fft.rfft(s) * w, len(s))
+    def halus(titik, n):
+        return np.interp(np.arange(n) / n, *zip(*titik))
+    for i, (detik, dasar) in enumerate(((2.1, 82), (1.7, 94))):
+        n = int(R * detik)
+        # Pita suara: denyut kasar yang naik lalu turun, parau karena getarnya tidak rata.
+        nada = dasar * halus(((0, 0.62), (0.22, 1.0), (0.45, 1.12), (1, 0.5)), n) * (1 + 0.05 * np.interp(np.arange(n), np.arange(0, n, 700), acak.normal(0, 1, len(range(0, n, 700)))))
+        fase = np.cumsum(nada) / R
+        denyut = (1 - fase % 1) ** 3 - 0.25
+        parau = 0.55 + 0.45 * np.sin(np.pi * fase) ** 2
+        napas = acak.normal(0, 0.32, n) * (0.4 + denyut.clip(0, 1))
+        s = denyut * parau + napas
+        # Mulut membuka lalu menutup: "a-um".
+        buka = halus(((0, 0), (0.25, 1), (0.5, 0.85), (0.85, 0.1), (1, 0)), n)
+        terbuka = saring(s, (240, 0.7, 1.0), (760, 0.45, 1.3), (1500, 0.4, 0.8), (2900, 0.5, 0.35))
+        tertutup = saring(s, (190, 0.8, 1.3), (430, 0.4, 0.7), (1100, 0.4, 0.15))
+        kuat = halus(((0, 0), (0.1, 0.5), (0.28, 1), (0.55, 0.8), (1, 0)), n)
+        simpan(f'harimau_{i}', potong(np.tanh(2.2 * (terbuka * buka + tertutup * (1 - buka)) * kuat / np.abs(terbuka).max()), detik, 0.3), 0.85)
+    # Guntur: sambaran jauh, lalu gemuruh yang bergulung.
+    n = int(R * 4.2)
+    t = np.arange(n) / R
+    guntur = saring(acak.normal(0, 1, n), (700, 1.1, 0.5), (180, 0.9, 1.0)) * np.exp(-t * 5) * np.clip(t / 0.05, 0, 1)
+    gulung = halus([(k / 14, acak.uniform(0.25, 1) * (1 - k / 14) ** 0.8) for k in range(15)], n)
+    guntur = guntur * 1.3 + saring(acak.normal(0, 1, n), (75, 0.8, 1.0), (210, 0.7, 0.6)) * gulung * np.clip(t / 0.25, 0, 1)
+    simpan('musim_0', potong(np.tanh(1.5 * guntur / np.abs(guntur).max()), 4.2, 1.6), 0.8)
+    # Hujan: derau lebat di dedaunan ditambah ribuan tetes; ujungnya dilipat ke awal supaya ulangannya mulus.
+    detik, lipat = 7.0, 1.0
+    n, m = int(R * detik), int(R * lipat)
+    sisi = []
+    for _ in range(2):
+        s = saring(acak.normal(0, 1, n + m), (4200, 1.5, 0.5), (900, 1.3, 0.35))
+        for _ in range(1500):
+            a = acak.integers(0, n + m - 900)
+            u = np.arange(900) / R
+            s[a:a + 900] += np.sin(2 * np.pi * acak.uniform(1500, 5200) * u) * np.exp(-u * 330) * acak.uniform(0.1, 0.9) ** 3
+        pudar = np.sqrt(np.linspace(0, 1, m))
+        s[:m] = s[:m] * pudar + s[n:] * pudar[::-1]
+        sisi.append(s[:n])
+    simpan('hujan_0', np.stack(sisi, 1), 0.6, 3)
 
 
 # ---------- musik ----------
@@ -482,13 +530,14 @@ def tanda_melayu():
 
 if __name__ == '__main__':
     os.makedirs(KELUAR, exist_ok=True)
-    if SUMBER in ('panah', 'kentongan', 'laut', 'uang'):
+    if SUMBER in ('panah', 'kentongan', 'laut', 'uang', 'rimba'):
         globals()[SUMBER]()
         raise SystemExit
     panah()
     kentongan()
     laut()
     uang()
+    rimba()
     efek()
     tanda_sriwijaya()
     tanda_melayu()

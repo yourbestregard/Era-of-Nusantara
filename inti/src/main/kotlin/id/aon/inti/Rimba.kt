@@ -86,9 +86,17 @@ class Rimba internal constructor(private val p: Permainan) {
         return null
     }
 
-    /** Tempat merumput: tanah terbuka di tepi hutan, tidak di dalam kota mana pun. */
-    private fun padang(s: Pihak) = sekitarKota(s, KAWANAN_TERDEKAT, KAWANAN_TERJAUH) { x, y ->
+    /**
+     * Tempat merumput: tanah terbuka di tepi hutan, tidak di dalam kota mana pun, dan sebisanya tidak di
+     * antara gunung supaya kawanannya mudah terlihat.
+     */
+    private fun padang(s: Pihak) = padang(s, 4) ?: padang(s, 0)
+
+    private fun padang(s: Pihak, jauhGunung: Int) = sekitarKota(s, KAWANAN_TERDEKAT, KAWANAN_TERJAUH) { x, y ->
         peta.medan(x, y) != Medan.SUNGAI && !peta.diKampung(x, y) && pohon(x, y, 3) >= 3 &&
+            (-jauhGunung..jauhGunung).none { dy ->
+                (-jauhGunung..jauhGunung).any { dx -> jauhGunung > 0 && peta.medan(x + dx, y + dy) == Medan.GUNUNG }
+            } &&
             (-2..2).none { dy -> (-2..2).any { dx -> peta.adaBangunan(x + dx, y + dy) } } &&
             kawan.none { hypot(it.x - x + 0f, it.y - y + 0f) < 8f } &&
             p.pihak.none { it.gedung.isNotEmpty() && hypot(it.candi.x - x + 0f, it.candi.y - y + 0f) < KAWANAN_TERDEKAT }

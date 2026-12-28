@@ -6,11 +6,33 @@ enum class Kendali { MANUSIA, KOMPUTER, PENJAGA }
 /** Satu kerajaan yang ikut bermain. [kerajaan] = kode di [DaftarKerajaan]; [kesulitan] hanya untuk komputer. */
 data class Peserta(val kerajaan: String, val kendali: Kendali, val kesulitan: Kesulitan = Kesulitan.SEDANG)
 
-/** Pilihan permainan yang bisa dinyalakan atau dimatikan sebelum mulai. */
-data class Aturan(
-    /** Tanah yang belum didatangi gelap, dan lawan hanya tampak bila sedang terlihat. */
-    val kabut: Boolean = true,
-)
+/**
+ * Yang bisa dinyalakan atau dimatikan sebelum mulai. [kode] dipakai di ingatan HP dan di pesan ke server,
+ * [arti] tampil di bawah saklarnya, [bawaan] = keadaannya bila tidak diatur siapa pun.
+ */
+enum class Pilihan(val kode: String, val nama: String, val arti: String, val bawaan: Boolean) {
+    KABUT("kabut", "Kabut perang", "Tanah yang belum didatangi gelap, dan lawan hanya tampak di dekat orang atau bangunanmu.", true),
+}
+
+/** Pilihan yang berlaku selama satu permainan, sama untuk semua pemainnya. */
+data class Aturan(val nyala: Set<Pilihan> = BAWAAN) {
+    val kabut get() = Pilihan.KABUT in nyala
+
+    /** Aturan yang sama dengan [p] dinyalakan atau dimatikan. */
+    fun dengan(p: Pilihan, nyala: Boolean) = Aturan(if (nyala) this.nyala + p else this.nyala - p)
+
+    /** Yang berbeda dari bawaannya, menurut [Pilihan.kode]. */
+    fun ubahan(): Map<String, Boolean> = Pilihan.values().filter { (it in nyala) != it.bawaan }.associate { it.kode to (it in nyala) }
+
+    companion object {
+        val BAWAAN = Pilihan.values().filterTo(LinkedHashSet()) { it.bawaan }
+        /** Semua pilihan mati, seperti permainan sebelum pilihannya ada. */
+        val POLOS = Aturan(emptySet())
+
+        /** Kebalikan [ubahan]; [nilai] mengembalikan null bagi yang tidak diatur. */
+        inline fun dari(nilai: (String) -> Boolean?) = Aturan(Pilihan.values().filterTo(LinkedHashSet()) { nilai(it.kode) ?: it.bawaan })
+    }
+}
 
 /**
  * Siapa saja yang bermain. Nomor pihak = urutan di [peserta]. [saya] = pihak yang dimainkan di HP

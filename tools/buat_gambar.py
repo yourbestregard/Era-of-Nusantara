@@ -268,12 +268,13 @@ ISYARAT += tuple(tuple(tuple(round((a + b) / 2, 3) for a, b in zip(diam, gerak))
                  for t in (1, 2, 3))
 KURAS = (0.3, 0.25, 0.2, 0.34)   # tinggi ember saat menguras sumur
 
-def warga(fase, kerajaan, bawa=None, aksi=None, taruh=None, prajurit=False, serang=None, pukul=None, tongkat=False, halau=None, obor=False, pegawai=False, buku=False, pedang=False, tukang=False, satuan=None, panah=None, isyarat=None, duduk=False, kuras=None, sapu=None, pikul=False):
+def warga(fase, kerajaan, bawa=None, aksi=None, taruh=None, prajurit=False, serang=None, pukul=None, tongkat=False, halau=None, obor=False, pegawai=False, buku=False, pedang=False, tukang=False, satuan=None, panah=None, isyarat=None, duduk=False, kuras=None, sapu=None, pikul=False, letak=None):
     """fase 0 = diam, 1..8 = melangkah. aksi = pekerjaan (fase 0..7); taruh = 0..2 saat menaruh.
     serang/pukul = saat (0..1) dalam satu tusukan tombak / ayunan kapak.
     isyarat = 0..6 gerak tangan saat bercakap atau menawarkan dagangan; duduk = bersila;
     kuras = 0..3 menaikturunkan ember di atas sumur; sapu = 0..3 mengayun sapu lidi.
     pikul = tangan kanan menahan pikulan di bahu (pikulannya digambar pemanggil).
+    letak = (kanan, kiri) letak kedua tangan, untuk gerak yang alatnya digambar pemanggil.
     satuan = 'pemanah' (panah = saat 0..1 dalam satu tembakan) atau 'pendekar' (menyerang dengan pukul).
     tongkat = membawa kayu gembala; halau = saat (0..1) mengayunkannya untuk memanggil hewan."""
     m = Model()
@@ -392,6 +393,8 @@ def warga(fase, kerajaan, bawa=None, aksi=None, taruh=None, prajurit=False, sera
             ujung = (0.13, -0.13 - 0.03 * g, 0.31 + 0.03 * g) if sisi < 0 else (0.08 + 0.05 * g, 0.15, 0.4 + 0.05 * g)
         elif buku and sisi < 0:
             ujung = (0.13, -0.075, 0.29 + naik)
+        elif letak is not None:
+            ujung = letak[sisi > 0]
         elif isyarat is not None:
             ujung = ISYARAT[isyarat][sisi > 0]
         elif kuras is not None:     # kedua tangan memegang tali ember

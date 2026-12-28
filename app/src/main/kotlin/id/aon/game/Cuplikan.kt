@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import id.aon.inti.Contoh
 import id.aon.inti.JenisBangunan
+import id.aon.inti.JenisUnit
 import id.aon.inti.Sumber
 import java.io.IOException
 
@@ -24,13 +25,17 @@ class Cuplikan(private val aset: AssetManager, kerajaan: String) {
 
     private fun warna(contoh: Contoh) = when (contoh) {
         is Contoh.Gedung -> rupa.warnaGedung(contoh.jenis)
-        is Contoh.Orang -> rupa.pewarna.takeIf { contoh.jenis.khas == null }
+        is Contoh.Orang -> rupa.pewarna.takeIf { contoh.jenis.khas == null && !contoh.jenis.liar }
         is Contoh.Hasil -> null
     }
 
     private fun nama(contoh: Contoh) = when (contoh) {
         is Contoh.Gedung -> rupa.gedung(contoh.jenis)
-        is Contoh.Orang -> rupa.orang(contoh.jenis)
+        is Contoh.Orang -> when (contoh.jenis) {
+            JenisUnit.RUSA -> "rusa_0_diam_1"
+            JenisUnit.HARIMAU -> "harimau_diam_1"
+            else -> rupa.orang(contoh.jenis)
+        }
         is Contoh.Hasil -> when (contoh.jenis) {
             Sumber.KAYU -> "pohon_0"
             Sumber.MAKANAN -> "semak_0"

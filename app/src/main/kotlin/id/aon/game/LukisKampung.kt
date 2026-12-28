@@ -8,6 +8,7 @@ import id.aon.inti.KameraIso
 import id.aon.inti.Kampung
 import id.aon.inti.Permainan
 import id.aon.inti.kampung
+import id.aon.inti.terlihat
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.hypot
@@ -49,13 +50,13 @@ internal class LukisKampung(
             }
             aksi(panji(k), k.x + PANJI_X, k.y + PANJI_Y, false)
             aksi(obor, k.x + OBOR_X, k.y + OBOR_Y, false)
-            if (!permainan.malam && k.perebut < 0 && !k.bentrok) penduduk(k) { s, x, y -> aksi(s, x, y, false) }
+            if (!permainan.malam && k.perebut < 0 && !k.bentrok && permainan.terlihat(k.x, k.y)) penduduk(k) { s, x, y -> aksi(s, x, y, false) }
         }
     }
 
     /** Obor di halaman balai menyala malam hari. */
     fun api(tampak: (Int, Int) -> Boolean, aksi: (Float, Float, Int) -> Unit) {
-        if (permainan.gelap > 0.3f) for (k in permainan.kampung) if (tampak(k.letak.x, k.letak.y)) aksi(k.x + OBOR_X, k.y + OBOR_Y, k.nomor)
+        if (permainan.gelap > 0.3f) for (k in permainan.kampung) if (tampak(k.letak.x, k.letak.y) && permainan.terlihat(k.x, k.y)) aksi(k.x + OBOR_X, k.y + OBOR_Y, k.nomor)
     }
 
     private fun penduduk(k: Kampung, aksi: (Gambar.Sprite, Float, Float) -> Unit) {

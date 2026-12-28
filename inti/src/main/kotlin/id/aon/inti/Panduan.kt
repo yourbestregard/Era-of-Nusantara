@@ -25,7 +25,7 @@ object Panduan {
     val bab: List<Bab> by lazy {
         listOf(
             menangKalah(), langkahAwal(), kerajaan(), kendali(), layar(), sumberDaya(), bangunan(), kampung(), pasukan(), kapal(), satuanKhas(),
-            zaman(), kehidupanKota(), bertahan(), menyerang(), tingkatLawan(), mainBersama(), kalauBingung(), istilah(),
+            zaman(), kehidupanKota(), alam(), bertahan(), menyerang(), tingkatLawan(), mainBersama(), kalauBingung(), istilah(),
         )
     }
 
@@ -88,7 +88,7 @@ object Panduan {
                 "Di layar sebelum bermain, ketuk sebuah kerajaan di peta untuk membaca kelebihannya, lalu tekan Mainkan kerajaan ini atau Jadikan lawan.",
                 "Lawan bisa dipilih sekaligus: Sepulau, Semua kerajaan, atau Tanpa lawan. Yang sepulau berjalan kaki kepadamu; yang di pulau lain harus menyeberang dengan kapal.",
                 "Tiap lawan punya tingkatnya sendiri; ketuk tingkatnya di daftar untuk mengganti. Pakai ${Kesulitan.MUDAH.nama} untuk pertama kali, atau tanpa lawan supaya bisa belajar tanpa diserang.",
-                "Pilihanmu diingat untuk permainan berikutnya.",
+                "Di bagian Pilihan permainan, ${Pilihan.values().joinToString(" dan ") { it.nama.lowercase() }} bisa dinyalakan atau dimatikan. Semua pilihanmu diingat untuk permainan berikutnya.",
                 "Di dalam permainan, kartu petunjuk menuntunmu melewati langkah-langkah di bawah ini.",
             ),
         ) + Langkah.values().mapIndexed { i, l -> Butir("${i + 1}. ${l.judul}", l.petunjuk(), contoh = l.contoh) },
@@ -109,6 +109,7 @@ object Panduan {
                 "Pilih orangnya dulu, lalu ketuk tujuannya:",
                 "• tanah: berjalan ke sana",
                 "• pohon, semak, batu, atau emas: warga mengumpulkannya",
+                "• rusa: warga memburunya",
                 "• kebun, sawah, atau kandang: warga menggarapnya",
                 "• bangunan yang belum jadi atau rusak: warga membangun atau memperbaikinya",
                 "• orang atau bangunan lawan: menyerang",
@@ -165,7 +166,7 @@ object Panduan {
                 "Baris kedua",
                 "Biru di kiri adalah kerajaanmu, merah di kanan adalah lawan. Angka di sebelah gambar pedang menunjukkan kekuatannya.",
                 "Bila lawannya lebih dari satu, ketuk nama lawan untuk melihat lawan berikutnya.",
-                "Di tengah ada jam di dalam permainan. Di bawahnya, di kanan, ada lama kamu bermain.",
+                "Di tengah ada jam di dalam permainan, siang atau malam, dan musimnya. Di bawahnya, di kanan, ada lama kamu bermain.",
             ),
             Butir(
                 "Peta kecil",
@@ -199,7 +200,7 @@ object Panduan {
                 contoh = Contoh.Hasil(Sumber.KAYU),
             ),
             Butir(
-                "Makanan", "Dari semak buah, kebun, sawah, dan kandang. Dipakai untuk melatih orang dan naik zaman.",
+                "Makanan", "Dari semak buah, rusa buruan, kebun, sawah, dan kandang. Dipakai untuk melatih orang dan naik zaman.",
                 contoh = Contoh.Hasil(Sumber.MAKANAN),
             ),
             Butir("Emas", "Dari tambang emas dan pajak istana. Dipakai untuk pasukan, tempaan, dan naik zaman.", contoh = Contoh.Hasil(Sumber.EMAS)),
@@ -220,6 +221,14 @@ object Panduan {
                 "Pilih warga, lalu ketuk ladangnya. Satu ladang bisa digarap beberapa warga.",
                 "Bila isinya habis, penggarapnya mengisi ulang sendiri dan gratis.",
                 contoh = Contoh.Gedung(JenisBangunan.SAWAH),
+            ),
+            Butir(
+                "Berburu rusa",
+                "Kawanan rusa merumput di luar kota, di tepi hutan. Pilih beberapa warga, lalu ketuk seekor rusa: mereka mendekat dan melemparkan lembing.",
+                "Seekor rusa memberi ${Rimba.DAGING} makanan, dan pemburu memikul ${Rimba.PIKULAN} sekali jalan. Sesudah habis, mereka mencari rusa berikutnya di dekat situ.",
+                "Sekali terkena lembing, seluruh kawanan lari. Rusa juga lari dari pasukan, jadi biarkan warga yang berburu.",
+                "Sisakan sedikitnya dua ekor supaya kawanannya bertambah lagi. Kawanan yang habis muncul lagi di tempat lain.",
+                contoh = Contoh.Orang(JenisUnit.RUSA),
             ),
             Butir(
                 "Jual beli di pasar",
@@ -451,6 +460,43 @@ object Panduan {
         ),
     )
 
+    private fun alam() = Bab(
+        "Kabut, malam, dan musim", "Yang tersembunyi di luar kotamu",
+        listOf(
+            Butir(
+                "Kabut perang",
+                "Tanah yang belum pernah didatangi gelap. Yang sudah ditinggalkan meredup: bangunan yang pernah dilihat masih tergambar, tetapi orang dan kapal lawan di sana tidak tampak.",
+                "Orang, kapal, dan bangunanmu membuka kabut di sekelilingnya. Candi dan menara melihat paling jauh, lalu penunggang kuda dan kapal.",
+                "Kirim satu orang untuk melihat keadaan sebelum mengirim pasukan. Letak semua kerajaan dan kampung tetap tertulis di peta besar.",
+                "Kabut bisa dimatikan di layar sebelum bermain. Di room, pemilik room yang mengaturnya.",
+            ),
+            Butir(
+                "Pandangan di malam hari",
+                "Jarak pandang orang dan bangunan menyusut sepertiganya. Pasukan yang membawa obor terlihat dari jauh oleh lawan, begitu pula sebaliknya.",
+            ),
+            Butir(
+                "Menyergap dari gelap",
+                "Sejak hari mulai gelap, pilih pasukan lalu tekan Padamkan obor. Mereka baru terlihat lawan dalam ${Kabut.JARAK_PERGOK.toInt()} petak, atau bila mendekati obor dan menara.",
+                "Serangan pertama dari gelap ${persen(Sergapan.DAYA - 1f)} lebih kuat. Sesudah menyerang, mereka terlihat selama ${Sergapan.KETAHUAN.toInt()} detik.",
+                "Tanpa obor mereka berjalan ${persen(1f - Sergapan.LAJU)} lebih lambat. Obornya menyala lagi sendiri pada malam berikutnya.",
+                "Lawan bertingkat ${Kesulitan.SULIT.nama} dan ${Kesulitan.SANGAT_SULIT.nama} juga melakukannya. Obor jalan dan menara di sekitar kotamu membuat mereka ketahuan.",
+            ),
+            Butir(
+                "Harimau",
+                "Sejak malam kedua, harimau kadang keluar dari hutan dan mengincar warga, pedagang, dan pemburu yang masih di luar. Aumannya terdengar lebih dulu.",
+                "Harimau takut api dan pasukan. Warga aman di dekat obor yang menyala, di dekat pasukan, atau di dalam rumah.",
+                "Pasukan bisa memburunya. Begitu pagi tiba, harimau kembali ke hutan.",
+                contoh = Contoh.Orang(JenisUnit.HARIMAU),
+            ),
+            Butir(
+                "Musim kemarau dan musim hujan",
+                "Musim berganti tiap ${Musim.HARI} hari, dimulai dari kemarau. Nama musimnya tertulis di bawah jam.",
+                "Di musim hujan sawah dipanen ${persen(Musim.PANEN_SAWAH - 1f)} lebih cepat, tetapi sungai meluap: orang berenang jauh lebih pelan dan terluka oleh arusnya.",
+                "Karena itu jembatan menjadi penting. Jaga jembatanmu, atau serang selagi kemarau, saat sungai bisa direnangi di mana saja.",
+            ),
+        ),
+    )
+
     private fun bertahan() = Bab(
         "Bertahan dari serangan", "Supaya candimu tidak roboh",
         listOf(
@@ -544,7 +590,7 @@ object Panduan {
             Butir(
                 "Membuat room",
                 "Pembuatnya menjadi pemilik room. Ia mengatur banyaknya slot pemain, kerajaan yang boleh dipilih, kerajaan yang dimainkan komputer (bot), dan tingkat bot.",
-                "Ketuk sebuah kerajaan di peta untuk mengaturnya: boleh dipilih, bot, atau tidak ikut.",
+                "Ketuk sebuah kerajaan di peta untuk mengaturnya: boleh dipilih, bot, atau tidak ikut. Pilihan permainan, seperti kabut perang, juga diatur olehnya.",
                 "Pemilik room bisa mengeluarkan orang dengan tombol ✕ di samping namanya. Bila pemiliknya pergi, orang lain di room menggantikannya.",
             ),
             Butir(
