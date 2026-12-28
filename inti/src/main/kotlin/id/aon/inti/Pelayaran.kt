@@ -100,7 +100,7 @@ internal class Pelayaran(private val p: Permainan) {
     fun naik(calon: List<Warga>, kapal: Warga): Int {
         if (kapal.jenis.muat == 0 || kapal.nyawa <= 0) return 0
         val laut = perairan(kapal)
-        val darat = calon.filter { it.pihak == kapal.pihak && !it.jenis.laut && !it.pegawai && it.nyawa > 0 && it.diKapal == null }
+        val darat = calon.filter { it.pihak == kapal.pihak && it.asal < 0 && !it.jenis.laut && !it.pegawai && it.nyawa > 0 && it.diKapal == null }
         // Yang terpencar di pulau lain ditinggal; rombongan terbesar yang dijemput.
         val rombongan = darat.groupBy { p.daratan(it) }.filterKeys { it >= 0 }.values.maxByOrNull { it.size } ?: return 0
         var sisa = kapal.jenis.muat - terpakai(kapal, darat)

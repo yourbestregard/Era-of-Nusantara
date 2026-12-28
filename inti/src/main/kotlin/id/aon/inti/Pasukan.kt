@@ -149,7 +149,15 @@ enum class JenisUnit(
 
     // ---------- pilihan Lindungi Datu ----------
     /** Penguasa kerajaan, seorang saja. Tangguh, tetapi kerajaannya runtuh bila ia gugur; lihat [Datu]. */
-    DATU("datu", 320, 80, 15, 4, jeda = 1.2f, laju = 1.1f);
+    DATU("datu", 320, 80, 15, 4, jeda = 1.2f, laju = 1.1f),
+
+    // ---------- satuan khusus ----------
+    /** Menyamar sebagai prajurit lawan lalu menyusup ke bangunannya; sekali pakai, tidak bersenjata. Lihat [Sandi]. */
+    TELIK_SANDI("telik sandi", 30, 8, 0, 0, jeda = 1.9f, laju = 1.08f),
+    /** Mengendus telik sandi dan yang mengendap-endap; cepat, tetapi gigitannya ringan. Lihat [Sandi]. */
+    ANJING("anjing penjaga", 20, 6, 4, 1, jeda = 0.8f, laju = 1.6f),
+    /** Mengendalikan satu orang lawan selama ia hidup; [jeda] = lama mantranya. Lihat [Sihir]. */
+    DUKUN("dukun", 44, 12, 0, 0, jeda = 3.6f, laju = 0.85f, jangkau = 4.5f);
 
     /** Satuan biasa yang paling mirip dengannya; satuan biasa bergolongan dirinya sendiri. */
     val golongan: JenisUnit = golongan ?: this
@@ -158,9 +166,11 @@ enum class JenisUnit(
     /** Perlu ruang lebih dari satu petak. */
     internal val besar get() = golongan == GAJAH || laut && this != PERAHU
     /** Bisa masuk menara. */
-    val muatMenara get() = golongan != GAJAH && !laut && !dagang && !liar && khas?.berkuda != true
-    /** Untuk berperang; warga, perahu nelayan, dan kapal angkut tidak. */
-    val tempur get() = this != WARGA && daya > 0 && !dagang
+    val muatMenara get() = golongan != GAJAH && !laut && !dagang && !liar && !khusus && khas?.berkuda != true
+    /** Untuk berperang; warga, perahu nelayan, kapal angkut, dan telik sandi tidak. */
+    val tempur get() = this != WARGA && daya > 0 && !dagang || this == DUKUN
+    /** Bertugas sendiri, bukan bagian dari barisan pasukan: tidak merebut kampung dan tidak naik pangkat. */
+    val khusus get() = this == TELIK_SANDI || this == ANJING || this == DUKUN
     /** Hewan liar, bukan milik siapa pun. */
     val liar get() = this == RUSA || this == HARIMAU
 
@@ -184,6 +194,10 @@ enum class JenisUnit(
         this == JUNG_PERANG && (lawan == LANCARAN || !lawan.laut) -> 0.7f
         // Lambung kapal menahan anak panah dan tombak dari darat.
         !laut && this != GAJAH && lawan.laut && !tembus -> 0.6f
+        // Warga melawan dengan alat kerjanya; dukun tidak bisa menghindar.
+        this == ANJING && lawan == WARGA -> 0.6f
+        this == ANJING && lawan == DUKUN -> 1.5f
+        this == PEMANAH && lawan == ANJING -> 1.25f
         else -> 1f
     }
 
@@ -218,6 +232,9 @@ enum class JenisUnit(
         KAPAL_DAGANG -> "berdagang ke kampung sahabat di tepi laut"
         RUSA -> "sekali berburu ${Rimba.DAGING} makanan"
         HARIMAU -> "keluar malam hari, takut api dan pasukan"
+        TELIK_SANDI -> "menyamar, lalu mencuri emas, mengacau, atau mengintip dari bangunan lawan; sekali pakai"
+        ANJING -> "mengendus telik sandi dan penyergap; menjaga satu tempat"
+        DUKUN -> "mengendalikan satu orang lawan selama ia sendiri hidup"
         DATU -> "pasukan sejauh ${Datu.JARI.toInt()} petak darinya menyerang lebih kuat; bila ia gugur, kerajaannya runtuh"
         else -> khas!!.teks
     }
@@ -248,11 +265,11 @@ enum class JenisUnit(
     }
 }
 
-/** Unit yang bisa dilatih, di bangunan [tempat], sejak [zaman]. Urutannya ikut tersimpan. */
+/** Unit yang bisa dilatih, di bangunan [tempat], sejak [zaman]; [batas] = paling banyak dimiliki sekaligus, 0 = bebas. Urutannya ikut tersimpan. */
 enum class Latihan(
     val unit: JenisUnit, val tempat: JenisBangunan,
     val makanan: Int, val emas: Int, val lama: Float,
-    val kayu: Int = 0, val zaman: Zaman = Zaman.WANUA,
+    val kayu: Int = 0, val zaman: Zaman = Zaman.WANUA, val batas: Int = 0,
 ) {
     WARGA(JenisUnit.WARGA, JenisBangunan.CANDI, 50, 0, 10f),
     PRAJURIT(JenisUnit.PRAJURIT, JenisBangunan.BARAK, 60, 20, 15f),
@@ -288,7 +305,11 @@ enum class Latihan(
 
     PEDAGANG(JenisUnit.PEDAGANG, JenisBangunan.PASAR, 40, 0, 14f, kayu = 40),
     KAPAL_DAGANG(JenisUnit.KAPAL_DAGANG, JenisBangunan.DERMAGA, 0, 20, 22f, kayu = 110),
-    PADEWAKANG(JenisUnit.PADEWAKANG, 0, 45, 26f, kayu = 130);
+    PADEWAKANG(JenisUnit.PADEWAKANG, 0, 45, 26f, kayu = 130),
+
+    TELIK_SANDI(JenisUnit.TELIK_SANDI, JenisBangunan.BARAK, 60, 40, 22f, zaman = Zaman.KEDATUAN, batas = 3),
+    ANJING(JenisUnit.ANJING, JenisBangunan.BARAK, 50, 0, 12f, batas = 5),
+    DUKUN(JenisUnit.DUKUN, JenisBangunan.BALAI_TABIB, 80, 90, 32f, zaman = Zaman.KEMAHARAJAAN, batas = 3);
 
     /** Satuan khas: sejak zaman Kedatuan, di tempat golongannya. */
     constructor(khas: JenisUnit, makanan: Int, emas: Int, lama: Float = 17f, kayu: Int = 0) :
