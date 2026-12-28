@@ -1,6 +1,6 @@
 # Progres pengembangan
 
-Terakhir diperbarui: 2026-12-28
+Terakhir diperbarui: 2026-12-29
 
 ## Dikerjakan: tahap 28, editor peta dan peta komunitas (permintaan pemilik 2026-12-28 18:14)
 **Cabang:** `claude/project-thread-wp5avb`, PR #19, dari `main` sesudah PR #15 dan **sudah berisi cabang PR #17 dan PR #18**. Urutan menggabungkan: PR #17, PR #18, lalu PR #19, supaya ketiganya terbit bersama. Berjalan bersamaan dengan tahap 27 (unit baru), tim dan diplomasi, dan usulan tampilan. Menyentuh `Peta`, `Susunan`, `Persiapan`, `Simpanan`, `jaringan/`, `server/`, layar sebelum bermain, dan layar room. `Keadaan.VERSI` tidak dinaikkan: petanya ditulis di kepala simpanan.
@@ -18,7 +18,8 @@ Rancangan:
 - [x] 28e Memilih peta dan titik muncul di main sendiri dan di room
 - [x] 28f Panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
 - [x] 28g Disatukan dengan tahap 27 dan 29: tim dan titik muncul dipilih bersama, diingat, dan disimpan; 516 uji lulus
-- [ ] APK gabungan dirakit di PR #19 (APK sebelum disatukan sudah berhasil, 84 MB)
+- [x] APK gabungan dirakit di PR #19 (85 MB), bersama tahap 27 dan 29
+- [ ] Satukan sekali lagi begitu unit tabib (27e) selesai di PR #18
 - [ ] Modul server baru dipasang di Altare (`nusantara-server-versi2-peta.zip`)
 - [ ] Dicoba di HP
 
@@ -45,6 +46,12 @@ Rancangan:
 - [x] 27b Komputer memakai dan melawan ketiganya menurut tingkatnya; angka diseimbangkan lewat simulasi
 - [x] 27c Gambar, bunyi, tampilan (samaran, garis sihir, pemberitahuan), panduan, README, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
 - [x] 27d Disatukan dengan tahap 29: sekutu mengenali telik sandi, tidak bisa disusupi atau disihir, dan berbagi penciuman anjing serta hasil mengintip; 498 uji lulus
+- [ ] 27e **Tabib** (permintaan pemilik 2026-12-29 05:30), dilatih di balai tabib, paling banyak 3, tidak bisa menyerang:
+  - orang sendiri sejauh 4 petak darinya kebal dari mantra dukun, juga jauh dari kota
+  - selama ia berhenti, yang terluka di sekitarnya pulih sesudah pertempuran reda, lebih lambat daripada di balai tabib
+  - berdiri beberapa detik di dekat orang sendiri yang dikendalikan dukun membebaskannya
+  - bot melatih dan memakainya; angkanya diseimbangkan lewat simulasi supaya dukun tetap berguna
+  - gambar, tampilan, panduan, README, situs, catatan rilis; dipotret lewat Robolectric
 - [x] APK dirakit di PR #18 (85 MB), bersama tahap 29. Menunggu editor peta (tahap 28), lalu ketiganya terbit bersama
 - [ ] Dicoba di HP
 
