@@ -437,6 +437,20 @@ code {
   font-size: 1.02rem;
 }
 
+/* Asal-usul */
+.section-head.origin {
+  margin-bottom: 0;
+}
+
+.section-head.origin p + p {
+  margin-top: 16px;
+}
+
+.section-head.origin a {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
 /* Features Grid */
 .features-grid {
   display: grid;

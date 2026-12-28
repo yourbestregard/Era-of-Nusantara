@@ -66,9 +66,9 @@ Kanvas contohnya: https://claude.ai/artifact/WhE5rZxeadyypxjuSyjFB6 (pribadi, mi
 - [x] Nama baru, dicari dulu di Play, App Store, dan Steam: **Kedatuan** (disarankan), **Wanua**, **Panji Nusantara**. Ditolak: Dwipantara (sudah ada "Dwipantara: Strategi Kerajaan" di Play). Merek terdaftar (DJKI) belum diperiksa
 - [x] Ikon game baru untuk tiap gaya (permintaan tambahan 2026-12-28 18:18): candi benang emas (Songket), Kala (Andesit), jung dan matahari (Lontar)
 - [x] Pilihan nama dan gaya dicatat, lalu disusun rencana pengerjaannya. Batas kinerjanya: warna dunia dibakar ke sprite dan lapisan tanah, panel memakai ubin kecil; tanpa kabur (blur), gradien tiap bingkai, atau lapisan tembus pandang selayar penuh. Belum diukur di HP
-- [ ] Ganti nama menjadi Kedatuan di game (`strings.xml`, layar awal), README, situs, server, judul rilis, dan panduan AI
+- [x] Ganti nama menjadi Kedatuan di game (`strings.xml`, layar awal), README, situs, server, judul rilis, dan panduan AI
   - Tidak diganti: `applicationId` `id.aon.game`, paket `id.aon.*`, dan berkas simpanan (supaya pembaruan memasang di atas versi lama dan permainan tersimpan tetap ada); nama berkas `AgeOfNusantara.apk` dan alamat repositori (dipakai tombol pembaruan di versi yang sudah terpasang); "Zaman Kedatuan" di dalam game
-- [ ] Sesudah nama dipilih, pasang teks asal-usul ini di README, situs, dan layar tentang di dalam game (disetujui pemilik 2026-12-28 18:24):
+- [x] Teks asal-usul ini dipasang di README, situs, dan bagian Tentang di Pengaturan layar awal (`Tentang.kt`; disetujui pemilik 2026-12-28 18:24):
 
 > **Asal-usul game ini**
 >
@@ -813,6 +813,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-28** (Claude Opus 5.6): Nama game menjadi Kedatuan. Nama dan teks asal-usul di `inti/Tentang.kt`; `TentangTest` memeriksa nama di `strings.xml` dan kalimat yang sama di README dan situs. Berkas APK, `applicationId`, dan simpanan tetap bernama lama supaya versi yang terpasang bisa diperbarui. Komentar kepala `server/nusantara/index.js` dibiarkan supaya sama persis dengan yang terpasang di Altare. 433 uji `inti/` lulus; layar awal dan Pengaturan dipotret lewat Robolectric, tegak dan mendatar; situs diperiksa di lebar 1280 dan 390 piksel.
 - **2026-12-28** (Claude Opus 5.6): Usulan gaya tampilan, nama, dan ikon baru selesai dibuat sebagai gambar contoh, menunggu pilihan pemilik. Hanya catatan yang berubah; kode, nama, dan tautan belum disentuh.
 - **2026-12-28** (Claude Opus 5.6): Situs mengikuti tahap 22 sampai 26, diperiksa di lebar 1280 dan 390 piksel tanpa gambar rusak atau geser ke samping. `/health` modul server kini memuat `"aturan":true`, jadi bisa dilihat apakah server sudah meneruskan pilihan permainan; 32 uji server lulus. Modulnya disiapkan untuk dipasang pemilik di Altare. APK sekarang 88 MB (dari 66 MB), terutama karena gambar datu, kampung, dan kawanan liar.
 - **2026-12-28** (Claude Opus 5.6): Tahap 26, tampilannya. Semua rupa tuah digambar `LukisTuah` dari gumpalan bergradasi, garis, dan lambang kerajaannya yang rebah di tanah, jadi tidak perlu sprite baru selain lambang dan kawanan liar. Geraknya mengikuti `TuahAktif.umur`, bukan jam HP, sehingga berhenti saat dijeda. Daerahnya hanya tampak bila tuahnya sendiri atau pusatnya sedang terlihat; hitung mundur dan kabar pelepasannya tampil untuk semua. Selagi membidik (`TampilanWilayah.bidikan`), ketukan di peta memindah sasaran, dan perintahnya baru dikirim lewat `Penyuruh.tuah` saat Lepaskan ditekan. Tombol samping kini tujuh; di layar yang pendek sisanya pindah ke deret kedua di sebelah kirinya. Belum dicoba di HP.

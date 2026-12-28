@@ -17,6 +17,7 @@ import id.aon.inti.Kamera
 import id.aon.inti.Kerajaan
 import id.aon.inti.Medan
 import id.aon.inti.Peta
+import id.aon.inti.Tentang
 import kotlin.math.hypot
 
 class TampilanPeta(
@@ -160,7 +161,7 @@ class TampilanPeta(
         val jam = SystemClock.uptimeMillis()
         gambarRiak(c, jam)
         for (k in kota) lukis.kota(c, kamera, k.x, k.y, k.nama, k.kode == dipilih, jam)
-        lukis.kepala(c, atasAman, "Age of Nusantara", pesan)
+        lukis.kepala(c, atasAman, Tentang.NAMA, pesan)
         // Lambang di kiri judul, setinggi pita kepala.
         kotakLambang.set(8 * dp, atasAman + 12 * dp, 52 * dp, atasAman + 56 * dp)
         c.drawBitmap(lambang, null, kotakLambang, catPeta)

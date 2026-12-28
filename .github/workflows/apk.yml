@@ -94,7 +94,7 @@ jobs:
           grep '^- ' catatan_lengkap.txt | grep -Fxv -f lama/catatan_lengkap.txt > catatan.txt ||
             echo "- Perbaikan kecil di balik layar." > catatan.txt
           gh release create uji AgeOfNusantara.apk versi.txt catatan.txt catatan_lengkap.txt --prerelease --target "$GITHUB_SHA" \
-            --title "Age of Nusantara (versi uji)" --notes "Build otomatis dari commit $GITHUB_SHA"
+            --title "Kedatuan (versi uji)" --notes "Build otomatis dari commit $GITHUB_SHA"
           # Arsip permanen tiap build; GitHub menyertakan salinan kode sumbernya otomatis.
           {
             echo "## Perubahan di build $NOMOR_BUILD"
@@ -107,4 +107,4 @@ jobs:
           gh release view "build-$NOMOR_BUILD" >/dev/null 2>&1 ||
             gh release create "build-$NOMOR_BUILD" "AgeOfNusantara-build-$NOMOR_BUILD.apk" \
               --prerelease --target "$GITHUB_SHA" \
-              --title "Age of Nusantara build $NOMOR_BUILD" --notes-file changelog.md
+              --title "Kedatuan build $NOMOR_BUILD" --notes-file changelog.md
