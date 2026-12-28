@@ -1,6 +1,6 @@
 # Progres pengembangan
 
-Terakhir diperbarui: 2026-12-28
+Terakhir diperbarui: 2026-12-29
 
 ## Dikerjakan: tahap 28, editor peta dan peta komunitas (permintaan pemilik 2026-12-28 18:14)
 **Cabang:** `claude/project-thread-wp5avb`, dari `main` sesudah PR #15. Berjalan bersamaan dengan tahap 27 (unit baru), tim dan diplomasi, dan usulan tampilan. Menyentuh `Peta`, `Susunan`, `Persiapan`, `Simpanan`, `jaringan/`, `server/`, layar sebelum bermain, dan layar room. `Keadaan.VERSI` tidak dinaikkan: petanya ditulis di kepala simpanan.
@@ -43,6 +43,12 @@ Rancangan:
 - [ ] 27a `inti/`: aturan telik sandi (menyamar, menyusup), anjing penjaga (mencium, menerkam, paling banyak 5), dukun (merapal, mengendalikan satu orang), penangkalnya, simpanan, uji
 - [ ] 27b Komputer memakai dan melawan ketiganya menurut tingkatnya; angka diseimbangkan lewat simulasi
 - [ ] 27c Gambar, bunyi, tampilan (samaran, garis sihir, pemberitahuan), panduan, README, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
+- [ ] 27e **Tabib** (permintaan pemilik 2026-12-29 05:30), dilatih di balai tabib, paling banyak 3, tidak bisa menyerang:
+  - orang sendiri sejauh 4 petak darinya kebal dari mantra dukun, juga jauh dari kota
+  - selama ia berhenti, yang terluka di sekitarnya pulih sesudah pertempuran reda, lebih lambat daripada di balai tabib
+  - berdiri beberapa detik di dekat orang sendiri yang dikendalikan dukun membebaskannya
+  - bot melatih dan memakainya; angkanya diseimbangkan lewat simulasi supaya dukun tetap berguna
+  - gambar, tampilan, panduan, README, situs, catatan rilis; dipotret lewat Robolectric
 - [ ] APK dirakit di PR
 - [ ] Dicoba di HP
 ## Tahap 30: gaya Lontar (dipilih pemilik 2026-12-28 18:45)
