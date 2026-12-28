@@ -2,6 +2,25 @@
 
 Terakhir diperbarui: 2026-12-28
 
+## Dikerjakan: tahap 28, editor peta dan peta komunitas (permintaan pemilik 2026-12-28 18:14)
+**Cabang:** `claude/project-thread-wp5avb`, dari `main` sesudah PR #15. Berjalan bersamaan dengan tahap 27 (unit baru), tim dan diplomasi, dan usulan tampilan. Menyentuh `Peta`, `Susunan`, `Persiapan`, `Simpanan`, `jaringan/`, `server/`, layar sebelum bermain, dan layar room. `Keadaan.VERSI` tidak dinaikkan: petanya ditulis di kepala simpanan.
+
+Rancangan:
+- Peta buatan (`PetaBuatan`) = medan tiap petak, endapan, kampung, dan 2 sampai 16 titik muncul yang umum. Isinya ditulis ringkas menjadi satu teks, sama di HP, simpanan, dan server.
+- Standar minimum diperiksa di HP dan di server: ukuran, jarak antar titik, tanah lapang di titik, kayu, makanan, emas, dan batu di sekitar tiap titik, dan semua titik bisa saling didatangi lewat darat atau laut. Editor punya tombol untuk melengkapi yang kurang.
+- Server menyimpan peta sebagai berkas dan langsung menyiarkannya; pembuatnya bisa memperbarui dan menghapus miliknya. Peta yang pernah diunduh tersimpan di HP dan bisa dimainkan tanpa internet. **Modul server berubah dan harus dipasang ulang di Altare.**
+- Di peta selain Nusantara tiap pemain memilih titik munculnya sendiri; titik bot boleh diatur, dan yang belum diatur diisi sendiri.
+
+- [ ] 28a `inti/`: `PetaBuatan`, pemeriksa, pelengkap, pembangkit, titik muncul di susunan permainan, simpanan, uji
+- [ ] 28b Beberapa peta bawaan buatan Claude, terinspirasi gaya peta Age of Empires 2, diuji dengan bot
+- [ ] 28c Server dan jaringan: menyimpan, mendaftar, mengunduh, memperbarui, dan menghapus peta; peta dan titik di room; uji
+- [ ] 28d Layar editor: kuas, cermin, urungkan, periksa, coba main, simpan, kirim
+- [ ] 28e Memilih peta dan titik muncul di main sendiri dan di room
+- [ ] 28f Panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
+- [ ] APK dirakit di PR
+- [ ] Modul server baru dipasang di Altare
+- [ ] Dicoba di HP
+
 ## Dikerjakan: tahap 29, tim, perdamaian, dan statistik (permintaan pemilik 2026-12-28 18:14)
 **Cabang:** `claude/project-thread-morqr2`, dari `main` sesudah PR #15. Berjalan bersamaan dengan unit baru (tahap 27), peta komunitas, dan usulan tampilan; yang bersinggungan: layar sebelum bermain dan layar room, `Susunan`/`Persiapan`, `Keadaan` (versi simpanan), `Perintah`, `Komputer`.
 
@@ -27,11 +46,28 @@ Rancangan:
 - [ ] APK dirakit di PR
 - [ ] Dicoba di HP
 ## Usulan gaya tampilan dan nama baru (permintaan pemilik 2026-12-28 18:14)
-**Cabang:** `claude/project-thread-szxhhv`. Baru usulan; tidak ada kode, nama, atau tautan yang berubah sebelum pemilik memilih.
+**Cabang:** `claude/project-thread-szxhhv`. Nama sudah dipilih pemilik (2026-12-28 18:43): **Kedatuan**. Gaya dan ikon menunggu pilihannya.
 
-- [ ] Beberapa arah gaya beserta gambar contoh, portrait dan landscape, digambar dari sprite game sendiri
-- [ ] Nama baru, diperiksa dulu apakah sudah dipakai game lain
-- [ ] Pilihan pemilik dicatat, lalu disusun rencana pengerjaannya
+Kanvas contohnya: https://claude.ai/artifact/WhE5rZxeadyypxjuSyjFB6 (pribadi, milik pemilik).
+
+- [x] Tiga arah gaya beserta gambar contoh, portrait dan landscape, digambar dari sprite game sendiri:
+  - **Songket** (disarankan): kain tenun bertepi pucuk rebung, warnanya mengikuti kerajaan pemain
+  - **Andesit**: batu candi dan perunggu, panel samping saat mendatar seperti Red Alert 2
+  - **Lontar**: bilah lontar terang bertulisan tinta, paling sedikit menutupi peta
+- [x] Nama baru, dicari dulu di Play, App Store, dan Steam: **Kedatuan** (disarankan), **Wanua**, **Panji Nusantara**. Ditolak: Dwipantara (sudah ada "Dwipantara: Strategi Kerajaan" di Play). Merek terdaftar (DJKI) belum diperiksa
+- [x] Ikon game baru untuk tiap gaya (permintaan tambahan 2026-12-28 18:18): candi benang emas (Songket), Kala (Andesit), jung dan matahari (Lontar)
+- [ ] Pilihan pemilik dicatat, lalu disusun rencana pengerjaannya. Batas kinerjanya: warna dunia dibakar ke sprite dan lapisan tanah, panel memakai ubin kecil; tanpa kabur (blur), gradien tiap bingkai, atau lapisan tembus pandang selayar penuh. Belum diukur di HP
+- [ ] Ganti nama menjadi Kedatuan di game (`strings.xml`, layar awal), README, situs, server, judul rilis, dan panduan AI
+  - Tidak diganti: `applicationId` `id.aon.game`, paket `id.aon.*`, dan berkas simpanan (supaya pembaruan memasang di atas versi lama dan permainan tersimpan tetap ada); nama berkas `AgeOfNusantara.apk` dan alamat repositori (dipakai tombol pembaruan di versi yang sudah terpasang); "Zaman Kedatuan" di dalam game
+- [ ] Sesudah nama dipilih, pasang teks asal-usul ini di README, situs, dan layar tentang di dalam game (disetujui pemilik 2026-12-28 18:24):
+
+> **Asal-usul game ini**
+>
+> **[Nama baru]** berawal sebagai fork dari **Age of Nusantara** karya [bhinneka45](https://github.com/bhinneka45/Era-of-Nusantara). Dari fondasi itulah game ini tumbuh, dan kami berterima kasih atas karya awalnya.
+>
+> Seiring banyaknya ide baru, pengembangannya berjalan pesat dan perlahan menempuh arah yang berbeda. Agar keduanya mudah dibedakan dan bebas berkembang dengan ciri masing-masing, game ini kini memakai nama sendiri.
+>
+> **[Nama baru]** dikembangkan secara terpisah oleh Az-Har. Untuk versi aslinya, silakan kunjungi repositori bhinneka45.
 
 ## Di `main` (PR #15, build 264), menunggu dicoba di HP: tahap 22-26, kampung sampai tuah candi (permintaan pemilik 2026-12-28 05:09)
 **Cabang:** `claude/project-thread-c1opn1`, dari `main` sesudah PR #14. Pemilik meminta semuanya dikerjakan berurutan, jadi tidak berhenti di antara tahap. Digabung atas pilihan pemilik (2026-12-28 12:54). Rancangan: `RANCANGAN.md`.
@@ -761,6 +797,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 | `gh release view` (GraphQL) ditolak di sesi Claude Code | Pakai `gh api repos/yourbestregard/era-of-nusantara/releases/tags/uji`. |
 
 ## Keterbatasan yang diketahui
+- Bayangan `candi_sriwijaya.webp` terpotong lurus di sisi kanan karena spritenya kurang lebar; perbaiki di `tools/buat_gambar.py` saat gambar dibuat ulang.
 - Lag saat zoom out dikerjakan lagi di PR #1 (2026-12-26; pemilik memastikan lagnya di Motorola Edge 60 Fusion), belum dicoba di HP. Riwayat: (laporan pemilik 2026-12-24, Poco X8 Pro Max). PR #23 belum cukup (dicoba pemilik di build 87): masih lag, terutama saat digeser dalam keadaan zoom out. Ditunda; penyebab belum diukur, ukur dulu sebelum mengubah lagi.
 - AI belum bisa menjalankan tampilan di HP atau emulator; pengujian tampilan dilakukan pemilik.
 - Garis pantai disederhanakan; pulau kecil banyak yang tidak ada.
@@ -768,6 +805,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 
 ## Catatan kerja (terbaru di atas)
 - **2026-12-28** (Claude Opus 5.6): Tahap 29, logikanya. Kebenarannya ada di `Hubungan.kawan` (satu bit tiap kerajaan yang berdamai, dua arah); tim hanya sebutannya. Semua yang dulu bertanya "bukan milikku?" kini bertanya `Permainan.bermusuhan(a, b)`: sasaran, gerbang (`Peta.dibukakan`), kabut (pandangan dibagi dengan menulis bit sekutu), tuah, kampung, cukai, dan syarat menang. Permusuhan yang dinyatakan baru berlaku 30 detik kemudian; tawaran damai hangus sesudah 60 detik dan yang ditolak menunggu 90 detik. Komputernya di `JuruDamai` (menjawab, mengajukan, mengingkari, membantu sekutu). Simpanan versi 14; versi 13 sudah dicoba terbuka dan berlanjut. Di room, tim dititipkan di pilihan yang sudah diteruskan server (`TimRoom`), jadi server tidak perlu dipasang ulang. Prajurit penjaga komputer yang hanya lewat tidak lagi memindahkan pos jaganya saat berdesakan (`Permainan.menepi`).
+- **2026-12-28** (Claude Opus 5.6): Usulan gaya tampilan, nama, dan ikon baru selesai dibuat sebagai gambar contoh, menunggu pilihan pemilik. Hanya catatan yang berubah; kode, nama, dan tautan belum disentuh.
 - **2026-12-28** (Claude Opus 5.6): Situs mengikuti tahap 22 sampai 26, diperiksa di lebar 1280 dan 390 piksel tanpa gambar rusak atau geser ke samping. `/health` modul server kini memuat `"aturan":true`, jadi bisa dilihat apakah server sudah meneruskan pilihan permainan; 32 uji server lulus. Modulnya disiapkan untuk dipasang pemilik di Altare. APK sekarang 88 MB (dari 66 MB), terutama karena gambar datu, kampung, dan kawanan liar.
 - **2026-12-28** (Claude Opus 5.6): Tahap 26, tampilannya. Semua rupa tuah digambar `LukisTuah` dari gumpalan bergradasi, garis, dan lambang kerajaannya yang rebah di tanah, jadi tidak perlu sprite baru selain lambang dan kawanan liar. Geraknya mengikuti `TuahAktif.umur`, bukan jam HP, sehingga berhenti saat dijeda. Daerahnya hanya tampak bila tuahnya sendiri atau pusatnya sedang terlihat; hitung mundur dan kabar pelepasannya tampil untuk semua. Selagi membidik (`TampilanWilayah.bidikan`), ketukan di peta memindah sasaran, dan perintahnya baru dikirim lewat `Penyuruh.tuah` saat Lepaskan ditekan. Tombol samping kini tujuh; di layar yang pendek sisanya pindah ke deret kedua di sebelah kirinya. Belum dicoba di HP.
 - **2026-12-28** (Claude Opus 5.6): Tahap 26, logikanya. Lima jenis tuah (`JenisTuah`) dibagi ke 21 kerajaan (`Tuah`); `Kesaktian` mengisi dan menjalankannya, `JuruTuah` memakainya untuk komputer. Pengaruhnya dibaca di tempat yang sama dengan satuan khas (`seranganKhas`, `tahananKhas`, `laju`, `gempur`, `lukaMenara`). Bangunan pusat dan datu paling parah tersisa satu nyawa, jadi tuah tidak pernah menjatuhkan kerajaan sendirian. Perintah barunya `TUAH`; isinya ikut simpanan versi 13. Saat mengukur perang antarkomputer ditemukan dua penyebab perang antarpulau yang tidak pernah selesai: kapal lawan yang mondar-mandir di lepas pantai dianggap mengepung kota, dan gelombang berikutnya menunggu pasukan sebanyak yang tidak muat di kota yang sudah penuh. Keduanya dibetulkan di `Komputer.serbu` dan `bela`. Perang yang berimbang (Pajajaran lawan Majapahit, Bima lawan Pasai) masih bisa lebih dari 90 menit bila tidak ada pemain, tetapi terus saling menyerang.
