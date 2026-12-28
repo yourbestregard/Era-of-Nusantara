@@ -2,6 +2,25 @@
 
 Terakhir diperbarui: 2026-12-28
 
+## Dikerjakan: tahap 28, editor peta dan peta komunitas (permintaan pemilik 2026-12-28 18:14)
+**Cabang:** `claude/project-thread-wp5avb`, dari `main` sesudah PR #15. Berjalan bersamaan dengan tahap 27 (unit baru), tim dan diplomasi, dan usulan tampilan. Menyentuh `Peta`, `Susunan`, `Persiapan`, `Simpanan`, `jaringan/`, `server/`, layar sebelum bermain, dan layar room. `Keadaan.VERSI` tidak dinaikkan: petanya ditulis di kepala simpanan.
+
+Rancangan:
+- Peta buatan (`PetaBuatan`) = medan tiap petak, endapan, kampung, dan 2 sampai 16 titik muncul yang umum. Isinya ditulis ringkas menjadi satu teks, sama di HP, simpanan, dan server.
+- Standar minimum diperiksa di HP dan di server: ukuran, jarak antar titik, tanah lapang di titik, kayu, makanan, emas, dan batu di sekitar tiap titik, dan semua titik bisa saling didatangi lewat darat atau laut. Editor punya tombol untuk melengkapi yang kurang.
+- Server menyimpan peta sebagai berkas dan langsung menyiarkannya; pembuatnya bisa memperbarui dan menghapus miliknya. Peta yang pernah diunduh tersimpan di HP dan bisa dimainkan tanpa internet. **Modul server berubah dan harus dipasang ulang di Altare.**
+- Di peta selain Nusantara tiap pemain memilih titik munculnya sendiri; titik bot boleh diatur, dan yang belum diatur diisi sendiri.
+
+- [ ] 28a `inti/`: `PetaBuatan`, pemeriksa, pelengkap, pembangkit, titik muncul di susunan permainan, simpanan, uji
+- [ ] 28b Beberapa peta bawaan buatan Claude, terinspirasi gaya peta Age of Empires 2, diuji dengan bot
+- [ ] 28c Server dan jaringan: menyimpan, mendaftar, mengunduh, memperbarui, dan menghapus peta; peta dan titik di room; uji
+- [ ] 28d Layar editor: kuas, cermin, urungkan, periksa, coba main, simpan, kirim
+- [ ] 28e Memilih peta dan titik muncul di main sendiri dan di room
+- [ ] 28f Panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape
+- [ ] APK dirakit di PR
+- [ ] Modul server baru dipasang di Altare
+- [ ] Dicoba di HP
+
 ## Dikerjakan: tahap 27, telik sandi, anjing penjaga, dan dukun (permintaan pemilik 2026-12-28 18:14)
 **Cabang:** `claude/project-thread-livhfg`, dari `main` sesudah PR #15. Berjalan bersamaan dengan tiga pekerjaan lain (peta komunitas, tim dan diplomasi, usulan tampilan); yang bersinggungan: `Permainan`, `Keadaan` (versi simpanan), `Perintah`, `Komputer`.
 
