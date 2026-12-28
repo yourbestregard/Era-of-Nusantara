@@ -7,7 +7,17 @@ Terakhir diperbarui: 2026-12-28
 
 - [ ] Beberapa arah gaya beserta gambar contoh, portrait dan landscape, digambar dari sprite game sendiri
 - [ ] Nama baru, diperiksa dulu apakah sudah dipakai game lain
+- [ ] Ikon game baru untuk tiap gaya (permintaan tambahan 2026-12-28 18:18)
 - [ ] Pilihan pemilik dicatat, lalu disusun rencana pengerjaannya
+- [ ] Sesudah nama dipilih, pasang teks asal-usul ini di README, situs, dan layar tentang di dalam game (disetujui pemilik 2026-12-28 18:24):
+
+> **Asal-usul game ini**
+>
+> **[Nama baru]** berawal sebagai fork dari **Age of Nusantara** karya [bhinneka45](https://github.com/bhinneka45/Era-of-Nusantara). Dari fondasi itulah game ini tumbuh, dan kami berterima kasih atas karya awalnya.
+>
+> Seiring banyaknya ide baru, pengembangannya berjalan pesat dan perlahan menempuh arah yang berbeda. Agar keduanya mudah dibedakan dan bebas berkembang dengan ciri masing-masing, game ini kini memakai nama sendiri.
+>
+> **[Nama baru]** dikembangkan secara terpisah oleh Az-Har. Untuk versi aslinya, silakan kunjungi repositori bhinneka45.
 
 ## Di `main` (PR #15, build 264), menunggu dicoba di HP: tahap 22-26, kampung sampai tuah candi (permintaan pemilik 2026-12-28 05:09)
 **Cabang:** `claude/project-thread-c1opn1`, dari `main` sesudah PR #14. Pemilik meminta semuanya dikerjakan berurutan, jadi tidak berhenti di antara tahap. Digabung atas pilihan pemilik (2026-12-28 12:54). Rancangan: `RANCANGAN.md`.
