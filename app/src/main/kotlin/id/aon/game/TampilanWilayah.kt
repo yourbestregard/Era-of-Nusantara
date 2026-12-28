@@ -3407,15 +3407,21 @@ class TampilanWilayah(
                 // Pudar = bahannya belum cukup.
                 catGambar.alpha = if (a.aktif) 255 else 110
                 val dasar = r.bottom - if (berbiaya) 13 * dp else 0f
+                // Nama yang jauh lebih panjang dari tombolnya ditulis dua baris, supaya tetap terbaca.
+                lukis.tulisan.textSize = 11 * dp
+                lukis.tulisan.typeface = Huruf.TEBAL
+                val nama = if (lukis.tulisan.measureText(a.judul) > lebar * 1.3f) a.judul.split(' ', limit = 2) else listOf(a.judul)
+                lukis.tulisan.typeface = Huruf.ISI
+                val naik = (nama.size - 1) * 10 * dp
                 if (a.ikon.isNotEmpty()) {
-                    gambarIkon(c, a.ikon, RectF(r.left + 4 * dp, r.top + 3 * dp, r.right - 4 * dp, dasar - 15 * dp))
+                    gambarIkon(c, a.ikon, RectF(r.left + 4 * dp, r.top + 3 * dp, r.right - 4 * dp, dasar - 15 * dp - naik * 0.8f))
                 }
                 catGambar.alpha = 255
                 if (a.bintang) bintang(c, r.right - 11 * dp, r.top + 11 * dp, 6.5f * dp)
                 if (a.bendera) bendera(c, r.centerX() - 6 * dp, dasar - 19 * dp, dasar - r.top - 27 * dp)
                 val warna = if (a.aktif) Gaya.TEKS else Gaya.REDUP
-                val y = if (a.ikon.isEmpty() && !a.bendera) r.centerY() + 4 * dp else dasar - 5 * dp
-                hud.tulis(c, a.judul, r.centerX(), y, 11f, warna, lebar = lebar, tebal = true)
+                val y = if (a.ikon.isEmpty() && !a.bendera) r.centerY() + 4 * dp + naik / 2 else dasar - 5 * dp
+                for ((n, t) in nama.withIndex()) hud.tulis(c, t, r.centerX(), y - naik + n * 10 * dp, if (nama.size > 1) 10f else 11f, warna, lebar = lebar, tebal = true)
                 if (a.biaya.isNotEmpty()) hud.gambarBiaya(c, a.biaya, r.centerX(), dasar + 4 * dp, lebar, warna, a.untung)
             } else {
                 hud.tulis(c, a.judul, r.centerX(), r.centerY() - 2 * dp, 14f, if (a.aktif) Gaya.diAtas(isi) else Gaya.REDUP, lebar = lebar, tebal = true)
