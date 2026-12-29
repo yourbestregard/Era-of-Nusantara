@@ -12,7 +12,7 @@ Yang ditemukan:
 - PR #48 di `bhinneka45` sudah digabung pemiliknya (2026-12-29 04:38), jadi tidak terpengaruh.
 
 - [x] Skrip cadangan (git, rilis dan APK, PR, pengaturan) dan pemeriksanya, dicoba: 67 ref dan 24 berkas rilis cocok
-- [ ] Pemilik memilih cara: GitHub Support atau tombol
+- [x] Pemilik memilih **tombol Leave fork network** (19:07), sesudah diberi tahu bahwa PR, komentar, dan bintang hilang permanen
 - [ ] Cadangan akhir, sesudah semua fitur itu di `main`
 - [ ] Dilepas (oleh pemilik atau GitHub Support)
 - [ ] Diperiksa: `fork: false`, cabang, tag, rilis, nomor build, Actions, situs, tombol pembaruan, alihan alamat lama; yang hilang dipasang lagi
