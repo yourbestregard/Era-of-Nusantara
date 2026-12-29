@@ -8,6 +8,7 @@ Terakhir diperbarui: 2026-12-29
 Rancangan: `FUNDING.yml` hanya menerima akun layanan donasi atau tautan, jadi isinya tautan ke halaman di situs. Rekeningnya hanya ditulis di halaman itu, tidak di catatan ini. Nomor kartu Mastercard atau Visa tidak pernah ditulis di mana pun.
 
 - [x] `situs/dukung.html` dan `situs/support.html`: rekening, tombol salin, cara mengirim, dan peringatan penipuan
+- [x] Keterangan: bila OCBC NISP Syariah tidak ditemukan, pilih bank OCBC (permintaan pemilik 20:30; nomor rekeningnya sudah ia benarkan, dan 20:31 ia meminta PR ini digabung)
 - [x] `.github/FUNDING.yml` mengarah ke halaman itu
 - [x] Tautan dari kaki situs dan README, dalam kedua bahasa
 - [x] Uji: kedua halaman sama isinya, rekeningnya sama, dan tautan `FUNDING.yml` menuju berkas yang ada
