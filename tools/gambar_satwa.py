@@ -20,7 +20,7 @@ def rusa(jantan=True, jalan=None, lari=None, makan=None, rebah=False):
     """Rusa timor menghadap +x; yang jantan bertanduk. jalan/lari/makan = saat (0..1) dalam satu putaran gerak."""
     m = Model()
     bulu = (166, 112, 66) if jantan else (184, 132, 82)
-    perut, kaki_, moncong = (226, 200, 160), warnai(bulu, 0.72), (92, 62, 44)
+    perut, kaki_ = (226, 200, 160), warnai(bulu, 0.72)
     a = (jalan or 0) * math.tau if lari is None else lari * math.tau
     # Lari berupa lompatan: badan terangkat saat keempat kaki terlipat.
     naik = 0.1 * max(0.0, math.sin(a)) if lari is not None else 0.008 * abs(math.sin(a)) if jalan is not None else 0
@@ -52,9 +52,8 @@ def rusa(jantan=True, jalan=None, lari=None, makan=None, rebah=False):
     bahu = np.array((0.19, 0, z + 0.05 + jungkit))
     m.batang(bahu, k + (-0.03, 0, 0), 0.055, bulu, 9); m.bola(*bahu, 0.07, 0.066, 0.075, bulu, 10, 6)
     turun = -0.055 if makan is None else -0.045
-    m.bola(*k, 0.056, 0.046, 0.047, bulu, 10, 7); m.batang(k + (0.015, 0, -0.005), k + (0.105, 0, turun), 0.03, bulu, 8); m.bola(*(k + (0.112, 0, turun - 0.004)), 0.027, 0.025, 0.024, moncong, 8, 5)
+    m.bola(*k, 0.056, 0.046, 0.047, bulu, 10, 7); m.batang(k + (0.015, 0, -0.005), k + (0.105, 0, turun), 0.03, bulu, 8); m.bola(*(k + (0.112, 0, turun - 0.004)), 0.027, 0.025, 0.024, bulu, 8, 5)
     for s in (-1, 1):
-        m.bola(*(k + (0.03, s * 0.04, 0.012)), 0.011, 0.009, 0.011, HITAM, 6, 4)
         m.bola(*(k + (-0.03, s * 0.07, 0.025)), 0.02, 0.042, 0.018, warnai(bulu, 0.85), 8, 5)
         if not jantan: continue
         tanduk = (206, 178, 136)
@@ -86,8 +85,8 @@ def bangkai(tahap):
     return m
 
 # ---------- harimau ----------
-# (saat, badan depan terangkat 0..1, cakar terjulur 0..1, mulut menganga 0..1)
-GERAK_TERKAM = ((0, 0.25, 1.0, 1.0), (0.2, 0.05, 0.5, 0.5), (0.5, 0.0, 0.0, 0.2), (0.78, 0.9, 0.35, 0.8), (1, 0.25, 1.0, 1.0))
+# (saat, badan depan terangkat 0..1, cakar terjulur 0..1)
+GERAK_TERKAM = ((0, 0.25, 1.0), (0.2, 0.05, 0.5), (0.5, 0.0, 0.0), (0.78, 0.9, 0.35), (1, 0.25, 1.0))
 
 def harimau(jalan=None, lari=None, terkam=None, rebah=0.0):
     """Harimau menghadap +x. terkam = saat (0..1) dalam satu terkaman, rebah = 0..1 roboh ke samping."""
@@ -96,7 +95,7 @@ def harimau(jalan=None, lari=None, terkam=None, rebah=0.0):
     a = (jalan or 0) * math.tau if lari is None else lari * math.tau
     naik = 0.07 * max(0.0, math.sin(a)) if lari is not None else 0.008 * abs(math.sin(a)) if jalan is not None else 0
     jungkit = 0.05 * math.cos(a) if lari is not None else 0
-    angkat, julur, nganga = kurva(GERAK_TERKAM, terkam) if terkam is not None else (0, 0, 0.5 if lari is not None else 0)
+    angkat, julur = kurva(GERAK_TERKAM, terkam) if terkam is not None else (0, 0)
     def badan(x):                   # titik tengah punggung menurut x
         return 0.3 + naik + jungkit * x / 0.2
     for x, y, fase in ((0.2, 0.075, 0), (0.2, -0.075, math.pi), (-0.2, 0.08, math.pi * 1.5), (-0.2, -0.08, math.pi * 0.5)):
@@ -131,17 +130,10 @@ def harimau(jalan=None, lari=None, terkam=None, rebah=0.0):
     m.batang((0.22, 0, badan(0.2) + 0.03), k - (0.02, 0, 0), 0.086, bulu, 10)
     m.bola(*k, 0.09, 0.088, 0.084, bulu, 12, 8)
     for s in (-1, 1):
-        m.bola(*(k + (0.005, s * 0.062, -0.026)), 0.052, 0.042, 0.048, perut, 9, 6)          # pipi
-        m.bola(*(k + (0.088, s * 0.02, -0.022)), 0.036, 0.026, 0.024, perut, 8, 5)           # moncong
-        m.bola(*(k + (0.072, s * 0.036, 0.024)), 0.013, 0.012, 0.012, (238, 206, 70), 6, 4); m.bola(*(k + (0.082, s * 0.037, 0.024)), 0.006, 0.006, 0.008, HITAM, 6, 4)
-        m.bola(*(k + (-0.03, s * 0.062, 0.072)), 0.018, 0.026, 0.028, warnai(bulu, 0.8), 8, 5); m.bola(*(k + (-0.018, s * 0.062, 0.072)), 0.012, 0.016, 0.018, perut, 6, 4)
-        for f in (0.0, 0.03): m.batang(k + (0.05 - f, s * 0.014, 0.068), k + (0.012 - f, s * (0.052 + f * 0.5), 0.072 - f * 0.3), 0.007, loreng, 4)
-        m.batang(k + (0.0, s * 0.086, 0.0), k + (-0.02, s * 0.08, -0.05), 0.009, loreng, 4)
-    m.bola(*(k + (0.12, 0, -0.008)), 0.014, 0.016, 0.011, (196, 96, 84), 7, 5)
-    m.bola(*(k + (0.07, 0, -0.05 - 0.035 * nganga)), 0.046, 0.034, 0.018, perut, 8, 5)       # rahang bawah
-    if nganga > 0.3:
-        m.bola(*(k + (0.076, 0, -0.042 - 0.014 * nganga)), 0.04, 0.028, 0.02 * nganga, (150, 44, 40), 8, 5)
-        for s in (-1, 1): m.batang(k + (0.112, s * 0.017, -0.034), k + (0.112, s * 0.016, -0.062), 0.006, (252, 248, 236), 4)
+        m.bola(*(k + (-0.03, s * 0.062, 0.072)), 0.018, 0.026, 0.028, warnai(bulu, 0.8), 8, 5)
+        m.batang(k + (-0.05, s * 0.006, 0.076), k + (-0.062, s * 0.05, 0.05), 0.007, loreng, 4)      # loreng hanya di tengkuk
+        m.batang(k + (-0.035, s * 0.082, 0.01), k + (-0.045, s * 0.072, -0.045), 0.009, loreng, 4)
+    m.bola(*(k + (0.072, 0, -0.026)), 0.05, 0.046, 0.042, warnai(bulu, 1.06), 10, 7)       # moncong polos, tanpa hidung dan mulut
     # ekor panjang bergelang
     kibas = 0.07 * math.sin(a) if terkam is None else 0.09 * math.sin((terkam or 0) * math.tau)
     e = [np.array(p) for p in ((-0.3, 0, badan(-0.2) + 0.03), (-0.4, kibas * 0.4, badan(-0.2) - 0.02), (-0.49, kibas, badan(-0.2) + 0.0), (-0.55, kibas * 1.5, badan(-0.2) + 0.09))]

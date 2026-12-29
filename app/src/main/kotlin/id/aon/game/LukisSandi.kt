@@ -31,17 +31,17 @@ internal class LukisSandi(
 
     // ---------- telik sandi ----------
 
-    /** Topeng berpusat di (x, y): kelabu selagi menyamar, merah bertanda seru bila terbongkar. Lingkarannya terisi selagi ia dicurigai. */
-    fun topeng(c: Canvas, w: Warga, x: Float, y: Float, milik: Boolean, jam: Long) {
+    /** Tudung kosong berpusat di (x, y), sengaja tanpa wajah: kelabu selagi menyamar, merah bertanda seru bila terbongkar. Lingkarannya terisi selagi ia dicurigai. */
+    fun tudung(c: Canvas, w: Warga, x: Float, y: Float, milik: Boolean, jam: Long) {
         val s = 6.5f * dp
         val terbongkar = w.terbongkar
         val cat = lukis.cat
         cat.color = Color.argb(210, 0, 0, 0)
-        c.drawOval(x - s * 1.3f, y - s * 0.95f, x + s * 1.3f, y + s * 0.95f, cat)
+        kain(c, x, y, s * 1.18f)
         cat.color = if (terbongkar) Color.rgb(226, 70, 52) else if (milik) Color.rgb(206, 198, 226) else Color.rgb(178, 164, 140)
-        c.drawOval(x - s * 1.1f, y - s * 0.75f, x + s * 1.1f, y + s * 0.75f, cat)
+        kain(c, x, y, s)
         cat.color = Color.rgb(30, 24, 38)
-        for (k in intArrayOf(-1, 1)) c.drawOval(x + k * s * 0.5f - s * 0.3f, y - s * 0.28f, x + k * s * 0.5f + s * 0.3f, y + s * 0.2f, cat)
+        lubang(c, x, y, s)
         val curiga = permainan.curiga(w)
         if (milik && curiga > 0f && !terbongkar) {
             cahaya.strokeWidth = 2 * dp
@@ -49,7 +49,33 @@ internal class LukisSandi(
             kotak.set(x - s * 1.6f, y - s * 1.6f, x + s * 1.6f, y + s * 1.6f)
             c.drawArc(kotak, -90f, 360f * curiga, false, cahaya)
         }
-        if (terbongkar && jam % 700 < 480) hud.tulis(c, "!", x, y - s * 1.2f, 15f, Color.rgb(255, 120, 90), tebal = true)
+        if (terbongkar && jam % 700 < 480) hud.tulis(c, "!", x, y - s * 1.5f, 15f, Color.rgb(255, 120, 90), tebal = true)
+    }
+
+    /** Kain tudung: runcing di puncak, menyempit di leher, melebar di bahu. */
+    private fun kain(c: Canvas, x: Float, y: Float, s: Float) {
+        jejak.rewind()
+        for (k in intArrayOf(1, -1)) {
+            jejak.moveTo(x, y - s * 1.35f)
+            jejak.cubicTo(x + k * s * 0.75f, y - s * 1.15f, x + k * s, y - s * 0.45f, x + k * s * 0.72f, y + s * 0.2f)
+            jejak.cubicTo(x + k * s * 0.95f, y + s * 0.32f, x + k * s * 1.15f, y + s * 0.45f, x + k * s * 1.2f, y + s * 0.75f)
+            jejak.lineTo(x, y + s * 0.75f)
+            jejak.close()
+        }
+        c.drawPath(jejak, lukis.cat)
+    }
+
+    /** Bukaan tudung yang gelap, beserta belahan jubah di bawahnya. */
+    private fun lubang(c: Canvas, x: Float, y: Float, s: Float) {
+        jejak.rewind()
+        for (k in intArrayOf(1, -1)) {
+            jejak.moveTo(x, y - s * 0.98f)
+            jejak.cubicTo(x + k * s * 0.5f, y - s * 0.85f, x + k * s * 0.68f, y - s * 0.3f, x + k * s * 0.42f, y + s * 0.12f)
+            jejak.cubicTo(x + k * s * 0.3f, y + s * 0.3f, x + k * s * 0.12f, y + s * 0.38f, x, y + s * 0.4f)
+            jejak.close()
+        }
+        c.drawPath(jejak, lukis.cat)
+        c.drawRect(x - s * 0.06f, y + s * 0.38f, x + s * 0.06f, y + s * 0.75f, lukis.cat)
     }
 
     /** Tulisan di atas bangunan [b] yang sedang dikacaukan. */

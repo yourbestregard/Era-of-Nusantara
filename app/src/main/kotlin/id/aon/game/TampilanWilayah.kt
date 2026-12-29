@@ -2866,7 +2866,7 @@ class TampilanWilayah(
                 c.drawLine(x, dasar - 4 * dp, x + 6 * dp, dasar, lukis.cat)
             }
         }
-        if (w.jenis == JenisUnit.TELIK_SANDI && !menyamar(w)) lukisSandi.topeng(c, w, x, y + 5 * dp - if (w.terpilih || w.nyawa < w.nyawaPenuh) 7 * dp else 0f, w.pihak == saya, SystemClock.uptimeMillis())
+        if (w.jenis == JenisUnit.TELIK_SANDI && !menyamar(w)) lukisSandi.tudung(c, w, x, y + 5 * dp - if (w.terpilih || w.nyawa < w.nyawaPenuh) 7 * dp else 0f, w.pihak == saya, SystemClock.uptimeMillis())
         if (w.asal >= 0) lukisSandi.terkendali(c, w, x, y + 2 * dp, SystemClock.uptimeMillis())
         if (w.jenis == JenisUnit.DATU) lukisDatu.mahkota(c, x, y - 1 * dp, 7 * dp, if (w.pihak == saya) LukisDatu.EMAS else if (permainan.bermusuhan(w.pihak, saya)) Color.rgb(255, 128, 104) else BIRU_SEKUTU)
         else if (w.pihak == saya && permainan.disemangati(w)) {

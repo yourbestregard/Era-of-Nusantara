@@ -2,17 +2,19 @@
 
 Terakhir diperbarui: 2026-12-29
 
-## Sedang dikerjakan: semua karakter tanpa wajah (permintaan pemilik 2026-12-29 13:56)
+## Menunggu pilihan pemilik: semua karakter tanpa wajah (permintaan pemilik 2026-12-29 13:56)
 **Cabang:** `claude/project-thread-anfn1s`. Prinsip pemilik: makhluk hidup tidak digambar utuh. Yang dihilangkan: mata, alis, hidung, mulut, dan kumis, pada orang maupun hewan (hewan adalah tafsiran Claude dari "makhluk hidup"). Yang tetap: bentuk kepala, rambut, janggut, tutup kepala, dan ciri jenis hewannya (belalai, gading, tanduk, telinga, moncong, paruh), supaya tiap satuan dan arah hadapnya masih mudah dikenali.
 
-- [ ] Skrip gambar: warga, perempuan, anak, prajurit dan satuan lain, satuan khas, datu, telik sandi, dukun, tabib
-- [ ] Skrip gambar: ternak, gajah, kuda, rusa, harimau, anjing, ikan
-- [ ] Benda yang bermata: haluan kapal, kepala balok pendobrak, tongkat dukun, lambang tuah
-- [ ] Tanda samaran telik sandi yang digambar game (`LukisSandi`)
-- [ ] Semua gambar dibuat ulang; hanya berkas yang berubah yang diganti
-- [ ] Gambar di situs
-- [ ] Aturan ini masuk `AGENTS.md`, catatan rilis
-- [ ] Diperiksa di tampilan game lewat Robolectric, APK dirakit di PR
+- [x] Skrip gambar: warga, perempuan, anak, prajurit dan satuan lain, satuan khas, datu, telik sandi, dukun, tabib
+- [x] Skrip gambar: ternak, gajah, kuda, rusa, harimau, anjing, ikan
+- [x] Benda yang bermata: haluan kapal, kepala balok pendobrak, tongkat dukun, lambang tuah, kancing kekang kuda
+- [x] Tanda samaran telik sandi yang digambar game (`LukisSandi`)
+- [x] Semua gambar dibuat ulang; hanya berkas yang berubah yang diganti
+- [x] Gambar di situs
+- [x] Aturan ini masuk `AGENTS.md`, catatan rilis
+- [x] Diperiksa di tampilan game lewat Robolectric
+- [ ] APK dirakit di PR, digabung ke `main` atas izin pemilik
+- [ ] Dicoba di HP
 
 ## Di `main` (PR #21, build 295): package name `id.kedatuan.game` (permintaan pemilik 2026-12-29 12:57, dipilih 13:05)
 **Cabang:** `claude/project-thread-szxhhv`. Yang diganti hanya `applicationId`; `namespace` dan paket kode `id.aon.*` tidak terlihat pemain dan tetap. Belum ada aplikasi bernama itu di Play Store (diperiksa 2026-12-29).
@@ -858,6 +860,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): Semua orang dan hewan tanpa wajah. Yang diubah skripnya, lalu semua gambar orang, hewan, dan kapal dibuat ulang dan dibandingkan satu per satu dengan yang lama: 11.975 berkas berubah, ukuran dan titik kakinya (`jangkar.txt`) tetap, dan yang berbeda hanya kepala dan haluan. Moncong putih, moncong merah muda, loreng dahi, dan kancing kekang kuda ikut dihapus karena dari jauh masih terbaca sebagai wajah atau mata; kuda tunggang kini memakai pita kekang. Lambang tuah, kepala balok pendobrak, dan tongkat dukun tidak bermata lagi, dan tanda telik sandi (`LukisSandi.tudung`) menjadi tudung kosong. Gambar di situs disusun ulang dari sprite baru dengan letak yang sama. Aturannya di `AGENTS.md`, "Tanpa wajah". Dua kesalahan lama di skrip dibetulkan: `buat_gambar.py` tanpa argumen berhenti di `kebun` karena ada dua fungsi bernama `tanah`, dan `gambar_kota.py` tanpa argumen berhenti karena menganggap kampung merdeka sebuah kerajaan. Permainan, kota, datu, tuah, telik sandi, layar awal, dan panduan dipotret lewat Robolectric. Langkah berikutnya: pemilik memilih digabung atau tidak. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): PR #21 digabung atas pilihan pemilik dan terbit sebagai build 295, build pertama bernama `id.kedatuan.game`. Diperiksa: `Kedatuan.apk` dan salinannya sama persis, sidik jari kuncinya sama dengan build sebelumnya, `catatan.txt` diawali pemberitahuan pindah, dan situs memuat cara pindahnya. Langkah berikutnya: pemilik memasangnya di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Package name menjadi `id.kedatuan.game`. Hanya `applicationId`; kode tetap `id.aon.*`. Akibat bagi pemain: aplikasinya terpasang di samping yang lama; permainan tersimpan, pengaturan, peta buatan, dan kunci HP tidak ikut, jadi peta komunitas yang dikirim dari aplikasi lama tidak bisa diperbarui atau dihapus dari yang baru (server mengenali pembuat dari kunci itu). Aplikasi lama (build 293 ke bawah) akan terus menawarkan pembaruan, maka `catatan.txt` yang dibacanya selalu diawali pemberitahuan pindah; aplikasi baru membaca `perubahan.txt`. Build 293 diperiksa: rilis `uji` dan situs sudah menunjuk ke repositori `Kedatuan`. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Semua tautan mengikuti nama repositori baru, `yourbestregard/Kedatuan`: tombol pembaruan, README, situs (sekarang di https://yourbestregard.github.io/Kedatuan/), dan panduan AI. Tautan ke repositori asal `bhinneka45/Era-of-Nusantara` tetap. Diperiksa: alamat unduhan lama masih dialihkan GitHub, jadi build 291 ke bawah tetap bisa memperbarui; alamat situs lama sudah tidak ada. Sesi Claude yang memakai nama lama tetap harus menulis nama lama di `gh api`.
