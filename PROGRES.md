@@ -30,7 +30,7 @@ Yang ditemukan:
 - [ ] Diperiksa: `fork: false`, cabang, tag, rilis, nomor build, Actions, situs, tombol pembaruan, alihan alamat lama; yang hilang dipasang lagi
 - [ ] `AGENTS.md` diperbarui (tidak lagi berupa fork)
 
-## Sedang dikerjakan: pilihan bahasa Inggris (permintaan pemilik 2026-12-29 18:42)
+## Di `main` (PR #28, build 314), menunggu dicoba di HP: pilihan bahasa Inggris (permintaan pemilik 2026-12-29 18:42)
 **Cabang:** `claude/project-thread-46ln1f`, sudah berisi `main` dengan PR #25 dan #26. Pemilik menyetujui urutannya: bahasa Inggris terbit dulu, baru repositori dicadangkan dan dilepas dari fork (18:57).
 
 Rancangan:
@@ -46,8 +46,8 @@ Rancangan:
 - [x] Dipotret lewat Robolectric, tegak dan mendatar
 - [x] README dan situs tersedia dalam bahasa Inggris juga (permintaan pemilik 18:46), catatan rilis, `AGENTS.md`
 - [x] Foto, video, dan animasi permainan berbahasa Inggris untuk README dan situs Inggris
-- [ ] APK dirakit di PR
-- [ ] Digabung ke `main` atas izin pemilik; `perubahan_en.txt` dan `situs/en.html` diperiksa
+- [x] APK dirakit di PR #28
+- [x] Digabung ke `main` (2026-12-29 19:43) sesuai urutan yang disetujui pemilik (18:57); rilis `uji` beserta `perubahan_en.txt`, sertifikat APK, arsip `build-314`, dan `situs/en.html` diperiksa
 - [ ] Dicoba di HP
 
 ## Di `main` (PR #26, build 308), menunggu dicoba di HP: tombol Peta sekali tekan (permintaan pemilik 2026-12-29 18:44)
