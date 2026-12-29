@@ -35,10 +35,22 @@ class TentangTest {
     fun asalUsulSamaDiReadmeDanSitus() {
         fun polos(s: String) = s.replace(Regex("<[^>]*>"), "").replace(Regex("""\[([^\]]*)]\([^)]*\)"""), "$1")
             .replace("**", "").replace(Regex("""\s+"""), " ")
-        for (nama in listOf("README.md", "situs/index.html")) {
+        for (nama in listOf("README.md", "situs/index.html", "README.en.md", "situs/en.html")) {
             val isi = baca(nama) ?: continue
-            for (kalimat in Tentang.asalUsul) assertTrue(kalimat in polos(isi), "$nama: $kalimat")
+            for (kalimat in Tentang.ASAL_USUL.map { if ("en" in nama.split('.', '/')) it.inggris else it.indonesia }) assertTrue(kalimat in polos(isi), "$nama: $kalimat")
             assertTrue(Tentang.ASAL in isi, "$nama tidak menautkan game asalnya")
         }
+    }
+
+    /** Halaman Inggrisnya berisi bagian, kartu, dan tabel yang sama banyak; yang mengubah satu halaman harus mengubah pasangannya. */
+    @Test
+    fun halamanInggrisLengkap() {
+        fun sama(asli: String, inggris: String, vararg pola: String) {
+            val a = baca(asli) ?: return
+            val b = baca(inggris)!!
+            for (p in pola) assertEquals(Regex(p, RegexOption.MULTILINE).findAll(a).count(), Regex(p, RegexOption.MULTILINE).findAll(b).count(), "$asli dan $inggris berbeda: $p")
+        }
+        sama("README.md", "README.en.md", "^#+ ", "^\\| ", "^- ", "^\\d\\. ", "^> ", "<img ")
+        sama("situs/index.html", "situs/en.html", "<section ", "<article ", "<li>", "<tr>", "<h[1-4]", "class=\"control-row\"", "<p>", "<img ")
     }
 }

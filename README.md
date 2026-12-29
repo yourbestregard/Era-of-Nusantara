@@ -1,7 +1,9 @@
 <div align="center">
   <img src="situs/aset/logo.png" alt="Logo Kedatuan" width="128" />
   <h1>Kedatuan</h1>
-  <p><strong>Game strategi real-time (RTS) bertema kerajaan Nusantara untuk Android.</strong><br/>Offline, berbahasa Indonesia, mendukung orientasi portrait maupun landscape.</p>
+  <p><strong>Game strategi real-time (RTS) bertema kerajaan Nusantara untuk Android.</strong><br/>Offline, dalam bahasa Indonesia dan Inggris, mendukung orientasi portrait maupun landscape.</p>
+
+  <p><strong>Bahasa Indonesia</strong> · <a href="README.en.md">English</a></p>
 
   <p>
     <a href="https://yourbestregard.github.io/Kedatuan/"><strong>Website Resmi</strong></a> ·
@@ -38,10 +40,11 @@ Bisa dimainkan tegak maupun mendatar:
 
 **Kedatuan** adalah game strategi real-time orisinal untuk perangkat Android yang terinspirasi oleh gim strategi klasik era *Age of Empires II*. Pemain memilih satu dari 21 kerajaan Nusantara, membangun pemukiman, mengelola sumber daya, bertani dan beternak, meneliti zaman baru, serta memimpin pasukan melawan satu sampai dua puluh kerajaan komputer di peta seluruh kepulauan.
 
-Seluruh antarmuka dan teks dalam gim berbahasa Indonesia, serta dirancang untuk berjalan **sepenuhnya offline** saat main sendiri (koneksi internet hanya dipakai untuk *Main bersama*, peta komunitas, dan tombol *Periksa pembaruan* di menu Pengaturan).
+Seluruh antarmuka dan teks dalam gim tersedia dalam **bahasa Indonesia dan Inggris**, serta dirancang untuk berjalan **sepenuhnya offline** saat main sendiri (koneksi internet hanya dipakai untuk *Main bersama*, peta komunitas, dan tombol *Periksa pembaruan* di menu Pengaturan).
 
 ### Fitur Utama
 - **Panduan Cara Bermain** — Tombol *Cara bermain* di layar awal dan menu jeda menjelaskan kapan menang dan kalah, kendali, bangunan, pasukan, dan jawaban untuk masalah yang sering muncul. Pemain baru dituntun 11 langkah pertama dengan lingkaran di tempat yang perlu diketuk; petunjuk ini bisa ditutup.
+- **Dua Bahasa** — Indonesia dan Inggris, diganti kapan saja lewat *Pengaturan* di layar awal atau di tengah permainan. Pilihannya berlaku untuk HP itu saja, jadi teman di room yang sama boleh memakai bahasa berbeda. Suara orang di dalam gim tetap berbahasa Indonesia.
 - **Peta Seluruh Nusantara (756 × 320 petak)** — Dari Aceh sampai Papua dalam tampilan isometrik 2× tajam, dengan gunung, danau, dan sungai besar tiap pulau. Peta kecil menampilkan sekitar kamera; tombol *Peta* membuka seluruh kepulauan dan daftar kerajaannya.
 - **Editor Peta & Peta Komunitas** — Lukis peta sendiri di dalam game dengan kuas tanah, hutan, gunung, sungai, laut, dan bahan, lengkap dengan cermin, urungkan, dan pemeriksa syarat minimum. Kirim dengan judul dan nama pembuatnya, dan petanya langsung bisa dimainkan semua orang. Tersedia juga sembilan peta bawaan, dari padang terbuka sampai gugus pulau.
 - **Titik Muncul Bebas** — Di peta selain Nusantara, tiap pemain memilih titik munculnya sendiri dan kerajaan mana pun boleh muncul di mana pun, saat main sendiri maupun di room.
@@ -338,7 +341,7 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 Kedatuan/
 ├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 526 uji unit
 ├── app/                     # Aplikasi Android (tampilan isometrik, sentuhan, suara, pembaruan)
-│   └── src/main/assets/     # Sprite WebP (2×), suara OGG, logo, dan catatan_rilis.txt
+│   └── src/main/assets/     # Sprite WebP (2×), suara OGG, logo, serta catatan_rilis.txt dan catatan_rilis_en.txt
 ├── situs/                   # Website statis resmi (diterbitkan otomatis ke GitHub Pages)
 ├── tools/                   # Skrip pembuat sprite, suara, logo, dan uji lokal
 │   ├── buat_gambar.py       # Generator seluruh sprite (memerlukan numpy & Pillow)
@@ -358,6 +361,7 @@ Kedatuan/
 ├── AGENTS.md                # Panduan wajib untuk AI dan pengembang
 ├── PERMINTAAN.md            # Riwayat permintaan dan keputusan pemilik proyek
 ├── PROGRES.md               # Status tiap tahap, daftar kerja, dan kendala
+├── README.en.md             # README ini dalam bahasa Inggris
 └── ASET.md                  # Sumber dan lisensi aset eksternal (CC0)
 ```
 

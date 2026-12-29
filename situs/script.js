@@ -1,11 +1,15 @@
 (function () {
   "use strict";
 
+  // Satu skrip untuk kedua halaman: index.html (Indonesia) dan en.html (Inggris).
+  const INGGRIS = document.documentElement.lang === "en";
+  const dwi = (indonesia, inggris) => (INGGRIS ? inggris : indonesia);
+
   const REPO = "yourbestregard/Kedatuan";
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
   const API_UJI = `https://api.github.com/repos/${REPO}/releases/tags/uji`;
   const API_RELEASES = `https://api.github.com/repos/${REPO}/releases?per_page=20`;
-  const NOTES_RAW = `https://raw.githubusercontent.com/${REPO}/main/app/src/main/assets/catatan_rilis.txt`;
+  const NOTES_RAW = `https://raw.githubusercontent.com/${REPO}/main/app/src/main/assets/${dwi("catatan_rilis.txt", "catatan_rilis_en.txt")}`;
 
   // Sticky header elevation
   const header = document.getElementById("siteHeader");
@@ -69,14 +73,14 @@
   // Formatting helpers
   function formatMB(bytes) {
     if (!bytes || isNaN(bytes)) return "±79 MB";
-    return (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") + " MB";
+    return (bytes / (1024 * 1024)).toFixed(1).replace(".", dwi(",", ".")) + " MB";
   }
 
-  function formatDateID(iso) {
+  function formatTanggal(iso) {
     if (!iso) return "";
     try {
       const d = new Date(iso);
-      return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+      return d.toLocaleDateString(dwi("id-ID", "en-GB"), { day: "numeric", month: "short", year: "numeric" });
     } catch {
       return "";
     }
@@ -126,9 +130,9 @@
 
       const buildLabel = latestBuildTag
         ? `Build ${latestBuildTag.replace("build-", "")}`
-        : "Beta terbaru";
+        : dwi("Beta terbaru", "Latest beta");
       const sizeLabel = formatMB(apkSize);
-      const dateLabel = formatDateID(publishedAt);
+      const dateLabel = formatTanggal(publishedAt);
 
       setText("metaBuild", buildLabel);
       setText("metaSize", sizeLabel);
@@ -137,7 +141,10 @@
       setText("dlBuild", `${buildLabel} (Beta)`);
       setText("dlSize", `${sizeLabel} (APK)`);
       if (dateLabel) setText("dlDate", dateLabel);
-      setText("dlSubtitle", `Rilis saat ini masih tahap Beta (Uji). Tombol di bawah langsung mengunduh APK dari GitHub Releases resmi (${REPO}).`);
+      setText("dlSubtitle", dwi(
+        `Rilis saat ini masih tahap Beta (Uji). Tombol di bawah langsung mengunduh APK dari GitHub Releases resmi (${REPO}).`,
+        `The current release is still in Beta (test). The button below downloads the APK straight from the official GitHub Releases (${REPO}).`
+      ));
     } catch {
       // Nilai fallback pada HTML tetap ditampilkan dan tombol tetap mengarah ke RELEASES_URL
       void RELEASES_URL;
@@ -153,20 +160,21 @@
       const row = document.createElement("div");
       row.className = "archive-item";
       const label = document.createElement("span");
-      const date = formatDateID(rel.published_at);
+      const date = formatTanggal(rel.published_at);
       label.textContent = `${rel.tag_name}${date ? " · " + date : ""}`;
       const link = document.createElement("a");
       link.href = rel.html_url || RELEASES_URL;
       link.target = "_blank";
       link.rel = "noopener";
-      link.textContent = apk ? `Lihat (${formatMB(apk.size)})` : "Lihat →";
+      const lihat = dwi("Lihat", "View");
+      link.textContent = apk ? `${lihat} (${formatMB(apk.size)})` : `${lihat} →`;
       row.appendChild(label);
       row.appendChild(link);
       wrap.appendChild(row);
     });
   }
 
-  // Fetch latest release notes from catatan_rilis.txt
+  // Fetch latest release notes from catatan_rilis.txt (or its English copy)
   async function loadReleaseNotes() {
     try {
       const res = await fetch(NOTES_RAW);
@@ -209,7 +217,7 @@
       tombolStabil.forEach((t) => {
         t.classList.remove("is-segera");
         t.removeAttribute("aria-disabled");
-        t.textContent = "Unduh Stabil";
+        t.textContent = dwi("Unduh Stabil", "Download Stable");
       });
     } catch {
       // Tombol tetap "segera hadir"

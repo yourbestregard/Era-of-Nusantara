@@ -162,6 +162,11 @@ object Panduan {
                 dwi("Tombol di kiri atas: jeda, normal, 2×, dan 3×. Selagi dijeda kamu tetap bisa memilih orang dan memberi perintah.", "The buttons at the top left: pause, normal, 2×, and 3×. While paused you can still select people and give orders."),
             ),
             Butir(
+                dwi("Mengganti bahasa", "Changing the language"),
+                dwi("Buka Pengaturan di layar awal atau lewat tanda tiga garis, lalu pilih Indonesia atau English. Semua tulisan langsung berganti; permainanmu tetap berjalan.", "Open Settings on the start screen or through the three lines, then choose Indonesia or English. All text changes right away; your game carries on."),
+                dwi("Pilihannya hanya untuk HP ini, jadi teman di room yang sama boleh memakai bahasa lain. Suara orang di dalam game tetap berbahasa Indonesia.", "The choice applies to this phone only, so friends in the same room may use another language. The voices in the game stay in Indonesian."),
+            ),
+            Butir(
                 dwi("Menyimpan dan keluar", "Saving and leaving"),
                 dwi("Ketuk tanda tiga garis di kanan atas untuk menyimpan, membuka pengaturan, membaca panduan ini, atau keluar.", "Tap the three lines at the top right to save, open the settings, read this guide, or leave."),
                 dwi("Permainan juga tersimpan sendiri secara berkala dan saat kamu meninggalkan aplikasi.", "The game also saves itself regularly and whenever you leave the app."),

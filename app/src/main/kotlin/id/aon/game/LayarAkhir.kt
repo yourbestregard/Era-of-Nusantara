@@ -250,7 +250,7 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
             hud.tulis(c, isi.nama(n), r.left + 20 * dp, y + 16 * dp, 12.5f, Gaya.TEKS, Paint.Align.LEFT, ruang - if (tanda > 0f) tanda + 4 * dp else 0f, tebal = true)
             val akhir = when {
                 permainan.menang(n) -> dwi("menang", "won")
-                catatan.runtuh < 0f -> dwi("masih berdiri", "still standing")
+                catatan.runtuh < 0f -> dwi("masih berdiri", "standing")
                 permainan.datuGugur(n) -> dwi("datu gugur ${lamaMain(catatan.runtuh)}", "datu fell ${lamaMain(catatan.runtuh)}")
                 else -> dwi("runtuh ${lamaMain(catatan.runtuh)}", "fell ${lamaMain(catatan.runtuh)}")
             }

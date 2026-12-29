@@ -553,7 +553,7 @@ class TampilanWilayah(
     private fun disusupi(k: Kejadian, milikku: Boolean) {
         if (!milikku && k.oleh != saya) return
         suara.bunyikan(k.bunyi)
-        val gedung = permainan.namaBangunan(k.gedung ?: return, k.pihak)
+        val gedung = diKalimat(k.gedung ?: return, k.pihak)
         val pelaku = permainan.kerajaanDari(k.oleh).nama
         val korban = permainan.kerajaanDari(k.pihak).nama
         if (k.siasat == Siasat.CURI && k.jumlah > 0) naikkan(k.x, k.y, (if (milikku) "-" else "+") + dwi("${k.jumlah} Emas", "${k.jumlah} Gold"), if (milikku) Color.rgb(255, 130, 100) else Color.rgb(255, 230, 120))
@@ -1035,7 +1035,7 @@ class TampilanWilayah(
         permainan.batalPilih()
         gedungPilihan = tempat
         kamera.atur(tempat.x + 0.5f, tempat.y + 0.5f, kamera.skala)
-        pesan = dwi("${permainan.sebutanDatu(saya)} berlindung di dalam ${namaGedung(tempat)}", "${permainan.sebutanDatu(saya)} is sheltering inside the ${namaGedung(tempat)}")
+        pesan = dwi("${permainan.sebutanDatu(saya)} berlindung di dalam ${namaGedung(tempat)}", "${permainan.sebutanDatu(saya)} is sheltering inside the ${diKalimat(tempat)}")
     }
 
     private fun simpanRegu(n: Int) {
@@ -1216,7 +1216,7 @@ class TampilanWilayah(
         }
         val telik = permainan.warga.count { it.terpilih && it.jenis == JenisUnit.TELIK_SANDI }
         if (b != null && n > 0 && telik == n) {
-            pesan = dwi("${sebut(n)} menyusup ke ${namaGedung(b)} $nama untuk ${LukisSandi.tujuan(permainan.siasat(b)!!)}", "${sebut(n)} sneaking into the $nama ${namaGedung(b)} to ${LukisSandi.tujuan(permainan.siasat(b)!!)}")
+            pesan = dwi("${sebut(n)} menyusup ke ${namaGedung(b)} $nama untuk ${LukisSandi.tujuan(permainan.siasat(b)!!)}", "${sebut(n)} sneaking into the $nama ${diKalimat(b)} to ${LukisSandi.tujuan(permainan.siasat(b)!!)}")
             return true
         }
         if (w != null && n > 0 && permainan.warga.all { !it.terpilih || it.jenis == JenisUnit.DUKUN }) {
@@ -1228,7 +1228,7 @@ class TampilanWilayah(
             return true
         }
         val sasaran = when {
-            w == null -> dwi("${namaGedung(b!!)} $nama", "$nama ${namaGedung(b)}")
+            w == null -> dwi("${namaGedung(b!!)} $nama", "$nama ${diKalimat(b)}")
             else -> dwi("${w.jenis.nama.replaceFirstChar(Char::uppercase)} $nama", "$nama ${w.jenis.nama}")
         }
         pesan = if (n > 0) dwi("${sebut(n)} menyerang: $sasaran", "${sebut(n)} attacking: $sasaran")
@@ -1281,6 +1281,11 @@ class TampilanWilayah(
     }
 
     private fun namaGedung(b: Bangunan) = permainan.namaBangunan(b.jenis, b.pihak)
+    private fun diKalimat(b: Bangunan) = diKalimat(b.jenis, b.pihak)
+
+    /** Nama bangunan di tengah kalimat: dalam bahasa Inggris berhuruf kecil, kecuali bangunan pusat yang bernama sendiri. */
+    private fun diKalimat(jenis: JenisBangunan, pihak: Int) = permainan.namaBangunan(jenis, pihak)
+        .let { if (jenis == JenisBangunan.CANDI) it else dwi(it, it.lowercase()) }
 
     private fun ketuk(x: Float, y: Float) {
         tunggulPilihan = null
@@ -1352,7 +1357,7 @@ class TampilanWilayah(
             val n = suruh.isiMenara(b)
             pesan = if (n > 0) dwi("$n orang naik ke menara", "${jamak(n, "unit")} climbing the tower") else if (b.penghuni >= b.jenis.tampung) dwi("Menara sudah penuh", "The tower is full") else dwi("Yang terpilih tidak bisa naik ke menara", "The selected units cannot climb the tower")
         } else if (b.jenis == JenisBangunan.CANDI && permainan.warga.any { it.terpilih && it.jenis == JenisUnit.DATU } && suruh.isiMenara(b) > 0) {
-            pesan = dwi("${permainan.sebutanDatu(saya)} berlindung di dalam ${namaGedung(b)}", "${permainan.sebutanDatu(saya)} is sheltering inside the ${namaGedung(b)}")
+            pesan = dwi("${permainan.sebutanDatu(saya)} berlindung di dalam ${namaGedung(b)}", "${permainan.sebutanDatu(saya)} is sheltering inside the ${diKalimat(b)}")
         } else if (b.jenis.dinding && permainan.warga.any { it.terpilih && it.prajurit }) {
             // Pasukan yang dikirim lewat gerbang atau ke dekat pagar tidak kehilangan pilihannya.
             jalan(x, y)
@@ -1993,7 +1998,7 @@ class TampilanWilayah(
         Sumber.BATU -> dwi("Batu", "Stone")
     }
 
-    private fun angka(n: Float) = n.toString().removeSuffix(".0").replace('.', ',')
+    private fun angka(n: Float) = n.toString().removeSuffix(".0").replace(".", dwi(",", "."))
 
     private fun pesanPilihan() {
         val pilihan = permainan.warga.filter { it.terpilih }

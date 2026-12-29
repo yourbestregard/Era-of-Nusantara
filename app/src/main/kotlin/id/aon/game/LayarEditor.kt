@@ -194,7 +194,7 @@ class LayarEditor(
                     contentDescription = a.nama
                     setOnClickListener { kanvas.alat = a; kanvas.invalidate(); tata(resources.configuration); perbarui() }
                     addView(IkonAlat(layar, a, gambar, nyala), LayoutParams(px(34), px(27)))
-                    addView(alat.teks(if (a == AlatEditor.TITIK) dwi("Titik", "Point") else a.nama, 11f, if (nyala) Gaya.TERANG else Gaya.TEKS, tebal = true).apply { maxLines = 1; gravity = Gravity.CENTER })
+                    addView(alat.teks(if (a == AlatEditor.TITIK) dwi("Titik", "Point") else a.nama, if (a.nama.length > 7) 9.5f else 11f, if (nyala) Gaya.TERANG else Gaya.TEKS, tebal = true).apply { maxLines = 1; gravity = Gravity.CENTER })
                 }
                 baris.addView(b, LayoutParams(0, px(50), 1f).apply { setMargins(px(2), px(2), px(2), px(2)) })
             }
