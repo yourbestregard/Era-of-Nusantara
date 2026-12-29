@@ -40,7 +40,7 @@ class BahasaTest {
                     }
                     polos.append('X')
                 }
-                s[j] == '$' && s[j + 1].isLetter() -> { j++; while (s[j].isLetterOrDigit()) j++; polos.append('X') }
+                s[j] == '$' && s[j + 1].isLetter() -> { j++; while (s[j].isLetterOrDigit() || s[j] == '_') j++; polos.append('X') }
                 else -> polos.append(s[j++])
             }
             hasil.add(Teks(i, j + 1, polos.toString()))
@@ -78,7 +78,7 @@ class BahasaTest {
             val pasangan = mulai[kedua] ?: continue
             berpasangan.add(t)
             berpasangan.add(pasangan)
-            if (kata(pasangan.polos).any { it in INDONESIA }) campur.add("${f.name}: ${pasangan.polos}")
+            if (kata(NAMA.fold(pasangan.polos) { p, n -> p.replace(n, "") }).any { it in INDONESIA }) campur.add("${f.name}: ${pasangan.polos}")
         }
         val sendiri = semua.filter { t ->
             val baris = s.substring(s.lastIndexOf('\n', t.awal) + 1, t.awal)
@@ -195,6 +195,8 @@ class BahasaTest {
             "kayu makanan emas batu pilih ketuk tekan kerajaan peta permainan zaman musim kota rumah kapal tiap sedang masih hanya semua satu dua " +
             "tim titik kosong siap menunggu selesai kembali tutup buka simpan hapus kirim oleh nama judul pemain penonton tuahnya candi lumbung barak " +
             "detik menit petak nyawa daya tanpa bahan mulai batal ganti keluar masuk").split(" ").toSet()
+        /** Nama tempat, dan kata yang sengaja diperkenalkan ke pembaca Inggris. */
+        val NAMA = listOf("Telaga Batu", "Candi Agung", "called candi in Indonesian")
         /** Teks di baris seperti ini hanya dibaca pengembang, atau nama berkas. */
         val BUKAN_UNTUK_PEMAIN = listOf("error(", "Rusak(", "require(", "check(", "requireNotNull(", "IOException(", "@", "it != ", "gambar[")
     }
