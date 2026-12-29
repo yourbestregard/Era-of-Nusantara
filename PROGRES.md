@@ -25,6 +25,7 @@ Rancangan:
 - [ ] Teks `inti/`: bangunan, satuan, alasan, kerajaan, tuah, panduan, petunjuk, pesan room
 - [ ] Teks `app/`: semua layar, tombol, dan pemberitahuan
 - [ ] Uji yang menagih terjemahan untuk setiap teks baru
+- [ ] Nama pemilik di teks asal-usul: Az-Har Muhamad Nayif (yourbestregard), di game, README, dan situs (permintaan pemilik 18:48)
 - [ ] Dipotret lewat Robolectric, tegak dan mendatar
 - [ ] README dan situs tersedia dalam bahasa Inggris juga (permintaan pemilik 18:46), catatan rilis, `AGENTS.md`
 - [ ] APK dirakit di PR
