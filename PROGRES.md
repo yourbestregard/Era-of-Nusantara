@@ -9,7 +9,8 @@ Terakhir diperbarui: 2026-12-29
 - [x] Video 29 detik bermusik untuk situs (`kedatuan.mp4`, 5,6 MB, baru diunduh saat terlihat) dan animasi 13 detik untuk README (`cuplikan.webp`, 3,4 MB)
 - [x] Bagian "Cuplikan" di README dan situs, serta gambar pratinjau saat tautan situs dibagikan (`pratinjau.jpg`, 1280 × 640, juga cocok untuk *Social preview* GitHub)
 - [x] Situs diperiksa di lebar 1280 dan 390 piksel: semua gambar termuat, video berputar saat terlihat dan berhenti saat ditinggalkan
-- [ ] PR dibuka
+- [x] PR #23 dibuka
+- [ ] Digabung oleh pemilik
 
 ## Di `main` (PR #22, build 297), menunggu dicoba di HP: semua karakter tanpa wajah (permintaan pemilik 2026-12-29 13:56)
 **Cabang:** `claude/project-thread-anfn1s`. Prinsip pemilik: makhluk hidup tidak digambar utuh. Yang dihilangkan: mata, alis, hidung, mulut, dan kumis, pada orang maupun hewan (hewan adalah tafsiran Claude dari "makhluk hidup"). Yang tetap: bentuk kepala, rambut, janggut, tutup kepala, dan ciri jenis hewannya (belalai, gading, tanduk, telinga, moncong, paruh), supaya tiap satuan dan arah hadapnya masih mudah dikenali.
