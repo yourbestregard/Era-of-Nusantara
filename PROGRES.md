@@ -2,6 +2,22 @@
 
 Terakhir diperbarui: 2026-12-29
 
+## Sedang dikerjakan: melepas repositori dari jaringan fork (permintaan pemilik 2026-12-29 18:57)
+**Cabang:** `claude/project-thread-3iwv98`, hanya catatan. Dilepas sesudah PR #25 dan bahasa Inggris masuk `main`, karena tidak bisa dibatalkan. Cadangan dan alatnya di berkas proyek, `cadangan-kedatuan/` (cara pakainya di `BACA.md` di sana).
+
+Yang ditemukan:
+- Tombol **Leave fork network** menghapus semua PR, komentar, wiki, dan bintang (dokumentasi GitHub). Nasib rilis, rahasia, Pages, dan nomor run tidak didokumentasikan.
+- **GitHub Support** pernah melepas repositori lain dengan PR, komentar, rilis beserta berkasnya, dan bintang tetap utuh ([KuchiSofts/thoron#306](https://github.com/KuchiSofts/thoron/pull/306), 2026-12-28). Ini satu contoh, bukan jaminan.
+- **Bahaya:** nomor build = 200 + nomor run Actions. Kalau nomor run mulai lagi dari 1, build baru lebih kecil daripada yang terpasang dan pembaruan tidak bisa dipasang. Jadi sesudah dilepas, jangan menggabungkan apa pun ke `main` sampai nomor itu diperiksa.
+- PR #48 di `bhinneka45` sudah digabung pemiliknya (2026-12-29 04:38), jadi tidak terpengaruh.
+
+- [x] Skrip cadangan (git, rilis dan APK, PR, pengaturan) dan pemeriksanya, dicoba: 67 ref dan 24 berkas rilis cocok
+- [ ] Pemilik memilih cara: GitHub Support atau tombol
+- [ ] Cadangan akhir, sesudah semua fitur itu di `main`
+- [ ] Dilepas (oleh pemilik atau GitHub Support)
+- [ ] Diperiksa: `fork: false`, cabang, tag, rilis, nomor build, Actions, situs, tombol pembaruan, alihan alamat lama; yang hilang dipasang lagi
+- [ ] `AGENTS.md` diperbarui (tidak lagi berupa fork)
+
 ## Sedang dikerjakan: tombol Peta sekali tekan (permintaan pemilik 2026-12-29 18:44)
 **Cabang:** `claude/project-thread-k83g6j`, dari `main`. Hanya `TampilanWilayah` dan `PetaBesar`; tidak ada teks layar baru, jadi tidak mengganggu cabang bahasa Inggris dan PR #25.
 
