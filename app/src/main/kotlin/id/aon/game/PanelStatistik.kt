@@ -44,23 +44,18 @@ class PanelStatistik(
     private val berganti = permainan.susunan.aturan.gantiTim
     private val detak = Handler(Looper.getMainLooper())
     private val kartu = ArrayList<Kartu>()
+    private val kolom = List(2) { LinearLayout(layar).apply { orientation = LinearLayout.VERTICAL } }
+    private var banyakKolom = 0
 
     fun tampilkan() {
-        val ukuran = layar.resources.displayMetrics
-        val dua = ukuran.widthPixels / ukuran.density >= LEBAR_DUA_KOLOM && permainan.banyakPihak > 1
         panel.isi.addView(panel.teks(
             if (berganti) dwi("Damai berlaku sesudah disetujui kedua kerajaan. Bermusuhan cukup dinyatakan satu pihak, dan berlaku 30 detik kemudian.", "Peace takes effect once both kingdoms agree. War needs only one side to declare it, and starts 30 seconds later.")
             else dwi("Tim di permainan ini tetap sampai selesai. Untuk bisa berdamai atau bermusuhan, nyalakan \"Boleh berganti tim\" sebelum mulai.", "The teams in this game stay the same until the end. To be able to make peace or war, turn on \"Allow changing teams\" before you start."), 12f, Gaya.REDUP,
         ).apply { gravity = Gravity.CENTER })
-        val kolom = List(if (dua) 2 else 1) { LinearLayout(layar).apply { orientation = LinearLayout.VERTICAL } }
         val deret = LinearLayout(layar)
         for ((i, k) in kolom.withIndex()) deret.addView(k, LayoutParams(0, WRAP_CONTENT, 1f).apply { if (i > 0) marginStart = panel.px(10) })
         panel.isi.addView(deret, LayoutParams(MATCH_PARENT, WRAP_CONTENT))
-        for ((i, n) in urutan().withIndex()) {
-            val k = Kartu(n)
-            kartu.add(k)
-            kolom[i % kolom.size].addView(k.kotak, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = panel.px(8) })
-        }
+        for (n in urutan()) kartu.add(Kartu(n))
         panel.tombol(dwi("Tutup", "Close"), wadah = panel.kaki) { tutup() }
         panel.kaki.setPadding(panel.px(14), 0, panel.px(14), panel.px(12))
         perbarui()
@@ -68,7 +63,19 @@ class PanelStatistik(
             detak.removeCallbacksAndMessages(null)
             ditutup()
         }
-        panel.tampil(if (dua) 820 else 440)
+        panel.tampil(::susunKolom)
+    }
+
+    /** Bagi kartunya ke satu atau dua kolom menurut [ruang] dp yang ada, juga saat HP diputar; hasilnya lebar panelnya. */
+    private fun susunKolom(ruang: Int): Int {
+        val banyak = if (ruang >= LEBAR_DUA_KOLOM && kartu.size > 1) 2 else 1
+        if (banyak != banyakKolom) {
+            banyakKolom = banyak
+            for (k in kolom) k.removeAllViews()
+            kolom[1].visibility = if (banyak == 2) View.VISIBLE else View.GONE
+            for ((i, k) in kartu.withIndex()) kolom[i % banyak].addView(k.kotak, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = panel.px(8) })
+        }
+        return if (banyak == 2) 820 else 440
     }
 
     fun tutup() = panel.tutup()
@@ -223,7 +230,7 @@ class PanelStatistik(
 
     companion object {
         private const val SELANG = 400L
-        private const val LEBAR_DUA_KOLOM = 640
+        private const val LEBAR_DUA_KOLOM = 608
 
         private fun detik(n: Float) = dwi("${n.toInt() + 1} dtk", "${n.toInt() + 1} s")
 

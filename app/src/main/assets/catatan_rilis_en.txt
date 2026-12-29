@@ -1,6 +1,7 @@
 WHAT'S NEW
 
 29 December 2026
+- Turning the phone while a menu, panel, or screen is open now adjusts it right away, both upright and sideways, with no need to close and reopen it. Game statistics switches between one and two columns on its own.
 - How to play: with the phone upright, the Close, Previous, Contents, and Next buttons now show in full inside their panel, no longer cut off by the bottom edge of the screen.
 - New: English. All text in the game is now available in Indonesian and English, and you can switch at any time in Settings. The characters' voices stay in Indonesian. Friends in the same room can each use a different language.
 - Cheats in Settings have been renewed, for single player only. New: instant building, instant training, instant ages and forging, a population limit of 200, the whole map revealed, invincibility, sacred power always ready, and a button that heals all troops and repairs all buildings. The password has changed, and the "Add unit" button is gone.

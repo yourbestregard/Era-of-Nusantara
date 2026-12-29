@@ -100,8 +100,12 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
         w.setPadding(0, 0, 0, px(6))
     }
 
+    /** Arah layar saat bagiannya terakhir diletakkan. */
+    private var arah = Configuration.ORIENTATION_UNDEFINED
+
     /** Letakkan semua bagian menurut arah layar. */
     protected fun tata(k: Configuration = resources.configuration) {
+        arah = k.orientation
         removeAllViews()
         for (g in gulir) (g.getChildAt(0) as ViewGroup).removeAllViews()
         (kaki.parent as? ViewGroup)?.removeView(kaki)
@@ -141,6 +145,13 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
     override fun onConfigurationChanged(baru: Configuration) {
         super.onConfigurationChanged(baru)
         tata(baru)
+    }
+
+    /** Yang tidak sedang tampil tidak dikabari saat HP diputar, jadi diperiksa saat tampil lagi. */
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        val k = resources.configuration
+        if (arah != Configuration.ORIENTATION_UNDEFINED && arah != k.orientation) dispatchConfigurationChanged(k)
     }
 
     // ---- Kerajaan ----

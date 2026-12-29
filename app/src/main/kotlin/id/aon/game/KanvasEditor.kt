@@ -93,9 +93,11 @@ class KanvasEditor(
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         if (w == 0 || h == 0) return
+        // Yang sedang melihat seluruh peta tetap melihat seluruhnya sesudah HP diputar.
+        val utuh = oldw == 0 || kamera.skala <= kamera.skalaMin * 1.001f
         val muat = minOf(w.toFloat() / (peta.lebar + peta.tinggi), h * 2f / (peta.lebar + peta.tinggi)) * 0.96f
         kamera.aturLayar(w.toFloat(), h.toFloat(), minOf(muat, 14 * dp), 48 * dp)
-        if (oldw == 0) lihatSemua()
+        if (utuh) lihatSemua()
     }
 
     fun lihatSemua() {

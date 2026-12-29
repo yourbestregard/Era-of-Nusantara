@@ -64,6 +64,8 @@ class LayarEditor(
     private lateinit var tombolUlang: View
     private lateinit var tombolPeriksa: TextView
     private val bingkai = FrameLayout(layar)
+    /** Arah layar saat bagiannya terakhir diletakkan. */
+    private var arah = 0
 
     private val utas = Handler(Looper.getMainLooper())
     private val periksaNanti = Runnable { periksa() }
@@ -91,6 +93,7 @@ class LayarEditor(
     private val mendatar get() = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     private fun tata(k: Configuration) {
+        arah = k.orientation
         removeAllViews()
         fun lepas(v: View) = v.also { (it.parent as? ViewGroup)?.removeView(it) }
         susunPalet(k.orientation == Configuration.ORIENTATION_LANDSCAPE)
@@ -120,6 +123,13 @@ class LayarEditor(
         super.onConfigurationChanged(baru)
         tata(baru)
         perbarui()
+    }
+
+    /** Selama tidak tampil, mis. saat petanya dicoba, layar ini tidak dikabari bahwa HP diputar. */
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        val k = resources.configuration
+        if (arah != k.orientation) dispatchConfigurationChanged(k)
     }
 
     // ---- Kepala ----
