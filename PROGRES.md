@@ -26,7 +26,7 @@ Rancangan:
 - [ ] Teks `app/`: semua layar, tombol, dan pemberitahuan
 - [ ] Uji yang menagih terjemahan untuk setiap teks baru
 - [ ] Dipotret lewat Robolectric, tegak dan mendatar
-- [ ] Catatan rilis, README, `AGENTS.md`
+- [ ] README dan situs tersedia dalam bahasa Inggris juga (permintaan pemilik 18:46), catatan rilis, `AGENTS.md`
 - [ ] APK dirakit di PR
 - [ ] Dicoba di HP
 
