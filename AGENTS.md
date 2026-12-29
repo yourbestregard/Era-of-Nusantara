@@ -66,6 +66,7 @@ Jangan menulis "sudah dicoba di HP" kecuali pemilik proyek yang melaporkannya.
 | `tools/gambar_lontar.py` | Urat daun lontar serta goresan peta dan jung di layar awal, hasilnya di `app/src/main/assets/lontar/` |
 | `tools/buat_huruf.py` | Huruf game dari Mukta dan Yatra One (perlu fonttools), hasilnya di `app/src/main/assets/huruf/` |
 | `situs/` | Website statis resmi (`index.html` berbahasa Indonesia dan `en.html` berbahasa Inggris, dengan `style.css` dan `script.js` yang sama), terbit lewat `pages.yml`. Dua tombol berlink tetap, lihat "Rilis Beta dan Stabil" |
+| `situs/dukung.html`, `situs/support.html` | Halaman "Dukung Kedatuan" (Indonesia dan Inggris) berisi rekening bank pemilik, dengan `dukung.js` untuk tombol salinnya. Tombol Sponsor di GitHub menuju ke sana lewat `.github/FUNDING.yml`. **Rekening dan namanya hanya boleh diubah atas permintaan pemilik**, selalu di kedua halaman sekaligus (`TentangTest` membandingkannya), dan tidak ditulis di tempat lain. Jangan pernah menulis nomor kartu |
 | `situs/aset/cuplikan/` | (`en/` = yang sama dari game berbahasa Inggris) Video, animasi, dan foto permainan untuk README dan situs, direkam dari aplikasi asli lewat Robolectric (bukan gambar rekaan). Videonya tanpa musik, sesuai prinsip pemilik (2026-12-29). Alat perekamnya di berkas proyek, `alat/robolectric/cuplikan/`, dengan cara pakainya di `alat/robolectric/BACA.md`. Rekam ulang bila tampilan game berubah banyak, dan jangan memakai rekaman build 296 ke bawah (masih berwajah) |
 | `.github/workflows/apk.yml` | Uji, rakit APK, terbitkan ke Releases |
 

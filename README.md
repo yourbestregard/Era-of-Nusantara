@@ -9,7 +9,8 @@
     <a href="https://yourbestregard.github.io/Kedatuan/"><strong>Website Resmi</strong></a> ·
     <a href="https://github.com/yourbestregard/Kedatuan/releases/tag/uji"><strong>Unduh APK (Versi Uji)</strong></a> ·
     <a href="https://github.com/yourbestregard/Kedatuan/releases"><strong>Arsip Build</strong></a> ·
-    <a href="PROGRES.md"><strong>Progres Pengembangan</strong></a>
+    <a href="PROGRES.md"><strong>Progres Pengembangan</strong></a> ·
+    <a href="https://yourbestregard.github.io/Kedatuan/dukung.html"><strong>Dukung Kedatuan</strong></a>
   </p>
 
   <a href="https://yourbestregard.github.io/Kedatuan/#cuplikan"><img src="situs/aset/cuplikan/cuplikan.webp" alt="Cuplikan permainan: membangun kota Majapahit, pertempuran Sriwijaya, perang laut Ternate, malam hari, dan tuah candi Melayu" width="720" /></a>
@@ -358,6 +359,7 @@ Kedatuan/
 │   ├── buat_logo.py         # Generator lambang & ikon adaptif Android (jung dan matahari di daun lontar)
 │   └── uji_lokal.sh         # Uji logika inti/ tanpa Android SDK
 ├── .github/workflows/       # CI/CD build APK & rilis (apk.yml) + GitHub Pages (pages.yml)
+├── .github/FUNDING.yml      # Tujuan tombol Sponsor di GitHub: halaman dukungan di situs
 ├── AGENTS.md                # Panduan wajib untuk AI dan pengembang
 ├── PERMINTAAN.md            # Riwayat permintaan dan keputusan pemilik proyek
 ├── PROGRES.md               # Status tiap tahap, daftar kerja, dan kendala

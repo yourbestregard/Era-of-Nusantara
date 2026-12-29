@@ -9,7 +9,8 @@
     <a href="https://yourbestregard.github.io/Kedatuan/en.html"><strong>Official Website</strong></a> ·
     <a href="https://github.com/yourbestregard/Kedatuan/releases/tag/uji"><strong>Download the APK (Test Version)</strong></a> ·
     <a href="https://github.com/yourbestregard/Kedatuan/releases"><strong>Build Archive</strong></a> ·
-    <a href="PROGRES.md"><strong>Development Progress (in Indonesian)</strong></a>
+    <a href="PROGRES.md"><strong>Development Progress (in Indonesian)</strong></a> ·
+    <a href="https://yourbestregard.github.io/Kedatuan/support.html"><strong>Support Kedatuan</strong></a>
   </p>
 
   <a href="https://yourbestregard.github.io/Kedatuan/en.html#cuplikan"><img src="situs/aset/cuplikan/en/cuplikan.webp" alt="Gameplay: building the city of Majapahit, a battle of Sriwijaya, a naval battle of Ternate, nighttime, and the sacred power of Melayu" width="720" /></a>
@@ -358,6 +359,7 @@ Kedatuan/
 │   ├── buat_logo.py         # Generator for the emblem & adaptive Android icon (a jong and the sun on a palm leaf)
 │   └── uji_lokal.sh         # Tests the logic in inti/ without the Android SDK
 ├── .github/workflows/       # CI/CD for the APK & releases (apk.yml) + GitHub Pages (pages.yml)
+├── .github/FUNDING.yml      # Where the GitHub Sponsor button leads: the support page of the website
 ├── AGENTS.md                # Required guide for AI and developers (in Indonesian)
 ├── PERMINTAAN.md            # Requests and decisions of the project owner (in Indonesian)
 ├── PROGRES.md               # Status of each stage, to-do list, and known problems (in Indonesian)

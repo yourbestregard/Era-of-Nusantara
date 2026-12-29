@@ -1087,6 +1087,82 @@ td strong {
   font-weight: 600;
 }
 
+/* Halaman dukungan */
+.support {
+  padding-top: calc(var(--nav-h) + 56px);
+}
+
+.support .section-head h1 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.support .section-head p + p {
+  margin-top: 12px;
+}
+
+.support .download-layout h2 {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.btn[hidden] {
+  display: none;
+}
+
+.account {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 14px;
+  margin: 0 0 22px;
+}
+
+.account dd {
+  margin: 2px 0 0;
+}
+
+.account-wide {
+  grid-column: 1 / -1;
+}
+
+.account-number {
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  user-select: all;
+}
+
+.support-steps {
+  margin: 0 0 18px;
+  padding-left: 20px;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+.support-steps li {
+  margin-bottom: 10px;
+}
+
+.support .beta-notice:last-child {
+  margin-bottom: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Footer */
 .site-footer {
   padding: 52px 0 36px;
@@ -1240,6 +1316,14 @@ td strong {
 
   .section {
     padding: 64px 0;
+  }
+
+  .support {
+    padding-top: calc(var(--nav-h) + 40px);
+  }
+
+  .support .btn-lg {
+    width: 100%;
   }
 }
 
