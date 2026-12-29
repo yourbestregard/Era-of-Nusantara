@@ -2,6 +2,18 @@
 
 Terakhir diperbarui: 2026-12-29
 
+## Sedang dikerjakan: semua karakter tanpa wajah (permintaan pemilik 2026-12-29 13:56)
+**Cabang:** `claude/project-thread-anfn1s`. Prinsip pemilik: makhluk hidup tidak digambar utuh. Yang dihilangkan: mata, alis, hidung, mulut, dan kumis, pada orang maupun hewan (hewan adalah tafsiran Claude dari "makhluk hidup"). Yang tetap: bentuk kepala, rambut, janggut, tutup kepala, dan ciri jenis hewannya (belalai, gading, tanduk, telinga, moncong, paruh), supaya tiap satuan dan arah hadapnya masih mudah dikenali.
+
+- [ ] Skrip gambar: warga, perempuan, anak, prajurit dan satuan lain, satuan khas, datu, telik sandi, dukun, tabib
+- [ ] Skrip gambar: ternak, gajah, kuda, rusa, harimau, anjing, ikan
+- [ ] Benda yang bermata: haluan kapal, kepala balok pendobrak, tongkat dukun, lambang tuah
+- [ ] Tanda samaran telik sandi yang digambar game (`LukisSandi`)
+- [ ] Semua gambar dibuat ulang; hanya berkas yang berubah yang diganti
+- [ ] Gambar di situs
+- [ ] Aturan ini masuk `AGENTS.md`, catatan rilis
+- [ ] Diperiksa di tampilan game lewat Robolectric, APK dirakit di PR
+
 ## Di `main` (PR #21, build 295): package name `id.kedatuan.game` (permintaan pemilik 2026-12-29 12:57, dipilih 13:05)
 **Cabang:** `claude/project-thread-szxhhv`. Yang diganti hanya `applicationId`; `namespace` dan paket kode `id.aon.*` tidak terlihat pemain dan tetap. Belum ada aplikasi bernama itu di Play Store (diperiksa 2026-12-29).
 
