@@ -18,17 +18,6 @@ Yang ditemukan:
 - [ ] Diperiksa: `fork: false`, cabang, tag, rilis, nomor build, Actions, situs, tombol pembaruan, alihan alamat lama; yang hilang dipasang lagi
 - [ ] `AGENTS.md` diperbarui (tidak lagi berupa fork)
 
-## Sedang dikerjakan: tombol Peta sekali tekan (permintaan pemilik 2026-12-29 18:44)
-**Cabang:** `claude/project-thread-k83g6j`, dari `main`. Hanya `TampilanWilayah` dan `PetaBesar`; tidak ada teks layar baru, jadi tidak mengganggu cabang bahasa Inggris dan PR #25.
-
-Penyebab: petanya dibuka saat jari menyentuh tombol, lalu saat jari diangkat, angkatan itu dibaca sebagai ketukan di dalam peta dan menutupnya lagi.
-
-- [x] Tombol Peta terbuka saat jari diangkat, seperti tombol lain
-- [x] Peta ditutup dengan tombol "Tutup" (atau tombol kembali HP); ketukan di tempat kosong tidak lagi menutupnya. Mengetuk tempat di peta atau nama kerajaan tetap membawa pemain ke sana
-- [x] Diperiksa lewat Robolectric, tegak dan mendatar
-- [ ] APK dirakit di PR
-- [ ] Dicoba di HP
-
 ## Sedang dikerjakan: pilihan bahasa Inggris (permintaan pemilik 2026-12-29 18:42)
 **Cabang:** `claude/project-thread-46ln1f`, berangkat dari cabang cheat baru (`claude/project-thread-s77vww`, PR #25, juga berisi PR #24) karena keduanya mengubah layar Pengaturan. Jangan digabung sebelum pemilik mengizinkan isi PR #25 ikut terbit; penggabungannya sedang ia tunda.
 
@@ -45,6 +34,17 @@ Rancangan:
 - [ ] Dipotret lewat Robolectric, tegak dan mendatar
 - [ ] README dan situs tersedia dalam bahasa Inggris juga (permintaan pemilik 18:46), catatan rilis, `AGENTS.md`
 - [ ] APK dirakit di PR
+- [ ] Dicoba di HP
+
+## Di `main` (PR #26, build 308), menunggu dicoba di HP: tombol Peta sekali tekan (permintaan pemilik 2026-12-29 18:44)
+**Cabang:** `claude/project-thread-k83g6j`, dari `main`. Hanya `TampilanWilayah` dan `PetaBesar`; tidak ada teks layar baru, jadi tidak mengganggu cabang bahasa Inggris dan PR #25.
+
+Penyebab: petanya dibuka saat jari menyentuh tombol, lalu saat jari diangkat, angkatan itu dibaca sebagai ketukan di dalam peta dan menutupnya lagi.
+
+- [x] Tombol Peta terbuka saat jari diangkat, seperti tombol lain
+- [x] Peta ditutup dengan tombol "Tutup" (atau tombol kembali HP); ketukan di tempat kosong tidak lagi menutupnya. Mengetuk tempat di peta atau nama kerajaan tetap membawa pemain ke sana
+- [x] Diperiksa lewat Robolectric, tegak dan mendatar
+- [x] APK dirakit di PR, digabung ke `main` atas persetujuan pemilik (2026-12-29 18:57); rilis `uji` diperiksa
 - [ ] Dicoba di HP
 
 ## Di `main` (PR #25), menunggu dicoba di HP: cheat diperbarui (permintaan pemilik 2026-12-29 18:09)
@@ -942,6 +942,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): PR #26 (tombol Peta) digabung atas persetujuan pemilik dan terbit sebagai build 308. Diperiksa: `Kedatuan.apk`, salinannya, dan arsip `build-308` sama persis, dan `perubahan.txt` memuat barisnya. Langkah berikutnya: pemilik mencobanya di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Cheat diperbarui di cabang `claude/project-thread-s77vww`. Isinya satu enum `Cheat` di `inti/`, disimpan sebagai satu angka di tiap kerajaan (simpanan versi 16; versi lama tetap terbuka beserta dua cheat lamanya). Dengan bangun instan warga tidak disuruh datang, jadi pekerjaannya tidak terputus, kecuali untuk ladang yang langsung digarap. Cheat tetap tidak ada di room, jadi tidak lewat `Penyuruh`. `tambahPasukan` kini hanya untuk uji. 535 uji lulus; menunya dicoba lewat Robolectric di layar tegak dan mendatar. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Game tanpa musik. Pemutar musik (`MediaPlayer`) hilang dari `Suara`; `Suara.rumpun` tinggal menentukan tanda bunyi. `Suara` kini dibuat di `onCreate`, karena dulu ikut termuat lewat pemutar musik. Tanda kejadian dibuat ulang oleh `tanda()` di `tools/buat_suara.py` tanpa rekaman: ketukan batang kayu (Sriwijaya) dan bambu (Melayu), debap langkah, dan sorak orang banyak yang tidak selaras. Kerajaan lain runtuh kini berbunyi bangunan roboh, bukan bunyi zaman baru, karena bunyi itu sekarang sorak. Diperiksa lewat spektrogram: garis nada yang bertingkat sudah tidak ada. `tuah_kutukan`, `tuah_amuk`, dan `tuah_badai` tidak memuat musik dan berkasnya tidak diganti; menjalankan skripnya lagi menghasilkan acakan yang sedikit lain. Assets berkurang 2,3 MB.
 - **2026-12-29** (Claude Opus 5.6): Tombol Peta sekali tekan. Di `TampilanWilayah`, peta besar kini dibuka di `selesai` (jari diangkat di tombol yang sama), bukan saat jari turun. Di `PetaBesar.ketuk`, ketukan di tempat kosong tidak lagi menutup, dan "Tutup" serta nama kerajaan baru berlaku bila jari turun dan diangkat di tempat yang sama. Diperiksa dengan sentuhan sungguhan di aplikasi asli lewat Robolectric, tegak dan mendatar: kode lama gagal pada tekan singkat, kode baru lulus ke-13 pemeriksaannya (`alat/robolectric/uji32/` di berkas proyek). `inti/` tidak berubah. Langkah berikutnya: pemilik memilih digabung atau tidak. Belum dicoba di HP.
