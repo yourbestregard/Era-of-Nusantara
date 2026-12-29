@@ -2,6 +2,19 @@
 
 Terakhir diperbarui: 2026-12-29
 
+## Sedang dikerjakan: tampilan tetap pas saat HP diputar (permintaan pemilik 2026-12-29 20:28)
+**Cabang:** `claude/project-thread-fea60l`, dari `main`. Hanya `app/`; tidak bersinggungan dengan halaman "Dukung Kedatuan" (PR #29), yang hanya mengubah situs.
+
+Ukurannya: tampilan yang diputar saat terbuka harus sama dengan yang ditutup lalu dibuka ulang. Itu diperiksa untuk setiap panel dan layar, tegak ke mendatar dan sebaliknya.
+
+- [ ] Alat uji yang membandingkan "diputar" dengan "dibuka ulang"
+- [ ] Panel (menu, Pengaturan, Statistik, rincian peta, obrolan, dan lainnya)
+- [ ] Layar penuh (awal, sebelum bermain, peta, editor, room, permainan, layar akhir)
+- [ ] Layar yang sedang tidak tampak saat HP diputar, lalu dibuka lagi
+- [ ] Catatan rilis dua bahasa, APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
 ## Dikerjakan: halaman "Dukung Kedatuan" dan tombol Sponsor (permintaan pemilik 2026-12-29 20:20)
 **Cabang:** `claude/project-thread-gbzlzb`. Hanya situs, README, dan `.github/FUNDING.yml`; game tidak berubah.
 
