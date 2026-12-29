@@ -24,7 +24,7 @@ Terakhir diperbarui: 2026-12-29
 - [x] Aturan tanpa musik masuk `AGENTS.md` dan `CLAUDE.md`; README, situs, `ASET.md`, `RANCANGAN.md`, catatan rilis
 - [x] Dicoba lewat Robolectric: Pengaturan tegak dan mendatar, dan semua kejadian punya bunyi di kedua rumpun
 - [ ] APK dirakit di PR
-- [ ] Digabung ke `main` atas izin pemilik
+- [ ] Digabung ke `main` bersama cheat baru (`claude/project-thread-s77vww`), pilihan pemilik 2026-12-29 18:19, supaya cukup sekali memperbarui
 - [ ] Dicoba di HP, terutama apakah sorak dan bunyi barunya enak didengar (dibuat tanpa bisa didengarkan)
 
 ## Di `main` (PR #23), selesai: visual gameplay untuk README dan situs (permintaan pemilik 2026-12-29 17:25)
