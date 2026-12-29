@@ -29,6 +29,26 @@
     });
   });
 
+  // Video cuplikan baru diunduh saat terlihat, lalu berhenti saat ditinggalkan
+  const video = document.getElementById("videoCuplikan");
+  const hemat = navigator.connection && navigator.connection.saveData;
+  if (!hemat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let olehKita = false;
+    let dihentikan = false;
+    video.addEventListener("pause", () => {
+      dihentikan = !olehKita;
+      olehKita = false;
+    });
+    video.addEventListener("play", () => { dihentikan = false; });
+    new IntersectionObserver(([v]) => {
+      if (v.isIntersecting && video.paused && !dihentikan) video.play().catch(() => {});
+      else if (!v.isIntersecting && !video.paused) {
+        olehKita = true;
+        video.pause();
+      }
+    }, { threshold: 0.4 }).observe(video);
+  }
+
   // Filters: buildings by category, kingdoms by region
   function saring(gridId, key) {
     const grid = document.getElementById(gridId);
