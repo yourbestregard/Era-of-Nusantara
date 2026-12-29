@@ -3,7 +3,7 @@ package id.aon.inti
 /** Musim berganti tiap [HARI] hari permainan, dimulai dari kemarau. */
 enum class Musim(nama: Dwi, pengaruh: Dwi) {
     KEMARAU("Kemarau" en "Dry season", "sungai surut dan bisa direnangi" en "rivers run low and can be swum across"),
-    HUJAN("Hujan" en "Rainy season", "sawah dipanen lebih cepat, tetapi sungai meluap: lewatlah jembatan" en "rice fields are harvested faster, but rivers flood: use the bridges");
+    HUJAN("Hujan" en "Rainy season", "ladang dipanen lebih cepat, tetapi sungai meluap: lewatlah jembatan" en "farms are harvested faster, but rivers flood: use the bridges");
 
     val nama by nama
     val pengaruh by pengaruh
@@ -11,8 +11,8 @@ enum class Musim(nama: Dwi, pengaruh: Dwi) {
     companion object {
         const val HARI = 2
         const val LAMA = HARI * (Permainan.DETIK_SIANG + Permainan.DETIK_MALAM)
-        /** Pengali laju panen sawah selama musim hujan. */
-        const val PANEN_SAWAH = 1.35f
+        /** Pengali laju panen ladang selama musim hujan. */
+        const val PANEN_LADANG = 1.2f
         /** Pengali laju berenang di sungai yang meluap, dan nyawa yang hilang tiap detik (tidak sampai gugur). */
         const val LAJU_RENANG = 0.4f
         const val LUKA_ARUS = 2

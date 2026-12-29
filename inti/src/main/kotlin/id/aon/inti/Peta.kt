@@ -81,18 +81,17 @@ class Peta(
     /** Petak jalan tanah: langkah di atasnya lebih cepat. */
     internal val jalanTanah = BooleanArray(lebar * tinggi)
     internal var adaJalanTanah = false
-    /** Kebun, sawah, peternakan: tidak bisa ditimpa bangunan, tetapi bisa dimasuki. */
+    /** Ladang dan pasar: tidak bisa ditimpa bangunan, tetapi bisa dimasuki. */
     private val lahan = BooleanArray(lebar * tinggi)
 
-    /** Nomor kandang (ladang berpagar) tiap petak; 0 = di luar pagar. */
+    /** Nomor kandang ladang tiap petak; 0 = di luar pagar. */
     private val kandang = IntArray(lebar * tinggi)
     /** Petak di depan pintu pagar: semak dan tambang tidak boleh tumbuh di sana. */
     private val depanPintu = HashSet<Int>()
 
-    /** Dirikan pagar keliling ladang berpusat (x, y). Pintunya di tengah sisi +x. */
-    internal fun pagari(x: Int, y: Int, setengahX: Int, setengahY: Int) {
-        for (dy in -setengahY..setengahY) for (dx in -setengahX..setengahX)
-            kandang[(y + dy) * lebar + x + dx] = y * lebar + x + 1
+    /** Dirikan pagar kandang di ladang berpusat (x, y). Pintunya di tengah sisi +x; tanamannya tidak berpagar. */
+    internal fun pagari(x: Int, y: Int) {
+        for (dy in -1..1) for (dx in -1..1) kandang[(y + dy) * lebar + x + dx] = if (petakKandang(dx, dy)) y * lebar + x + 1 else 0
     }
 
     internal fun sisakanPintu(x: Int, y: Int, setengahX: Int) { depanPintu.add(y * lebar + x + setengahX + 1) }

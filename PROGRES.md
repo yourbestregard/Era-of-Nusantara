@@ -24,14 +24,20 @@ Aturan yang disetujui pemilik (22:38):
 **Cabang:** `claude/project-thread-b22wgq`, dari `main`. Lumbung di luar tanah kota dari pesan yang sama dikerjakan di thread lain; perilaku warga menganggur di `claude/project-thread-8da2br`.
 
 Rancangan:
-- Satu jenis bangunan, 3 x 3 petak dan berpagar: petak tanaman, dan kandang kecil di sisi pintunya. Tanaman dan hewannya berganti tiap zaman (ayam, domba, kerbau), jadi terlihat berkembang.
-- Laju panen dan isinya naik sendiri begitu kerajaannya naik zaman, tanpa membangun ulang.
+- Satu jenis bangunan, 3 x 3 petak, 60 kayu: tanamannya terbuka ke segala arah, dan hanya kandang kecil di baris belakangnya yang berpagar dengan satu pintu. Tanaman dan hewannya berganti tiap zaman (ayam, domba, kerbau), jadi terlihat berkembang.
+- Hasilnya naik sendiri begitu kerajaannya naik zaman, tanpa membangun ulang, lewat bawaan sekali jalan (10, 12, 15) dan isinya (300, 500, 700). Mempercepat panennya saja hampir tidak terasa, karena sebagian besar waktu warga dipakai berjalan.
+- Tiga penggarap atau lebih: satu mengurus hewannya, yang lain tanamannya. Paling banyak dua hewan berkeliaran di luar, supaya penggiringnya sempat tidur.
 - Kelebihan Mataram, Bali, Umalulu, Kutai, dan Ternate serta bonus sungai meluap berlaku untuk Ladang, dengan angka yang dihitung ulang.
-- Simpanan lama tetap terbuka: kelima bangunan lama dibaca sebagai Ladang. Server tidak berubah.
+- Simpanan lama tetap terbuka (versi 17): kelima bangunan lama dibaca sebagai Ladang yang sama utuh dan sama penuhnya. Server tidak berubah.
 
-- [ ] Logika di `inti/`: bangunan, hasil tiap zaman, hewan, musim, bot
-- [ ] Kelebihan kerajaan diseimbangkan lagi
-- [ ] Simpanan lama dibuka sebagai Ladang, uji
+Diukur dengan permainan simulasi, kode lama lawan kode baru:
+- Satu ladang selama dua hari permainan dengan 1, 2, dan 4 penggarap menghasilkan 402, 579, 679 di Wanua; 408, 657, 843 di Kedatuan; 502, 833, 1033 di Kemaharajaan. Dulu kebun 253, 342, 438; sawah 462, 673, 896; kandang sekitar 284, 400, 530.
+- 21 bot: makanan yang terkumpul sampai menit ke-10 naik 12 sampai 17 persen, naik zaman beberapa puluh detik lebih cepat, dan banyaknya pasukan serupa.
+- 34 perang antar bot, dibatasi 45 atau 60 menit: 4 tidak selesai dengan kode lama, 5 dengan yang baru. Dua uji yang menunggu perang selesai memakai kerajaan lain, karena pasangan lamanya sekarang berimbang terus.
+
+- [x] Logika di `inti/`: bangunan, hasil tiap zaman, hewan, musim, bot
+- [x] Kelebihan kerajaan diseimbangkan lagi
+- [x] Simpanan lama dibuka sebagai Ladang, uji
 - [ ] Gambar Ladang tiga zaman dan tampilannya
 - [ ] Menu bangun, "Cara bermain", petunjuk, README, dan situs dua bahasa; catatan rilis
 - [ ] Dipotret lewat Robolectric, tegak dan mendatar

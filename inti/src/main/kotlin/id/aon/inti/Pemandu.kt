@@ -41,9 +41,9 @@ enum class Langkah(judul: Dwi, isi: Dwi, val contoh: Contoh) {
         Contoh.Gedung(JenisBangunan.RUMAH),
     ),
     LADANG(
-        "Buat kebun" en "Plant a garden",
-        "Semak lama tumbuhnya. Pilih warga dan dirikan Kebun (${JenisBangunan.KEBUN.kayu} kayu) supaya makanan terus ada." en "Bushes grow back slowly. Select a villager and build a Garden (${JenisBangunan.KEBUN.kayu} wood) so food keeps coming.",
-        Contoh.Gedung(JenisBangunan.KEBUN),
+        "Buat ladang" en "Build a farm",
+        "Semak lama tumbuhnya. Pilih warga dan dirikan Ladang (${JenisBangunan.LADANG.kayu} kayu) supaya makanan terus ada." en "Bushes grow back slowly. Select a villager and build a Farm (${JenisBangunan.LADANG.kayu} wood) so food keeps coming.",
+        Contoh.Gedung(JenisBangunan.LADANG),
     ),
     TAMBANG(
         "Tambang batu dan emas" en "Mine stone and gold",
@@ -126,7 +126,7 @@ class Pemandu(private val p: Permainan, nomor: Int = 0) {
         Langkah.KAYU -> p.warga.any { it.tugas == Sumber.KAYU || it.jenisMuatan == Sumber.KAYU }
         Langkah.LATIH -> p.candi.antrean > 0 || p.penduduknya > WARGA_AWAL
         Langkah.RUMAH -> berdiri { it.jenis == JenisBangunan.RUMAH }
-        Langkah.LADANG -> berdiri { it.jenis.panen > 0f }
+        Langkah.LADANG -> berdiri { it.jenis.ladang }
         Langkah.TAMBANG -> mengambil(Sumber.BATU) && mengambil(Sumber.EMAS)
         Langkah.BARAK -> berdiri { it.jenis == JenisBangunan.BARAK }
         Langkah.PASUKAN -> p.warga.any { it.prajurit && it.jenis != JenisUnit.DATU } || berdiri { it.jenis == JenisBangunan.BARAK && it.antrean > 0 }

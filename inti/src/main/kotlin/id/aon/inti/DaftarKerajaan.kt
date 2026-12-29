@@ -29,7 +29,6 @@ object DaftarKerajaan {
 
     private val SATUAN = listOf(JenisUnit.PRAJURIT, JenisUnit.PEMANAH, JenisUnit.PENDEKAR, JenisUnit.GAJAH)
     private fun semuaSatuan(n: Float) = SATUAN.associateWith { n }
-    private val KANDANG = listOf(JenisBangunan.PETERNAKAN, JenisBangunan.KANDANG_AYAM, JenisBangunan.KANDANG_DOMBA)
 
     val semua: List<ProfilKerajaan> = listOf(
         ProfilKerajaan(
@@ -65,8 +64,8 @@ object DaftarKerajaan {
             "mataram", "Mataram Kuno", "Jawa" en "Java", 110.4f, -7.7f, "Candi" en "Temple", "Rakai", "abad ke-8 sampai ke-11" en "8th to 11th century",
             "Disebut juga Medang. Dari dataran subur di kaki Merapi inilah berdiri Borobudur dan Prambanan." en "Also called Medang. Borobudur and Prambanan rose here, on the fertile plains at the foot of Merapi.",
             Kelebihan(
-                listOf("Pembangun candi: mendirikan bangunan 30% lebih cepat" en "Temple builders: raise buildings 30% faster", "Panen sawah 10% lebih cepat" en "Harvests rice fields 10% faster"),
-                bangun = 1.3f, panen = mapOf(JenisBangunan.SAWAH to 1.1f),
+                listOf("Pembangun candi: mendirikan bangunan 30% lebih cepat" en "Temple builders: raise buildings 30% faster", "Panen ladang 10% lebih cepat" en "Harvests farms 10% faster"),
+                bangun = 1.3f, panen = 1.1f,
             ),
         ),
         ProfilKerajaan(
@@ -80,7 +79,7 @@ object DaftarKerajaan {
         ProfilKerajaan(
             "bali", "Bali", "Bali" en "Bali", 115.3f, -8.5f, "Puri" en "Puri", "Dalem", "abad ke-10 sampai ke-19" en "10th to 19th century",
             "Kerajaan di selatan Bali, dari wangsa Warmadewa sampai Gelgel. Sawahnya diairi bersama lewat subak, yang sudah disebut dalam prasasti abad ke-11." en "A kingdom in southern Bali, from the Warmadewa dynasty to Gelgel. Its rice fields share water through the subak, already named in 11th-century inscriptions.",
-            Kelebihan(listOf("Subak: panen sawah 30% lebih cepat" en "Subak: harvests rice fields 30% faster"), panen = mapOf(JenisBangunan.SAWAH to 1.3f)),
+            Kelebihan(listOf("Subak: panen ladang 25% lebih cepat" en "Subak: harvests farms 25% faster"), panen = 1.25f),
         ),
         ProfilKerajaan(
             "selaparang", "Selaparang", "Lombok" en "Lombok", 116.6f, -8.5f, "Balairung" en "Balairung", "Datu", "sekitar abad ke-14 sampai ke-17" en "around the 14th to 17th century",
@@ -95,7 +94,7 @@ object DaftarKerajaan {
         ProfilKerajaan(
             "umalulu", "Umalulu", "Sumba" en "Sumba", 120.6f, -9.9f, "Rumah Menara" en "Tower House", "Maramba", "kerajaan adat Sumba Timur" en "traditional kingdom of East Sumba",
             "Salah satu kerajaan adat di Sumba Timur yang dipimpin bangsawan maramba. Rumahnya beratap menara, dan kuda serta kerbau menjadi lambang kehormatan." en "One of the traditional kingdoms of East Sumba, led by maramba nobles. Its houses have tower roofs, and horses and buffalo are its marks of honor.",
-            Kelebihan(listOf("Padang ternak: hasil semua kandang 25% lebih cepat" en "Pastures: all pens and coops yield 25% faster"), panen = KANDANG.associateWith { 1.25f }),
+            Kelebihan(listOf("Padang ternak: ladang memuat 50% lebih banyak makanan sekali isi" en "Pastures: farms hold 50% more food per crop", "Panen ladang 10% lebih cepat" en "Harvests farms 10% faster"), panen = 1.1f, isiLadang = 1.5f),
         ),
         ProfilKerajaan(
             "larantuka", "Larantuka", "Flores" en "Flores", 123.0f, -8.3f, "Balai Raja" en "Royal Hall", "Raja", "sekitar abad ke-14 sampai ke-20" en "around the 14th to 20th century",
@@ -122,8 +121,8 @@ object DaftarKerajaan {
         ProfilKerajaan(
             "kutai", "Kutai", "Kalimantan" en "Kalimantan", 116.7f, -0.2f, "Candi" en "Temple", "Maharaja", "abad ke-4 sampai ke-17" en "4th to 17th century",
             "Kerajaan tertua di Nusantara yang meninggalkan tulisan. Tujuh yupa di Muara Kaman memuji Raja Mulawarman yang menyedekahkan dua puluh ribu ekor sapi." en "The oldest kingdom in Nusantara to leave written records. Seven yupa pillars at Muara Kaman praise King Mulawarman, who gave away twenty thousand cattle.",
-            Kelebihan(listOf("Sedekah Mulawarman: hasil kandang kerbau 25% lebih cepat" en "Mulawarman's gift: buffalo pens yield 25% faster", "Pasukan pulih 50% lebih cepat" en "Troops recover 50% faster"),
-                panen = mapOf(JenisBangunan.PETERNAKAN to 1.25f), pulih = 1.5f),
+            Kelebihan(listOf("Sedekah Mulawarman: panen ladang 15% lebih cepat" en "Mulawarman's gift: harvests farms 15% faster", "Pasukan pulih 50% lebih cepat" en "Troops recover 50% faster"),
+                panen = 1.15f, pulih = 1.5f),
         ),
         ProfilKerajaan(
             "gowa", "Gowa", "Sulawesi" en "Sulawesi", 119.5f, -5.2f, "Balla Lompoa" en "Balla Lompoa", "Somba", "abad ke-14 sampai ke-20" en "14th to 20th century",
@@ -140,7 +139,7 @@ object DaftarKerajaan {
         ProfilKerajaan(
             "ternate", "Ternate", "Maluku" en "Maluku", 127.3f, 0.8f, "Kedaton" en "Kedaton", "Kolano", "abad ke-13 sampai sekarang" en "13th century to the present",
             "Kesultanan pulau cengkih di kaki Gunung Gamalama. Pada masa Sultan Baabullah pengaruhnya menjangkau banyak pulau di timur." en "The sultanate of the clove island at the foot of Mount Gamalama. Under Sultan Baabullah its influence reached many eastern islands.",
-            Kelebihan(listOf("Kebun cengkih: tiap 10 makanan dari kebun juga menghasilkan 4 emas" en "Clove gardens: every 10 food from a garden also yields 4 gold"), rempah = 4),
+            Kelebihan(listOf("Kebun cengkih: tiap 10 makanan dari ladang juga menghasilkan 2 emas" en "Clove gardens: every 10 food from a farm also yields 2 gold"), rempah = 2),
         ),
         ProfilKerajaan(
             "jailolo", "Jailolo", "Halmahera" en "Halmahera", 127.5f, 1.1f, "Sasadu" en "Sasadu", "Kolano", "abad ke-13 sampai ke-16" en "13th to 16th century",

@@ -8,8 +8,9 @@ class Kelebihan internal constructor(
     private val isi: List<Dwi>,
     /** Kecepatan mengambil dari alam: pohon, semak, dan tambang. */
     kumpul: Map<Sumber, Float> = emptyMap(),
-    /** Kecepatan panen di kebun, sawah, atau kandang. */
-    panen: Map<JenisBangunan, Float> = emptyMap(),
+    /** Kecepatan panen ladang, dan makanan sekali isinya. */
+    internal val panen: Float = 1f,
+    internal val isiLadang: Float = 1f,
     internal val bangun: Float = 1f,
     /** Nyawa semua bangunan, dan khusus pagar, benteng, serta menara. */
     internal val nyawaBangunan: Float = 1f,
@@ -32,19 +33,17 @@ class Kelebihan internal constructor(
     internal val pulih: Float = 1f,
     /** Lama dan biaya menempa di bengkel. */
     internal val tempa: Float = 1f,
-    /** Emas yang ikut disetor tiap 10 makanan dari kebun. */
+    /** Emas yang ikut disetor tiap 10 makanan dari ladang. */
     internal val rempah: Int = 0,
 ) {
     val teks get() = isi.map { it.teks }
 
     private val kumpulan = FloatArray(Sumber.values().size) { kumpul[Sumber.values()[it]] ?: 1f }
-    private val panenan = FloatArray(JenisBangunan.values().size) { panen[JenisBangunan.values()[it]] ?: 1f }
     private val nyawaUnit = FloatArray(JenisUnit.values().size) { nyawa[JenisUnit.values()[it]] ?: 1f }
     private val dayaUnit = FloatArray(JenisUnit.values().size) { daya[JenisUnit.values()[it]] ?: 1f }
     private val lajuUnit = FloatArray(JenisUnit.values().size) { laju[JenisUnit.values()[it]] ?: 1f }
 
     internal fun kumpul(s: Sumber) = kumpulan[s.ordinal]
-    internal fun panen(b: JenisBangunan) = panenan[b.ordinal]
     internal fun nyawa(j: JenisUnit) = nyawaUnit[j.golongan.ordinal]
     internal fun daya(j: JenisUnit) = dayaUnit[j.golongan.ordinal]
     internal fun laju(j: JenisUnit) = lajuUnit[j.golongan.ordinal]

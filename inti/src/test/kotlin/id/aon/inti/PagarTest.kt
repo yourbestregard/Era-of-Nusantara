@@ -1,6 +1,7 @@
 package id.aon.inti
 
 import kotlin.math.abs
+import kotlin.math.floor
 import kotlin.math.hypot
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -18,42 +19,54 @@ class PagarTest {
 
     @Test fun pagarHanyaBisaDilewatiLewatPintu() {
         val peta = Sumatera.buat()
-        peta.pagari(20, 20, 1, 1)
-        assertTrue(peta.tembusPagar(21, 20, 22, 20))
-        assertTrue(peta.tembusPagar(22, 20, 21, 20))
-        assertTrue(peta.tembusPagar(20, 20, 21, 21))
-        assertTrue(!peta.tembusPagar(21, 21, 22, 21))
-        assertTrue(!peta.tembusPagar(19, 20, 18, 20))
-        assertTrue(!peta.tembusPagar(20, 21, 20, 22))
-        assertTrue(!peta.tembusPagar(21, 20, 22, 21))
-        assertTrue(!peta.tembusPagar(22, 22, 21, 21))
+        peta.pagari(20, 20)
+        // Kandang: baris belakang (19..21, 19) dan petak di dalam pintunya (21, 20).
+        assertTrue(peta.tembusPagar(21, 20, 22, 20) && peta.tembusPagar(22, 20, 21, 20), "pintu")
+        assertTrue(peta.tembusPagar(21, 20, 21, 19) && peta.tembusPagar(19, 19, 20, 19), "di dalam kandang")
+        for ((x, y) in listOf(19 to 19, 20 to 19, 21 to 19)) assertTrue(!peta.tembusPagar(x, y, x, y - 1), "pagar belakang $x")
+        assertTrue(!peta.tembusPagar(21, 19, 22, 19) && !peta.tembusPagar(22, 19, 21, 19))
+        assertTrue(!peta.tembusPagar(19, 19, 18, 19))
+        assertTrue(!peta.tembusPagar(22, 20, 21, 19) && !peta.tembusPagar(21, 20, 22, 21), "menyerong di pintu")
+        // Antara tanaman dan kandang ada pagar, juga menyerong.
+        assertTrue(!peta.tembusPagar(20, 20, 20, 19) && !peta.tembusPagar(20, 20, 21, 20) && !peta.tembusPagar(21, 20, 20, 20))
+        assertTrue(!peta.tembusPagar(21, 21, 21, 20) && !peta.tembusPagar(20, 21, 21, 20))
+        // Tanamannya terbuka ke segala arah.
+        assertTrue(peta.tembusPagar(19, 20, 18, 20) && peta.tembusPagar(20, 21, 20, 22) && peta.tembusPagar(21, 21, 22, 21))
+        assertTrue(peta.tembusPagar(19, 21, 18, 22) && peta.tembusPagar(20, 20, 19, 21))
         peta.lepas(20, 20, 1, 1)
-        assertTrue(peta.tembusPagar(21, 21, 22, 21))
+        assertTrue(peta.tembusPagar(21, 19, 22, 19) && peta.tembusPagar(20, 20, 20, 19))
     }
 
-    @Test fun wargaKeluarMasukLewatPintu() {
-        for (jenis in JenisBangunan.values().filter { it.berpagar }) {
-            val p = Permainan(Sumatera.buat(), modalKayu = 500).also { it.pihak[PEMAIN].stok[Sumber.BATU.ordinal] = 100 }
-            val b = dirikan(p, jenis)
-            fun dalam(x: Int, y: Int) = abs(x - b.x) <= 1 && abs(y - b.y) <= 1
+    @Test fun kandangDimasukiLewatPintuDanTanamanDariManaSaja() {
+        for (zaman in Zaman.values()) {
+            val p = Permainan(Sumatera.buat(), modalKayu = 500)
+            p.pihak[PEMAIN].zaman = zaman
+            val b = dirikan(p, JenisBangunan.LADANG)
+            fun dalam(x: Int, y: Int) = petakKandang(x - b.x, y - b.y)
+            fun tanaman(x: Int, y: Int) = abs(x - b.x) <= 1 && abs(y - b.y) <= 1 && !dalam(x, y)
             val sebelum = HashMap<Warga, Pair<Int, Int>>()
             var lewat = 0
+            var masuk = 0
             repeat(6000) {
                 p.perbarui(0.05f)
                 for (w in p.warga) {
                     val kini = w.x.toInt() to w.y.toInt()
                     val lalu = sebelum.put(w, kini) ?: continue
                     if (b.selesai && dalam(lalu.first, lalu.second) != dalam(kini.first, kini.second)) {
-                        assertEquals(b.y, lalu.second, "${jenis.nama}: menembus pagar $lalu -> $kini")
-                        assertEquals(b.y, kini.second, "${jenis.nama}: menembus pagar $lalu -> $kini")
+                        assertEquals(b.y, lalu.second, "$zaman: menembus pagar $lalu -> $kini")
+                        assertEquals(b.y, kini.second, "$zaman: menembus pagar $lalu -> $kini")
                         assertEquals(b.x + 1, minOf(lalu.first, kini.first))
                         lewat++
                     }
+                    if (b.selesai && tanaman(kini.first, kini.second) && !tanaman(lalu.first, lalu.second)) masuk++
                 }
             }
-            assertTrue(lewat > 0, "${jenis.nama}: tidak ada yang lewat pintu")
+            assertTrue(lewat > 0, "$zaman: tidak ada yang mengurus hewan")
+            assertTrue(masuk > 0, "$zaman: tidak ada yang mengurus tanaman")
         }
     }
+
+    private fun diKandang(h: Hewan) = petakKandang(floor(h.dx + 0.5f).toInt(), floor(h.dy + 0.5f).toInt()) && abs(h.dx) <= 1.2f && abs(h.dy) <= 1f
 
     @Test fun hewanDiDalamSelamaPintuTertutup() {
         for (jenis in Ternak.values()) {
@@ -63,7 +76,7 @@ class PagarTest {
                 k.perbarui(0.05f) { _, _, _, _ -> true }
                 if (k.pintu != Pintu.TERTUTUP) return@repeat
                 for (h in k.ekor) {
-                    assertTrue(abs(h.dx) <= 1.15f && abs(h.dy) <= 1f)
+                    assertTrue(diKandang(h), "$jenis di ${h.dx}, ${h.dy}")
                     berjalan = berjalan || h.berjalan
                 }
             }
@@ -99,7 +112,7 @@ class PagarTest {
             maju(120)
             // Semua sudah pulang, tetapi pintu tetap terbuka sampai ada yang merapatkannya.
             assertEquals(Pintu.PULANG, k.pintu)
-            assertTrue(k.ekor.none { it.diLuar || abs(it.dx) > 1.15f || abs(it.dy) > 1f }, "$jenis tertinggal di luar")
+            assertTrue(k.ekor.none { it.diLuar || !diKandang(it) }, "$jenis tertinggal di luar")
             assertTrue(k.rapatkan())
             maju(60)
             assertEquals(Pintu.TERTUTUP, k.pintu)
@@ -107,12 +120,13 @@ class PagarTest {
     }
 
     @Test fun gembalaMendatangiTernakLaluMenggiringnya() {
-        for (jenis in listOf(JenisBangunan.KANDANG_AYAM, JenisBangunan.KANDANG_DOMBA, JenisBangunan.PETERNAKAN)) {
-            val p = Permainan(Sumatera.buat(), modalKayu = 500).also { it.pihak[PEMAIN].stok[Sumber.BATU.ordinal] = 100 }
-            val b = dirikan(p, jenis)
+        for (zaman in Zaman.values()) {
+            val p = Permainan(Sumatera.buat(), modalKayu = 500)
+            p.pihak[PEMAIN].zaman = zaman
+            val b = dirikan(p, JenisBangunan.LADANG)
             while (b.kawanan?.let { k -> k.ekor.count { it.diLuar && maxOf(abs(it.dx), abs(it.dy)) > 2.5f } > 0 } != true) {
                 p.perbarui(0.05f)
-                assertTrue(p.waktu < Permainan.DETIK_SIANG - 30f, "${jenis.nama}: tidak ada yang keluar")
+                assertTrue(p.waktu < Permainan.DETIK_SIANG - 30f, "$zaman: tidak ada yang keluar")
             }
             val k = b.kawanan!!
             if (k.pintu != Pintu.TERBUKA) continue
@@ -124,15 +138,15 @@ class PagarTest {
                 p.perbarui(0.05f)
                 for (h in k.ekor) if (h.diLuar) terdekat = minOf(terdekat, hypot(b.x + 0.5f + h.dx - w.x, b.y + 0.5f + h.dy - w.y))
             }
-            assertTrue(terdekat < 2f, "${jenis.nama}: gembala tidak mendatangi ternak ($terdekat)")
-            assertTrue(k.semuaDiDalam, "${jenis.nama}: masih ada di luar")
+            assertTrue(terdekat < 2f, "$zaman: gembala tidak mendatangi ternak ($terdekat)")
+            assertTrue(k.semuaDiDalam, "$zaman: masih ada di luar")
             assertEquals(Pintu.TERTUTUP, k.pintu)
         }
     }
 
     @Test fun penggarapKadangMeninggalkanPintuTerbukaKadangTertutup() {
-        val p = Permainan(Sumatera.buat(), modalKayu = 500).also { it.pihak[PEMAIN].stok[Sumber.BATU.ordinal] = 100 }
-        val b = dirikan(p, JenisBangunan.KANDANG_DOMBA)
+        val p = Permainan(Sumatera.buat(), modalKayu = 500)
+        val b = dirikan(p, JenisBangunan.LADANG)
         val keadaan = HashSet<Pintu>()
         repeat(20000) {
             p.perbarui(0.05f)
@@ -142,8 +156,8 @@ class PagarTest {
     }
 
     @Test fun wargaMembukaDanMenutupPintu() {
-        val p = Permainan(Sumatera.buat(), modalKayu = 500).also { it.pihak[PEMAIN].stok[Sumber.BATU.ordinal] = 100 }
-        val b = dirikan(p, JenisBangunan.KANDANG_AYAM)
+        val p = Permainan(Sumatera.buat(), modalKayu = 500)
+        val b = dirikan(p, JenisBangunan.LADANG)
         repeat(900) { p.perbarui(0.05f) }
         assertTrue(b.selesai)
         for (kali in 0..1) {
@@ -165,7 +179,8 @@ class PagarTest {
                 k.perbarui(0.05f) { _, _, _, _ -> true }
                 terbanyak = maxOf(terbanyak, k.ekor.count { it.diLuar })
             }
-            assertEquals(jenis.banyak - 1, terbanyak, "$jenis")
+            assertEquals(jenis.palingBanyakDiLuar, terbanyak, "$jenis")
+            assertTrue(terbanyak < jenis.banyak)
             k.malam = true
             repeat(2400) { k.perbarui(0.05f) { _, _, _, _ -> true } }
             assertTrue(k.semuaDiDalam, "$jenis masih di luar")
@@ -173,8 +188,8 @@ class PagarTest {
     }
 
     @Test fun pagiPintuDibukaDanMalamDigiringMasuk() {
-        val p = Permainan(Sumatera.buat(), modalKayu = 500).also { it.pihak[PEMAIN].stok[Sumber.BATU.ordinal] = 100 }
-        val b = dirikan(p, JenisBangunan.KANDANG_DOMBA)
+        val p = Permainan(Sumatera.buat(), modalKayu = 500)
+        val b = dirikan(p, JenisBangunan.LADANG)
         fun sampai(detik: Float) { while (p.waktu < detik) p.perbarui(0.05f) }
         val sehari = Permainan.DETIK_SIANG + Permainan.DETIK_MALAM
         sampai(Permainan.DETIK_SIANG - 20f)
@@ -193,7 +208,7 @@ class PagarTest {
 
     @Test fun pintuTampakTertutupDiMalamHariWalauDimasuki() {
         val p = Permainan(Sumatera.buat(), modalKayu = 500)
-        val b = dirikan(p, JenisBangunan.KANDANG_AYAM)
+        val b = dirikan(p, JenisBangunan.LADANG)
         while (p.waktu < Permainan.DETIK_SIANG - 20f) p.perbarui(0.05f)
         while (b.kawanan == null) p.perbarui(0.05f) // mungkin sedang diisi ulang
         fun keDepanPintu(w: Warga) { w.x = b.x + 0.5f + Permainan.PINTU_GAMBAR; w.y = b.y + 0.5f }
@@ -214,18 +229,18 @@ class PagarTest {
         assertTrue(!p.pintuTampak(b), "malam: tetap tertutup")
     }
 
-    @Test fun muatanDariKandangTercatatAsalnya() {
+    @Test fun muatanTercatatDariTanamanAtauHewan() {
         val p = Permainan(Sumatera.buat(), modalKayu = 500)
-        val b = dirikan(p, JenisBangunan.KANDANG_AYAM)
+        val b = dirikan(p, JenisBangunan.LADANG)
         repeat(2000) { p.perbarui(0.05f) }
         p.pilihSemua()
         assertTrue(p.garap(b) > 0)
-        var tercatat = false
-        repeat(1200) {
+        val asal = HashSet<Ternak?>()
+        repeat(2400) {
             p.perbarui(0.05f)
-            tercatat = tercatat || p.warga.any { it.muatan > 0 && it.asalMuatan == JenisBangunan.KANDANG_AYAM }
+            for (w in p.warga) if (w.muatan > 0) { assertTrue(w.dariLadang); asal.add(w.dariTernak) }
         }
-        assertTrue(tercatat)
+        assertEquals(setOf(null, Ternak.AYAM), asal)
     }
 
     private fun sampai(p: Permainan, detik: Float) { while (p.waktu < detik) p.perbarui(0.05f) }
@@ -315,7 +330,7 @@ class PagarTest {
 
     @Test fun sesudahPagiWargaMelanjutkanPekerjaanSemula() {
         val p = Permainan(Sumatera.buat(), modalKayu = 500).also { it.pihak[PEMAIN].stok[Sumber.BATU.ordinal] = 100 }
-        val kebun = dirikan(p, JenisBangunan.KEBUN)
+        val ladang = dirikan(p, JenisBangunan.LADANG)
         sampai(p, 100f)
         val (penebang, petani, pembangun) = p.warga
         p.pilih(penebang)
@@ -325,7 +340,7 @@ class PagarTest {
             .sortedBy { (x, y) -> hypot(x - penebang.x, y - penebang.y) }
         assertTrue(pohon.take(200).any { (x, y) -> p.kumpulkan(x, y) > 0 }, "A")
         p.pilih(petani)
-        assertTrue(p.garap(kebun) > 0, "B")
+        assertTrue(p.garap(ladang) > 0, "B")
         sampai(p, Permainan.DETIK_SIANG - 2f)
         p.pilih(pembangun)
         var barak: Bangunan? = null
@@ -342,7 +357,7 @@ class PagarTest {
         val kemajuan = barak.kemajuan
         sampai(p, Permainan.DETIK_SIANG + Permainan.DETIK_MALAM + 60f)
         assertEquals(Sumber.KAYU, penebang.tugas)
-        assertTrue(petani.ladang === kebun, "D")
+        assertTrue(petani.ladang === ladang, "D")
         assertTrue(pembangun.proyek === barak, "E")
         assertTrue(p.stok(Sumber.KAYU) > kayu, "tidak menebang lagi")
         assertTrue(p.stok(Sumber.MAKANAN) > makanan, "tidak menggarap lagi")
@@ -350,9 +365,10 @@ class PagarTest {
     }
 
     @Test fun peternakDanPenambangKembaliBekerjaSesudahPagi() {
-        for (sumber in listOf(Sumber.EMAS, Sumber.BATU)) for (jenis in listOf(JenisBangunan.KANDANG_AYAM, JenisBangunan.PETERNAKAN)) {
-            val p = Permainan(Sumatera.buat(), modalKayu = 500).also { it.pihak[PEMAIN].stok[Sumber.BATU.ordinal] = 100 }
-            val kandang = dirikan(p, jenis)
+        for (sumber in listOf(Sumber.EMAS, Sumber.BATU)) for (zaman in listOf(Zaman.WANUA, Zaman.KEMAHARAJAAN)) {
+            val p = Permainan(Sumatera.buat(), modalKayu = 500)
+            p.pihak[PEMAIN].zaman = zaman
+            val ladang = dirikan(p, JenisBangunan.LADANG)
             sampai(p, 100f)
             val (penambang, peternak) = p.warga
             p.pilih(penambang)
@@ -362,16 +378,16 @@ class PagarTest {
                 .sortedBy { (x, y) -> hypot(x - penambang.x, y - penambang.y) }
             assertTrue(tambang.take(200).any { (x, y) -> p.kumpulkan(x, y) > 0 }, "$sumber tidak terjangkau")
             p.pilih(peternak)
-            assertTrue(p.garap(kandang) > 0)
+            assertTrue(p.garap(ladang) > 0)
             sampai(p, Permainan.DETIK_SIANG + Permainan.DETIK_MALAM - 5f)
             assertTrue(penambang.tidur && peternak.tidur, "belum tidur")
             val hasil = p.stok(sumber)
             val makanan = p.stok(Sumber.MAKANAN)
             sampai(p, Permainan.DETIK_SIANG + Permainan.DETIK_MALAM + 90f)
             assertEquals(sumber, penambang.tugas)
-            assertTrue(peternak.ladang === kandang)
+            assertTrue(peternak.ladang === ladang)
             assertTrue(p.stok(sumber) > hasil, "$sumber tidak ditambang lagi")
-            assertTrue(p.stok(Sumber.MAKANAN) > makanan, "${jenis.nama} tidak digarap lagi")
+            assertTrue(p.stok(Sumber.MAKANAN) > makanan, "$zaman: ladang tidak digarap lagi")
         }
     }
 
@@ -435,11 +451,11 @@ class PagarTest {
 
     @Test fun tiapBangunanPunyaKeterangan() {
         for (j in JenisBangunan.values()) assertTrue(j.keterangan.size >= 2, j.nama)
-        assertEquals("Biaya: 50 kayu · dibangun 20 detik", JenisBangunan.KANDANG_AYAM.keterangan[0])
+        assertEquals("Biaya: 60 kayu · dibangun 20 detik", JenisBangunan.LADANG.keterangan[0])
     }
 
-    @Test fun tiapKandangPunyaBunyiSendiri() {
-        val bunyi = JenisBangunan.values().mapNotNull { it.ternak?.bunyi }
+    @Test fun tiapHewanPunyaBunyiSendiri() {
+        val bunyi = Zaman.values().map { it.ternak.bunyi }
         assertEquals(3, bunyi.toSet().size)
     }
 }

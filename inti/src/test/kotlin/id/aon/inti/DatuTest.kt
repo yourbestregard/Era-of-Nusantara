@@ -159,7 +159,7 @@ class DatuTest {
 
     /** Perang antar komputer dengan pilihan ini tetap selesai, dan tidak langsung karena datunya nekat. */
     @Test fun perangKomputerSelesai() {
-        val p = permainan("sriwijaya", "melayu", kendali = Kendali.KOMPUTER, tingkat = Kesulitan.SULIT)
+        val p = permainan("majapahit", "bali", kendali = Kendali.KOMPUTER, tingkat = Kesulitan.SULIT)
         while (p.hasil == null && p.waktu < 5400f) p.perbarui(0.1f)
         val kalah = (0..1).firstOrNull { p.kalah(it) }
         println("perang datu: ${lamaMain(p.waktu)}, kalah $kalah, datu gugur ${kalah?.let(p::datuGugur)}, dikalahkan ${(0..1).map { p.catatan(it).mengalahkan }}, gelar ${(0..1).map { Gelar.dari(p, it).nama }}")

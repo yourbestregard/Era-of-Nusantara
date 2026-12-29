@@ -314,7 +314,7 @@ class HubunganTest {
     }
 
     @Test fun komputerSetimTidakSalingMenyerangDanMenangBersama() {
-        val p = permainan(tim = listOf(1, 1, 2), ganti = false, bot = setOf(0, 1, 2), tingkat = Kesulitan.SANGAT_SULIT, saya = -1)
+        val p = permainan(listOf("bima", "bali", "gowa"), tim = listOf(1, 1, 2), ganti = false, bot = setOf(0, 1, 2), tingkat = Kesulitan.SANGAT_SULIT, saya = -1)
         while (p.hasil == null && p.waktu < 60f * 45f) {
             p.jalan(5f)
             assertTrue(p.pihak[0].unit.none { it.incaran?.pihak == 1 || it.incaranGedung?.pihak == 1 })

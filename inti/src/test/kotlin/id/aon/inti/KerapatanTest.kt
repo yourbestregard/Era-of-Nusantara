@@ -79,7 +79,7 @@ class KerapatanTest {
 
     @Test fun penggarapLadangTidakMenumpuk() {
         val p = baru()
-        val b = dirikan(p, JenisBangunan.SAWAH)
+        val b = dirikan(p, JenisBangunan.LADANG)
         while (p.warga.size < 12) p.tambah(Warga(p.candi.x + 2.5f, p.candi.y + 2.5f))
         p.pilihSemua()
         assertEquals(12, p.garap(b))

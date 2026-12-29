@@ -3,37 +3,39 @@ package id.aon.inti
 import kotlin.math.abs
 
 /**
- * Hewan kandang. [laju] = petak per detik saat berjalan; [detikMakan] = lama makan di tiap titik.
- * [titik] = rute tiap ekor di dalam kandang (x, y dari pusat). Sudut belakang (teduhan) dihindari.
+ * Hewan di kandang ladang, berganti tiap zaman ([Zaman.ternak]). [laju] = petak per detik saat berjalan;
+ * [detikMakan] = lama makan di tiap titik. [titik] = rute tiap ekor (x, y dari pusat ladang), di petak
+ * kandangnya saja. Nomor urutnya ikut tersimpan.
  */
 enum class Ternak(val bunyi: Bunyi, val laju: Float, val detikMakan: Float, internal val titik: Array<FloatArray>) {
-    KERBAU(
-        Bunyi.TERNAK, 0.22f, 4.5f,
-        arrayOf(
-            floatArrayOf(0.75f, -0.75f, 0.3f, -0.3f, 0.8f, 0.05f, 0.25f, -0.8f),
-            floatArrayOf(-0.75f, 0.5f, -0.1f, 0.8f, 0.35f, 0.45f, -0.5f, 0.75f),
-        ),
-    ),
     AYAM(
         Bunyi.TERNAK_AYAM, 0.3f, 1.8f,
         arrayOf(
-            floatArrayOf(0.55f, -0.8f, 0.85f, -0.5f, 0.5f, -0.35f, 0.25f, -0.7f),
-            floatArrayOf(0.75f, 0f, 0.4f, 0.2f, 0.2f, -0.1f, 0.6f, -0.1f),
-            floatArrayOf(0.75f, 0.55f, 0.5f, 0.8f, 0.35f, 0.5f, 0.65f, 0.4f),
-            floatArrayOf(-0.1f, 0.5f, 0.15f, 0.8f, -0.25f, 0.8f, -0.2f, 0.35f),
-            floatArrayOf(-0.7f, 0.3f, -0.45f, 0.6f, -0.75f, 0.75f, -0.4f, 0.15f),
+            floatArrayOf(1.15f, -0.95f, 0.85f, -0.85f, 1.2f, -0.7f, 0.7f, -1f),
+            floatArrayOf(0.9f, -0.4f, 1.15f, -0.2f, 0.8f, -0.1f, 1.1f, -0.5f),
+            floatArrayOf(0.9f, 0.25f, 1.15f, 0.3f, 0.75f, 0.05f, 1.1f, 0f),
+            floatArrayOf(0.3f, -0.9f, 0.15f, -0.7f, 0.5f, -0.75f, 0.35f, -1f),
         ),
     ),
     DOMBA(
         Bunyi.TERNAK_DOMBA, 0.18f, 4f,
         arrayOf(
-            floatArrayOf(0.7f, -0.7f, 0.35f, -0.35f, 0.8f, -0.15f, 0.25f, -0.75f),
-            floatArrayOf(0.7f, 0.45f, 0.2f, 0.75f, 0.3f, 0.3f, 0.75f, 0.8f),
-            floatArrayOf(-0.7f, 0.3f, -0.2f, 0.45f, -0.6f, 0.8f, -0.35f, 0.1f),
+            floatArrayOf(1.1f, -0.95f, 0.85f, -0.75f, 1.15f, -0.65f, 0.8f, -1f),
+            floatArrayOf(0.95f, -0.2f, 1.05f, 0.15f, 0.85f, 0f, 1.1f, -0.3f),
+            floatArrayOf(0.2f, -0.95f, 0.4f, -0.75f, 0.1f, -0.75f, 0.35f, -1f),
+        ),
+    ),
+    KERBAU(
+        Bunyi.TERNAK, 0.22f, 4.5f,
+        arrayOf(
+            floatArrayOf(1f, -0.85f, 0.95f, -0.3f, 1.05f, -0.6f, 0.9f, 0.05f),
+            floatArrayOf(0.25f, -0.95f, 0.4f, -0.75f, 0.1f, -0.8f, 0.35f, -1f),
         ),
     );
 
     val banyak get() = titik.size
+    /** Tiap ladang berhewan, jadi yang berkeliaran dibatasi. */
+    val palingBanyakDiLuar get() = minOf(2, banyak - 1)
 }
 
 /** PULANG: pintu masih terbuka, gembala sedang menggiring hewan yang di luar. */
@@ -60,8 +62,8 @@ class Hewan internal constructor(var dx: Float, var dy: Float) {
 }
 
 /**
- * Hewan dan pintu satu kandang. Pintu hanya berubah bila warga membuka atau menutupnya; selama
- * terbuka hewan boleh keluar, berkeliaran di sekitar kandang, lalu pulang. Tidak ikut disimpan.
+ * Hewan dan pintu satu ladang. Pintu hanya berubah bila warga membuka atau menutupnya; selama
+ * terbuka hewan boleh keluar, berkeliaran di sekitar ladang, lalu pulang.
  */
 class Kawanan(val jenis: Ternak, benih: Int) {
     internal val acak = Acak(benih)
@@ -81,6 +83,14 @@ class Kawanan(val jenis: Ternak, benih: Int) {
     internal var tunda = 0f
 
     val semuaDiDalam get() = ekor.none { it.diLuar }
+
+    /** Pintunya tetap seperti [lama], yang hewannya digantikan kawanan ini. */
+    internal fun teruskanPintu(lama: Kawanan) {
+        pintu = lama.pintu
+        hariBuka = lama.hariBuka
+        fasePerintah = lama.fasePerintah
+        tunda = lama.tunda
+    }
 
     fun buka() {
         pintu = Pintu.TERBUKA
@@ -156,8 +166,8 @@ class Kawanan(val jenis: Ternak, benih: Int) {
 
     private fun rencanakan(h: Hewan, bebas: (Float, Float, Float, Float) -> Boolean) {
         if (!h.diLuar) {
-            // Selalu ada satu ekor yang tinggal di kandang.
-            if (pintu == Pintu.TERBUKA && !malam && ekor.count { it.diLuar } < ekor.size - 1 && acak.nextFloat() < 0.7f) {
+            // Selalu ada yang tinggal di kandang, dan tidak terlalu banyak yang harus digiring pulang.
+            if (pintu == Pintu.TERBUKA && !malam && ekor.count { it.diLuar } < jenis.palingBanyakDiLuar && acak.nextFloat() < 0.7f) {
                 h.diLuar = true
                 h.singgah = 3 + acak.nextInt(4)
                 h.jejak.clear()

@@ -62,11 +62,11 @@ class CheatTest {
         assertEquals(muat + Permainan.PER_RUMAH, p.kapasitas)
         assertEquals(1, p.kejadian.count { it.bunyi == Bunyi.BANGUNAN_SELESAI })
         // Ladang langsung digarap, dan kandangnya langsung berpagar dan berisi.
-        val kandang = p.letakkan(JenisBangunan.PETERNAKAN)
+        val ladang = p.letakkan(JenisBangunan.LADANG)
         p.perbarui(0.1f)
-        assertTrue(kandang.selesai && p.warga.any { it.ladang === kandang })
+        assertTrue(ladang.selesai && p.warga.any { it.ladang === ladang })
         repeat(300) { p.perbarui(0.1f) }
-        assertTrue(kandang.kawanan != null && kandang.isi < kandang.jenis.isi)
+        assertTrue(ladang.kawanan != null && ladang.isi < ladang.isiPenuh)
         p.aturCheat(Cheat.BANGUN, false)
         val biasa = p.letakkan(JenisBangunan.RUMAH)
         p.perbarui(0.1f)

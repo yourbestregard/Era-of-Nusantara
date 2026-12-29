@@ -109,7 +109,7 @@ class SandiTest {
     @Test fun bangunanLainDanGerbangTertutupTidakBisaDisusupi() {
         val p = arena()
         val w = taruh(p, JenisUnit.TELIK_SANDI, 45, 30)
-        assertEquals(0, p.suruhSerang(listOf(w), null, dirikan(p, JenisBangunan.KEBUN, 50, 40)))
+        assertEquals(0, p.suruhSerang(listOf(w), null, dirikan(p, JenisBangunan.LADANG, 50, 40)))
         val rumah = dirikan(p, JenisBangunan.RUMAH, 50, 20)
         // Dikelilingi pagar bergerbang: hanya orang sendiri yang bisa lewat.
         for (dy in -3..3) for (dx in -3..3) if (maxOf(kotlin.math.abs(dx), kotlin.math.abs(dy)) == 3)

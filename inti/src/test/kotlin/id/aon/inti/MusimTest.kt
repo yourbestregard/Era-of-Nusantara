@@ -58,18 +58,18 @@ class MusimTest {
         assertEquals(1, prajurit.nyawa)
     }
 
-    @Test fun sawahLebihCepatDipanenSaatHujan() {
+    @Test fun ladangLebihCepatDipanenSaatHujan() {
         fun hasil(mulai: Float): Int {
             val p = permainan()
             p.waktu = mulai
             p.bangunGratis = true
-            val (x, y) = p.letakTerdekat(JenisBangunan.SAWAH, p.candi.x + 5, p.candi.y)!!
+            val (x, y) = p.letakTerdekat(JenisBangunan.LADANG, p.candi.x + 5, p.candi.y)!!
             val w = p.warga(0).first { !it.prajurit }
-            val b = p.suruhBangun(p.pihak[0], JenisBangunan.SAWAH, x, y, listOf(w))!!
+            val b = p.suruhBangun(p.pihak[0], JenisBangunan.LADANG, x, y, listOf(w))!!
             b.kemajuan = b.jenis.lamaBangun
             p.suruhGarap(listOf(w), b)
             repeat(1000) { p.perbarui(0.1f) }
-            return b.jenis.isi - b.isi
+            return b.isiPenuh - b.isi
         }
         val kemarau = hasil(1f)
         val hujan = hasil(Musim.LAMA + 1f)

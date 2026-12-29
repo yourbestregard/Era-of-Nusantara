@@ -519,7 +519,7 @@ class PasukanTest {
     @Test fun bangunanTidakRobohSekejap() {
         for (b in JenisBangunan.values()) {
             val gajah = hantaman(JenisUnit.GAJAH, b)
-            val perlu = when { b == JenisBangunan.CANDI -> 80; b.dinding || b.panen > 0f -> 5; b == JenisBangunan.MENARA -> 8; else -> 11 }
+            val perlu = when { b == JenisBangunan.CANDI -> 80; b.dinding || b.ladang -> 5; b == JenisBangunan.MENARA -> 8; else -> 11 }
             assertTrue(gajah >= perlu, "$b roboh dalam $gajah hantaman gajah")
             // Dengan tempaan terbaik pun tidak dua-tiga hantaman.
             assertTrue(hantaman(JenisUnit.GAJAH, b, Ilmu.TINGKAT_MAKS) >= 4, "$b")

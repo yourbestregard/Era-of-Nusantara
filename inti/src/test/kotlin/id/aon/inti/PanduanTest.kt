@@ -67,7 +67,7 @@ class PanduanTest {
             Langkah.MAKANAN, Langkah.KAYU, Langkah.TAMBANG -> ambil()
             Langkah.LATIH -> assertTrue(p.latih(p.candi))
             Langkah.RUMAH -> dirikan(JenisBangunan.RUMAH)
-            Langkah.LADANG -> dirikan(JenisBangunan.KEBUN)
+            Langkah.LADANG -> dirikan(JenisBangunan.LADANG)
             Langkah.BARAK -> {
                 val b = dirikan(JenisBangunan.BARAK)
                 repeat(4000) { if (!b.selesai) p.perbarui(0.1f) }

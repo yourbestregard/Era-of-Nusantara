@@ -125,7 +125,7 @@ object Panduan {
                 dwi("• tanah: berjalan ke sana", "• ground: walk there"),
                 dwi("• pohon, semak, batu, atau emas: warga mengumpulkannya", "• tree, bush, stone, or gold: villagers gather it"),
                 dwi("• rusa: warga memburunya", "• deer: villagers hunt it"),
-                dwi("• kebun, sawah, atau kandang: warga menggarapnya", "• garden, rice field, or pen: villagers work it"),
+                dwi("• ladang: warga menggarapnya", "• farm: villagers work it"),
                 dwi("• bangunan yang belum jadi atau rusak: warga membangun atau memperbaikinya", "• unfinished or damaged building: villagers build or repair it"),
                 dwi("• orang atau bangunan lawan: menyerang", "• enemy person or building: attack"),
             ),
@@ -231,7 +231,7 @@ object Panduan {
                 contoh = Contoh.Hasil(Sumber.KAYU),
             ),
             Butir(
-                dwi("Makanan", "Food"), dwi("Dari semak buah, rusa buruan, kebun, sawah, dan kandang. Dipakai untuk melatih orang dan naik zaman.", "From berry bushes, hunted deer, gardens, rice fields, and pens. Used to train people and to advance ages."),
+                dwi("Makanan", "Food"), dwi("Dari semak buah, rusa buruan, ikan, dan ladang. Dipakai untuk melatih orang dan naik zaman.", "From berry bushes, hunted deer, fish, and farms. Used to train people and to advance ages."),
                 contoh = Contoh.Hasil(Sumber.MAKANAN),
             ),
             Butir(dwi("Emas", "Gold"), dwi("Dari tambang emas dan pajak istana. Dipakai untuk pasukan, tempaan, dan naik zaman.", "From gold mines and palace taxes. Used for troops, forging, and advancing ages."), contoh = Contoh.Hasil(Sumber.EMAS)),
@@ -248,10 +248,11 @@ object Panduan {
                 dwi("Tunggul pohon dan puing bangunan bisa dibersihkan: pilih warga, ketuk tunggul atau puingnya, lalu Bersihkan.", "Tree stumps and rubble can be cleared: select a villager, tap the stump or rubble, then Clear."),
             ),
             Butir(
-                dwi("Ladang dan kandang", "Fields and pens"),
-                dwi("Pilih warga, lalu ketuk ladangnya. Satu ladang bisa digarap beberapa warga.", "Select a villager, then tap the field. Several villagers can work the same field."),
+                dwi("Ladang", "Farms"),
+                dwi("Pilih warga, lalu ketuk ladangnya. Satu ladang bisa digarap beberapa warga: ada yang mengurus tanamannya, ada yang mengurus hewannya.", "Select a villager, then tap the farm. Several villagers can work the same farm: some tend the crops, another tends the animals."),
+                dwi("Tiap naik zaman, semua ladangmu dipanen lebih cepat dan memuat lebih banyak, tanpa dibangun ulang. Perlu makanan lebih banyak? Bangun ladang lagi.", "With every age, all your farms are harvested faster and hold more, without rebuilding. Need more food? Build another farm."),
                 dwi("Bila isinya habis, penggarapnya mengisi ulang sendiri dan gratis.", "When it is empty, its workers refill it by themselves for free."),
-                contoh = Contoh.Gedung(JenisBangunan.SAWAH),
+                contoh = Contoh.Gedung(JenisBangunan.LADANG),
             ),
             Butir(
                 dwi("Berburu rusa", "Hunting deer"),
@@ -277,7 +278,7 @@ object Panduan {
     )
 
     private fun bangunan(): Bab {
-        fun kelompok(j: JenisBangunan) = if (j.pertahanan) 3 else if (j.pesisir) 2 else if (j.panen > 0f) 1 else 0
+        fun kelompok(j: JenisBangunan) = if (j.pertahanan) 3 else if (j.pesisir) 2 else if (j.ladang) 1 else 0
         return Bab(
             dwi("Bangunan", "Buildings"), dwi("Biaya dan kegunaan tiap bangunan", "What each building costs and does"),
             listOf(
@@ -617,7 +618,7 @@ object Panduan {
             Butir(
                 dwi("Musim kemarau dan musim hujan", "Dry season and rainy season"),
                 dwi("Musim berganti tiap ${Musim.HARI} hari, dimulai dari kemarau. Nama musimnya tertulis di bawah jam.", "The season changes every ${Musim.HARI} days, starting with the dry season. Its name is written below the clock."),
-                dwi("Di musim hujan sawah dipanen ${persen(Musim.PANEN_SAWAH - 1f)} lebih cepat, tetapi sungai meluap: orang berenang jauh lebih pelan dan terluka oleh arusnya.", "In the rainy season rice fields are harvested ${persen(Musim.PANEN_SAWAH - 1f)} faster, but rivers flood: people swim much slower and are hurt by the current."),
+                dwi("Di musim hujan ladang dipanen ${persen(Musim.PANEN_LADANG - 1f)} lebih cepat, tetapi sungai meluap: orang berenang jauh lebih pelan dan terluka oleh arusnya.", "In the rainy season farms are harvested ${persen(Musim.PANEN_LADANG - 1f)} faster, but rivers flood: people swim much slower and are hurt by the current."),
                 dwi("Karena itu jembatan menjadi penting. Jaga jembatanmu, atau serang selagi kemarau, saat sungai bisa direnangi di mana saja.", "That makes bridges important. Guard yours, or attack in the dry season, when rivers can be swum across anywhere."),
             ),
         ),
@@ -852,7 +853,7 @@ object Panduan {
             Butir(dwi("Warga menghilang", "My villagers have vanished"), dwi("Hari sudah malam dan mereka tidur, atau sedang berlindung karena kentongan.", "It is night and they are asleep, or they are sheltering because of the alarm.")),
             Butir(
                 dwi("Makanan selalu kurang", "I never have enough food"),
-                dwi("Tambah kebun, sawah, atau kandang, dan beri tiap ladang beberapa warga. Jangan hanya mengandalkan semak.", "Add gardens, rice fields, or pens, and give each one a few villagers. Do not rely on bushes alone."),
+                dwi("Tambah ladang, dan beri masing-masing beberapa warga. Jangan hanya mengandalkan semak.", "Add farms, and give each one a few villagers. Do not rely on bushes alone."),
             ),
             Butir(
                 dwi("Selalu kalah saat diserang", "I always lose when attacked"),

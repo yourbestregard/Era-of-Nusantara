@@ -14,12 +14,9 @@ enum class JenisBangunan(nama: Dwi, val kayu: Int, val batu: Int, val lamaBangun
     RUMAH("Rumah" en "House", 30, 0, 20f, 400),
     LUMBUNG("Lumbung" en "Storehouse", 60, 0, 25f, 400),
     BARAK("Barak" en "Barracks", 100, 50, 40f, 750),
-    KEBUN("Kebun" en "Garden", 40, 0, 15f, 180),
-    SAWAH("Sawah" en "Rice field", 70, 0, 25f, 220),
-    PETERNAKAN("Kandang Kerbau" en "Buffalo pen", 100, 20, 30f, 350),
-    // Ditambahkan di akhir: simpanan lama memakai nomor urut.
-    KANDANG_AYAM("Kandang Ayam" en "Chicken coop", 50, 0, 20f, 250),
-    KANDANG_DOMBA("Kandang Domba" en "Sheep pen", 80, 10, 25f, 300),
+    // Sampai simpanan versi 16 lima jenis: kebun, sawah, dan tiga kandang; lihat [Keadaan.jenisLama].
+    LADANG("Ladang" en "Farm", 60, 0, 20f, 250),
+    // Yang baru ditambahkan di akhir: simpanan memakai nomor urut.
     ISTANA("Istana" en "Palace", 200, 100, 60f, 1800),
     BENGKEL("Bengkel" en "Smithy", 120, 40, 35f, 650),
     MENARA("Menara jaga" en "Watchtower", 80, 20, 25f, 300),
@@ -32,8 +29,6 @@ enum class JenisBangunan(nama: Dwi, val kayu: Int, val batu: Int, val lamaBangun
     PASAR("Pasar" en "Market", 80, 20, 30f, 400);
 
     val nama by nama
-    /** Untuk tombol yang sempit: kandang disebut menurut hewannya. */
-    val pendek get() = if (ternak == null) nama else dwi(nama.removePrefix("Kandang "), nama.removeSuffix(" pen").removeSuffix(" coop"))
 
     /** Ruas pagar atau benteng, termasuk gerbangnya: ditarik dari titik ke titik. */
     val dinding get() = this == PAGAR || this == BENTENG || gerbang
@@ -54,21 +49,8 @@ enum class JenisBangunan(nama: Dwi, val kayu: Int, val batu: Int, val lamaBangun
     val setengah get() = if (pertahanan) 0 else 1
     /** Zaman sejak bangunan ini boleh didirikan. */
     val zaman get() = when (this) { BENGKEL, BENTENG, GERBANG_BATA, BALAI_TABIB -> Zaman.KEDATUAN; else -> Zaman.WANUA }
-    /** Hewan yang dipelihara di sini; null = bukan kandang. */
-    val ternak get() = when (this) {
-        PETERNAKAN -> Ternak.KERBAU
-        KANDANG_AYAM -> Ternak.AYAM
-        KANDANG_DOMBA -> Ternak.DOMBA
-        else -> null
-    }
-    /** Ladang berpagar: dimasuki dan ditinggalkan hanya lewat pintunya. */
-    val berpagar get() = this == KEBUN || ternak != null
-    /**
-     * Makanan yang bisa dipanen sebelum ladang harus diisi ulang. Hasil kandang lebih lama didapat,
-     * jadi totalnya diberi bonus: ayam 20% (dari 250), domba 35% (dari 400), kerbau 50% (dari 500).
-     */
-    val isi get() = when (this) { KEBUN -> 200; SAWAH -> 350; PETERNAKAN -> 750; KANDANG_AYAM -> 300; KANDANG_DOMBA -> 540; else -> 0 }
-    val lamaIsiUlang get() = when (this) { KEBUN -> 20f; SAWAH -> 25f; PETERNAKAN -> 30f; KANDANG_AYAM -> 20f; KANDANG_DOMBA -> 25f; else -> 0f }
+    /** Digarap warga; hasilnya mengikuti zaman, lihat [Zaman.pikulan]. */
+    val ladang get() = this == LADANG
     /** Satu baris tiap satuan yang dilatih di sini; yang khas satu kerajaan tidak ikut. */
     private val satuan get() = Latihan.values().filter { it.tempat == this && it.unit.khas == null }.map { l ->
         "${l.nama.replaceFirstChar(Char::uppercase)}: ${l.unit.keunggulan}" + if (l.zaman == Zaman.WANUA) "" else " (${l.zaman.nama})"
@@ -114,15 +96,15 @@ enum class JenisBangunan(nama: Dwi, val kayu: Int, val batu: Int, val lamaBangun
                     dwi("Harga wajar: jual ${Dagang.JUAL} emas, beli ${Dagang.BELI} emas; berubah mengikuti jual beli", "Fair price: sell for ${Dagang.JUAL} gold, buy for ${Dagang.BELI} gold; it shifts as you trade"),
                     dwi("Jual beli hanya di siang hari", "Trading is open only by day"),
                 ) + satuan
-                else -> listOf(
-                    dwi("Hasil: $isi makanan per isi (panen ${"$panen".removeSuffix(".0")}x)", "Yield: $isi food per crop (${"$panen".removeSuffix(".0")}x harvest speed)"),
-                    dwi("Habis: diisi ulang warga, gratis, ${lamaIsiUlang.toInt()} detik", "When empty: refilled by villagers, free, ${lamaIsiUlang.toInt()} seconds"),
+                LADANG -> listOf(
+                    dwi("Tanaman dan kandang kecil: penghasil makanan yang tidak pernah habis", "Crops and a small animal pen: food that never runs out"),
+                    dwi("Hasilnya naik sendiri tiap zaman (sekali pikul/sekali isi):", "The yield grows by itself every age (per trip/per crop):"),
+                    Zaman.values().joinToString(" · ") { "${it.nama} ${it.pikulan}/${it.isiLadang}" },
+                    dwi("Habis: diisi ulang warga, gratis, ${Permainan.DETIK_ISI_ULANG.toInt()} detik", "When empty: refilled by villagers, free, ${Permainan.DETIK_ISI_ULANG.toInt()} seconds"),
                 )
             }
             return listOf(biaya) + guna
         }
-    /** Kecepatan panen dibanding memetik semak; 0 = bukan penghasil makanan. */
-    val panen get() = when (this) { KEBUN -> 1f; SAWAH -> 1.4f; PETERNAKAN -> 1.8f; KANDANG_AYAM -> 1.2f; KANDANG_DOMBA -> 1.5f; else -> 0f }
 }
 
 const val PEMAIN = 0
@@ -172,15 +154,17 @@ class Bangunan(
     /** Petak tujuan yang baru dilatih; -1 = menunggu di dekat bangunan. */
     var kumpul = -1
         internal set
-    /** Sisa makanan di ladang. */
-    var isi = jenis.isi
+    /** Sisa makanan di ladang, dan banyaknya sekali isi; mengikuti zaman kerajaannya. */
+    var isi = 0
+        internal set
+    var isiPenuh = 0
         internal set
     var sedangDiisi = false
         internal set
     var kemajuanIsi = 0f
         internal set
-    val kosong get() = jenis.panen > 0f && isi <= 0
-    /** Hewan dan pintu kandang; null selama belum jadi, kosong, atau bukan kandang. */
+    val kosong get() = jenis.ladang && isi <= 0
+    /** Hewan dan pintu ladang; null selama belum jadi atau bukan ladang. */
     var kawanan: Kawanan? = null
         internal set
     /** Ada warga yang sedang mengurus isi ulang pada bingkai ini. */
@@ -228,6 +212,10 @@ enum class Zaman(val nama: String, val makanan: Int, val emas: Int, val lama: Fl
     val pajak get() = 4 + 2 * ordinal
     /** Pengali nyawa bangunan, mengimbangi pasukan yang ikut menguat. */
     val kokoh get() = 1f + 0.25f * ordinal
+    /** Makanan yang dipikul warga dari ladang sekali jalan, isi ladangnya, dan hewan di kandangnya. */
+    val pikulan get() = when (this) { WANUA -> 10; KEDATUAN -> 12; KEMAHARAJAAN -> 15 }
+    val isiLadang get() = 300 + 200 * ordinal
+    val ternak get() = when (this) { WANUA -> Ternak.AYAM; KEDATUAN -> Ternak.DOMBA; KEMAHARAJAAN -> Ternak.KERBAU }
 }
 
 /** Hal yang baru terjadi dan perlu terdengar. */
@@ -487,8 +475,10 @@ class Warga(
         internal set
     var inginBuka = false
         internal set
-    /** Ladang atau kandang asal muatan makanan; null bila dipetik dari alam. */
-    var asalMuatan: JenisBangunan? = null
+    /** Makanan yang dibawanya dari ladang, bukan dipetik di alam; [dariTernak] = hewan yang menghasilkannya, null = tanaman. */
+    var dariLadang = false
+        internal set
+    var dariTernak: Ternak? = null
         internal set
     /** Bangunan yang sedang didirikan warga ini. */
     var proyek: Bangunan? = null
@@ -496,7 +486,7 @@ class Warga(
     var membangun = false
         internal set
     internal var depot: Bangunan? = null
-    /** Kebun, sawah, atau peternakan yang digarap. */
+    /** Ladang yang digarap. */
     var ladang: Bangunan? = null
         internal set
     var terpilih = false
@@ -751,6 +741,8 @@ class Permainan(
         val biasa = b.nyawaPenuh
         b.nyawaPenuh = nyawaPenuh(b)
         b.nyawa += b.nyawaPenuh - biasa
+        b.isiPenuh = isiLadang(b)
+        b.isi = b.isiPenuh
         s.gedung.add(b)
     }
 
@@ -922,6 +914,7 @@ class Permainan(
                 w.nyawa += w.nyawaPenuh - lama
             }
             for (b in s.gedung) {
+                if (b.jenis.ladang) sesuaikanIsi(b)
                 val penuh = nyawaPenuh(b)
                 if (b.runtuh || b.nyawaPenuh == penuh) continue
                 b.nyawa = maxOf(1, b.nyawa + penuh - b.nyawaPenuh)
@@ -999,7 +992,7 @@ class Permainan(
     val adaKegiatan get() = hasil == null && (
         pihak.any { it.komputer != null } || gugur.isNotEmpty() || terbang.isNotEmpty() || saya.tempa != null || saya.unit.any { it.pulih } ||
             // Ternak terus bergerak.
-            saya.gedung.any { it.jenis.ternak != null && it.selesai && !it.runtuh && !it.kosong } ||
+            saya.gedung.any { it.jenis.ladang && it.selesai && !it.runtuh } ||
             saya.unit.any { it.berjalan || it.tugas != null || it.proyek != null || it.bertempur } ||
             kampung.any { it.pemegang >= 0 || it.perebut >= 0 || it.utusan.any { u -> u >= 0f } } ||
             pihak.any { s -> s !== saya && s.unit.any { it.berjalan || it.bertempur } } || saya.gedung.any { it.antrean > 0 })
@@ -1104,7 +1097,7 @@ class Permainan(
             if (m != Medan.DATARAN && m != Medan.PANTAI || !bisaDitimpa(tx, ty) || peta.diAlun(tx, ty) || peta.diKampung(tx, ty)) return false
         }
         // Pintu pagar harus menghadap petak yang bisa dilalui.
-        if (jenis.berpagar && !peta.bisaDilalui(x + r + 1, y) && kecuali?.menempati(x + r + 1, y) != true) return false
+        if (jenis.ladang && !peta.bisaDilalui(x + r + 1, y) && kecuali?.menempati(x + r + 1, y) != true) return false
         sekitar(x + 0.5f, y + 0.5f, r + 1f) { w ->
             if (abs(floor(w.x).toInt() - x) <= r && abs(floor(w.y).toInt() - y) <= r) return false
         }
@@ -1348,13 +1341,12 @@ class Permainan(
             peta.pasangPertahanan(b.x, b.y, b.selesai && !b.jenis.gerbang, if (!b.jenis.gerbang) 0 else if (b.selesai) b.pihak + 1 else -1)
             return
         }
-        if (b.jenis.panen > 0f) {
+        if (b.jenis.ladang) {
             peta.tandaiLahan(b.x, b.y, b.jenis.setengah, b.jenis.setengah)
-            if (b.jenis.berpagar) {
-                peta.sisakanPintu(b.x, b.y, b.jenis.setengah)
-                // Selama masih dibangun pagarnya belum ada.
-                if (b.selesai) peta.pagari(b.x, b.y, b.jenis.setengah, b.jenis.setengah)
-            }
+            peta.sisakanPintu(b.x, b.y, b.jenis.setengah)
+            // Selama masih dibangun pagarnya belum ada.
+            // Sawah di simpanan lama tidak berpintu, jadi sisi itu bisa saja menghadap pohon atau air.
+            if (b.selesai && peta.bisaDilalui(b.x + b.jenis.setengah + 1, b.y)) peta.pagari(b.x, b.y)
         } else if (b.jenis == JenisBangunan.PASAR) peta.tandaiLahan(b.x, b.y, b.setengahX, b.setengahY) // bisa dimasuki
         else peta.tutup(b.x, b.y, b.setengahX, b.setengahY)
     }
@@ -1401,7 +1393,7 @@ class Permainan(
     internal fun suruhLanjutkan(regu: List<Warga>, b: Bangunan): Int {
         if (b.runtuh || b.selesai && !b.rusak) return 0
         // Sebentar lagi berdiri sendiri; hanya ladang yang tetap perlu penggarap.
-        if (!b.selesai && b.jenis.panen <= 0f && pihak[b.pihak].nyala(Cheat.BANGUN)) return 0
+        if (!b.selesai && !b.jenis.ladang && pihak[b.pihak].nyala(Cheat.BANGUN)) return 0
         var berangkat = 0
         var tukang = pihak[b.pihak].unit.count { it.proyek === b }
         for (w in regu) if (!w.prajurit) {
@@ -1476,7 +1468,9 @@ class Permainan(
         val regu = pihak[b.pihak].unit
         val calon = regu
             .filter { !it.prajurit && !it.pegawai && it.proyek == null && !it.bertempur &&
-                (!otomatis || !it.tidur && it.urusPintu == null && !(it.tugas == null && it.berjalan && !it.meronda)) && daratan(it) == daratan }
+                (!otomatis || !it.tidur && it.urusPintu == null && !(it.tugas == null && it.berjalan && !it.meronda)) &&
+                // Yang bekerja di tempat lain tidak dipanggil hanya untuk membuka pintu di pagi hari.
+                (!otomatis || k.pintu != Pintu.TERTUTUP || it.ladang === b || it.tugas == null) && daratan(it) == daratan }
             .sortedWith(
                 compareBy<Warga>({ it.baru }, { if (it.ladang === b) 0 else if (it.tugas == null) 1 else 2 })
                     .thenBy { hypot(it.x - b.x, it.y - b.y) },
@@ -1564,16 +1558,13 @@ class Permainan(
     }
 
     /**
-     * Warga yang keluar dari kandang kadang meninggalkan pintunya terbuka, kadang menutupnya.
+     * Warga yang keluar lewat pintu kandang kadang meninggalkan pintunya terbuka, kadang menutupnya.
      * Ia tidak menunggu hewan yang masih di luar. Malam hari pintu selalu dirapatkan bila bisa.
      */
     private fun lewatPintu(w: Warga, dari: Int) {
         if (w.prajurit || w.urusPintu != null || dari == petak(w)) return
-        val b = pihak[w.pihak].gedung.firstOrNull {
-            it.kawanan != null && !it.runtuh &&
-                abs(dari % peta.lebar - it.x) <= it.setengahX && abs(dari / peta.lebar - it.y) <= it.setengahY &&
-                !diDalam(w, it)
-        } ?: return
+        if (petak(w) != dari + 1) return
+        val b = pihak[w.pihak].gedung.firstOrNull { it.kawanan != null && !it.runtuh && dari == it.y * peta.lebar + it.x + it.setengahX } ?: return
         val k = b.kawanan!!
         if (!malam && acakPintu.nextInt(4) > 0) k.buka() else k.rapatkan()
     }
@@ -1596,10 +1587,9 @@ class Permainan(
     /**
      * Pintu kandang tampak terbuka bila memang dibuka, atau pada siang hari saat penggembalanya
      * (warga yang menggarap atau mengurus pintu kandang itu) sedang lewat. Malam hari tetap
-     * tertutup walau dimasuki warga. Kebun (tanpa hewan) terbuka siang hari.
+     * tertutup walau dimasuki warga.
      */
     fun pintuTampak(b: Bangunan): Boolean {
-        if (b.jenis.ternak == null) return !malam
         if (b.kawanan?.pintu.let { it != null && it != Pintu.TERTUTUP }) return true
         if (malam) return false
         val x = b.x + 0.5f + PINTU_GAMBAR
@@ -1611,9 +1601,9 @@ class Permainan(
 
     private fun majukanKawanan(detik: Float) {
         for (s in pihak) for (b in s.gedung) {
-            val jenis = b.jenis.ternak ?: continue
-            if (!b.selesai || b.runtuh || b.kosong) { b.kawanan = null; continue }
-            val k = b.kawanan ?: Kawanan(jenis, b.x * 31 + b.y).also { b.kawanan = it }
+            if (!b.jenis.ladang) continue
+            if (!b.selesai || b.runtuh) { b.kawanan = null; continue }
+            val k = kawananKini(b, s.zaman.ternak)
             // Yang hendak menutup disuruh pergi sebelum selesai: pintunya tertinggal terbuka.
             if (k.pintu == Pintu.PULANG && s.unit.none { it.urusPintu === b }) k.buka()
             jagaKandang(b, k, detik)
@@ -1647,7 +1637,7 @@ class Permainan(
     }
 
     internal fun suruhGarap(regu: List<Warga>, b: Bangunan): Int {
-        if (!b.selesai || b.runtuh || b.jenis.panen <= 0f) return 0
+        if (!b.selesai || b.runtuh || !b.jenis.ladang) return 0
         var berangkat = 0
         for (w in regu) if (!w.prajurit) {
             w.berhenti()
@@ -1662,29 +1652,11 @@ class Permainan(
         w.ladang = b
         w.tugas = Sumber.MAKANAN
         w.mengantar = false
-        if (w.muatan >= MUATAN_MAKS) antar(w) else keLadang(w, b)
+        if (w.muatan >= pihak[w.pihak].zaman.pikulan) antar(w) else keLadang(w, b)
         return w.tugas != null
     }
 
     private fun keLadang(w: Warga, b: Bangunan) = tuju(w, petakGarapan(w, b))
-
-    /** Petak di dalam ladang: yang belum dipakai penggarap lain, terdekat dulu. */
-    private fun petakGarapan(w: Warga, b: Bangunan): Int {
-        val dipakai = pihak[w.pihak].unit.filter { it !== w && it.ladang === b }.map { o ->
-            val t = o.jalur.lastOrNull()
-            if (t == null) petak(o) else t.second.toInt() * peta.lebar + t.first.toInt()
-        }
-        var terbaik = b.y * peta.lebar + b.x
-        var nilai = Float.MAX_VALUE
-        for (dy in -b.setengahY..b.setengahY) for (dx in -b.setengahX..b.setengahX) {
-            // Sudut belakang kandang ditempati teduhan.
-            if (b.jenis.ternak != null && dx < 0 && dy < 0) continue
-            val t = (b.y + dy) * peta.lebar + b.x + dx
-            val jarak = hypot(b.x + dx + 0.5f - w.x, b.y + dy + 0.5f - w.y) + dipakai.count { it == t } * 100f
-            if (jarak < nilai) { nilai = jarak; terbaik = t }
-        }
-        return terbaik
-    }
 
     private fun diDalam(w: Warga, b: Bangunan) =
         abs(floor(w.x).toInt() - b.x) <= b.setengahX && abs(floor(w.y).toInt() - b.y) <= b.setengahY
@@ -1847,7 +1819,7 @@ class Permainan(
         val y = b.kumpul / peta.lebar
         if (w.jenis == JenisUnit.PERAHU && peta.ikanDi(x, y) && suruhKumpul(listOf(w), x, y) > 0) return
         if (!w.prajurit) {
-            val ladang = pihak[w.pihak].gedung.firstOrNull { !it.runtuh && it.selesai && it.jenis.panen > 0f && it.menempati(x, y) }
+            val ladang = pihak[w.pihak].gedung.firstOrNull { !it.runtuh && it.selesai && it.jenis.ladang && it.menempati(x, y) }
             if (ladang != null && suruhGarap(listOf(w), ladang) > 0) return
             if (peta.sumberDi(x, y) != null && suruhKumpul(listOf(w), x, y) > 0) return
         }
@@ -2215,7 +2187,7 @@ class Permainan(
     private fun resmikan(b: Bangunan) {
         b.puingDi = -1
         if (b.jenis.pertahanan) { jadikan(b); bebaskanYangTerkurung(b) }
-        else if (b.jenis.berpagar) {
+        else if (b.jenis.ladang) {
             // Pagar berdiri: daratan dan jalur yang sedang ditempuh dihitung ulang.
             tempati(b)
             daratanBerubah(b)
@@ -2246,7 +2218,7 @@ class Permainan(
         if (b.jenis.dinding) {
             val lain = pertahanan.ruasBerikut(w, b) ?: return
             suruhLanjutkan(listOf(w), lain)
-        } else if (!b.runtuh && b.jenis.panen > 0f) mulaiGarap(w, b) // pembangun ladang langsung menggarapnya
+        } else if (!b.runtuh && b.jenis.ladang) mulaiGarap(w, b) // pembangun ladang langsung menggarapnya
     }
 
     /** Selagi kotanya diserang perbaikan lebih lambat, supaya gempuran beberapa prajurit tidak tertutup olehnya. */
@@ -2294,12 +2266,12 @@ class Permainan(
     private fun usaiBekerja(w: Warga) =
         !w.prajurit && !w.pegawai && !w.baru && !w.bertempur && malam && w.begadang != hari
 
-    /** Muatan masuk persediaan; kebun kerajaan rempah juga menghasilkan emas. */
+    /** Muatan masuk persediaan; ladang kerajaan rempah juga menghasilkan emas. */
     private fun setor(w: Warga) {
         val s = pihak[w.pihak]
         val jenis = w.jenisMuatan ?: return
         s.terima(jenis, w.muatan)
-        if (s.kelebihan.rempah > 0 && w.asalMuatan == JenisBangunan.KEBUN) s.terima(Sumber.EMAS, w.muatan * s.kelebihan.rempah / 10)
+        if (s.kelebihan.rempah > 0 && jenis == Sumber.MAKANAN && w.dariLadang) s.terima(Sumber.EMAS, w.muatan * s.kelebihan.rempah / 10)
     }
 
     /** Antar muatan ke candi atau lumbung. false bila sudah disetor atau tidak bisa dicapai. */
@@ -2801,7 +2773,8 @@ class Permainan(
         })
         if ((w.lamaKerja / DETIK_PER_SATUAN).toInt() > sebelum && peta.ambil(x, y)) {
             w.jenisMuatan = jenis
-            w.asalMuatan = null
+            w.dariLadang = false
+            w.dariTernak = null
             w.muatan++
             if (peta.sumberDi(x, y) == null) daratan.buka(w.sasaran)
             if (w.muatan >= if (w.jenis.laut) MUATAN_PERAHU else if (w.berburu) Rimba.PIKULAN else MUATAN_MAKS) antar(w)
@@ -2818,18 +2791,20 @@ class Permainan(
         if (b.kosong) return isiUlang(w, b, detik)
         w.membangun = false
         w.bekerja = true
-        val per = DETIK_PER_SATUAN / b.jenis.panen
+        val s = pihak[w.pihak]
+        val per = DETIK_PER_SATUAN
+        val ternak = ternakDiurus(w, b)
         val sebelum = (w.lamaKerja / per).toInt()
         val tadi = w.lamaKerja
-        w.lamaKerja += detik * pihak[w.pihak].let { it.lajuKerja * it.kelebihan.panen(b.jenis) } *
-            if (b.jenis == JenisBangunan.SAWAH && peta.sungaiMeluap) Musim.PANEN_SAWAH else 1f
-        ketukan(w, tadi, per, bunyiLadang(b))
+        w.lamaKerja += detik * s.lajuKerja * s.kelebihan.panen * if (peta.sungaiMeluap) Musim.PANEN_LADANG else 1f
+        ketukan(w, tadi, per, ternak?.bunyi ?: Bunyi.PETIK)
         if ((w.lamaKerja / per).toInt() > sebelum) {
             w.jenisMuatan = Sumber.MAKANAN
-            w.asalMuatan = b.jenis
+            w.dariLadang = true
+            w.dariTernak = ternak
             w.muatan++
             b.isi--
-            if (w.muatan >= MUATAN_MAKS) antar(w)
+            if (w.muatan >= s.zaman.pikulan) antar(w)
         }
     }
 
@@ -2839,21 +2814,18 @@ class Permainan(
         w.membangun = true
         val tadi = w.lamaKerja
         w.lamaKerja += detik
-        ketukan(w, tadi, SELANG_PALU, bunyiLadang(b))
+        ketukan(w, tadi, SELANG_PALU, ternakDiurus(w, b)?.bunyi ?: Bunyi.PETIK)
         b.sedangDiisi = true
         b.diurus = true
     }
-
-    private fun bunyiLadang(b: Bangunan) =
-        b.jenis.ternak?.bunyi ?: Bunyi.PETIK
 
     private fun majukanIsiUlang(detik: Float) {
         for (s in pihak) for (b in s.gedung) {
             if (!b.diurus) continue
             b.diurus = false
             b.kemajuanIsi += detik
-            if (b.kemajuanIsi < b.jenis.lamaIsiUlang) continue
-            b.isi = b.jenis.isi
+            if (b.kemajuanIsi < DETIK_ISI_ULANG) continue
+            b.isi = b.isiPenuh
             b.sedangDiisi = false
             b.kemajuanIsi = 0f
         }
@@ -3972,8 +3944,12 @@ class Permainan(
     fun simpan(): ByteArray = PenulisBerkas().also { Keadaan(this).tulis(it, layar = true) }.hasil()
 
     /** Hanya untuk permainan yang baru dibuat dengan peta dan kerajaan yang sama. false bila tidak cocok. */
-    fun pulihkan(data: ByteArray): Boolean = Keadaan(this).baca(Pembaca(data)).also {
-        if (it) { daratan.hitung(); perairan.hitung(); kisi.segar = false; peta.sungaiMeluap = musim == Musim.HUJAN; kabut.hitung() }
+    fun pulihkan(data: ByteArray): Boolean {
+        val keadaan = Keadaan(this)
+        if (!keadaan.baca(Pembaca(data))) return false
+        daratan.hitung(); perairan.hitung(); kisi.segar = false; peta.sungaiMeluap = musim == Musim.HUJAN; kabut.hitung()
+        if (keadaan.adaPagarBaru) alihkanJalur()
+        return true
     }
 
     /** Sidik jari keadaan: sama di dua HP berarti permainannya sama persis. Yang hanya untuk layar tidak ikut. */
@@ -4002,6 +3978,8 @@ class Permainan(
         const val KAPASITAS_CHEAT = 200
         internal const val UNIT_UJI_MAKS = 100
         const val DETIK_PER_SATUAN = 0.6f
+        /** Lama mengisi ulang ladang yang habis dipanen; tidak bergantung pada banyak warganya. */
+        const val DETIK_ISI_ULANG = 20f
         const val DETIK_TARUH = 1f
         const val KAPASITAS_AWAL = 10
         const val PER_RUMAH = 5

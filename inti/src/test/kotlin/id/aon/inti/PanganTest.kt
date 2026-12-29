@@ -61,16 +61,16 @@ class PanganTest {
         kotlin.math.abs(w.x.toInt() - b.x) <= 1 && kotlin.math.abs(w.y.toInt() - b.y) <= 1
 
     @Test fun penggarapBekerjaDiDalamLadang() {
-        for (jenis in listOf(JenisBangunan.KEBUN, JenisBangunan.SAWAH, JenisBangunan.PETERNAKAN)) {
-            val p = Permainan(Sumatera.buat(), modalKayu = 500).also { it.muatBatu() }
-            val b = dirikan(p, jenis)
+        for (zaman in Zaman.values()) {
+            val p = baru().also { it.pihak[PEMAIN].zaman = zaman }
+            val b = dirikan(p, JenisBangunan.LADANG)
             assertTrue(p.peta.bisaDilalui(b.x, b.y))
             assertTrue(!p.bisaBangun(JenisBangunan.RUMAH, b.x, b.y))
             var kerja = 0
             repeat(2000) {
                 p.perbarui(0.05f)
                 for (w in p.warga) if (w.proyek == null && (w.bekerja || w.membangun)) {
-                    assertTrue(diDalam(w, b), "${jenis.nama}: bekerja di luar ${w.x},${w.y}")
+                    assertTrue(diDalam(w, b), "$zaman: bekerja di luar ${w.x},${w.y}")
                     kerja++
                 }
             }
@@ -80,7 +80,7 @@ class PanganTest {
 
     @Test fun isiUlangGratisDanTampakBekerja() {
         val p = baru()
-        val b = dirikan(p, JenisBangunan.KEBUN)
+        val b = dirikan(p, JenisBangunan.LADANG)
         val kayu = p.stok(Sumber.KAYU)
         var n = 0
         while (!b.sedangDiisi && n++ < 2000) p.perbarui(0.1f)
@@ -92,28 +92,25 @@ class PanganTest {
         assertTrue(b.isi > 0)
         assertEquals(kayu, p.stok(Sumber.KAYU))
         maju(p, 30)
-        assertTrue(p.stok(Sumber.MAKANAN) > 100 + JenisBangunan.KEBUN.isi)
+        assertTrue(p.stok(Sumber.MAKANAN) > 100 + b.isiPenuh)
     }
 
     @Test fun pembangunLangsungMenggarapLadang() {
-        for (jenis in listOf(JenisBangunan.KEBUN, JenisBangunan.SAWAH, JenisBangunan.PETERNAKAN)) {
-            val p = Permainan(Sumatera.buat(), modalKayu = 500).also { it.muatBatu() }
+        for (zaman in Zaman.values()) {
+            val p = baru().also { it.pihak[PEMAIN].zaman = zaman }
             val awal = p.stok(Sumber.MAKANAN)
-            val b = dirikan(p, jenis)
+            val b = dirikan(p, JenisBangunan.LADANG)
             var n = 0
             while (p.stok(Sumber.MAKANAN) == awal && n++ < 90) maju(p, 1)
             assertTrue(b.selesai)
-            assertTrue(p.stok(Sumber.MAKANAN) > awal, "${jenis.nama} tidak menghasilkan")
+            assertTrue(p.stok(Sumber.MAKANAN) > awal, "$zaman: tidak menghasilkan")
             assertTrue(p.warga.all { it.ladang === b })
         }
     }
 
-    /** Peternakan butuh batu. */
-    private fun Permainan.muatBatu() { pihak[PEMAIN].stok[Sumber.BATU.ordinal] = 100 }
-
     @Test fun perintahJalanMenghentikanGarapanDanBisaDisuruhLagi() {
         val p = baru()
-        val b = dirikan(p, JenisBangunan.KEBUN)
+        val b = dirikan(p, JenisBangunan.LADANG)
         maju(p, 60)
         p.pilihSemua()
         p.perintahkan(p.candi.x + 0.5f, p.candi.y + 4.5f)
@@ -126,12 +123,12 @@ class PanganTest {
         val p = baru()
         val (x, y) = cari(p) { x, y -> p.peta.sumberDi(x, y) == Sumber.MAKANAN }
         habiskan(p, x, y)
-        val b = dirikan(p, JenisBangunan.KEBUN)
+        val b = dirikan(p, JenisBangunan.LADANG)
         maju(p, 40)
         val q = Permainan(Sumatera.buat())
         q.pulihkan(p.simpan())
         assertEquals(Sumber.MAKANAN, q.peta.tunasDi(x, y))
-        assertEquals(p.warga.count { it.ladang === b }, q.warga.count { it.ladang?.jenis == JenisBangunan.KEBUN })
+        assertEquals(p.warga.count { it.ladang === b }, q.warga.count { it.ladang?.jenis == JenisBangunan.LADANG })
         assertEquals(p.stok(Sumber.MAKANAN), q.stok(Sumber.MAKANAN))
     }
 }

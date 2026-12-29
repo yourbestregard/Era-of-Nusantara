@@ -14,7 +14,7 @@ class KomputerTest {
         maju(p, 419)
         val rincian = "${p.bangunanMusuh.map { it.jenis }}, ${p.musuh.size} unit"
         assertTrue(p.bangunanMusuh.any { it.jenis == JenisBangunan.BARAK && it.selesai }, "tanpa barak: $rincian")
-        assertTrue(p.bangunanMusuh.any { it.jenis == JenisBangunan.KEBUN && it.selesai }, "tanpa kebun: $rincian")
+        assertTrue(p.bangunanMusuh.any { it.jenis == JenisBangunan.LADANG && it.selesai }, "tanpa ladang: $rincian")
         assertTrue(p.musuh.count { it.prajurit } >= 5, "prajurit hanya ${p.musuh.count { it.prajurit }}: $rincian")
         assertEquals(null, p.hasil)
         var n = 0
@@ -35,13 +35,14 @@ class KomputerTest {
         while (p.waktu < 900f && p.hasil == null) p.perbarui(0.1f)
         assertTrue(s.stok[Sumber.KAYU.ordinal] < 700, "kayu menumpuk ${s.stok.toList()}")
         // Makanan belum tentu kurang sepanjang permainan di atas, jadi keadaannya dibuat di sini.
+        val semula = s.gedung.count { it.jenis == JenisBangunan.LADANG }
         var langkah = 0
-        while (langkah++ < 1500 && s.gedung.none { it.jenis == JenisBangunan.SAWAH }) {
+        while (langkah++ < 1500 && s.gedung.count { it.jenis == JenisBangunan.LADANG } <= semula) {
             s.stok[Sumber.KAYU.ordinal] = 600
             s.stok[Sumber.MAKANAN.ordinal] = 0
             p.perbarui(0.1f)
         }
-        assertTrue(s.gedung.any { it.jenis == JenisBangunan.SAWAH }, "kelebihan kayu tidak dijadikan sawah")
+        assertTrue(s.gedung.count { it.jenis == JenisBangunan.LADANG } > semula, "kelebihan kayu tidak dijadikan ladang")
         assertTrue(s.unit.any { it.prajurit })
     }
 
@@ -179,20 +180,20 @@ class KomputerTest {
         assertEquals(0f, p.pihak[PEMAIN].terancam)
     }
 
-    @Test fun kebunBerpagarBisaDiperbaiki() {
+    @Test fun ladangBisaDiperbaiki() {
         val p = Permainan(Sumatera.buat(), modalKayu = 500)
         val c = p.candi
         val (x, y) = (-12..12).flatMap { dy -> (-12..12).map { c.x + it to c.y + dy } }
-            .first { (x, y) -> p.bisaBangun(JenisBangunan.KEBUN, x, y) }
-        p.suruhBangun(p.pihak[PEMAIN], JenisBangunan.KEBUN, x, y, p.warga.take(2))
+            .first { (x, y) -> p.bisaBangun(JenisBangunan.LADANG, x, y) }
+        p.suruhBangun(p.pihak[PEMAIN], JenisBangunan.LADANG, x, y, p.warga.take(2))
         maju(p, 90)
-        val kebun = p.bangunan.first { it.jenis == JenisBangunan.KEBUN }
-        assertTrue(kebun.selesai)
-        kebun.nyawa = 20
+        val ladang = p.bangunan.first { it.jenis == JenisBangunan.LADANG }
+        assertTrue(ladang.selesai)
+        ladang.nyawa = 20
         p.pilih(p.warga.last())
-        assertTrue(p.lanjutkanBangun(kebun) > 0)
+        assertTrue(p.lanjutkanBangun(ladang) > 0)
         maju(p, 60)
-        assertEquals(kebun.jenis.nyawa, kebun.nyawa)
+        assertEquals(ladang.jenis.nyawa, ladang.nyawa)
     }
 
     @Test fun kesulitanIkutTersimpan() {

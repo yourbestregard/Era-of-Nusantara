@@ -23,7 +23,7 @@ class JalanTest {
     private fun kota(jarak: Int = 5): Permainan {
         val p = Permainan(Sumatera.buat(), modalKayu = 2000)
         p.pihak[PEMAIN].stok[Sumber.BATU.ordinal] = 1000
-        for (jenis in listOf(JenisBangunan.RUMAH, JenisBangunan.LUMBUNG, JenisBangunan.KEBUN, JenisBangunan.RUMAH)) {
+        for (jenis in listOf(JenisBangunan.RUMAH, JenisBangunan.LUMBUNG, JenisBangunan.LADANG, JenisBangunan.RUMAH)) {
             dirikan(p, jenis, jarak)
             maju(p, 60f)
         }
@@ -160,21 +160,21 @@ class JalanTest {
     @Test fun semuaPekerjaLanjutSesudahDuaMalam() {
         val p = Permainan(Sumatera.buat(), modalKayu = 2000)
         p.pihak[PEMAIN].stok[Sumber.BATU.ordinal] = 1000
-        val ladang = listOf(JenisBangunan.SAWAH, JenisBangunan.KANDANG_DOMBA, JenisBangunan.KEBUN).map { jenis ->
-            dirikan(p, jenis).also { b -> while (!b.selesai && p.waktu < 130f) p.perbarui(0.05f) }
+        val ladang = List(3) {
+            dirikan(p, JenisBangunan.LADANG).also { b -> while (!b.selesai && p.waktu < 130f) p.perbarui(0.05f) }
         }
         assertTrue(ladang.all { it.selesai }, "ladang belum jadi: ${p.waktu}")
         val petani = p.warga.take(ladang.size)
         for ((w, l) in petani.zip(ladang)) {
             p.pilih(w)
-            assertTrue(p.garap(l) > 0, l.jenis.nama)
+            assertTrue(p.garap(l) > 0)
         }
         val hari = Permainan.DETIK_SIANG + Permainan.DETIK_MALAM
         for (ke in 1..2) {
             while (p.waktu < hari * ke + 2f) p.perbarui(0.05f)
             val awal = p.stok(Sumber.MAKANAN)
             maju(p, 100f)
-            for ((w, l) in petani.zip(ladang)) assertTrue(w.ladang === l, "hari $ke: ${l.jenis.nama} ditinggalkan")
+            for ((w, l) in petani.zip(ladang)) assertTrue(w.ladang === l, "hari $ke: ladang ditinggalkan")
             assertTrue(p.stok(Sumber.MAKANAN) > awal, "hari $ke: tidak ada panen")
         }
     }
@@ -288,11 +288,5 @@ class JalanTest {
         p.selesaikanJalan()
         assertTrue(p.jalanTanah.isNotEmpty())
         assertTrue(p.jalanTanah.none { p.peta.tunasDi(it % w, it / w) != null }, "ada tunggul di jalan")
-    }
-
-    @Test fun totalHasilKandangBerbonus() {
-        assertEquals(750, JenisBangunan.PETERNAKAN.isi)
-        assertEquals(300, JenisBangunan.KANDANG_AYAM.isi)
-        assertEquals(540, JenisBangunan.KANDANG_DOMBA.isi)
     }
 }

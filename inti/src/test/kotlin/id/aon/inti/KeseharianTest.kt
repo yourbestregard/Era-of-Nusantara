@@ -66,7 +66,7 @@ class KeseharianTest {
 
     @Test fun pegawaiIkutMenghalauTernakPulang() {
         val p = berIstana()
-        val b = jadikan(p, JenisBangunan.KANDANG_DOMBA)
+        val b = jadikan(p, JenisBangunan.LADANG)
         p.jalan(30f)
         assertTrue(b.kawanan != null)
         // Tidak ada penggarap: hanya pegawai dan tukang yang bisa menghalaunya sebelum malam.

@@ -221,13 +221,13 @@ class MenataKotaTest {
 
     @Test fun ladangYangDipindahkanTidakLagiDigarap() {
         val p = kotaKaya()
-        val sawah = jadikan(p, JenisBangunan.SAWAH)
+        val ladang = jadikan(p, JenisBangunan.LADANG)
         p.pilihSemua()
-        assertTrue(p.garap(sawah) > 0)
+        assertTrue(p.garap(ladang) > 0)
         p.jalan(10f)
-        val (x, y) = cari(p) { x, y -> p.bisaBangun(JenisBangunan.SAWAH, x, y, kecuali = sawah) }
-        assertTrue(p.suruhPindah(p.pihak[0], sawah, x, y))
-        assertTrue(p.warga.none { it.ladang === sawah })
+        val (x, y) = cari(p) { x, y -> p.bisaBangun(JenisBangunan.LADANG, x, y, kecuali = ladang) }
+        assertTrue(p.suruhPindah(p.pihak[0], ladang, x, y))
+        assertTrue(p.warga.none { it.ladang === ladang })
         p.jalan(5f)
         assertTrue(p.peta.bisaDilalui(p.warga.first().x.toInt(), p.warga.first().y.toInt()))
     }
@@ -258,17 +258,17 @@ class MenataKotaTest {
 
     @Test fun wargaDikirimSatuPerSatu() {
         val p = kotaKaya()
-        val kebun = jadikan(p, JenisBangunan.KEBUN)
+        val ladang = jadikan(p, JenisBangunan.LADANG)
         val rumah = dirikan(p, JenisBangunan.RUMAH)
         p.perintahkan(p.candi.x + 4f, p.candi.y + 4f)
         val semua = p.warga.size
         assertEquals(semua to 0, p.calonPekerja(rumah, true).size to p.calonPekerja(rumah, false).size)
         assertTrue(p.tempatkan(rumah, true))
         assertEquals(1, p.pekerjaDi(rumah))
-        assertEquals(semua - 1, p.calonPekerja(kebun, true).size)
-        // Yang sudah bertugas di rumah dialihkan ke kebun.
-        assertTrue(p.tempatkan(kebun, false))
-        assertEquals(1 to 0, p.pekerjaDi(kebun) to p.pekerjaDi(rumah))
+        assertEquals(semua - 1, p.calonPekerja(ladang, true).size)
+        // Yang sudah bertugas di rumah dialihkan ke ladang.
+        assertTrue(p.tempatkan(ladang, false))
+        assertEquals(1 to 0, p.pekerjaDi(ladang) to p.pekerjaDi(rumah))
         assertTrue(!p.butuhPekerja(p.candi) && !p.tempatkan(p.candi, true))
     }
 

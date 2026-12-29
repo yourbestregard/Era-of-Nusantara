@@ -570,7 +570,7 @@ internal class Kota(private val peta: Peta, private val pencari: List<Jalur>, pr
         for (b in j.urutan) {
             // Jalan berakhir tepat di depan pintu; sisi lain hanya bila pintunya terhalang.
             val r = cariRute(b, petak, if (b.jenis.pesisir) sekeliling(b) else sisiPintu(b))
-                ?: (if (b.jenis.berpagar || b.jenis.pesisir) null else cariRute(b, petak, sisiLain(b))) ?: continue
+                ?: (if (b.jenis.pesisir) null else cariRute(b, petak, sisiLain(b))) ?: continue
             j.rute[b.id] = r
             petak.addAll(r)
         }

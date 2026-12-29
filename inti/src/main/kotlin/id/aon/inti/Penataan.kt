@@ -102,7 +102,7 @@ internal fun Permainan.suruhPungut(calon: List<Warga>, p: Int): Int {
 // ---------- mengirim warga ke bangunan ----------
 
 /** Apakah [b] punya pekerjaan untuk warga: dibangun, diperbaiki, atau digarap. */
-fun Permainan.butuhPekerja(b: Bangunan) = !b.runtuh && (!b.selesai || b.rusak || b.jenis.panen > 0f)
+fun Permainan.butuhPekerja(b: Bangunan) = !b.runtuh && (!b.selesai || b.rusak || b.jenis.ladang)
 
 /** Banyak warga yang sedang ditugaskan di [b]. */
 fun Permainan.pekerjaDi(b: Bangunan) = pihak[b.pihak].unit.count { it.proyek === b || it.ladang === b }

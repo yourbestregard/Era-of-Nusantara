@@ -14,10 +14,10 @@ enum class Kesulitan(
     val gelombangPertama: Int,
     val gelombangTerbesar: Int,
     val warga: Int,
-    val kebun: Int,
+    val ladang: Int,
     val barak: Int,
-    /** Sawah tambahan yang dibangun dari kelebihan kayu. */
-    val sawah: Int,
+    /** Ladang tambahan yang dibangun dari kelebihan kayu. */
+    val ladangLebih: Int,
     /** Detik antara dua keputusan komputer. */
     val jedaPikir: Float,
     val saatKedatuan: Float,
@@ -171,13 +171,13 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
             berdiri(JenisBangunan.BARAK) < (if (menungguJung) 1 else barakPerlu()) && s.stok[Sumber.BATU.ordinal] >= JenisBangunan.BARAK.batu -> JenisBangunan.BARAK
             // Bila lawannya di seberang laut, kayunya dikumpulkan dulu untuk dermaga.
             armada.perluDermaga(lawan) && (armada.butuhKayu(lawan, besarGelombang) || s.stok[Sumber.KAYU.ordinal] >= JenisBangunan.DERMAGA.kayu) -> JenisBangunan.DERMAGA
-            berdiri(JenisBangunan.KEBUN) < tingkat.kebun -> JenisBangunan.KEBUN
+            berdiri(JenisBangunan.LADANG) < tingkat.ladang -> JenisBangunan.LADANG
             // Kampung sudah bersahabat: pasar untuk para pedagangnya.
             berdiri(JenisBangunan.PASAR) == 0 && perantau.perluPasar() && s.stok[Sumber.KAYU.ordinal] >= JenisBangunan.PASAR.kayu &&
                 s.stok[Sumber.BATU.ordinal] >= JenisBangunan.PASAR.batu + if (perluBengkel()) JenisBangunan.BENGKEL.batu else 0 -> JenisBangunan.PASAR
-            // Kayu menumpuk sedangkan makanan kurang: kayunya dijadikan sawah.
-            berdiri(JenisBangunan.SAWAH) < tingkat.sawah && s.stok[Sumber.KAYU.ordinal] >= KAYU_LEBIH &&
-                s.stok[Sumber.MAKANAN.ordinal] < MAKANAN_CUKUP -> JenisBangunan.SAWAH
+            // Kayu menumpuk sedangkan makanan kurang: kayunya dijadikan ladang lagi.
+            berdiri(JenisBangunan.LADANG) < tingkat.ladang + tingkat.ladangLebih && s.stok[Sumber.KAYU.ordinal] >= KAYU_LEBIH &&
+                s.stok[Sumber.MAKANAN.ordinal] < MAKANAN_CUKUP -> JenisBangunan.LADANG
             tingkat.membela && s.zaman >= JenisBangunan.BENGKEL.zaman && permainan.waktu >= tingkat.seranganPertama &&
                 berdiri(JenisBangunan.BENGKEL) == 0 && s.stok[Sumber.KAYU.ordinal] >= JenisBangunan.BENGKEL.kayu &&
                 s.stok[Sumber.BATU.ordinal] >= JenisBangunan.BENGKEL.batu -> JenisBangunan.BENGKEL
@@ -277,7 +277,7 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
     private fun garapLadang() {
         if (tingkat.membela && lebih(Sumber.MAKANAN)) return
         for (b in s.gedung) {
-            if (!b.selesai || b.runtuh || b.jenis.panen <= 0f || s.unit.any { it.ladang === b }) continue
+            if (!b.selesai || b.runtuh || !b.jenis.ladang || s.unit.any { it.ladang === b }) continue
             val w = s.unit.filter { !it.prajurit && !it.pegawai && it.ladang == null && it.proyek == null && it.incaran == null }
                 .minByOrNull { hypot(it.x - b.x, it.y - b.y) } ?: return
             permainan.suruhGarap(listOf(w), b)
@@ -342,7 +342,7 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
     private fun perluIstana() = s.zaman != Zaman.WANUA && berdiri(JenisBangunan.ISTANA) == 0
 
     private fun butuh(j: Sumber) = when (j) {
-        Sumber.MAKANAN -> if (berdiri(JenisBangunan.KEBUN) < tingkat.kebun || s.stok[j.ordinal] < MAKANAN_CUKUP) 3f else 1f
+        Sumber.MAKANAN -> if (berdiri(JenisBangunan.LADANG) < tingkat.ladang || s.stok[j.ordinal] < MAKANAN_CUKUP) 3f else 1f
         Sumber.KAYU -> if (armada.butuhKayu(lawan, besarGelombang) || armada.tanpaPengawal(lawan)) 5f else 3f
         // Lumbung penuh tetapi emas seret: tambah penambang, sebab semua satuan tempur perlu emas.
         Sumber.EMAS -> if (s.stok[Sumber.MAKANAN.ordinal] >= STOK_LEBIH && s.stok[j.ordinal] < EMAS_CUKUP) 5f else if (s.zaman == Zaman.WANUA) 2f else 3f

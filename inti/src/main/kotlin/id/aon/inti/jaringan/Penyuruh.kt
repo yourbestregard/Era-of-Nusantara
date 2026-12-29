@@ -78,7 +78,7 @@ class Penyuruh(private val p: Permainan, private val kirim: ((String) -> Unit)? 
     /** Tunggul, bekas semak, atau puing. */
     fun bersihkan(x: Int, y: Int) = if (p.peta.tunasDi(x, y) == null && p.puingDekat(x, y) == null) 0 else suruh(Perintah.Jenis.BERSIHKAN, wargaTerpilih, x, y)
     fun garap(b: Bangunan) =
-        if (!milikku(b) || !b.selesai || b.jenis.panen <= 0f) 0 else suruh(Perintah.Jenis.GARAP, wargaTerpilih, b.id)
+        if (!milikku(b) || !b.selesai || !b.jenis.ladang) 0 else suruh(Perintah.Jenis.GARAP, wargaTerpilih, b.id)
 
     fun lanjutkanBangun(b: Bangunan) =
         if (!milikku(b) || b.selesai && !b.rusak) 0 else suruh(Perintah.Jenis.LANJUTKAN, wargaTerpilih, b.id)
