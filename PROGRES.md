@@ -2,6 +2,18 @@
 
 Terakhir diperbarui: 2026-12-29
 
+## Sedang dikerjakan: tombol layar "Cara bermain" terpotong saat tegak (permintaan pemilik 2026-12-29 19:22)
+**Cabang:** `claude/project-thread-fea60l`, dari `main`. Hanya `Panel.kt`; tidak ada teks layar baru, jadi tidak mengganggu cabang bahasa Inggris.
+
+Dugaan penyebab: tinggi panelnya dihitung dari tinggi layar penuh, padahal saat HP tegak sistem menaruh jendelanya di bawah lubang kamera. Bagian bawahnya, tempat Tutup, Sebelumnya, Daftar isi, dan Berikutnya, jadi keluar layar.
+
+- [ ] Tinggi panel mengikuti ruang yang benar-benar tersedia
+- [ ] Layar lain yang memakai panel yang sama diperiksa
+- [ ] Diperiksa lewat Robolectric, tegak dan mendatar
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
 ## Sedang dikerjakan: melepas repositori dari jaringan fork (permintaan pemilik 2026-12-29 18:57)
 **Cabang:** `claude/project-thread-3iwv98`, hanya catatan. Dilepas sesudah PR #25 dan bahasa Inggris masuk `main`, karena tidak bisa dibatalkan. Cadangan dan alatnya di berkas proyek, `cadangan-kedatuan/` (cara pakainya di `BACA.md` di sana).
 
