@@ -180,6 +180,7 @@ object Panduan {
             Butir(
                 dwi("Baris paling atas", "The top row"),
                 dwi("Persediaanmu, dari kiri: kayu, makanan, emas, batu, lalu penduduk.", "Your supplies, from the left: wood, food, gold, stone, then population."),
+                dwi("Angka kecil bergambar orang di bawahnya adalah banyaknya yang sedang mengumpulkan, termasuk penggarap ladang dan perahu nelayan. Warga yang sedang membangun tidak dihitung.", "The small number with a person below each one shows how many are gathering it, including field workers and fishing boats. Villagers who are building are not counted."),
                 dwi("Penduduk 6/${Permainan.KAPASITAS_AWAL} berarti ada 6 orang dan tempat tinggal untuk ${Permainan.KAPASITAS_AWAL} orang.", "Population 6/${Permainan.KAPASITAS_AWAL} means there are 6 people and housing for ${Permainan.KAPASITAS_AWAL}."),
             ),
             Butir(
@@ -239,6 +240,7 @@ object Panduan {
             Butir(
                 dwi("Mengantar hasil", "Dropping off goods"),
                 dwi("Seorang warga membawa ${Permainan.MUATAN_MAKS} sekali jalan ke candi atau lumbung terdekat, lalu kembali bekerja sendiri.", "A villager carries ${Permainan.MUATAN_MAKS} per trip to the nearest temple or storehouse, then goes back to work alone."),
+                dwi("Bila disuruh mengambil jenis lain, ia menyetor yang sudah dibawanya dulu.", "When told to gather something else, they first drop off what they are carrying."),
                 dwi("Dirikan lumbung di dekat tempat kerja supaya jalannya pendek dan hasilnya lebih cepat terkumpul.", "Build a storehouse close to the work so the trips are short and goods pile up faster."),
                 contoh = Contoh.Gedung(JenisBangunan.LUMBUNG),
             ),
@@ -271,7 +273,10 @@ object Panduan {
             Butir(
                 dwi("Warga menganggur", "Idle villagers"),
                 dwi("Bila seorang warga berhenti bekerja, sebabnya muncul sebagai pesan singkat, misalnya karena sumbernya habis.", "When a villager stops working, a short message gives the reason, for example that the source has run out."),
-                dwi("Warga yang diam sekitar ${menit(Permainan.DETIK_DIAM)} menit di siang hari akan membantu sendiri: membangun, atau mengumpulkan yang terdekat.", "A villager who stands still for about ${menit(Permainan.DETIK_DIAM)} minutes by day will start helping: building, or gathering whatever is closest."),
+                dwi("Sesudah membangun atau memperbaiki, warga kembali ke pekerjaan sebelumnya dalam beberapa detik. Bila sumbernya sudah habis, ia mencari yang sejenis di sekitarnya.", "After building or repairing, a villager goes back to the previous job within a few seconds. If that source has run out, they look for more of the same nearby."),
+                dwi("Warga yang diam sekitar semenit di siang hari mencari kerja sendiri: membantu membangun, meneruskan pekerjaan lamanya, atau mengumpulkan yang terdekat.", "A villager who stands still for about a minute by day finds work: helping to build, going back to the old job, or gathering whatever is closest."),
+                dwi("Bila di dekatnya tidak ada apa-apa, ia mengumpulkan yang paling diperlukan: yang persediaan dan pengumpulnya paling sedikit dibanding pemakaiannya.", "With nothing nearby, they gather what you need most: whatever has the least in stock and the fewest gatherers for how much of it you use."),
+                dwi("Lebih suka mengatur semuanya sendiri? Matikan Mencari kerja sendiri di Pengaturan. Pilihan itu hanya berlaku untuk kerajaanmu.", "Prefer to direct everyone yourself? Turn off Find work on their own in Settings. That choice only affects your kingdom."),
             ),
         ),
     )

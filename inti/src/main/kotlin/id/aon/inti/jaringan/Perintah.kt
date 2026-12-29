@@ -69,6 +69,8 @@ class Perintah(val jenis: Jenis, val unit: List<Int> = emptyList(), vararg val a
         JAWAB_DAMAI("jd", 2, false),
         /** nomor kerajaan yang dinyatakan sebagai musuh */
         MUSUH("ms", 1, false),
+        /** 1 = warga yang semenit menganggur mencari kerja sendiri, 0 = tetap diam */
+        CARI_KERJA("ck", 1, false),
     }
 
     fun tulis() = "${jenis.kode};${unit.joinToString(",")};${angka.joinToString(",")}"

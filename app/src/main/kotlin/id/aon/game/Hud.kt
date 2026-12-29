@@ -18,6 +18,8 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
     class Isi(
         /** Kayu, makanan, emas, batu (urutan [id.aon.inti.Sumber]), lalu penduduk. */
         val stok: List<String>,
+        /** Banyak pengumpul tiap sumber daya, urutannya seperti [stok]. */
+        val pengumpul: List<Int>,
         val waktu: String,
         /** Siang atau malam dan musimnya, di bawah waktu. */
         val paruhHari: String,
@@ -73,7 +75,7 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
         } else {
             val lebar = minOf(lebarLayar - 12 * dp, 440 * dp)
             val x = (lebarLayar - lebar) / 2
-            bar.set(x, atas, x + lebar, atas + 36 * dp)
+            bar.set(x, atas, x + lebar, atas + 42 * dp)
             tombolMenu.set(bar.right - 52 * dp, bar.top, bar.right - 12 * dp, bar.bottom)
             stok = tombolMenu.left - bar.left - 17 * dp
             adu.set(x, bar.bottom + 6 * dp, x + lebar, bar.bottom + 48 * dp)
@@ -88,7 +90,12 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
         for ((i, nilai) in isi.stok.withIndex()) {
             val kx = bar.left + 18 * dp + kolom * i
             ikon(c, i, kx + 8 * dp, bar.centerY())
-            tulis(c, nilai, kx + 20 * dp, bar.centerY() + 5 * dp, 14f, Gaya.TEKS, Paint.Align.LEFT, kolom - 23 * dp, true)
+            // Di bawah persediaannya: banyak yang sedang mengumpulkannya.
+            val n = isi.pengumpul.getOrNull(i)
+            tulis(c, nilai, kx + 20 * dp, bar.centerY() + (if (n == null) 5 else 0) * dp, 14f, Gaya.TEKS, Paint.Align.LEFT, kolom - 23 * dp, true)
+            if (n == null) continue
+            orang(c, kx + 24.5f * dp, bar.centerY() + 9.5f * dp, 0.6f * dp, Gaya.REDUP)
+            tulis(c, "$n", kx + 31 * dp, bar.centerY() + 13.5f * dp, 11.5f, Gaya.REDUP, Paint.Align.LEFT, kolom - 34 * dp, true)
         }
         lukis.cat.color = Gaya.BINGKAI
         if (sebaris) c.drawRect(adu.left - 2 * dp, bar.top + 8 * dp, adu.left - dp, bar.bottom - 8 * dp, lukis.cat)
@@ -504,12 +511,15 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
                 bentuk.close()
                 bertepi { c.drawPath(bentuk, it) }
             }
-            else -> {
-                cat.color = Gaya.TEKS
-                c.drawCircle(x, y - 3.5f * u, 3.6f * u, cat)
-                bidang(c, Gaya.TEKS, x - 7 * u, y + 7 * u, x - 4 * u, y + u, x + 4 * u, y + u, x + 7 * u, y + 7 * u)
-            }
+            else -> orang(c, x, y, u, Gaya.TEKS)
         }
+    }
+
+    /** Kepala dan bahu; [u] = 1 dp untuk ikon 16 dp. */
+    private fun orang(c: Canvas, x: Float, y: Float, u: Float, warna: Int) {
+        lukis.cat.color = warna
+        c.drawCircle(x, y - 3.5f * u, 3.6f * u, lukis.cat)
+        bidang(c, warna, x - 7 * u, y + 7 * u, x - 4 * u, y + u, x + 4 * u, y + u, x + 7 * u, y + 7 * u)
     }
 
     private fun pedang(c: Canvas, x: Float, y: Float) {

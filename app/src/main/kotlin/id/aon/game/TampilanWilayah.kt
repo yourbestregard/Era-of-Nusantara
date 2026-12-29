@@ -77,6 +77,7 @@ import id.aon.inti.bisaDidatangi
 import id.aon.inti.bisaPadamkanObor
 import id.aon.inti.butuhPekerja
 import id.aon.inti.calonPekerja
+import id.aon.inti.cariKerja
 import id.aon.inti.dikenal
 import id.aon.inti.hargaBeli
 import id.aon.inti.hargaJual
@@ -94,6 +95,7 @@ import id.aon.inti.menang
 import id.aon.inti.musim
 import id.aon.inti.pasarBuka
 import id.aon.inti.pekerjaDi
+import id.aon.inti.pengumpul
 import id.aon.inti.pengaruhTuah
 import id.aon.inti.puingDekat
 import id.aon.inti.rancanganTuah
@@ -318,11 +320,25 @@ class TampilanWilayah(
                 santai = !permainan.adaKegiatan && permainan.insan.all { it.tidur }
             }
             kabariMenganggur()
+            samakanPilihan()
             suara.hujan(if (berhenti) 0f else permainan.hujan)
             invalidate()
             if (berhenti) berputar = false
             else Choreographer.getInstance().postFrameCallbackDelayed(this, if (santai) 200L else 0L)
         }
+    }
+
+    private val pilihanWarga = PilihanWarga(context)
+    private var pilihanDikirim = 0L
+
+    /** Beri tahu permainannya bila pilihan di Pengaturan berbeda. Di room baru berlaku sesudah lewat server, jadi tidak dikirim tiap bingkai. */
+    private fun samakanPilihan() {
+        val cari = pilihanWarga.cariKerja
+        if (hanyaLihat || permainan.cariKerja == cari) return
+        val kini = SystemClock.uptimeMillis()
+        if (bersama != null && (!bersama.tersambung || !bersama.main.siap || bersama.main.mengejar || kini - pilihanDikirim < JEDA_PILIHAN)) return
+        pilihanDikirim = kini
+        suruh.cariKerja(cari)
     }
 
     /** Sebab warga yang baru berhenti bekerja, menunggu giliran dikabarkan. */
@@ -3338,7 +3354,7 @@ class TampilanWilayah(
         hud.gambarAtas(
             c, width.toFloat(), atasAman,
             Hud.Isi(
-                stok, jamHari(permainan.waktu), paruh,
+                stok, permainan.pengumpul().toList(), jamHari(permainan.waktu), paruh,
                 permainan.kerajaan.nama + if (permainan.penonton && permainan.banyakPihak > 1) " ›" else "", permainan.zaman.nama, permainan.kekuatan(saya),
                 if (lawan < 0) "" else permainan.kerajaanDari(lawan).nama + if (hidup.size > 1) " ›" else "",
                 if (lawan < 0) "" else permainan.zaman(lawan).nama, if (lawan < 0) 0 else permainan.kekuatan(lawan),
@@ -3473,6 +3489,8 @@ class TampilanWilayah(
         /** Lama kabar di kiri atas tampak, dalam milidetik. */
         const val LAMA_KABAR = 6000L
         const val LAMA_NAIK = 1800L
+        /** Jeda sebelum pilihan yang belum juga berlaku di room dikirim lagi. */
+        const val JEDA_PILIHAN = 3000L
         /** Pesan paling tidak tampil selama ini sebelum diganti kabar warga menganggur. */
         const val LAMA_BACA = 2500L
         /** Kotak hijau dan merah tampil sejauh ini dari tengah rancangan, dalam petak. */

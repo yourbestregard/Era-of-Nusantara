@@ -28,6 +28,7 @@ internal fun Permainan.kabariYangDiam(detik: Float): List<AlasanDiam> {
             w.sudahDikabari = false
             continue
         }
+        if (akanKembali(w)) continue
         w.lamaNganggur += detik
         if (w.sudahDikabari || w.lamaNganggur < DETIK_KABAR_DIAM) continue
         w.sudahDikabari = true

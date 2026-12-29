@@ -142,5 +142,7 @@ class Penyuruh(private val p: Permainan, private val kirim: ((String) -> Unit)? 
     fun damai(nomor: Int) = p.alasanTidakBisaDamai(nomor) == null && suruh(Perintah.Jenis.DAMAI, nomor)
     fun jawabDamai(nomor: Int, terima: Boolean) = p.tawaranDamai(nomor, p.sudut) > 0f && suruh(Perintah.Jenis.JAWAB_DAMAI, nomor, if (terima) 1 else 0)
     fun musuhi(nomor: Int) = p.alasanTidakBisaMusuh(nomor) == null && suruh(Perintah.Jenis.MUSUH, nomor)
+    /** Pilihan di Pengaturan, hanya untuk warga pemain ini. */
+    fun cariKerja(nyala: Boolean) = suruh(Perintah.Jenis.CARI_KERJA, if (nyala) 1 else 0)
     fun kentongan() = suruh(Perintah.Jenis.KENTONGAN, if (p.berlindung) 0 else 1)
 }

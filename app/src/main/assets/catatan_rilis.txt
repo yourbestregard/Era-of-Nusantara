@@ -1,6 +1,10 @@
 YANG BARU
 
 29 Desember 2026
+- Warga yang selesai membangun kini kembali sendiri ke pekerjaan sebelumnya sesudah beberapa detik, dan membantu bangunan lain yang belum jadi lebih dulu. Bila sumbernya sudah habis, ia mencari yang sejenis di sekitarnya, lalu jenis lain.
+- Warga yang semenit menganggur dan tidak menemukan apa pun di dekatnya langsung mengumpulkan yang paling diperlukan kerajaanmu. Kalau kamu lebih suka mereka tetap diam, matikan "Mencari kerja sendiri" di Pengaturan; hanya kerajaanmu yang terpengaruh.
+- Di bawah tiap sumber daya di baris atas kini tertulis banyaknya warga yang sedang mengumpulkannya.
+- Warga yang disuruh mengambil jenis lain menyetor dulu yang sudah dibawanya. Sebelumnya muatan itu hilang.
 - Memutar HP selagi sebuah menu, panel, atau layar terbuka kini langsung menyesuaikan tampilannya, ke posisi tegak maupun mendatar, tanpa perlu ditutup lalu dibuka ulang. Statistik permainan berganti sendiri antara satu dan dua kolom.
 - Cara bermain: saat HP tegak, tombol Tutup, Sebelumnya, Daftar isi, dan Berikutnya kini tampak utuh di dalam panelnya, tidak lagi terpotong tepi bawah layar.
 - Baru: bahasa Inggris. Semua tulisan di game kini tersedia dalam bahasa Indonesia dan bahasa Inggris, dan bisa diganti kapan saja di Pengaturan. Suara para tokohnya tetap berbahasa Indonesia. Teman satu room boleh memakai bahasa yang berbeda.

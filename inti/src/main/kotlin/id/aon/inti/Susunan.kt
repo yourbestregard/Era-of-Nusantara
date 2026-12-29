@@ -55,7 +55,7 @@ data class Aturan(val nyala: Set<Pilihan> = BAWAAN) {
 class Susunan(
     val peserta: List<Peserta>,
     val saya: Int = 0,
-    /** Warga manusia yang lama menganggur bekerja sendiri. */
+    /** Keadaan awal [Pihak.cariKerja] semua kerajaan; sesudah itu tiap pemain mengaturnya sendiri. */
     val bantuOtomatis: Boolean = true,
     val aturan: Aturan = Aturan(),
     /** Peta tempat bermain; null = peta Nusantara. */

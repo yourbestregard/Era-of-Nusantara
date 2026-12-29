@@ -1,6 +1,10 @@
 WHAT'S NEW
 
 29 December 2026
+- Villagers who finish building now go back to their previous job on their own after a few seconds, and help with other unfinished buildings first. If the source has run out, they look for more of the same nearby, then for something else.
+- Villagers who are idle for a minute and find nothing nearby now go straight to gathering what your kingdom needs most. If you would rather have them stay put, turn off "Find work on their own" in Settings; only your kingdom is affected.
+- Below each resource in the top row you can now see how many villagers are gathering it.
+- Villagers told to gather something else first drop off what they are carrying. Before, that load was lost.
 - Turning the phone while a menu, panel, or screen is open now adjusts it right away, both upright and sideways, with no need to close and reopen it. Game statistics switches between one and two columns on its own.
 - How to play: with the phone upright, the Close, Previous, Contents, and Next buttons now show in full inside their panel, no longer cut off by the bottom edge of the screen.
 - New: English. All text in the game is now available in Indonesian and English, and you can switch at any time in Settings. The characters' voices stay in Indonesian. Friends in the same room can each use a different language.

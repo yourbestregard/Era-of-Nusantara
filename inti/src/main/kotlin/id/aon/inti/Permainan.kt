@@ -471,8 +471,18 @@ class Warga(
      * candi, tidak pulang tidur, supaya pemain tahu ia belum diberi kerja. Tidak disimpan.
      */
     internal var baru = false
-    /** Lama menganggur, untuk bantuan otomatis. */
+    /** Lama menganggur, untuk mencari kerja sendiri; lihat [Senggang]. */
     internal var lamaDiam = 0f
+    /**
+     * Pekerjaan mengumpulkan yang terakhir: jenisnya, petak sumbernya, ladang yang digarapnya, dan apakah
+     * ia berburu. null = belum pernah mengumpulkan apa pun.
+     */
+    internal var kerjaLama: Sumber? = null
+    internal var petakLama = -1
+    internal var ladangLama: Bangunan? = null
+    internal var buruLama = false
+    /** Urusannya dengan sebuah bangunan baru selesai atau gagal: sebentar lagi kembali ke [kerjaLama]. */
+    internal var usaiBangun = false
     /** Sebab ia berhenti bekerja, berapa lama sudah, dan apakah pemain sudah diberi tahu. */
     var alasanDiam = AlasanDiam.BELUM_DIBERI
         internal set
@@ -614,6 +624,8 @@ internal class Pihak(val nomor: Int, val kerajaan: Kerajaan, var kendali: Kendal
     var terancam = 0f
     /** Kentongan sudah dipukul: warga berlindung di dalam bangunan. */
     var berlindung = false
+    /** Pilihan pemainnya di Pengaturan: warga yang semenit menganggur mencari kerja sendiri. Komputer tidak memakainya. */
+    var cariKerja = true
 }
 
 /**
@@ -687,7 +699,7 @@ class Permainan(
         for (a in peta.alun) if (a.kode !in ikut) peta.singkirkanAlun(a.kode)
         pihak = susunan.peserta.mapIndexed { i, o ->
             val k = peta.kerajaan.firstOrNull { it.kode == o.kerajaan }
-            Pihak(i, requireNotNull(k) { "Kerajaan ${o.kerajaan} tidak ada di peta" }, o.kendali, o.kesulitan)
+            Pihak(i, requireNotNull(k) { "Kerajaan ${o.kerajaan} tidak ada di peta" }, o.kendali, o.kesulitan).also { it.cariKerja = susunan.bantuOtomatis }
         }
         hubungan = Hubungan(this)
         peta.sahabat = hubungan.kawan
@@ -1411,7 +1423,7 @@ class Permainan(
             w.proyek = b
             w.jalur.clear()
             val t = tempatBerdiri(w, b.x, b.y, b.setengahX, b.setengahY)
-            if (t == null) { w.proyek = null; w.alasanDiam = AlasanDiam.TIDAK_TERJANGKAU } else { tuju(w, t); berangkat++ }
+            if (t == null) batalMembangun(w) else { tuju(w, t); berangkat++ }
         }
         return berangkat
     }
@@ -1432,6 +1444,7 @@ class Permainan(
         alasanDiam = AlasanDiam.SUDAH_SAMPAI
         lamaNganggur = 0f
         sudahDikabari = false
+        usaiBangun = false
         bangunkan()
         urusPintu = null
         tugas = null
@@ -1658,12 +1671,38 @@ class Permainan(
     }
 
     private fun mulaiGarap(w: Warga, b: Bangunan): Boolean {
-        if (w.jenisMuatan != Sumber.MAKANAN) { w.muatan = 0; w.jenisMuatan = null }
         w.ladang = b
         w.tugas = Sumber.MAKANAN
         w.mengantar = false
+        w.usaiBangun = false
+        ingat(w, Sumber.MAKANAN, b.y * peta.lebar + b.x)
+        if (setorDulu(w)) return true
         if (w.muatan >= MUATAN_MAKS) antar(w) else keLadang(w, b)
         return w.tugas != null
+    }
+
+    /** Ingat pekerjaan [w] sekarang, supaya ia bisa kembali ke sana sesudah disuruh membangun. */
+    private fun ingat(w: Warga, jenis: Sumber, petak: Int) {
+        w.kerjaLama = jenis
+        w.petakLama = petak
+        w.ladangLama = w.ladang
+        w.buruLama = w.berburu
+    }
+
+    /**
+     * Muatan yang jenisnya lain dari tugas barunya disetor dulu, lalu ia meneruskan tugasnya. false bila tidak
+     * ada yang perlu disetor; bila tempat menyetornya tidak terjangkau, muatannya ditinggalkan.
+     */
+    private fun setorDulu(w: Warga): Boolean {
+        val tugas = w.tugas
+        if (w.muatan == 0 || w.jenisMuatan == tugas) return false
+        antar(w)
+        if (w.tugas != null) return true
+        w.tugas = tugas
+        w.mengantar = false
+        w.muatan = 0
+        w.jenisMuatan = null
+        return false
     }
 
     private fun keLadang(w: Warga, b: Bangunan) = tuju(w, petakGarapan(w, b))
@@ -1751,7 +1790,8 @@ class Permainan(
                 w.berburu = true
                 w.tugas = Sumber.MAKANAN
                 w.sasaran = petak(w)
-                if (w.jenisMuatan != Sumber.MAKANAN) { w.muatan = 0; w.jenisMuatan = null }
+                // Muatan lain disetor sesudah buruannya dapat, sebelum mengambil dagingnya.
+                ingat(w, Sumber.MAKANAN, w.sasaran)
             }
         }
         return regu.size
@@ -2023,17 +2063,23 @@ class Permainan(
         val jenis = peta.sumberDi(x, y) ?: return 0
         val ikan = peta.ikanDi(x, y)
         var berangkat = 0
-        for (w in regu.filter { if (ikan) it.jenis == JenisUnit.PERAHU else !it.prajurit }) {
-            w.berhenti()
-            if (w.jenisMuatan != jenis) { w.muatan = 0; w.jenisMuatan = null }
-            w.tugas = jenis
-            w.sasaran = y * peta.lebar + x
-            w.mengantar = false
-            w.jalur.clear()
-            if (w.muatan >= if (ikan) MUATAN_PERAHU else MUATAN_MAKS) { antar(w); berangkat++ }
-            else if (datangi(w, jenis, w.sasaran)) berangkat++
-        }
+        for (w in regu.filter { if (ikan) it.jenis == JenisUnit.PERAHU else !it.prajurit }) if (mulaiKumpul(w, jenis, y * peta.lebar + x)) berangkat++
         return berangkat
+    }
+
+    /** Suruh [w] mengumpulkan [jenis] di petak [asal] atau di sekitarnya. false bila tidak ada yang terjangkau. */
+    internal fun mulaiKumpul(w: Warga, jenis: Sumber, asal: Int, berburu: Boolean = false): Boolean {
+        w.berhenti()
+        w.berburu = berburu
+        w.tugas = jenis
+        w.sasaran = asal
+        w.mengantar = false
+        w.jalur.clear()
+        if (setorDulu(w)) { ingat(w, jenis, asal); return true }
+        if (w.muatan < if (w.jenis.laut) MUATAN_PERAHU else MUATAN_MAKS) return datangi(w, jenis, asal)
+        ingat(w, jenis, asal)
+        antar(w)
+        return true
     }
 
     internal fun petak(w: Warga) = floor(w.y).toInt() * peta.lebar + floor(w.x).toInt()
@@ -2142,6 +2188,7 @@ class Permainan(
             }
             val (sumber, berdiri) = pilihan ?: continue
             w.sasaran = sumber
+            ingat(w, jenis, sumber)
             tuju(w, berdiri)
             return true
         }
@@ -2191,7 +2238,7 @@ class Permainan(
         if (b.runtuh || b.selesai && !b.rusak) return usaiMembangun(w, b)
         if (!bersebelahan(w, b)) {
             val t = tempatBerdiri(w, b.x, b.y, b.setengahX, b.setengahY)
-            if (t == null) { w.proyek = null; w.alasanDiam = AlasanDiam.TIDAK_TERJANGKAU } else tuju(w, t)
+            if (t == null) batalMembangun(w) else tuju(w, t)
             return
         }
         w.membangun = true
@@ -2239,9 +2286,16 @@ class Permainan(
         }
     }
 
+    private fun batalMembangun(w: Warga) {
+        w.proyek = null
+        w.usaiBangun = true
+        w.alasanDiam = AlasanDiam.TIDAK_TERJANGKAU
+    }
+
     private fun usaiMembangun(w: Warga, b: Bangunan) {
         w.proyek = null
         w.membangun = false
+        w.usaiBangun = true
         w.alasanDiam = if (b.runtuh) AlasanDiam.BANGUNAN_ROBOH else AlasanDiam.SELESAI_BANGUN
         if (b.jenis.dinding) {
             val lain = pertahanan.ruasBerikut(w, b) ?: return
@@ -2258,37 +2312,6 @@ class Permainan(
         b.sisaPerbaikan -= pulih
         b.nyawa = minOf(b.nyawaPenuh, b.nyawa + pulih)
         if (!b.rusak) usaiMembangun(w, b)
-    }
-
-    /**
-     * Warga yang menganggur beberapa saat membantu bangunan belum jadi yang terdekat; bila tidak
-     * ada, mengumpulkan sumber daya terdekat. Jeda memberi pemain waktu memberi perintah sendiri.
-     */
-    private fun bantu(detik: Float) {
-        if (malam) return
-        for (s in pihak) if (s.manusia) for (w in s.unit) {
-            if (!diam(w)) { w.lamaDiam = 0f; continue }
-            w.lamaDiam += detik
-            if (w.lamaDiam < DETIK_DIAM) continue
-            w.lamaDiam = 0f
-            val proyek = s.gedung.filter { !it.runtuh && (!it.selesai || it.rusak) }
-                .sortedWith(compareBy<Bangunan> { it.selesai }.thenBy { hypot(it.x - w.x, it.y - w.y) })
-            if (proyek.any { suruhLanjutkan(listOf(w), it) > 0 }) continue
-            kumpulkanTerdekat(w)
-        }
-    }
-
-    private fun kumpulkanTerdekat(w: Warga) {
-        val wx = floor(w.x).toInt()
-        val wy = floor(w.y).toInt()
-        val dekat = ArrayList<Pair<Int, Int>>()
-        for (y in wy - JARI_BANTU..wy + JARI_BANTU) for (x in wx - JARI_BANTU..wx + JARI_BANTU) {
-            if (x in 0 until peta.lebar && y in 0 until peta.tinggi && peta.sumberDi(x, y) != null) dekat.add(x to y)
-        }
-        dekat.sortBy { (x, y) -> hypot(x + 0.5f - w.x, y + 0.5f - w.y) }
-        for ((x, y) in dekat.take(12)) {
-            if (suruhKumpul(listOf(w), x, y) > 0) return
-        }
     }
 
     private fun usaiBekerja(w: Warga) =
@@ -2789,6 +2812,7 @@ class Permainan(
             datangi(w, jenis, w.sasaran)
             return
         }
+        if (setorDulu(w)) return
         w.bekerja = true
         w.arah = arahKe(x + 0.5f - w.x, y + 0.5f - w.y)
         val sebelum = (w.lamaKerja / DETIK_PER_SATUAN).toInt()
@@ -2923,7 +2947,7 @@ class Permainan(
         majukanIsiUlang(detik)
         majukanKawanan(detik)
         kabarDiam = kabariYangDiam(detik)
-        if (susunan.bantuOtomatis) bantu(detik)
+        pekerjakanYangDiam(detik)
         kota.majukan(pihak, detik, malam, saatObor)
         kota.telaahJejak(pihak, detik)
         nyalakanObor()
@@ -3979,13 +4003,13 @@ class Permainan(
     /** Sidik jari keadaan: sama di dua HP berarti permainannya sama persis. Yang hanya untuk layar tidak ikut. */
     fun cap(): Long = PenulisCap().also { Keadaan(this).tulis(it, layar = false) }.cap
 
-    /** Petak sumber [jenis] terdekat dari candi [s] yang bisa didatangi; dipakai komputer. */
-    internal fun cariSumber(s: Pihak, jenis: Sumber): Pair<Int, Int>? {
+    /** Petak sumber [jenis] terdekat dari candi [s] yang bisa didatangi [w] dan memenuhi [syarat]. */
+    internal fun cariSumber(s: Pihak, jenis: Sumber, w: Warga? = s.unit.firstOrNull(), syarat: (Int, Int) -> Boolean = { _, _ -> true }): Pair<Int, Int>? {
         val cx = s.candi.x
         val cy = s.candi.y
-        val nomor = daratan(s.unit.firstOrNull() ?: return null)
+        val nomor = daratan(w ?: return null)
         for (r in 1..JARI_KOMPUTER) for (dy in -r..r) for (dx in -r..r) {
-            if (maxOf(abs(dx), abs(dy)) != r || peta.sumberDi(cx + dx, cy + dy) != jenis) continue
+            if (maxOf(abs(dx), abs(dy)) != r || peta.sumberDi(cx + dx, cy + dy) != jenis || !syarat(cx + dx, cy + dy)) continue
             for (ty in -1..1) for (tx in -1..1) {
                 val x = cx + dx + tx
                 val y = cy + dy + ty
@@ -4088,9 +4112,11 @@ class Permainan(
         const val DETIK_SEBELUM_TIDUR = 15f
         /** Selang seorang anak tumbuh menjadi warga (10 menit). */
         const val DETIK_TUMBUH = 600f
-        /** Lama menganggur sebelum warga membantu sendiri, dan sejauh mana ia mencari sumber. */
+        /** Lama menganggur sebelum warga mencari kerja sendiri, dan sejauh mana ia mencari sumber di sekitarnya. */
         const val DETIK_DIAM = 60f
         const val JARI_BANTU = 15
+        /** Lama menunggu sebelum yang selesai membangun kembali ke pekerjaan sebelumnya. */
+        const val DETIK_KEMBALI = 5f
         /** Obor sejauh ini dari rumah masih dinyalakan penghuninya. */
         const val JARI_RONDA = 9f
         /** Pegawai istana: lama sampai yang berikutnya datang, jeda pajak per rumah. */
