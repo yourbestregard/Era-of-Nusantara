@@ -2,6 +2,19 @@
 
 Terakhir diperbarui: 2026-12-29
 
+## Sedang dikerjakan: cheat diperbarui (permintaan pemilik 2026-12-29 18:09)
+**Cabang:** `claude/project-thread-s77vww`. Cheat tetap hanya untuk main sendiri, tidak di room. Bersinggungan dengan `claude/project-thread-kp3dq5` (tanpa musik) hanya di layar Pengaturan. `Keadaan.VERSI` naik menjadi 16; simpanan lama tetap terbuka.
+
+- [ ] Kata sandi `yourbestregard`, papan ketiknya huruf
+- [ ] Tombol "Tambah unit" dihapus
+- [ ] Tetap ada: sumber daya tak terbatas, bangun gratis
+- [ ] Baru dari permintaan: bangun instan, latih instan
+- [ ] Baru dari ide Claude: zaman dan tempaan instan, batas penduduk dilonggarkan, buka seluruh peta, kebal, tuah selalu siap, tombol pulihkan semua
+- [ ] Ikut tersimpan bersama permainannya, simpanan lama tetap terbuka, uji
+- [ ] Dipotret lewat Robolectric, catatan rilis
+- [ ] APK dirakit di PR
+- [ ] Dicoba di HP
+
 ## Sedang dikerjakan: game tanpa musik (permintaan pemilik 2026-12-29 18:05)
 **Cabang:** `claude/project-thread-kp3dq5`. Suara selain musik tetap ada. Bersinggungan dengan PR #23 (visual gameplay) di `README.md`, `situs/index.html`, `AGENTS.md`, dan `ASET.md`; musik di videonya dihapus di cabang itu.
 
