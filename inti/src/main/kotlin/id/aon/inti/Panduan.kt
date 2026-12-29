@@ -163,7 +163,7 @@ object Panduan {
             ),
             Butir(
                 dwi("Mengganti bahasa", "Changing the language"),
-                dwi("Buka Pengaturan di layar awal atau lewat tanda tiga garis, lalu pilih Indonesia atau English. Semua tulisan langsung berganti; permainanmu tetap berjalan.", "Open Settings on the start screen or through the three lines, then choose Indonesia or English. All text changes right away; your game carries on."),
+                dwi("Buka Pengaturan di layar awal atau lewat tanda tiga garis, lalu pilih Bahasa Indonesia atau English. Semua tulisan langsung berganti; permainanmu tetap berjalan.", "Open Settings on the start screen or through the three lines, then choose Bahasa Indonesia or English. All text changes right away; your game carries on."),
                 dwi("Pilihannya hanya untuk HP ini, jadi teman di room yang sama boleh memakai bahasa lain. Suara orang di dalam game tetap berbahasa Indonesia.", "The choice applies to this phone only, so friends in the same room may use another language. The voices in the game stay in Indonesian."),
             ),
             Butir(
