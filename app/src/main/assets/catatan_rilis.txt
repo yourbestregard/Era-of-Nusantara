@@ -1,7 +1,8 @@
 YANG BARU
 
 29 Desember 2026
-- Nama baru: Kedatuan, sebelumnya Age of Nusantara. Permainanmu yang tersimpan tetap ada. Asal-usulnya bisa dibaca di Pengaturan, bagian Tentang.
+- Penting: Kedatuan kini aplikasi baru yang terpasang di samping yang lama, bukan menimpanya. Permainan tersimpan, pengaturan, dan peta buatanmu tidak ikut pindah. Peta yang sudah dikirim ke komunitas hanya bisa diperbarui dan dihapus dari aplikasi lama, jadi kirim dan bereskan petamu di sana dulu. Sesudah itu hapus aplikasi lama, lalu pasang yang baru.
+- Nama baru: Kedatuan, sebelumnya Age of Nusantara. Asal-usulnya bisa dibaca di Pengaturan, bagian Tentang.
 - Tampilan baru bergaya naskah lontar di semua layar: bilah daun lontar bertali emas di atas kain merah, huruf baru, dan tombol merah untuk pilihan utama. Tanah, laut, dan pohon kini bernuansa senja.
 - Layar awal baru: nama game, peta Nusantara, dan jung yang digores di daun lontar. Keterangan tiap kerajaan ada di layar sebelum bermain.
 - Saat HP mendatar, persediaan dan kekuatan menyatu dalam satu baris, jadi medan terlihat lebih luas.

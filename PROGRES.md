@@ -5,9 +5,9 @@ Terakhir diperbarui: 2026-12-29
 ## Dikerjakan: package name `id.kedatuan.game` (permintaan pemilik 2026-12-29 12:57, dipilih 13:05)
 **Cabang:** `claude/project-thread-szxhhv`. Yang diganti hanya `applicationId`; `namespace` dan paket kode `id.aon.*` tidak terlihat pemain dan tetap. Belum ada aplikasi bernama itu di Play Store (diperiksa 2026-12-29).
 
-- [ ] `applicationId` diganti, beserta ujinya
-- [ ] Pemain build 293 ke bawah diberi tahu lewat tombol pembaruannya bahwa ini aplikasi baru: `catatan.txt` di rilis `uji` selalu diawali pemberitahuan itu, dan aplikasi baru membaca `perubahan.txt`
-- [ ] README, situs, catatan rilis, dan `AGENTS.md`
+- [x] `applicationId` diganti, beserta ujinya
+- [x] Pemain build 293 ke bawah diberi tahu lewat tombol pembaruannya bahwa ini aplikasi baru: `catatan.txt` di rilis `uji` selalu diawali pemberitahuan itu, dan aplikasi baru membaca `perubahan.txt`
+- [x] README, situs, catatan rilis, dan `AGENTS.md`
 - [ ] Digabung ke `main`, rilisnya diperiksa
 - [ ] Dicoba di HP
 
@@ -97,7 +97,7 @@ Kanvas contohnya: https://claude.ai/artifact/WhE5rZxeadyypxjuSyjFB6 (pribadi, mi
 - [x] Ikon game baru untuk tiap gaya (permintaan tambahan 2026-12-28 18:18): candi benang emas (Songket), Kala (Andesit), jung dan matahari (Lontar)
 - [x] Pilihan nama dan gaya dicatat, lalu disusun rencana pengerjaannya. Batas kinerjanya: warna dunia dibakar ke sprite dan lapisan tanah, panel memakai ubin kecil; tanpa kabur (blur), gradien tiap bingkai, atau lapisan tembus pandang selayar penuh. Belum diukur di HP
 - [x] Ganti nama menjadi Kedatuan di game (`strings.xml`, layar awal), README, situs, server, judul rilis, dan panduan AI
-  - Tidak diganti: `applicationId` `id.aon.game`, paket `id.aon.*`, dan berkas simpanan (supaya pembaruan memasang di atas versi lama dan permainan tersimpan tetap ada); "Zaman Kedatuan" di dalam game
+  - Tidak diganti: paket kode `id.aon.*` dan berkas simpanan (`applicationId` semula ikut dipertahankan, lalu diganti atas permintaan pemilik 2026-12-29); "Zaman Kedatuan" di dalam game
   - [x] Berkas APK menjadi `Kedatuan.apk` (diizinkan pemilik 2026-12-28 18:52); rilis `uji` juga memuat salinan bernama lama supaya tombol pembaruan di build 288 ke bawah tetap jalan
   - [x] Alamat repositori diganti (diizinkan pemilik 2026-12-28 18:52), **sesudah tahap 27, 28, dan 29 digabung** supaya cabang yang sedang dikerjakan tidak kehilangan akses. Pemilik sudah mengganti namanya menjadi `Kedatuan` (2026-12-29 12:55); tautan di `Pengaturan.kt`, README, `situs/`, dan `AGENTS.md` sudah diganti. GitHub mengalihkan tautan lama ke yang baru, kecuali alamat situs (`github.io`)
 - [x] Teks asal-usul ini dipasang di README, situs, dan bagian Tentang di Pengaturan layar awal (`Tentang.kt`; disetujui pemilik 2026-12-28 18:24):
@@ -846,6 +846,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): Package name menjadi `id.kedatuan.game`. Hanya `applicationId`; kode tetap `id.aon.*`. Akibat bagi pemain: aplikasinya terpasang di samping yang lama; permainan tersimpan, pengaturan, peta buatan, dan kunci HP tidak ikut, jadi peta komunitas yang dikirim dari aplikasi lama tidak bisa diperbarui atau dihapus dari yang baru (server mengenali pembuat dari kunci itu). Aplikasi lama (build 293 ke bawah) akan terus menawarkan pembaruan, maka `catatan.txt` yang dibacanya selalu diawali pemberitahuan pindah; aplikasi baru membaca `perubahan.txt`. Build 293 diperiksa: rilis `uji` dan situs sudah menunjuk ke repositori `Kedatuan`. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Semua tautan mengikuti nama repositori baru, `yourbestregard/Kedatuan`: tombol pembaruan, README, situs (sekarang di https://yourbestregard.github.io/Kedatuan/), dan panduan AI. Tautan ke repositori asal `bhinneka45/Era-of-Nusantara` tetap. Diperiksa: alamat unduhan lama masih dialihkan GitHub, jadi build 291 ke bawah tetap bisa memperbarui; alamat situs lama sudah tidak ada. Sesi Claude yang memakai nama lama tetap harus menulis nama lama di `gh api`.
 - **2026-12-29** (Claude Opus 5.6): PR 16 digabung ke `main` dan terbit sebagai build 291. Diperiksa sesudahnya: rilis `uji` memuat `Kedatuan.apk` dan salinannya `AgeOfNusantara.apk` yang sama persis, sidik jari kuncinya sama dengan build 288, dan situsnya sudah bernama Kedatuan tanpa gambar rusak. Langkah berikutnya: pemilik mencoba di HP, lalu mengganti nama repositori di Settings GitHub, baru tautan di `Pengaturan.kt`, README, `situs/`, dan `AGENTS.md` disesuaikan. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Gaya Lontar disatukan dengan tahap 27, 28, dan 29. Tombol dan cap kini lewat `Perabot.warnai` dan `isiCap`, jadi warna tulisannya selalu mengikuti warna latarnya. Bilah atas dan palet editor berada di atas bilah daun; "Terima damai" hijau di kartu maupun di layar statistik. Baris panjang di kartu bangunan, pesan, dan keterangan permainan tersimpan disambung ke baris berikutnya, tidak lagi dikecilkan sampai sulit dibaca. Nama panjang di tombol bergambar ("Pengawal Batanghari", "Zaman Kemaharajaan") ditulis dua baris. Peta buatan di layar persiapan tidak lagi terpotong saat mendatar. Tabib (tahap 27e) ikut disatukan; panduan, kartu balai tabib, dan lingkarannya di medan sudah terbaca tanpa diubah. 526 uji `inti/` lulus; semua layar dipotret tegak dan mendatar di komputer. Belum dicoba di HP.

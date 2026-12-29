@@ -264,6 +264,8 @@ Modal awal dan kecepatan kerja semua tingkat sama dengan pemain. Tiap lawan bole
 4. Untuk pembaruan berikutnya, buka menu **Pengaturan → Periksa pembaruan** dari layar awal gim.
 
 > Sudah memasang versi dari repositori lama (`bhinneka45`)? Hapus dulu sekali, karena kunci tanda tangannya berbeda. Permainan yang tersimpan ikut terhapus.
+>
+> Sudah memasang Age of Nusantara atau Kedatuan build 293 ke bawah? Versi sekarang terpasang sebagai aplikasi baru (`id.kedatuan.game`) di samping yang lama. Permainan tersimpan, pengaturan, dan peta buatanmu tidak ikut pindah, dan peta yang sudah dikirim ke komunitas hanya bisa diperbarui atau dihapus dari aplikasi lama. Bereskan petamu di sana dulu, hapus aplikasi lama, lalu pasang yang baru.
 
 ---
 

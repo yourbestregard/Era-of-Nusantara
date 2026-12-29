@@ -157,9 +157,10 @@ class Pengaturan(
     private fun periksa(): Unit = latar("Memeriksa...", {
         val isi = buka("versi.txt").inputStream.bufferedReader().use { it.readText() }
         val nomor = Pembaruan.nomor(isi) ?: error("versi.txt tidak terbaca")
+        // catatan.txt untuk aplikasi lama (id.aon.game): isinya sama, didahului pemberitahuan pindah aplikasi.
         // Rilis lama tidak punya catatan, jadi kegagalannya diabaikan.
         nomor to runCatching {
-            buka("catatan.txt").inputStream.bufferedReader().use { it.readText() }.trim()
+            buka("perubahan.txt").inputStream.bufferedReader().use { it.readText() }.trim()
         }.getOrNull()
     }) { (rilis, baru) ->
         if (Pembaruan.adaBaru(terpasang, rilis)) {

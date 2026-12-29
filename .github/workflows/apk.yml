@@ -90,17 +90,21 @@ jobs:
           # Dibaca tombol pembaruan di dalam game; nilainya sama dengan versionCode.
           echo "$NOMOR_BUILD" > versi.txt
           cp app/src/main/assets/catatan_rilis.txt catatan_lengkap.txt
-          # catatan.txt (ditampilkan di game) hanya berisi perubahan build ini.
-          grep '^- ' catatan_lengkap.txt | grep -Fxv -f lama/catatan_lengkap.txt > catatan.txt ||
-            echo "- Perbaikan kecil di balik layar." > catatan.txt
+          # perubahan.txt (ditampilkan di game) hanya berisi perubahan build ini.
+          grep '^- ' catatan_lengkap.txt | grep -Fxv -f lama/catatan_lengkap.txt > perubahan.txt ||
+            echo "- Perbaikan kecil di balik layar." > perubahan.txt
+          # catatan.txt dibaca build 293 ke bawah, yang masih bernama id.aon.game: selalu diawali
+          # pemberitahuan bahwa versi ini terpasang sebagai aplikasi baru.
+          grep -m1 '^- Penting: Kedatuan kini aplikasi baru' catatan_lengkap.txt > pindah.txt
+          { cat pindah.txt; grep -Fxv -f pindah.txt perubahan.txt || true; } > catatan.txt
           # Versi sebelum berganti nama (build 288 ke bawah) mencari pembaruannya dengan nama berkas lama.
           cp Kedatuan.apk AgeOfNusantara.apk
-          gh release create uji Kedatuan.apk AgeOfNusantara.apk versi.txt catatan.txt catatan_lengkap.txt --prerelease --target "$GITHUB_SHA" \
+          gh release create uji Kedatuan.apk AgeOfNusantara.apk versi.txt perubahan.txt catatan.txt catatan_lengkap.txt --prerelease --target "$GITHUB_SHA" \
             --title "Kedatuan (versi uji)" --notes "Build otomatis dari commit $GITHUB_SHA"
           # Arsip permanen tiap build; GitHub menyertakan salinan kode sumbernya otomatis.
           {
             echo "## Perubahan di build $NOMOR_BUILD"
-            cat catatan.txt
+            cat perubahan.txt
             printf '\n## Semua catatan rilis\n\n'
             cat catatan_lengkap.txt
             printf '\nCommit: %s\n' "$GITHUB_SHA"
