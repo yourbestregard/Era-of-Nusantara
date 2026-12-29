@@ -17,6 +17,8 @@ class LayarRoom(
     /** Kerajaan yang terakhir dimainkan; langsung dipilihkan di room baru. */
     private val kerajaan: String,
     private val versi: Int,
+    private val koleksi: KoleksiPeta,
+    private val gantiPeta: () -> Unit,
     private val obrolan: () -> Unit,
     private val kembali: () -> Unit,
 ) : FrameLayout(layar) {
@@ -28,7 +30,7 @@ class LayarRoom(
     fun susun() {
         val r = bersama.ruang
         if (r?.aku != null) {
-            val h = halaman as? HalamanRoom ?: ganti(HalamanRoom(layar, bersama, r.kursiku?.kerajaan ?: kerajaan, obrolan) { tanyaKeluar() })
+            val h = halaman as? HalamanRoom ?: ganti(HalamanRoom(layar, bersama, r.kursiku?.kerajaan ?: kerajaan, koleksi, gantiPeta, obrolan) { tanyaKeluar() })
             h.segarkan()
         } else {
             val h = halaman as? HalamanDaftar ?: ganti(HalamanDaftar(layar, bersama, kerajaan, versi, ::kabar, kembali))

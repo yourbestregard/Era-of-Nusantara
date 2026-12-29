@@ -20,6 +20,7 @@ const CAP_SELANG = 50;         // giliran antara dua sidik keadaan
 const CATATAN_MAKS = 200_000;  // perintah yang disimpan per permainan
 const OBROLAN_MAKS = 60;       // ucapan yang diingat untuk yang baru masuk
 const ATURAN_MAKS = 16;        // pilihan permainan yang diingat tiap room
+const TITIK_MAKS = 16;         // titik muncul di satu peta buatan
 const UCAPAN_MAKS = 200;       // huruf dalam satu ucapan
 const UCAPAN_BERUNTUN = 6;     // sesudah ini harus menunggu JEDA_UCAPAN untuk tiap ucapan
 const JEDA_UCAPAN = 1500;
@@ -66,7 +67,7 @@ class Anggota {
 
 class Ruang {
   /**
-   * [alat]: { kini(), acak(n), berubah(), lepas(anggota), catat(teks) }.
+   * [alat]: { kini(), acak(n), berubah(), lepas(anggota), catat(teks), peta(kode), dimainkan(kode) }.
    * [slot] = paling banyak berapa pemain; tiap pemain memilih kerajaannya sendiri di antara yang
    * dibuka pemilik room. null = room dari game lama (protokol 1): slotnya sebanyak kerajaan yang
    * dibuka, dan yang masuk langsung mendapat kerajaan.
@@ -81,6 +82,8 @@ class Ruang {
     this.nomorUcapan = 0;
     this.ditolak = new Set();
     this.aturan = {};
+    /** { kode, judul, pembuat, titik, isi } bila bukan peta Nusantara; [isi] tidak ada bila petanya bawaan game. */
+    this.peta = null;
     this.anggota = [];
     this.tuan = null;
     this.status = 'menunggu';
@@ -97,7 +100,7 @@ class Ruang {
     return daftar.map((k) => {
       if (typeof k?.kerajaan !== 'string' || !/^[a-z0-9_]{1,32}$/.test(k.kerajaan) || kode.has(k.kerajaan)) throw new Galat('Susunan kerajaan tidak sah');
       kode.add(k.kerajaan);
-      return { kerajaan: k.kerajaan, bot: k.bot === true, tingkat: bilangan(k.tingkat, 0, 9) ? k.tingkat : 0, orang: null };
+      return { kerajaan: k.kerajaan, bot: k.bot === true, tingkat: bilangan(k.tingkat, 0, 9) ? k.tingkat : 0, orang: null, titik: -1 };
     });
   }
 
@@ -112,8 +115,9 @@ class Ruang {
     this.kursi = Ruang.periksaKursi(daftar, this.batas === null ? 2 : 0);
     const berdiri = [];
     for (const k of lama) {
+      const tetap = this.kursi.find((b) => b.kerajaan === k.kerajaan && b.bot === k.bot);
+      if (tetap) tetap.titik = k.titik;
       if (!k.orang) continue;
-      const tetap = this.kursi.find((b) => b.kerajaan === k.kerajaan && !b.bot);
       if (tetap) tetap.orang = k.orang;
       else berdiri.push(k.orang);
     }
@@ -142,7 +146,7 @@ class Ruang {
 
   berdirikan(a) {
     const k = this.kursiDari(a);
-    if (k) k.orang = null;
+    if (k) { k.orang = null; k.titik = -1; }
     a.siap = false;
   }
 
@@ -226,9 +230,58 @@ class Ruang {
     if (!k) throw new Galat('Kerajaan itu tidak dibuka pemilik room');
     if (k.bot || (k.orang && k.orang !== a)) throw new Galat('Kerajaan itu sudah dipakai');
     if (k.orang === a) return;
+    // Yang berganti kerajaan tetap di titik munculnya.
+    const titik = this.kursiDari(a)?.titik ?? -1;
     this.berdirikan(a);
     k.orang = a;
+    k.titik = titik;
     this.kabarkan();
+  }
+
+  /**
+   * Pilih titik muncul di peta buatan: pemain untuk dirinya, pemilik room juga untuk bot [kerajaan].
+   * -1 = belum memilih; bot yang belum punya titik ditempatkan gamenya. Bot yang tempatnya diambil pindah
+   * ke titik lama pengambilnya.
+   */
+  pilihTitik(a, titik, kerajaan) {
+    this.wajibMenunggu();
+    if (!this.peta) throw new Galat('Di peta Nusantara tiap kerajaan muncul di tempat aslinya');
+    if (!bilangan(titik, -1, this.peta.titik - 1)) throw new Galat('Titik muncul itu tidak ada');
+    let k = this.kursiDari(a);
+    if (kerajaan !== undefined && kerajaan !== k?.kerajaan) {
+      this.wajibTuan(a);
+      k = this.kursi.find((x) => x.kerajaan === kerajaan && x.bot);
+      if (!k) throw new Galat('Pemain memilih titiknya sendiri');
+    }
+    if (!k) throw new Galat('Pilih kerajaan dulu');
+    const penghuni = titik < 0 ? null : this.kursi.find((x) => x.titik === titik && x !== k);
+    if (penghuni && !penghuni.bot) throw new Galat('Titik itu sudah dipilih pemain lain');
+    if (penghuni) penghuni.titik = k.titik;
+    k.titik = titik;
+    if (titik < 0 && k.orang) k.orang.siap = false;
+    this.kabarkan();
+  }
+
+  /** Ganti peta room; null = Nusantara. Peta bawaan game hanya disebut keterangannya, yang lain diambil dari server. */
+  gantiPeta(peta) {
+    let baru = null;
+    if (peta !== null) {
+      if (/^bawaan-[a-z0-9]{1,20}$/.test(peta?.kode ?? '')) {
+        if (!bilangan(peta.titik, 2, TITIK_MAKS)) throw new Galat('Peta itu tidak sah');
+        baru = { kode: peta.kode, judul: rapikan(peta.judul, 28, 'Peta'), pembuat: rapikan(peta.pembuat, 20, ''), titik: peta.titik };
+      } else baru = this.alat.peta(peta?.kode);
+      if (!baru) throw new Galat('Peta itu sudah tidak ada di server');
+    }
+    if (baru?.kode === this.peta?.kode) return;
+    this.peta = baru;
+    for (const k of this.kursi) k.titik = -1;
+    for (const x of this.anggota) x.siap = false;
+    this.umumkan(baru ? `Peta diganti: ${baru.judul}` : 'Peta diganti: Nusantara');
+  }
+
+  /** Keterangan peta tanpa isinya. */
+  get ringkasPeta() {
+    return this.peta && { kode: this.peta.kode, judul: this.peta.judul, pembuat: this.peta.pembuat, titik: this.peta.titik };
   }
 
   atur(a, kursi) {
@@ -243,11 +296,13 @@ class Ruang {
    * 'terbuka' (boleh dipilih pemain), 'bot', atau 'tutup' (tidak ikut); [slot] = banyaknya slot pemain.
    * [aturan] = pilihan permainan, mis. { kabut: false }; artinya hanya dikenal gamenya, jadi pilihan baru
    * tidak perlu server baru.
+   * [peta] = { kode } peta buatan, atau null untuk Nusantara.
    * Yang tidak disebut tidak berubah, jadi dua ubahan yang hampir bersamaan tidak saling menghapus.
    */
-  ubah(a, kerajaan, slot, aturan) {
+  ubah(a, kerajaan, slot, aturan, peta) {
     this.wajibMenunggu();
     this.wajibTuan(a);
+    if (peta !== undefined) this.gantiPeta(peta);
     if (aturan !== undefined) this.aturan = Ruang.periksaAturan({ ...this.aturan, ...aturan });
     if (slot !== undefined) {
       if (!bilangan(slot, 1, KURSI_MAKS)) throw new Galat('Banyaknya slot pemain tidak sah');
@@ -269,6 +324,7 @@ class Ruang {
   siapkan(a, siap) {
     this.wajibMenunggu();
     if (siap && !this.kursiDari(a)) throw new Galat('Pilih kerajaan dulu');
+    if (siap && this.peta && this.kursiDari(a).titik < 0) throw new Galat('Pilih titik munculmu di peta dulu');
     a.siap = siap;
     this.kabarkan();
   }
@@ -282,11 +338,16 @@ class Ruang {
     const kursi = this.kursi.filter((k) => k.bot || k.orang?.hadir);
     if (!kursi.some((k) => k.orang)) throw new Galat('Belum ada pemain yang memilih kerajaan');
     if (kursi.length < 2) throw new Galat('Perlu lawan: tunggu pemain lain atau tambahkan bot');
+    if (this.peta) {
+      if (kursi.length > this.peta.titik) throw new Galat(`Peta ini hanya punya ${this.peta.titik} titik muncul. Kurangi botnya`);
+      if (this.kursiDari(a)?.titik < 0) throw new Galat('Pilih titik munculmu di peta dulu');
+    }
     const belum = this.anggota.filter((x) => x.hadir && x.peran === 'pemain' && x !== a && !x.siap);
     if (belum.length) throw new Galat(`Menunggu siap: ${belum.map((x) => x.nama).join(', ')}`);
     this.status = 'bermain';
     this.benih = this.alat.acak(0x7fffffff);
-    this.peserta = kursi.map((k) => ({ kerajaan: k.kerajaan, bot: k.bot, tingkat: k.tingkat, nama: k.orang ? k.orang.nama : '' }));
+    this.peserta = kursi.map((k) => ({ kerajaan: k.kerajaan, bot: k.bot, tingkat: k.tingkat, nama: k.orang ? k.orang.nama : '', titik: k.titik }));
+    if (this.peta) this.alat.dimainkan?.(this.peta.kode);
     this.n = 0;
     this.berikut = this.alat.kini() + SELANG;
     this.catatan = [];
@@ -423,7 +484,7 @@ class Ruang {
     a.mengejar = this.n - a.maju > MENGEJAR_USAI;
     a.kirim({
       t: 'mulai', s: a.sesi, benih: this.benih, peserta: this.peserta, saya: a.pihak, aturan: this.aturan,
-      selang: SELANG, langkah: LANGKAH, cap: CAP_SELANG, potret: p ? p.n : 0,
+      selang: SELANG, langkah: LANGKAH, cap: CAP_SELANG, potret: p ? p.n : 0, peta: this.ringkasPeta,
     });
     if (p) {
       const kepala = Buffer.alloc(8);
@@ -559,6 +620,7 @@ class Ruang {
       bot: this.kursi.filter((k) => k.bot).length,
       penonton: this.penonton.length,
       menit: this.status === 'bermain' ? Math.floor(this.n * SELANG / 60_000) : 0,
+      peta: this.peta?.judul ?? '',
     };
   }
 
@@ -567,7 +629,8 @@ class Ruang {
       t: 'ruang', kode: this.kode, nama: this.nama, status: this.status, versi: this.versi, tuan: this.tuan?.id ?? 0,
       slot: this.pemain.length + this.slotKosong,
       aturan: this.aturan,
-      kursi: this.kursi.map((k) => ({ kerajaan: k.kerajaan, bot: k.bot, tingkat: k.tingkat, orang: k.orang?.id ?? 0 })),
+      peta: this.ringkasPeta,
+      kursi: this.kursi.map((k) => ({ kerajaan: k.kerajaan, bot: k.bot, tingkat: k.tingkat, orang: k.orang?.id ?? 0, titik: k.titik })),
       orang: this.anggota.map((a) => ({ id: a.id, nama: a.nama, peran: a.peran, siap: a.siap, hadir: a.hadir })),
     };
   }

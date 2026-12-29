@@ -8,7 +8,7 @@ Rekaman mentah tidak disimpan di repositori. Ambil dulu ke satu folder:
   git clone --depth 1 https://github.com/karolpiczak/ESC-50 esc   (hanya klip berlisensi CC0)
 lalu, dari akar repositori (perlu numpy dan ffmpeg):
   python3 tools/buat_suara.py FOLDER
-Bunyi panah, kentongan, laut, uang, rimba, dan tuah dibuat sendiri tanpa rekaman: python3 tools/buat_suara.py panah (atau kentongan, laut, uang, rimba, tuah)
+Bunyi panah, kentongan, laut, uang, rimba, tuah, dan sandi dibuat sendiri tanpa rekaman: python3 tools/buat_suara.py panah (atau kentongan, laut, uang, rimba, tuah, sandi)
 """
 import functools, glob, os, subprocess, sys
 import numpy as np
@@ -343,6 +343,53 @@ def tuah():
     simpan('tuah_badai_0', potong(np.tanh(1.6 * (angin / np.abs(angin).max() * 0.6 + sambar / np.abs(sambar).max())), 4.4, 1.3), 0.9)
 
 
+def sandi():
+    """Gonggongan anjing, telik sandi menyusup dan terbongkar, serta mantra dukun dan lepasnya; tanpa rekaman."""
+    acak = np.random.default_rng(270)
+    def saring(s, *bentuk):
+        """Jumlah beberapa pita: (frekuensi tengah, lebar dalam oktaf, kuat)."""
+        f = np.maximum(np.fft.rfftfreq(len(s), 1 / R), 1)
+        return np.fft.irfft(np.fft.rfft(s) * sum(k * np.exp(-(np.log2(f / c) / lebar) ** 2) for c, lebar, k in bentuk), len(s))
+    def halus(titik, n):
+        return np.interp(np.arange(n) / n, *zip(*titik))
+    def derau(detik): return acak.normal(0, 1, int(R * detik))
+    def salak(dasar, detik):
+        """Satu salakan: suara serak yang melonjak lalu jatuh, mulutnya membuka seketika."""
+        n = int(R * detik)
+        nada = dasar * halus(((0, 0.7), (0.18, 1.25), (0.45, 1.05), (1, 0.55)), n) * (1 + 0.04 * np.interp(np.arange(n), np.arange(0, n, 180), acak.normal(0, 1, len(range(0, n, 180)))))
+        fase = np.cumsum(nada) / R
+        s = (1 - fase % 1) ** 2 - 0.33 + 0.22 * np.sin(np.pi * fase) + 0.35 * acak.normal(0, 1, n)
+        s = saring(s, (520, 0.55, 1.0), (1150, 0.4, 1.3), (2300, 0.45, 0.7), (3900, 0.5, 0.25)) * halus(((0, 0), (0.06, 1), (0.4, 0.75), (1, 0)), n)
+        return np.tanh(2.4 * s / np.abs(s).max())
+    simpan('gonggong_0', potong(campur([(0, salak(330, 0.17), 1.0), (0.27, salak(350, 0.16), 0.95), (0.62, salak(310, 0.2), 0.9)]), 0.95, 0.12), 0.8)
+    simpan('gonggong_1', potong(campur([(0, salak(300, 0.2), 1.0), (0.38, salak(335, 0.17), 0.9)]), 0.75, 0.12), 0.8)
+
+    def petik(nada, detik, padam=4.0):
+        t = np.arange(int(R * detik)) / R
+        return sum(k * np.sin(2 * np.pi * nada * i * t) * np.exp(-t * padam * (0.6 + 0.4 * i)) for i, k in ((1, 1), (2, 0.5), (3, 0.3), (4.02, 0.16))) * np.clip(t / 0.003, 0, 1)
+    def ketuk(nada, detik=0.12):
+        t = np.arange(int(R * detik)) / R
+        return (np.sin(2 * np.pi * nada * t) + 0.5 * np.sin(2 * np.pi * nada * 2.6 * t)) * np.exp(-t * 42) * np.clip(t / 0.001, 0, 1)
+    # Menyusup: langkah berjingkat, derit pintu, lalu dua petikan rendah yang sumbang.
+    langkah = saring(derau(0.09), (260, 0.8, 1), (1400, 0.7, 0.3)) * np.exp(-np.arange(int(R * 0.09)) / R * 55)
+    jingkat = [(0.16 * i, langkah / np.abs(langkah).max(), 0.3) for i in range(4)]
+    n = int(R * 0.6)
+    derit = saring((np.cumsum(halus(((0, 38), (0.5, 70), (1, 46)), n)) / R % 1 < 0.12) * 1.0, (900, 0.4, 1), (2100, 0.4, 0.6)) * halus(((0, 0), (0.2, 1), (1, 0)), n)
+    simpan('susup_0', potong(campur(jingkat + [(0.6, derit / np.abs(derit).max(), 0.35), (1.05, petik(110, 1.5), 0.7), (1.3, petik(116.5, 1.4), 0.6)]), 2.5, 1.0), 0.75)
+    # Terbongkar: kentongan kecil yang dipukul tergesa-gesa.
+    simpan('telik_terbongkar_0', potong(campur([(w, ketuk(640 if i % 2 else 760), 0.9) for i, w in enumerate((0, 0.09, 0.18, 0.27, 0.36, 0.52, 0.61, 0.7, 0.79))]), 1.0, 0.15), 0.8)
+    # Mantra: bisikan berulang di atas dengung, ditutup dering yang naik.
+    n = int(R * 2.0); t = np.arange(n) / R
+    dengung = sum(np.sin(2 * np.pi * f * t + 1.2 * np.sin(2 * np.pi * g * t)) for f, g in ((98, 5.0), (147, 6.1), (196.5, 4.3)))
+    bisik = saring(derau(2.0), (1500, 0.35, 1), (3000, 0.4, 0.9), (5800, 0.5, 0.3)) * halus([(k / 14, (k % 2) * acak.uniform(0.5, 1)) for k in range(15)], n)
+    dering = [(1.0 + 0.07 * i, petik(520 * 2 ** (i / 5), 0.9, 6), 0.22) for i in range(6)]
+    simpan('sihir_0', potong(campur([(0, np.tanh(dengung / 3 + 0.8 * bisik / np.abs(bisik).max()) * halus(((0, 0), (0.25, 1), (0.7, 0.8), (1, 0)), n), 0.7)] + dering), 2.2, 0.7), 0.75)
+    # Lepas: dering yang sama turun, lalu helaan napas.
+    n = int(R * 0.8)
+    helaan = saring(derau(0.8), (700, 0.7, 1), (1800, 0.6, 0.4)) * halus(((0, 0), (0.2, 1), (1, 0)), n)
+    simpan('sihir_lepas_0', potong(campur([(0.07 * i, petik(1040 / 2 ** (i / 5), 0.9, 6), 0.35) for i in range(6)] + [(0.4, helaan / np.abs(helaan).max(), 0.3)]), 1.5, 0.5), 0.7)
+
+
 # ---------- musik ----------
 def lingkar(bagian, detik):
     """Campur ke stereo sepanjang [detik]; gema di ujung dilipat ke awal supaya ulangannya mulus.
@@ -596,7 +643,7 @@ def tanda_melayu():
 
 if __name__ == '__main__':
     os.makedirs(KELUAR, exist_ok=True)
-    if SUMBER in ('panah', 'kentongan', 'laut', 'uang', 'rimba', 'tuah'):
+    if SUMBER in ('panah', 'kentongan', 'laut', 'uang', 'rimba', 'tuah', 'sandi'):
         globals()[SUMBER]()
         raise SystemExit
     panah()
@@ -605,6 +652,7 @@ if __name__ == '__main__':
     uang()
     rimba()
     tuah()
+    sandi()
     efek()
     tanda_sriwijaya()
     tanda_melayu()

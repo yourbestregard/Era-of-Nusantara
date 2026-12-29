@@ -11,3 +11,6 @@ fun <T> assertEquals(harap: T, nyata: T, pesan: String? = null) {
 fun <T> assertNotEquals(bukan: T, nyata: T, pesan: String? = null) {
     if (bukan == nyata) throw AssertionError(pesan ?: "tidak boleh $nyata")
 }
+fun assertFalse(nilai: Boolean, pesan: String? = null) = assertTrue(!nilai, pesan ?: "harus salah")
+fun assertNull(nilai: Any?, pesan: String? = null) = assertTrue(nilai == null, pesan ?: "harus null, nyata $nilai")
+fun <T : Any> assertNotNull(nilai: T?, pesan: String? = null): T = nilai ?: throw AssertionError(pesan ?: "tidak boleh null")

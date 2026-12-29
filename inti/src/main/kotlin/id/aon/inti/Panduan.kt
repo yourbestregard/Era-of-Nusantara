@@ -24,8 +24,8 @@ object Panduan {
     /** Bab pertama sengaja tentang menang dan kalah: itu yang paling dulu ditanyakan pemain baru. */
     val bab: List<Bab> by lazy {
         listOf(
-            menangKalah(), langkahAwal(), kerajaan(), kendali(), layar(), sumberDaya(), bangunan(), kampung(), pasukan(), kapal(), satuanKhas(),
-            zaman(), tuahCandi(), kehidupanKota(), alam(), bertahan(), menyerang(), tingkatLawan(), timDanDamai(), mainBersama(), kalauBingung(), istilah(),
+            menangKalah(), langkahAwal(), kerajaan(), kendali(), layar(), sumberDaya(), bangunan(), kampung(), pasukan(), kapal(), satuanKhas(), tipuDaya(),
+            zaman(), tuahCandi(), kehidupanKota(), alam(), bertahan(), menyerang(), tingkatLawan(), timDanDamai(), petaBuatan(), mainBersama(), kalauBingung(), istilah(),
         )
     }
 
@@ -297,7 +297,7 @@ object Panduan {
                 "Gajah perang kuat melawan kerumunan dan bangunan.",
                 "Lihat dulu pasukan lawan, lalu latih yang unggul atasnya. Pasukan campuran paling aman.",
             ),
-        ) + Latihan.values().filter { !it.unit.laut && !it.unit.dagang && it.unit.khas == null }.map(::satuan) + listOf(
+        ) + Latihan.values().filter { !it.unit.laut && !it.unit.dagang && it.unit.khas == null && !it.unit.khusus }.map(::satuan) + listOf(
             Butir(
                 "Naik pangkat",
                 Pangkat.values().filter { it.perlu > 0 }.map {
@@ -373,12 +373,69 @@ object Panduan {
                 "Golongan ${u.golongan.nama}.".takeIf { u.khas != null },
                 "Dilatih di ${l.tempat.nama.lowercase()}: ${biaya(l.biaya)}, ${l.lama.roundToInt()} detik.",
                 "Nyawa ${u.nyawa}" + if (u.daya > 0) ", daya serang ${u.daya}; bertambah tiap naik zaman." else "; bertambah tiap naik zaman.",
-                "${if (u == JenisUnit.JUNG_PERANG) "Menembak" else if (u.khas != null) "Menyerang" else "Memanah"} sejauh ${u.jangkau.roundToInt()} petak.".takeIf { u.jarakJauh },
+                "${if (u == JenisUnit.DUKUN) "Merapal" else if (u == JenisUnit.JUNG_PERANG) "Menembak" else if (u.khas != null) "Menyerang" else "Memanah"} sejauh ${u.jangkau.toString().removeSuffix(".0").replace('.', ',')} petak.".takeIf { u.jarakJauh },
                 "Memakan ${u.tempat} tempat tinggal.".takeIf { u.tempat > 1 },
+                "Paling banyak ${l.batas} sekaligus.".takeIf { l.batas > 0 },
             ),
             Contoh.Orang(u),
         )
     }
+
+    private fun tipuDaya() = Bab(
+        "Telik sandi, dukun, dan tabib", "Menyusup, menjaga, menyihir, dan menyembuhkan",
+        listOf(
+            Butir(
+                "Bertugas sendiri-sendiri",
+                "Telik sandi, anjing, dan dukun tidak ikut terpilih dengan tombol Pasukan: ketuk orangnya untuk memilihnya. Tabib ikut, supaya selalu mengiringi pasukanmu.",
+                "Keempatnya tidak merebut kampung dan tidak masuk menara.",
+                "Korbannya selalu diberi tahu: siapa yang mencuri, siapa yang menyihir, dan di mana.",
+            ),
+            satuan(Latihan.TELIK_SANDI),
+            Butir(
+                "Memakai telik sandi",
+                "Ia tampak seperti prajurit kerajaan yang didekatinya, jadi tidak diserang siapa pun. Di layarmu ia bertanda topeng.",
+                "Ketuk pusat kota, lumbung, atau pasar lawan: ia mencuri ${Sandi.PERSEN_CURIAN}% emasnya, paling banyak ${Sandi.CURIAN_TERBANYAK}.",
+                "Barak, dermaga, bengkel, balai tabib, atau menara: bangunannya berhenti bekerja ${Sandi.LAMA_KACAU.toInt()} detik.",
+                "Rumah atau istana: ${Sandi.LAMA_INTIP.toInt()} detik kamu melihat semua yang dilihat lawan, beserta isi gudangnya.",
+                "Ia hanya sekali pakai, dan tidak bisa menembus pagar yang rapat. Cari celahnya.",
+            ),
+            Butir(
+                "Menangkap telik sandi",
+                "Curigai prajurit yang berjalan sendirian ke lumbung. Bila ia tidak menurut saat diketuk, ia bukan orangmu.",
+                "Pilih pasukan, lalu ketuk dia: begitu didekati, penyamarannya terbongkar ${Sandi.LAMA_TERBONGKAR.toInt()} detik dan ia bisa diserang.",
+                "Berlama-lama di dekat menara juga membongkarnya. Yang paling ampuh adalah anjing penjaga.",
+            ),
+            satuan(Latihan.ANJING),
+            Butir(
+                "Menempatkan anjing penjaga",
+                "Taruh di dekat lumbung, pasar, dan pusat kota. Ia mencium telik sandi dan pasukan yang memadamkan obornya sejauh ${Sandi.JARAK_ENDUS.toInt()} petak, lalu menggonggong.",
+                "Telik sandi mati oleh sekali gigit, dan mantra dukun batal bila ia digigit. Melawan prajurit, pendekar, atau gajah ia kalah.",
+                "Ia menjaga satu tempat saja: lawan yang lari jauh tidak dikejar, dan ia kembali ke posnya. Ia tidak bisa merusak bangunan.",
+            ),
+            satuan(Latihan.DUKUN),
+            Butir(
+                "Memakai dukun",
+                "Pilih dukunnya, lalu ketuk seorang lawan. Sesudah mantranya selesai, orang itu menjadi milikmu selama dukunnya hidup.",
+                "Satu dukun hanya mengendalikan satu orang. Ketuk lawan lain untuk berganti; yang lama kembali ke kerajaannya.",
+                "Yang tidak mempan: datu, sesama dukun, bangunan, kapal, dan orang yang sudah dikendalikan.",
+            ),
+            Butir(
+                "Melawan dukun",
+                "Ikuti cahaya hijau dari orangmu yang disihir: di ujungnya ada dukun itu. Begitu ia gugur, orangmu langsung kembali.",
+                "Pemanah dan menara menjangkaunya lebih jauh daripada mantranya. Ia juga kewalahan bila didatangi beberapa orang sekaligus.",
+                "Orang sejauh ${Permainan.JARI_TABIB.toInt()} petak dari balai tabib kerajaannya sendiri kebal dari mantra. Jauh dari kota, tabiblah yang melindungi mereka.",
+                contoh = Contoh.Gedung(JenisBangunan.BALAI_TABIB),
+            ),
+            satuan(Latihan.TABIB),
+            Butir(
+                "Memakai tabib",
+                "Bawa ia bersama pasukanmu: orang sejauh ${JARI_PENGOBATAN.toInt()} petak darinya tidak mempan disihir. Saat pasukanmu menyerang, ia menunggu di belakang mereka.",
+                "Selama ia berhenti, yang terluka di sekitarnya pulih sesudah pertempuran reda, lebih lambat daripada di dekat candi atau balai tabib.",
+                "Orangmu sudah telanjur disihir? Pilih tabibmu, lalu ketuk orang itu. Sesudah ${Pengobatan.LAMA_BEBAS.toInt()} detik didampingi, ia bebas, dan selama itu kalian tidak saling menyerang.",
+                "Ia lambat dan tidak bersenjata, jadi incar tabib lawan lebih dulu bila kamu memakai dukun.",
+            ),
+        ),
+    )
 
     private fun kapal() = Bab(
         "Laut dan kapal", "Menyeberang, menangkap ikan, dan perang laut",
@@ -564,6 +621,7 @@ object Panduan {
                 "Saat muncul \"Kita diserang!\"",
                 "Ketuk kentongan di tepi kanan. Warga berlindung di candi, istana, rumah, atau menara.",
                 "Ketuk tombol Pasukan, lalu ketuk lawan yang datang.",
+                "Muncul \"Emas dicuri!\" atau \"disihir!\"? Itu ulah telik sandi atau dukun; cara menangkalnya ada di babnya sendiri.",
                 "Sesudah aman, ketuk kentongan lagi supaya warga kembali bekerja.",
             ),
             Butir(
@@ -633,6 +691,9 @@ object Panduan {
                     "Pasukannya pulang membela kotanya bila diserang.".takeIf { k.membela },
                     "Memagari kotanya sedikit demi sedikit, dengan gerbang di jalan-jalannya.".takeIf { k.pagar > 0f },
                     "Menyesuaikan jumlah dan jenis pasukannya dengan pasukanmu.".takeIf { k.imbangi },
+                    "Menjaga lumbungnya dengan anjing dan sesekali mengirim telik sandi.".takeIf { k.anjing > 0 && k.dukun == 0 },
+                    "Memakai anjing penjaga, telik sandi, dan dukun, serta memeriksa prajurit yang mencurigakan di kotanya.".takeIf { k.dukun > 0 },
+                    "Melatih tabib begitu mengenal dukun lawan.".takeIf { k.tabib > 0 },
                     "Langsung mengincar candimu, menyerang saat kamu lengah, dan mundur bila kalah jumlah.".takeIf { k.cerdik },
                 ),
             )
@@ -651,6 +712,7 @@ object Panduan {
                 "Yang setim atau berdamai",
                 "Tidak saling menyerang, saling membukakan gerbang, dan melihat apa yang dilihat sekutunya.",
                 "Tuah candi dan cukai selat tidak mengenai sekutu, dan kampung yang memihaknya tidak bisa direbut.",
+                "Sekutumu mengenali telik sandimu, dan tidak bisa disusupi atau disihir. Orang yang sedang kamu sihir kembali kepadanya begitu kalian berdamai.",
                 "Komputer bertingkat ${Kesulitan.values().filter { it.membela }.sortedBy { -it.seranganPertama }.joinToString { it.nama }} mengirim sebagian pasukannya membela kota sekutu yang sepulau.",
             ),
             Butir(
@@ -684,6 +746,40 @@ object Panduan {
         ),
     )
 
+    private fun petaBuatan() = Bab(
+        "Peta lain dan editor peta", "Bermain di luar Nusantara, atau melukis petamu sendiri",
+        listOf(
+            Butir(
+                "Memilih peta",
+                "Tekan \"Ganti peta\" di layar Permainan baru, atau \"Peta buatan\" di layar awal. Ada ${PetaBawaan.RESEP.size} peta bawaan selain Nusantara, peta kiriman para pemain di Komunitas, dan buatanmu sendiri.",
+                "Peta bawaan tidak perlu internet. Peta komunitas diunduh sekali saat dipakai, lalu bisa dimainkan lagi tanpa internet.",
+            ),
+            Butir(
+                "Memilih titik muncul",
+                "Di peta selain Nusantara, kerajaan mana pun boleh muncul di titik mana pun. Ketuk satu titik bernomor untuk tempatmu; tanpa itu permainan belum bisa dimulai.",
+                "Untuk menempatkan lawan, ketuk kerajaannya di deret bawah peta, lalu ketuk titiknya. Yang tidak ditempatkan mendapat titik sendiri.",
+                contoh = Contoh.Gedung(JenisBangunan.CANDI),
+            ),
+            Butir(
+                "Melukis peta",
+                "Tekan \"Buat peta baru\", lalu pilih ukuran dan dasarnya: tanah kosong, laut kosong, atau salah satu dari ${GayaPeta.values().size} gaya yang disusun game.",
+                "Satu jari melukis dengan alat yang dipilih, dua jari menggeser dan memperbesar. \"Cermin\" melukis di sisi lain sekaligus, supaya semua pemain mendapat tanah yang sama.",
+                "Taruh titik muncul dengan alat \"Titik\", ${StandarPeta.TITIK_MIN} sampai ${StandarPeta.TITIK_MAKS} buah. Kampung merdeka boleh ada, boleh tidak. Ketuk titik atau kampung yang sudah ada untuk menghapusnya.",
+            ),
+            Butir(
+                "Syarat minimum",
+                "Tiap titik muncul perlu tanah kering, lahan membangun, paling sedikit ${StandarPeta.BAHAN.getValue(Sumber.KAYU)} petak pohon, ${StandarPeta.BAHAN.getValue(Sumber.MAKANAN)} semak makanan, ${StandarPeta.BAHAN.getValue(Sumber.EMAS)} emas, dan ${StandarPeta.BAHAN.getValue(Sumber.BATU)} batu di sekitarnya, dan semua titik harus bisa saling didatangi.",
+                "Tombol di kanan atas editor menunjukkan yang masih kurang. \"Lengkapi otomatis\" menambahkannya, dan hasilnya bisa diurungkan.",
+                contoh = Contoh.Hasil(Sumber.KAYU),
+            ),
+            Butir(
+                "Mengirim ke komunitas",
+                "Buka menu editor, pilih \"Kirim ke komunitas\", lalu isi judul dan nama pembuatnya. Petanya langsung bisa dimainkan semua orang, sendiri maupun bersama.",
+                "Semua orang membaca judul dan nama itu, jadi jangan menulis data pribadi. Petamu bisa diperbarui atau dihapus kapan saja lewat Buatanku.",
+            ),
+        ),
+    )
+
     private fun mainBersama() = Bab(
         "Main bersama", "Bermain dengan orang lain lewat internet",
         listOf(
@@ -697,6 +793,7 @@ object Panduan {
                 "Membuat room",
                 "Pembuatnya menjadi pemilik room. Ia mengatur banyaknya slot pemain, kerajaan yang boleh dipilih, kerajaan yang dimainkan komputer (bot), dan tingkat bot.",
                 "Ketuk sebuah kerajaan di peta untuk mengaturnya: boleh dipilih, bot, atau tidak ikut. Pilihan permainan, seperti kabut perang, juga diatur olehnya.",
+                "\"Ganti peta\" memindahkan room ke peta bawaan atau peta komunitas. Pemain lain mengunduhnya sendiri, dan tiap pemain memilih titik munculnya di peta.",
                 "Pemilik room bisa mengeluarkan orang dengan tombol ✕ di samping namanya. Bila pemiliknya pergi, orang lain di room menggantikannya.",
             ),
             Butir(
@@ -773,6 +870,8 @@ object Panduan {
             Butir("Upeti", "Pemberian emas sebagai tanda persahabatan."),
             Butir("Kentongan", "Alat bunyi dari kayu atau bambu yang dipukul sebagai tanda bahaya."),
             Butir("Hulubalang dan Senapati", "Pangkat pasukan yang sudah banyak mengalahkan lawan."),
+            Butir("Telik sandi", "Mata-mata. Sandi berarti rahasia."),
+            Butir("Dukun", "Orang yang dipercaya menguasai mantra dan pengobatan. Di game ini kekuatannya rekaan."),
             Butir("Jung", "Kapal layar besar buatan Nusantara bertiang lebih dari satu, dipakai berdagang dan mengangkut pasukan."),
             Butir("Lancaran", "Kapal dayung berlayar yang ramping dan cepat, disebut dalam banyak hikayat Melayu dan Jawa."),
             Butir("Cetbang", "Meriam kecil dari perunggu yang dipakai kapal-kapal Majapahit."),

@@ -123,14 +123,14 @@ internal class Pertahanan(private val p: Permainan) {
 
     fun majukanMenara(detik: Float) {
         for (s in p.pihak) for (b in s.gedung) {
-            if (b.jenis != JenisBangunan.MENARA || b.runtuh || !b.selesai) continue
+            if (b.jenis != JenisBangunan.MENARA || b.runtuh || !b.selesai || b.kacau > 0f) continue
             b.lamaTembak = minOf(JEDA_MENARA, b.lamaTembak + detik)
             if (b.lamaTembak < JEDA_MENARA) continue
             val jangkau = jangkauan(b, s.nomor)
             val cx = b.x + 0.5f
             val cy = b.y + 0.5f
             val sasaran = ArrayList<Warga>()
-            p.lawanSekitar(s.nomor, cx, cy, jangkau) { o, _ -> sasaran.add(o) }
+            p.lawanSekitar(s.nomor, cx, cy, jangkau) { o, _ -> if (o.asal != s.nomor || !p.pengobatan.ditahan(o)) sasaran.add(o) }
             // Yang bersenjata lebih dulu, lalu yang terdekat.
             sasaran.sortWith(compareBy<Warga> { hypot(it.x - cx, it.y - cy) + if (it.tempur) 0f else jangkau }.thenBy { it.id })
             if (sasaran.isEmpty()) sasaran.add(p.rimba.harimauDekat(cx, cy, jangkau) ?: continue)
@@ -208,7 +208,7 @@ internal class Pertahanan(private val p: Permainan) {
     fun kentongan(s: Pihak, nyala: Boolean) {
         if (s.berlindung == nyala) return
         s.berlindung = nyala
-        s.unit.filter { !it.prajurit && !it.pegawai }.forEach { w ->
+        s.unit.filter { !it.prajurit && !it.pegawai && it.asal < 0 }.forEach { w ->
             if (nyala) {
                 if (w.didalam != null) return@forEach
                 w.lindung = true

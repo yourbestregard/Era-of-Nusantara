@@ -27,6 +27,9 @@ class Catatan {
     /** Serangan yang datang dari gelap. */
     var sergapan = 0
         internal set
+    /** Emas yang dibawa pulang telik sandinya. */
+    var curian = 0
+        internal set
     /** Kapan kerajaannya runtuh, dalam detik; kurang dari nol = masih berdiri. */
     var runtuh = -1f
         internal set
@@ -45,15 +48,16 @@ class Catatan {
 
     internal fun tulis(k: Penulis) {
         for (n in terkumpul) k.bulat(n)
-        for (n in intArrayOf(niaga, mengalahkan, merobohkan, gugur, dilatih, membangun, kampung, harimau, sergapan)) k.bulat(n)
+        for (n in intArrayOf(niaga, mengalahkan, merobohkan, gugur, dilatih, membangun, kampung, harimau, sergapan, curian)) k.bulat(n)
         k.pecahan(runtuh)
         k.daftar(titik)
     }
 
-    internal fun baca(k: Pembaca) {
+    internal fun baca(k: Pembaca, bersandi: Boolean) {
         for (i in terkumpul.indices) terkumpul[i] = k.bulat()
         niaga = k.bulat(); mengalahkan = k.bulat(); merobohkan = k.bulat(); gugur = k.bulat(); dilatih = k.bulat()
         membangun = k.bulat(); kampung = k.bulat(); harimau = k.bulat(); sergapan = k.bulat()
+        if (bersandi) curian = k.bulat()
         runtuh = k.pecahan()
         titik.clear()
         titik.addAll(k.daftar())
@@ -123,6 +127,7 @@ class Gelar internal constructor(val nama: String, val sebab: String) {
                 nilai(30) { it.membangun } to Gelar("Pembangun Negeri", "mendirikan ${c.membangun} bangunan"),
                 nilai(6000) { it.terkumpul[Sumber.MAKANAN.ordinal] } to Gelar("Pengisi Lumbung", "mengumpulkan ${c.terkumpul[Sumber.MAKANAN.ordinal]} makanan"),
                 nilai(4) { it.harimau } to Gelar("Penakluk Harimau", "mengalahkan ${c.harimau} harimau"),
+                nilai(400) { it.curian } to Gelar("Mata-mata Ulung", "mencuri ${c.curian} emas dari lumbung lawan"),
                 nilai(20) { it.sergapan } to Gelar("Bayangan Malam", "${c.sergapan} kali menyergap dari kegelapan"),
             )
             val (n, gelar) = calon.maxByOrNull { it.first }!!

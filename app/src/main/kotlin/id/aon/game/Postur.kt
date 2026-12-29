@@ -13,6 +13,10 @@ enum class Postur(val tengah: Float, val lebar: Float, val tinggi: Float, val la
     GAJAH(0.6f, 0.55f, 1.55f, 7f),
     BERKUDA(0.5f, 0.42f, 1.25f, 7f),
     HARIMAU(0.32f, 0.42f, 0.7f, 13f),
+    /** Selalu berlari, jadi satu putaran kakinya panjang. */
+    ANJING(0.2f, 0.3f, 0.56f, 6.5f),
+    /** Tingginya sampai puncak tongkatnya. */
+    DUKUN(0.24f, 0.27f, 0.98f, 14f),
     /** Empat orang yang memanggul balok pendobrak. */
     REGU(0.28f, 0.62f, 0.72f, 14f);
 
@@ -23,11 +27,13 @@ enum class Postur(val tengah: Float, val lebar: Float, val tinggi: Float, val la
             j == JenisUnit.GAJAH -> GAJAH
             j == JenisUnit.DATU -> DATU
             j == JenisUnit.HARIMAU -> HARIMAU
+            j == JenisUnit.ANJING -> ANJING
+            j == JenisUnit.DUKUN -> DUKUN
             else -> ORANG
         }
 
-        /** Arah hadap yang paling jelas untuk ikon: kapal dari samping, kuda dan balok serong, yang lain dari depan. */
-        fun arahIkon(j: JenisUnit) = if (j.laut) 7 else when (dari(j)) { BERKUDA, REGU -> 0; else -> 1 }
+        /** Arah hadap yang paling jelas untuk ikon: kapal dari samping, kuda, anjing, dan balok serong, yang lain dari depan. */
+        fun arahIkon(j: JenisUnit) = if (j.laut) 7 else when (dari(j)) { BERKUDA, REGU, ANJING -> 0; else -> 1 }
     }
 }
 

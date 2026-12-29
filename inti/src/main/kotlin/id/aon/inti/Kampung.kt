@@ -131,7 +131,7 @@ internal class Perkampungan(private val p: Permainan) {
     private fun kuasai(k: Kampung, detik: Float) {
         hadir.fill(0)
         p.sekitar(k.x, k.y, Kampung.JARI) { w ->
-            if (w.nyawa > 0 && !w.tidur && !w.pegawai && w.tempur && !w.jenis.laut && hypot(w.x - k.x, w.y - k.y) <= Kampung.JARI) hadir[w.pihak]++
+            if (w.nyawa > 0 && !w.tidur && !w.pegawai && w.tempur && !w.jenis.laut && !w.jenis.khusus && hypot(w.x - k.x, w.y - k.y) <= Kampung.JARI) hadir[w.pihak]++
         }
         k.bentrok = hadir.indices.any { a -> hadir[a] > 0 && hadir.indices.any { b -> hadir[b] > 0 && p.bermusuhan(a, b) } }
         if (k.bentrok) return

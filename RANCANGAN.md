@@ -41,7 +41,7 @@ Didahulukan karena menara, gajah, pusaka, dan kisah semuanya bergantung padanya.
 | Menara | **Menara jaga** kayu yang memanah; lebih jauh bila diisi orang |
 | Tembok dan gerbang | **Pagar kayu** lalu **benteng bata**, ditarik dengan jari dari titik ke titik; gerbang terbuka sendiri untuk kawan dan jalan tetap tersambung |
 | Lonceng kota dan berlindung | ★ **Kentongan**: satu ketukan, semua warga, perempuan, dan anak masuk candi, istana, rumah, atau menara; ketuk lagi dan semua kembali ke pekerjaan semula |
-| Biksu menyembuhkan | **Balai tabib**: menyembuhkan yang mendekat |
+| Biksu menyembuhkan | **Balai tabib**: menyembuhkan yang mendekat; **tabib** mengiringi pasukan (tahap 27) |
 
 ## Tahap 19: seluruh Nusantara (dipilih pemilik 2026-12-27, selesai di PR #5)
 Satu peta berisi semua pulau besar dan sedang. Ukuran pulau **simbolis**: Jawa, Bali, dan pulau-pulau di Nusa Tenggara dan Maluku diperbesar supaya setiap kerajaan muat membangun kota; letak dan arahnya tetap menurut sejarah.
@@ -164,6 +164,22 @@ Tuah membantu memenangkan pertempuran, bukan menjatuhkan kota: bangunan pusat da
 Kejadiannya rekaan, namanya punya dasar: Prasasti Telaga Batu dan ketujuh kepala naganya; Waprakeswara dan sedekah sapi di yupa Kutai; Sumpah Palapa di Pararaton; mata air Tirta Empul (abad ke-10); makan adat orom sasadu orang Sahu; Nunusaku sebagai asal-usul orang Seram; lulik (keramat) dalam bahasa Tetun; kabuyutan dalam Amanat Galunggung; dongeng seribu candi di Prambanan; pamor Luwu dan Sawerigading dari La Galigo; benteng Somba Opu; Gapi, nama lama Ternate; arus Selat Gonsalu di Larantuka; kuda sandel Sumba dan kuda Bima (*jara*). Kabut Ipoh, Pagar Ulin, Tameng Rinjani, Angin Barat, dan Badai Teluk Berau disusun dari kekayaan alam daerahnya.
 
 **Komputer** memakai tuahnya di semua tingkat (Mudah lebih jarang menimbang dan menunggu gerombolan yang lebih besar): menyerang gerombolan atau kota yang sedang diserbunya, melindungi kota atau penyerbunya, atau memulihkan yang banyak terluka. Bila perang sudah berlarut, tuahnya disimpan untuk menembus kota lawan. Tingkat Sulit ke atas menyingkirkan pasukannya selama aba-aba.
+
+## Tahap 27: telik sandi, anjing penjaga, dukun, dan tabib (dipilih pemilik 2026-12-28 dan 2026-12-29)
+Diilhami mata-mata, anjing, dan Yuri di Red Alert 2, dengan nama dan aturan sendiri. Ketiganya saling mengunci: anjing menangkap telik sandi dan mengganggu dukun, sedangkan prajurit biasa mengalahkan anjing. Korbannya selalu diberi tahu, jadi tidak ada kerugian yang tidak jelas sebabnya.
+
+| Satuan | Gunanya | Penangkalnya |
+|---|---|---|
+| ★ **Telik sandi** (barak, Kedatuan, paling banyak 3) | Tampak sebagai prajurit kerajaan yang didekatinya. Sekali pakai: mencuri 15% emas (paling banyak 250), menghentikan barak, dermaga, bengkel, balai tabib, atau menara 45 detik, atau mengintip kota 60 detik | Anjing (6 petak, seketika), menara (5 petak, 3 detik), pasukan yang disuruh memeriksanya (4 petak), pagar yang rapat |
+| ★ **Anjing penjaga** (barak, Wanua, paling banyak 5) | Menerkam telik sandi, menggonggong bila ada penyergap yang obornya padam, membatalkan mantra | Semua pasukan; ia tidak mengejar lebih dari 10 petak dari posnya dan tidak bisa merusak bangunan atau kapal |
+| ★ **Dukun** (balai tabib, Kemaharajaan, paling banyak 3) | Sesudah merapal 3,6 detik dari 4,5 petak, satu orang lawan berpindah pihak selama dukunnya hidup | Pemanah dan menara (jangkauannya lebih jauh), didatangi beberapa orang sekaligus, anjing, tabib, dan balai tabib: orang sejauh 6 petak dari balai tabib sendiri kebal |
+| ★ **Tabib** (balai tabib, Kedatuan, paling banyak 3) | Orang sendiri sejauh 4 petak darinya kebal dari mantra; selama ia berhenti yang terluka pulih 1,5% tiap detik sesudah pertempuran reda; yang sudah dikendalikan bebas sesudah 5 detik didampingi, dan selama itu tidak saling menyerang dengan orang sekerajaannya | Diserang lebih dulu: ia lambat, tidak bersenjata, dan nyawanya sedikit. Tanpa dukun di pihak lawan, biayanya lebih baik untuk prajurit |
+
+- Datu, sesama dukun, bangunan, kapal, dan orang yang sudah dikendalikan tidak bisa disihir. Rancangan awalnya menyebut biksu sebagai penangkal. Pemilik tidak menghendaki nama itu dan memilih **Tabib** (2026-12-29); di dalam kota tugasnya dipegang balai tabib.
+- Yang membela diri dari penyamar punya satu petunjuk: prajurit yang berjalan sendirian ke lumbung dan tidak menurut saat diketuk.
+- **Keseimbangan** (pertarungan percobaan antarkelompok kecil): dukun menguntungkan melawan gajah dan pemanah, seimbang di kelompok kecil, dan rugi melawan prajurit yang banyak. Anjing di garis depan merugikan pemiliknya. Tabib menghapus keuntungan dukun dengan biaya yang kira-kira sama (dua dukun dan tiga prajurit menang 14 dari 14 melawan tiga gajah, tetapi 0 dari 14 bila gajahnya didampingi tabib), sedangkan melawan pasukan tanpa dukun ia sedikit merugikan (menang 8 dari 14 melawan delapan prajurit yang ditambah tabib). Dukun yang didampingi cukup pasukan tetap menang.
+- **Komputer:** Mudah tidak memakai semuanya. Sedang memelihara seekor anjing dan sesekali mengirim telik sandi. Sulit dan Sangat Sulit menambah anjing, memakai dukun, mengincar dukun lawan, dan mencurigai prajurit asing yang berlama-lama di dekat pasukannya. Begitu mengenal dukun lawan, Sulit melatih seorang tabib dan Sangat Sulit dua; tabibnya mengiringi gelombang dan mendatangi orangnya yang disihir.
+- Telik sandi (juga *telik*) adalah sebutan Jawa untuk mata-mata. Angka dan kejadiannya rekaan.
 
 ## Tahap 24: kabut, malam, dan musim (dipilih pemilik 2026-12-28)
 - **Kabut perang** seperti AoE II: yang belum didatangi gelap, yang sudah ditinggalkan meredup dengan bangunan yang pernah dilihat. Letak semua kerajaan dan kampung tetap tertulis di peta besar, sebab pemain memilih lawannya sendiri dari sana. Komputer memakai kabut yang sama: ia hanya menyerang yang pernah dilihatnya. Bisa dimatikan sebelum bermain.

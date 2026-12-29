@@ -55,8 +55,9 @@ class Kabut internal constructor(private val p: Permainan) {
         jauh = if (!gelap) terang else if (jauh === terang) IntArray(terang.size) else jauh.also { it.fill(0) }
         for (s in p.pihak) {
             if (s.kalah) continue
-            // Yang berdamai melihat apa pun yang ia lihat.
-            val bit = p.hubungan.kawan[s.nomor]
+            // Yang berdamai melihat apa pun yang ia lihat, begitu pula yang mengintipnya lewat telik sandi.
+            var bit = p.hubungan.kawan[s.nomor]
+            for (o in p.pihak) if (!o.kalah && o.mengintip[s.nomor] > 0f) bit = bit or p.hubungan.kawan[o.nomor]
             fun lihat(x: Int, y: Int, jari: Int) {
                 sorot(jauh, x, y, jari, bit)
                 if (gelap) sorot(terang, x, y, (jari * MALAM + 0.5f).toInt(), bit)
@@ -102,8 +103,9 @@ class Kabut internal constructor(private val p: Permainan) {
     /** Kerajaan mana saja yang memergoki [w] yang berjalan tanpa obor. */
     private fun penglihat(w: Warga): Int {
         var hasil = p.hubungan.kawan[w.pihak]
-        p.sekitar(w.x, w.y, JARAK_PERGOK) { o ->
-            if (o.nyawa > 0 && !o.tidur && hypot(o.x - w.x, o.y - w.y) <= JARAK_PERGOK) hasil = hasil or p.hubungan.kawan[o.pihak]
+        p.sekitar(w.x, w.y, Sandi.JARAK_ENDUS) { o ->
+            // Anjing menciumnya dari jauh, walaupun gelap.
+            if (o.nyawa > 0 && !o.tidur && hypot(o.x - w.x, o.y - w.y) <= if (o.jenis == JenisUnit.ANJING) Sandi.JARAK_ENDUS else JARAK_PERGOK) hasil = hasil or p.hubungan.kawan[o.pihak]
         }
         for (s in p.pihak) {
             val bit = p.hubungan.kawan[s.nomor]
@@ -164,7 +166,7 @@ class Kabut internal constructor(private val p: Permainan) {
         /** Jarak pandang di siang hari, dalam petak. */
         fun jari(w: Warga) = when {
             w.jenis.laut -> if (w.jenis == JenisUnit.PERAHU) 7 else 10
-            w.jenis.khas?.berkuda == true -> 10
+            w.jenis.khas?.berkuda == true || w.jenis == JenisUnit.ANJING -> 10
             w.jenis.jarakJauh -> 9
             w.tempur -> 8
             else -> 7
@@ -206,7 +208,7 @@ val Permainan.bisaPadamkanObor get() = saatObor
 internal fun Permainan.padamkan(regu: List<Warga>, padam: Boolean): Int {
     if (!bisaPadamkanObor) return 0
     var n = 0
-    for (w in regu) if (w.tempur && !w.pegawai && w.padam != padam) {
+    for (w in regu) if (w.tempur && !w.pegawai && w.jenis != JenisUnit.ANJING && w.padam != padam) {
         w.padam = padam
         // Yang sedang dilihat lawannya tetap terlihat sampai pandangan dihitung lagi.
         w.tampakOleh = -1

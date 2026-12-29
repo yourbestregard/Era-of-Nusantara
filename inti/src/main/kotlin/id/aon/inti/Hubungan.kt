@@ -235,7 +235,7 @@ class Statistik internal constructor(p: Permainan, val nomor: Int) {
     val penduduk = if (kalah) 0 else s.penduduk
     val kapasitas = if (kalah) 0 else s.kapasitas
     val warga = hidup.count { !it.prajurit }
-    val pasukan = hidup.count { it.tempur && !it.jenis.laut }
+    val pasukan = hidup.count { (it.tempur || it.jenis.khusus) && !it.jenis.laut }
     val kapal = hidup.count { it.jenis.laut }
     val bangunan = s.gedung.count { it.selesai && !it.runtuh && !it.jenis.dinding }
     val kampung = p.kampung.count { it.pemegang == nomor }

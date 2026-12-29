@@ -40,14 +40,22 @@ enum class Kesulitan(
     val pedagang: Int = 1,
     /** Kelipatan waktu serangan pertama ketika kotanya mulai dipagari; 0 = tidak pernah. */
     val pagar: Float = 0f,
+    /** Anjing penjaga, dukun, dan tabib yang ingin dimilikinya; tabib hanya sesudah ia mengenal dukun lawan. */
+    val anjing: Int = 0,
+    val dukun: Int = 0,
+    val tabib: Int = 0,
+    /** Detik antara dua telik sandi yang dikirimnya; 0 = tidak pernah. */
+    val telik: Float = 0f,
+    /** Sekian detik seorang telik sandi di dekat pasukannya sebelum ia curiga; 0 = tidak pernah curiga sendiri. */
+    val curiga: Float = 0f,
 ) {
     // Modal dan kecepatan kerja semua tingkat sama dengan pemain; bedanya hanya kecerdasan.
     MUDAH(1, "Mudah", 720f, 3, 6, 9, 2, 1, 1, 2f, 780f, 1500f),
-    SEDANG(0, "Sedang", 420f, 5, 12, 12, 3, 1, 2, 1.5f, 480f, 900f, membela = true, menara = 1, perahu = 1, kapalPerang = 1, kampung = 2, pedagang = 2, pagar = 1.6f),
-    SULIT(2, "Sulit", 330f, 5, 18, 18, 4, 2, 3, 0.5f, 360f, 720f, membela = true, imbangi = true, menara = 2, perahu = 2, kapalPerang = 3, kampung = 3, pedagang = 3, pagar = 1.5f),
+    SEDANG(0, "Sedang", 420f, 5, 12, 12, 3, 1, 2, 1.5f, 480f, 900f, membela = true, menara = 1, perahu = 1, kapalPerang = 1, kampung = 2, pedagang = 2, pagar = 1.6f, anjing = 1, telik = 330f),
+    SULIT(2, "Sulit", 330f, 5, 18, 18, 4, 2, 3, 0.5f, 360f, 720f, membela = true, imbangi = true, menara = 2, perahu = 2, kapalPerang = 3, kampung = 3, pedagang = 3, pagar = 1.5f, anjing = 2, dukun = 1, tabib = 1, telik = 240f, curiga = 14f),
     SANGAT_SULIT(
         3, "Sangat Sulit", 240f, 6, 24, 20, 5, 3, 4, 0.25f, 300f, 600f, tambahGelombang = 4,
-        membela = true, imbangi = true, cerdik = true, menara = 3, perahu = 3, kapalPerang = 5, kampung = 5, pedagang = 4, pagar = 1.7f,
+        membela = true, imbangi = true, cerdik = true, menara = 3, perahu = 3, kapalPerang = 5, kampung = 5, pedagang = 4, pagar = 1.7f, anjing = 3, dukun = 2, tabib = 2, telik = 170f, curiga = 8f,
     ),
 }
 
@@ -75,6 +83,7 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
     internal val juruPagar = JuruPagar(permainan, s)
     internal val pengawal = PengawalDatu(permainan, s)
     internal val juruTuah = JuruTuah(permainan, s)
+    internal val juruSandi = JuruSandi(permainan, s)
     internal val juruDamai = JuruDamai(permainan, s)
 
     fun pikir(detik: Float) {
@@ -102,6 +111,7 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
         perantau.pikir(menahan, siaga())
         if (permainan.berpihak) juruDamai.pikir(siaga())
         serbu()
+        juruSandi.pikir(lawan, menahan || pasukan().size < tingkat.gelombangPertama)
     }
 
     /** Penyerbu yang berjalan di malam hari memadamkan obornya, supaya lawannya terlambat bersiap. */
@@ -134,7 +144,7 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
     }
 
     /** Pasukan darat yang bisa disuruh menyerang atau bertahan; datu tinggal di kotanya. */
-    private fun pasukan(o: Pihak = s) = o.unit.filter { it.tempur && !it.jenis.laut && it.nyawa > 0 && it.jenis != JenisUnit.DATU }
+    private fun pasukan(o: Pihak = s) = o.unit.filter { it.berbaris && it.nyawa > 0 }
 
     private fun menganggur(w: Warga) =
         !w.prajurit && !w.pegawai && !w.lindung && w.tugas == null && w.proyek == null && w.incaran == null && !w.berjalan
@@ -174,8 +184,8 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
                 s.stok[Sumber.KAYU.ordinal] >= JenisBangunan.ISTANA.kayu &&
                 s.stok[Sumber.BATU.ordinal] >= JenisBangunan.ISTANA.batu -> JenisBangunan.ISTANA
             menaraPerlu() -> JenisBangunan.MENARA
-            // Pasukan yang pulang terluka cepat pulih.
-            tingkat.imbangi && berdiri(JenisBangunan.ISTANA) > 0 && s.zaman >= JenisBangunan.BALAI_TABIB.zaman &&
+            // Pasukan yang pulang terluka cepat pulih, dan dukunnya dilatih di sana.
+            tingkat.imbangi && (berdiri(JenisBangunan.ISTANA) > 0 || s.zaman == Zaman.KEMAHARAJAAN) && s.zaman >= JenisBangunan.BALAI_TABIB.zaman &&
                 berdiri(JenisBangunan.BALAI_TABIB) == 0 && s.stok[Sumber.KAYU.ordinal] >= JenisBangunan.BALAI_TABIB.kayu &&
                 s.stok[Sumber.BATU.ordinal] >= JenisBangunan.BALAI_TABIB.batu -> JenisBangunan.BALAI_TABIB
             // Hanya dari kelebihan, untuk meramaikan kotanya.
@@ -402,7 +412,7 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
         val hemat = armada.butuhKayu(this.lawan, besarGelombang) || perantau.menungguPasar()
         val sisih = if (perluBengkel()) JenisBangunan.BENGKEL.kayu else 0
         fun punya(l: Latihan) = s.unit.count { it.jenis == l.unit } + s.gedung.sumOf { b -> b.daftarLatih.count { it == l } }
-        return Latihan.values().filter { it.tempat == JenisBangunan.BARAK && it.milik(s.kerajaan.kode) && s.zaman >= it.zaman && bobot(it) > 0f && !(it.kayu > 0 && (hemat || sisih > 0 && s.stok[Sumber.KAYU.ordinal] < sisih + it.kayu)) }
+        return Latihan.values().filter { it.tempat == JenisBangunan.BARAK && !it.unit.khusus && it.milik(s.kerajaan.kode) && s.zaman >= it.zaman && bobot(it) > 0f && !(it.kayu > 0 && (hemat || sisih > 0 && s.stok[Sumber.KAYU.ordinal] < sisih + it.kayu)) }
             .sortedBy { (punya(it) + 1) / bobot(it) }
     }
 
@@ -494,7 +504,7 @@ internal class Komputer(private val permainan: Permainan, private val s: Pihak) 
         val keCandi = tingkat.cerdik || permainan.waktu >= tingkat.seranganPertama * 2
         val datu = lawan.datu?.takeIf { tingkat.imbangi && it.nyawa > 0 && it.didalam == null && permainan.tampak(it, s.nomor) }
         for (w in s.unit) {
-            if (!w.menyerbu || w.jenis.laut || w.naikKe != null || w.diKapal != null || juruTuah.sedangMenyingkir(w)) continue
+            if (!w.menyerbu || w.jenis.laut || w.jenis.khusus || w.naikKe != null || w.diKapal != null || juruTuah.sedangMenyingkir(w)) continue
             // Gugurnya datu mengakhiri perang: yang melihatnya tidak membuang waktu dengan bangunan.
             if (datu != null && w.incaran == null && hypot(datu.x - w.x, datu.y - w.y) <= JARI_DATU && permainan.bisaMelawan(w, datu)) {
                 permainan.suruhSerang(listOf(w), datu, null)

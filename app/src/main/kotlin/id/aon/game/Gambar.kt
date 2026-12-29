@@ -27,7 +27,7 @@ class Gambar(private val aset: AssetManager) {
         }.also { tembolok.put(kunci, it) }
 
         /** Gambar yang sama dengan warna kain kerajaan [rupa]. */
-        fun warnai(rupa: RupaKerajaan) = if (rupa.pewarna == null) this else Sprite(nama, jangkarX, jangkarY, lebar, tinggi, rupa.pewarna, rupa.kode)
+        fun warnai(rupa: RupaKerajaan, pewarna: Pewarna? = rupa.pewarna) = if (pewarna == null) this else Sprite(nama, jangkarX, jangkarY, lebar, tinggi, pewarna, rupa.kode)
 
         /**
          * Bagian bitmap yang tidak tembus pandang. Hanya ini yang perlu digambar: tepi kosong tetap
@@ -129,12 +129,26 @@ class Gambar(private val aset: AssetManager) {
             JenisUnit.PEMANAH to pasukan("pemanah", 12),
             JenisUnit.PENDEKAR to pasukan("pendekar", 12),
             JenisUnit.GAJAH to pasukan("gajah", 8),
+            // Telik sandi tidak pernah menyerang, jadi ia hanya berdiri.
+            JenisUnit.TELIK_SANDI to khusus("telik_sandi") { _, a -> "telik_sandi_0_$a" },
+            JenisUnit.ANJING to khusus("anjing") { f, a -> "serang_anjing_${f}_$a" },
+            JenisUnit.DUKUN to khusus("dukun") { f, a -> "serang_dukun_${f}_$a" },
+            JenisUnit.TABIB to khusus("tabib") { f, a -> "serang_tabib_${f}_$a" },
         ) + datu() + khas(laut = false) { k, j ->
             Pasukan(
                 asli(9) { f, a -> "${k}_${f}_$a" }, asli(if (Postur.dari(j) == Postur.ORANG) 12 else 8) { f, a -> "serang_${k}_${f}_$a" },
                 asli(3) { f, a -> "rebah_${k}_${f}_$a" }, Array(8) { this@Gambar["jasad_${k}_$it"] },
             )
         }
+
+        private fun merah(nama: String) = this@Gambar[nama].warnai(rupa, rupa.pewarnaMerah)
+        /** Satuan yang gambarnya dipakai semua kerajaan; kainnya merah sebelum diganti. */
+        private fun khusus(nama: String, serang: (Int, Int) -> String) = Pasukan(
+            Array(9) { f -> Array(8) { a -> merah("${nama}_${f}_$a") } }, Array(8) { f -> Array(8) { a -> merah(serang(f, a)) } },
+            Array(3) { f -> Array(8) { a -> merah("rebah_${nama}_${f}_$a") } }, Array(8) { merah("jasad_${nama}_$it") },
+        )
+        /** Anjing yang sedang berjaga duduk. */
+        val anjingDuduk = Array(8) { merah("anjing_duduk_$it") }
 
         /** Penguasa kerajaan ini, sudah berwarna kerajaannya; kampung merdeka tidak punya. */
         private fun datu(): Map<JenisUnit, Pasukan> {

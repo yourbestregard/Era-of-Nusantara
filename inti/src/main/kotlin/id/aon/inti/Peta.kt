@@ -216,6 +216,12 @@ class Peta(
 
     fun pulau(p: Int) = nomorPulau[p]
 
+    /** Hanya untuk kanvas editor ([Rancangan]): petak [p] menjadi [m] dengan endapan [s]. */
+    internal fun lukis(p: Int, m: Medan, s: Sumber?) {
+        if (petak[p] != m) { petak[p] = m; berubah.add(p) }
+        endapan[p] = s
+    }
+
     /** Tandai petak-petak yang ditempati bangunan. */
     internal fun tutup(x: Int, y: Int, setengahX: Int, setengahY: Int) {
         for (dy in -setengahY..setengahY) for (dx in -setengahX..setengahX) tertutup[(y + dy) * lebar + x + dx] = true
