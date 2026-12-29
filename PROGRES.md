@@ -31,7 +31,7 @@ Rancangan:
 - [ ] APK dirakit di PR
 - [ ] Dicoba di HP
 
-## Selesai di PR #25, ditunda pemilik: cheat diperbarui (permintaan pemilik 2026-12-29 18:09)
+## Di `main` (PR #25), menunggu dicoba di HP: cheat diperbarui (permintaan pemilik 2026-12-29 18:09)
 **Cabang:** `claude/project-thread-s77vww`. Cheat tetap hanya untuk main sendiri, tidak di room. Bersinggungan dengan `claude/project-thread-kp3dq5` (tanpa musik) hanya di layar Pengaturan. `Keadaan.VERSI` naik menjadi 16; simpanan lama tetap terbuka.
 
 - [x] Kata sandi `yourbestregard`, papan ketiknya huruf, cukup diketik sekali selama game terbuka
@@ -43,10 +43,10 @@ Rancangan:
 - [x] Dipotret lewat Robolectric, catatan rilis
 - [x] Cabang tanpa musik disatukan ke sini supaya terbit sekali (pilihan pemilik 2026-12-29 18:19)
 - [x] APK dirakit di PR #25
-- [ ] Digabung ke `main`: pemilik memilih "Tunda dulu" (2026-12-29 18:42); jangan digabung sebelum ia mengizinkan. PR #24 ikut menunggu
+- [x] Digabung ke `main`: sempat ditunda pemilik (2026-12-29 18:42), lalu ia menyetujui urutan "terbitkan dulu cheat, game tanpa musik, tombol peta, dan bahasa Inggris" (18:57)
 - [ ] Dicoba di HP
 
-## Selesai di PR, menunggu digabung: game tanpa musik (permintaan pemilik 2026-12-29 18:05)
+## Di `main` (PR #24 lewat PR #25), menunggu dicoba di HP: game tanpa musik (permintaan pemilik 2026-12-29 18:05)
 **Cabang:** `claude/project-thread-kp3dq5`. Suara selain musik tetap ada. Musik di video situs sudah dihapus terpisah lewat PR #23.
 
 - [x] Musik latar dihapus: dua berkas lagunya, pemutarnya, dan pilihan "Musik latar" di bagian audio
@@ -54,8 +54,8 @@ Rancangan:
 - [x] Bagian musik di `tools/buat_suara.py` dihapus
 - [x] Aturan tanpa musik masuk `AGENTS.md` dan `CLAUDE.md`; README, situs, `ASET.md`, `RANCANGAN.md`, catatan rilis
 - [x] Dicoba lewat Robolectric: Pengaturan tegak dan mendatar, dan semua kejadian punya bunyi di kedua rumpun
-- [ ] APK dirakit di PR
-- [ ] Digabung ke `main` bersama cheat baru (`claude/project-thread-s77vww`), pilihan pemilik 2026-12-29 18:19, supaya cukup sekali memperbarui
+- [x] APK dirakit di PR #25
+- [x] Digabung ke `main` bersama cheat baru (`claude/project-thread-s77vww`), pilihan pemilik 2026-12-29 18:19, supaya cukup sekali memperbarui
 - [ ] Dicoba di HP, terutama apakah sorak dan bunyi barunya enak didengar (dibuat tanpa bisa didengarkan)
 
 ## Di `main` (PR #23), selesai: visual gameplay untuk README dan situs (permintaan pemilik 2026-12-29 17:25)
