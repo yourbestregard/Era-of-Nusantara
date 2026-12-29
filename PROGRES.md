@@ -25,7 +25,7 @@ Terakhir diperbarui: 2026-12-29
 - [ ] Uji, APK dirakit di PR
 - [ ] Dicoba di HP
 
-## Selesai, menunggu digabung: visual gameplay untuk README dan situs (permintaan pemilik 2026-12-29 17:25)
+## Di `main` (PR #23), selesai: visual gameplay untuk README dan situs (permintaan pemilik 2026-12-29 17:25)
 **Cabang:** `claude/project-thread-kqg37n`. Semuanya direkam dari aplikasi asli (build sesudah PR #22, jadi tanpa wajah), bukan gambar rekaan. Hanya `README.md` dan `situs/` yang berubah; kode game tidak disentuh.
 
 - [x] Adegan dari permainan asli: kota siang dan malam, pertempuran, laut, tuah candi, peta, layar tegak dan mendatar. Kotanya tumbuh sendiri selama sekitar 21 menit permainan; barisan di pertempuran, laut, dan tuah ditambahkan supaya ramai
@@ -33,7 +33,7 @@ Terakhir diperbarui: 2026-12-29
 - [x] Bagian "Cuplikan" di README dan situs, serta gambar pratinjau saat tautan situs dibagikan (`pratinjau.jpg`, 1280 × 640, juga cocok untuk *Social preview* GitHub)
 - [x] Situs diperiksa di lebar 1280 dan 390 piksel: semua gambar termuat, video berputar saat terlihat dan berhenti saat ditinggalkan
 - [x] PR #23 dibuka
-- [ ] Digabung oleh pemilik
+- [x] Digabung ke `main` atas pilihan pemilik (2026-12-29 18:13); situs dan README yang terbit sudah diperiksa
 
 ## Di `main` (PR #22, build 297), menunggu dicoba di HP: semua karakter tanpa wajah (permintaan pemilik 2026-12-29 13:56)
 **Cabang:** `claude/project-thread-anfn1s`. Prinsip pemilik: makhluk hidup tidak digambar utuh. Yang dihilangkan: mata, alis, hidung, mulut, dan kumis, pada orang maupun hewan (hewan adalah tafsiran Claude dari "makhluk hidup"). Yang tetap: bentuk kepala, rambut, janggut, tutup kepala, dan ciri jenis hewannya (belalai, gading, tanduk, telinga, moncong, paruh), supaya tiap satuan dan arah hadapnya masih mudah dikenali.
@@ -893,6 +893,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): PR #23 digabung atas pilihan pemilik, dengan squash supaya versi video yang bermusik tidak masuk riwayat `main`. Diperiksa sesudahnya: berkas yang disajikan situs sama persis dengan yang di repositori, video berputar tanpa jalur suara, semua gambar termuat di lebar 1280 dan 390 piksel, dan README memuat semua gambarnya. Tidak ada build baru karena kode game tidak berubah. Tulisan "Musik Daerah" di situs masih ada dan dikerjakan di cabang game tanpa musik.
 - **2026-12-29** (Claude Opus 5.6): Visual gameplay untuk README dan situs. Semuanya direkam dari aplikasi asli lewat Robolectric dengan gambar tanpa wajah (PR #22), bukan gambar rekaan. Alat perekam dan penyusunnya disimpan di berkas proyek (`alat/robolectric/cuplikan/`), supaya bisa direkam ulang saat tampilan game berubah. Kode game tidak disentuh, jadi tidak ada build baru; situs terbit sendiri begitu PR-nya digabung. Videonya semula bermusik; musiknya dibuang atas permintaan pemilik tanpa menyandikan ulang gambarnya.
 - **2026-12-29** (Claude Opus 5.6): PR #22 digabung atas pilihan pemilik dan terbit sebagai build 297. Diperiksa sesudahnya: `Kedatuan.apk` dan salinannya sama persis, sertifikat kuncinya sama dengan build 295, ke-17.181 berkas gambarnya sama dengan yang di repositori, dan situs memuat gambar baru (`pages.yml` dijalankan dengan tangan karena berkas yang berubah lebih dari 300). Langkah berikutnya: pemilik memperbarui game lewat tombolnya dan melihatnya di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Semua orang dan hewan tanpa wajah. Yang diubah skripnya, lalu semua gambar orang, hewan, dan kapal dibuat ulang dan dibandingkan satu per satu dengan yang lama: 11.975 berkas berubah, ukuran dan titik kakinya (`jangkar.txt`) tetap, dan yang berbeda hanya kepala dan haluan. Moncong putih, moncong merah muda, loreng dahi, dan kancing kekang kuda ikut dihapus karena dari jauh masih terbaca sebagai wajah atau mata; kuda tunggang kini memakai pita kekang. Lambang tuah, kepala balok pendobrak, dan tongkat dukun tidak bermata lagi, dan tanda telik sandi (`LukisSandi.tudung`) menjadi tudung kosong. Gambar di situs disusun ulang dari sprite baru dengan letak yang sama. Aturannya di `AGENTS.md`, "Tanpa wajah". Dua kesalahan lama di skrip dibetulkan: `buat_gambar.py` tanpa argumen berhenti di `kebun` karena ada dua fungsi bernama `tanah`, dan `gambar_kota.py` tanpa argumen berhenti karena menganggap kampung merdeka sebuah kerajaan. Permainan, kota, datu, tuah, telik sandi, layar awal, dan panduan dipotret lewat Robolectric. Langkah berikutnya: pemilik memilih digabung atau tidak. Belum dicoba di HP.
