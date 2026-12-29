@@ -349,6 +349,38 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
 
     fun gambarTombol(c: Canvas, r: RectF, isi: Int) = Gaya.panel(c, lukis.cat, r, dp, isi)
 
+    /** Tombol batal di samping bangunan yang sedang ditempatkan. */
+    fun gambarSilang(c: Canvas, r: RectF) {
+        gambarTombol(c, r, Gaya.UTAMA)
+        ikonPilihan(c, 3, r.centerX(), r.centerY(), Gaya.TERANG, 1.35f)
+    }
+
+    /** Tombol setuju di sampingnya; hijau hanya bila bangunannya bisa didirikan di situ. */
+    fun gambarCeklis(c: Canvas, r: RectF, bisa: Boolean) {
+        gambarTombol(c, r, if (bisa) Perabot.SIAP else Gaya.MATI)
+        val cat = lukis.cat
+        cat.color = if (bisa) Gaya.TERANG else Gaya.REDUP
+        cat.style = Paint.Style.STROKE
+        cat.strokeWidth = 3.4f * dp
+        bentuk.rewind()
+        bentuk.moveTo(r.centerX() - 10 * dp, r.centerY() + 0.5f * dp)
+        bentuk.lineTo(r.centerX() - 3 * dp, r.centerY() + 7.5f * dp)
+        bentuk.lineTo(r.centerX() + 10.5f * dp, r.centerY() - 7.5f * dp)
+        c.drawPath(bentuk, cat)
+        cat.style = Paint.Style.FILL
+    }
+
+    /** Bilah kecil bertulisan [isi] di bawah [tombol], tidak melewati [kanan]. */
+    fun gambarLabel(c: Canvas, isi: String, tombol: RectF, kanan: Float) {
+        lukis.tulisan.textSize = 12 * dp
+        val lebar = lukis.tulisan.measureText(isi) + 16 * dp
+        // Rata dengan sisi kiri tombolnya, supaya tidak menutupi ujung garis di sebelah kirinya.
+        val x = minOf(tombol.left, kanan - lebar)
+        pil.set(x, tombol.bottom + 5 * dp, x + lebar, tombol.bottom + 25 * dp)
+        Gaya.panel(c, lukis.cat, pil, dp)
+        tulis(c, isi, pil.centerX(), pil.centerY() + 4.5f * dp, 12f, Gaya.TEKS)
+    }
+
     /** Bilah pilihan di kiri bawah: warga, pasukan, blok, dan batal; ruas [nyala] merah, -1 = tidak ada. */
     fun gambarPilihan(c: Canvas, kotak: List<RectF>, nama: List<String>, nyala: Int) {
         ruas(c, kotak, nyala)
@@ -360,9 +392,9 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
     }
 
     /** Ikon 20 dp: 0 warga bercaping, 1 dua pedang bersilang, 2 bingkai pilihan, 3 silang. */
-    private fun ikonPilihan(c: Canvas, i: Int, x: Float, y: Float, warna: Int) {
+    private fun ikonPilihan(c: Canvas, i: Int, x: Float, y: Float, warna: Int, besar: Float = 1f) {
         val cat = lukis.cat
-        val u = dp
+        val u = besar * dp
         cat.color = warna
         cat.strokeWidth = 2.2f * u
         when (i) {

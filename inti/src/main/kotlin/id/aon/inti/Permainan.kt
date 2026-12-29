@@ -1067,6 +1067,7 @@ class Permainan(
             bisaBangun(jenis, x, y, kecuali = kecuali) -> null
             kecuali != null && x == kecuali.x && y == kecuali.y -> dwi("Itu tempatnya yang sekarang", "That is where it stands now")
             jenis.pesisir -> dwi("Dermaga harus di air, menempel ke pantai", "A dock must be in the water, touching the shore")
+            lapang(jenis, x, y, sudut, kecuali) && adaOrangTampak(jenis, x, y) -> dwi("Masih ada orang di situ, tunggu ia pergi", "Someone is still standing there, wait until the spot is clear")
             else -> dwi("Tidak bisa dibangun di sini", "Cannot be built here")
         }
 
@@ -1087,7 +1088,19 @@ class Permainan(
      * hendak dipindahkan ke sini: tapak lamanya dianggap sudah kosong.
      */
     fun bisaBangun(jenis: JenisBangunan, x: Int, y: Int, nomor: Int = sudut, kecuali: Bangunan? = null): Boolean {
-        if (!tanah.muat(pihak[nomor], jenis, x, y, kecuali) || kecuali != null && x == kecuali.x && y == kecuali.y) return false
+        if (!tanah.muat(pihak[nomor], jenis, x, y, kecuali) || !lapang(jenis, x, y, nomor, kecuali)) return false
+        // Pagar, menara, dan dermaga boleh direncanakan di tempat orang lewat.
+        if (jenis.longgar) return true
+        val r = jenis.setengah
+        sekitar(x + 0.5f, y + 0.5f, r + 1f) { w ->
+            if (abs(floor(w.x).toInt() - x) <= r && abs(floor(w.y).toInt() - y) <= r) return false
+        }
+        return true
+    }
+
+    /** Seperti [bisaBangun], tanpa memeriksa batas kota dan orang yang sedang di sana. */
+    private fun lapang(jenis: JenisBangunan, x: Int, y: Int, nomor: Int, kecuali: Bangunan?): Boolean {
+        if (kecuali != null && x == kecuali.x && y == kecuali.y) return false
         if (peta.diAlun(x, y) || peta.diKampung(x, y)) return false
         if (jenis.pesisir) return pelayaran.bisaDermaga(x, y, nomor)
         if (jenis.pertahanan) return !peta.adaBangunan(x, y) && !peta.depanPintuPagar(x, y) && bisaDitimpa(x, y) &&
@@ -1104,23 +1117,52 @@ class Permainan(
             if (m != Medan.DATARAN && m != Medan.PANTAI || !bisaDitimpa(tx, ty) || peta.diAlun(tx, ty) || peta.diKampung(tx, ty)) return false
         }
         // Pintu pagar harus menghadap petak yang bisa dilalui.
-        if (jenis.berpagar && !peta.bisaDilalui(x + r + 1, y) && kecuali?.menempati(x + r + 1, y) != true) return false
-        sekitar(x + 0.5f, y + 0.5f, r + 1f) { w ->
-            if (abs(floor(w.x).toInt() - x) <= r && abs(floor(w.y).toInt() - y) <= r) return false
-        }
-        return true
+        return !jenis.berpagar || peta.bisaDilalui(x + r + 1, y) || kecuali?.menempati(x + r + 1, y) == true
+    }
+
+    /** Ada orang yang tampak bagi pemain di tapak [jenis]. */
+    private fun adaOrangTampak(jenis: JenisBangunan, x: Int, y: Int) = pihak.any { s ->
+        s.unit.any { !it.tidur && abs(floor(it.x).toInt() - x) <= jenis.setengah && abs(floor(it.y).toInt() - y) <= jenis.setengah && (s === saya || tampak(it)) }
     }
 
     /** Sumur boleh ditimpa bangunan. */
     private fun bisaDitimpa(x: Int, y: Int) = peta.bisaDilalui(x, y) || peta.adaSumur(x, y)
 
     /**
-     * Petak mana saja di sekitar (x, y) yang bisa menjadi tengah bangunan [jenis], baris demi baris
-     * selebar 2 [jari] + 1; [pindah] seperti pada [bisaBangun].
+     * Seluruh tempat yang boleh dipilih pemain untuk [jenis]: petak yang bisa menjadi tengah bangunan, dan yang
+     * tidak; [pindah] seperti pada [bisaBangun]. Dengan [pandangan] hanya petak yang tampak di layar yang dihitung,
+     * jadi ringannya sama untuk kota kecil dan kota besar. Orang yang sedang berjalan tidak dihitung supaya
+     * tandanya tidak berkedip di sepanjang jalannya, dan yang tidak tampak bagi pemain tidak dibocorkan.
      */
-    fun petakSah(jenis: JenisBangunan, x: Int, y: Int, jari: Int, pindah: Bangunan? = null): BooleanArray {
-        val lebar = 2 * jari + 1
-        return BooleanArray(lebar * lebar) { bisaBangun(jenis, x - jari + it % lebar, y - jari + it / lebar, sudut, pindah) }
+    fun lahanBangun(jenis: JenisBangunan, pindah: Bangunan? = null, pandangan: Pandangan? = null): LahanBangun {
+        val r = jenis.setengah
+        val p = pandangan ?: Pandangan(0..peta.lebar + peta.tinggi, -peta.tinggi..peta.lebar)
+        val milik = tanah.petakan(
+            saya, jenis,
+            maxOf(0, (p.jumlah.first + p.selisih.first).floorDiv(2) - r), maxOf(0, (p.jumlah.first - p.selisih.last).floorDiv(2) - r),
+            minOf(peta.lebar - 1, (p.jumlah.last + p.selisih.last).floorDiv(2) + r), minOf(peta.tinggi - 1, (p.jumlah.last - p.selisih.first).floorDiv(2) + r), pindah,
+        ) ?: return LahanBangun.KOSONG
+        val isi = ByteArray(milik.lebar * milik.tinggi)
+        val daratan = if (jenis.dinding) pertahanan.daratanTukang(saya) else emptySet()
+        for (i in isi.indices) {
+            val x = milik.x + i % milik.lebar
+            val y = milik.y + i / milik.lebar
+            if (!p.memuat(x, y) || !milik.di(x, y)) continue
+            // Bangunan selebar tiga petak: keempat sudutnya dan tepinya juga harus di tanah kota.
+            val muat = r == 0 || (-r..r).all { dy -> (-r..r).all { dx -> milik.di(x + dx, y + dy) } }
+            val bisa = muat && if (jenis.dinding) pertahanan.bisaRuas(saya, jenis, x, y, daratan) else lapang(jenis, x, y, sudut, pindah)
+            isi[i] = if (bisa) LahanBangun.BISA else LahanBangun.TIDAK
+        }
+        if (!jenis.longgar) for (s in pihak) for (w in s.unit) {
+            if (w.tidur || w.berjalan || s !== saya && !tampak(w)) continue
+            val wx = floor(w.x).toInt() - milik.x
+            val wy = floor(w.y).toInt() - milik.y
+            for (y in maxOf(0, wy - r)..minOf(milik.tinggi - 1, wy + r)) for (x in maxOf(0, wx - r)..minOf(milik.lebar - 1, wx + r)) {
+                val i = y * milik.lebar + x
+                if (isi[i] == LahanBangun.BISA) isi[i] = LahanBangun.TIDAK
+            }
+        }
+        return LahanBangun(milik.x, milik.y, milik.lebar, milik.tinggi, isi)
     }
 
     private fun alasanBiaya(s: Pihak, jenis: JenisBangunan): String? = when {

@@ -35,12 +35,7 @@ internal class Pertahanan(private val p: Permainan) {
      */
     fun rencana(s: Pihak, jenis: JenisBangunan, x0: Int, y0: Int, x1: Int, y1: Int, selangGerbang: Int = 0): RencanaPagar {
         val ruas = ArrayList<RencanaPagar.Ruas>()
-        val cari = p.pencari[s.nomor]
-        // Celah buntu di hutan atau gunung tidak bisa didatangi tukang, dan tidak perlu dipagari.
-        val daratan = s.unit.filter { !it.prajurit }.mapTo(HashSet()) { cari.nomorDaratan(p.petak(it)) }
-        fun terjangkau(x: Int, y: Int) = daratan.isEmpty() || (-1..1).any { dy -> (-1..1).any { dx ->
-            x + dx in 0 until peta.lebar && y + dy in 0 until peta.tinggi && cari.nomorDaratan((y + dy) * peta.lebar + x + dx).let { it >= 0 && it in daratan }
-        } }
+        val daratan = daratanTukang(s)
         var tadiGerbang = false
         var terpotong: String? = null
         var sejakGerbang = selangGerbang / 2
@@ -57,13 +52,24 @@ internal class Pertahanan(private val p: Permainan) {
             if (lama?.jenis?.gerbang == true) sejakGerbang = 0
             tadiGerbang = false
             val pasang = if (gerbang) jenis.versiGerbang else jenis
-            if (!bisaPagar(s, pasang, x, y) || !terjangkau(x, y)) continue
+            if (!bisaPagar(s, pasang, x, y) || !terjangkau(s, daratan, x, y)) continue
             ruas.add(RencanaPagar.Ruas(x, y, pasang))
             tadiGerbang = gerbang
             if (gerbang) sejakGerbang = 0
         }
         return RencanaPagar(jenis, ruas, terpotong)
     }
+
+    /** Daratan yang bisa didatangi warga [s]; kosong bila ia tidak punya warga. */
+    fun daratanTukang(s: Pihak): Set<Int> = s.unit.filter { !it.prajurit }.mapTo(HashSet()) { p.pencari[s.nomor].nomorDaratan(p.petak(it)) }
+
+    /** Celah buntu di hutan atau gunung tidak bisa didatangi tukang, dan tidak perlu dipagari. */
+    private fun terjangkau(s: Pihak, daratan: Set<Int>, x: Int, y: Int) = daratan.isEmpty() || (-1..1).any { dy -> (-1..1).any { dx ->
+        x + dx in 0 until peta.lebar && y + dy in 0 until peta.tinggi && p.pencari[s.nomor].nomorDaratan((y + dy) * peta.lebar + x + dx).let { it >= 0 && it in daratan }
+    } }
+
+    /** Satu ruas [jenis] bisa berdiri di (x, y), tanpa melihat batas kotanya. [daratan] dari [daratanTukang]. */
+    fun bisaRuas(s: Pihak, jenis: JenisBangunan, x: Int, y: Int, daratan: Set<Int>) = bisaPagar(s, jenis, x, y) && terjangkau(s, daratan, x, y)
 
     /** Garis delapan arah; sambungan serongnya tetap rapat karena orang tidak memotong sudut. */
     private fun garis(x0: Int, y0: Int, x1: Int, y1: Int): List<Pair<Int, Int>> {

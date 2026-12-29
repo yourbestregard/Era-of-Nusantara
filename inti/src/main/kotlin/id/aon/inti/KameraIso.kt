@@ -34,6 +34,15 @@ class KameraIso(private val lebarPeta: Int, private val tinggiPeta: Int) {
     fun kePetaX(px: Float, py: Float) = pusatX + (jumlah(py) + selisih(px)) / 2f
     fun kePetaY(px: Float, py: Float) = pusatY + (jumlah(py) - selisih(px)) / 2f
 
+    /** Petak yang tampak di layar, ditambah [lebih] petak di sekelilingnya. */
+    fun pandangan(lebih: Int): Pandangan {
+        val tegak = tinggiLayar / skala
+        val datar = lebarLayar / 2 / skala
+        val d = pusatX + pusatY
+        val s = pusatX - pusatY
+        return Pandangan((d - tegak).toInt() - lebih..(d + tegak).toInt() + lebih, (s - datar).toInt() - lebih..(s + datar).toInt() + lebih)
+    }
+
     fun geser(dx: Float, dy: Float) = atur(
         kePetaX(lebarLayar / 2f - dx, tinggiLayar / 2f - dy),
         kePetaY(lebarLayar / 2f - dx, tinggiLayar / 2f - dy),
