@@ -2,8 +2,8 @@
 
 Terakhir diperbarui: 2026-12-29
 
-## Menunggu digabung: tombol layar "Cara bermain" terpotong saat tegak (permintaan pemilik 2026-12-29 19:22)
-**Cabang:** `claude/project-thread-fea60l`, sudah memuat bahasa Inggris (PR #28). Hanya `Panel.kt` dan deret tombol di `PanelPanduan.kt`; tidak ada teks layar baru. Sebaiknya masuk sebelum fork dilepas, karena PR yang masih terbuka akan hilang.
+## Di `main` (PR #27, build 316), menunggu dicoba di HP: tombol layar "Cara bermain" terpotong saat tegak (permintaan pemilik 2026-12-29 19:22)
+**Cabang:** `claude/project-thread-fea60l`, sudah memuat bahasa Inggris (PR #28). Hanya `Panel.kt` dan deret tombol di `PanelPanduan.kt`; tidak ada teks layar baru.
 
 Penyebab: tinggi panelnya dihitung dari tinggi layar penuh, padahal saat HP tegak sistem menaruh jendelanya di bawah lubang kamera. Bagian bawahnya, tempat tombolnya, jadi keluar layar. Saat mendatar lubang kamera ada di samping, jadi tidak terasa.
 
@@ -13,8 +13,8 @@ Penyebab: tinggi panelnya dihitung dari tinggi layar penuh, padahal saat HP tega
 - [x] Diperiksa lewat Robolectric, tegak dan mendatar, di ukuran HP pemilik dan HP kecil
 - [x] Disatukan dengan bahasa Inggris: catatan rilis dua bahasa, dan tombolnya diperiksa dalam kedua bahasa
 - [x] Layar lain dengan panel yang sama diperiksa: Pengaturan dan Statistik pas saat dibuka
-- [ ] APK dirakit di PR
-- [ ] Digabung ke `main` atas persetujuan pemilik
+- [x] APK dirakit di PR
+- [x] Digabung ke `main` atas pilihan pemilik (20:03, "Bersama bahasa Inggris"); rilis `uji` diperiksa
 - [ ] Dicoba di HP
 
 Ditemukan, belum diperbaiki (sudah begitu sebelumnya): Statistik yang dibuka saat mendatar lalu HP diputar tegak terpotong di kanan, karena dua kolomnya tidak disusun ulang. Di HP kecil (640 dp) yang mendatar, Statistik juga terpotong sedikit di kanan.
@@ -961,6 +961,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): PR #27 (tombol layar "Cara bermain") digabung atas pilihan pemilik dan terbit sebagai build 316. Diperiksa: `Kedatuan.apk`, salinannya, dan arsip `build-316` sama persis, sertifikat kuncinya sama dengan build 314, `versi.txt` berisi 316, dan `perubahan.txt` serta `perubahan_en.txt` memuat barisnya. Langkah berikutnya: pemilik mencobanya di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Tombol layar "Cara bermain" tidak lagi terpotong saat tegak. Jendela panel yang setinggi layar kini `MATCH_PARENT` dengan jarak 12 dp di atas dan bawah, bukan `heightPixels - 24 dp`, jadi sistem sendiri yang mengurangi lubang kamera dan bilah tombol. Robolectric tidak mengenal lubang kamera, maka letak jendelanya dihitung dengan `WindowLayout` milik Android 15: kode lama menghasilkan tombol terpotong di tempat yang sama dengan tangkapan layar pemilik (atas tombol di piksel 2641, di tangkapan layar sekitar 2651), kode baru memuat semuanya. Alatnya di berkas proyek, `alat/robolectric/uji33/`. `inti/` tidak berubah. Langkah berikutnya: digabung atas persetujuan pemilik, lalu dicoba di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Pilihan bahasa Inggris. Sekitar 1.600 pasang teks ditulis berdampingan di kodenya (`Bahasa.kt`), jadi tidak ada berkas terjemahan yang bisa tertinggal; `BahasaTest` membaca semua sumber `inti/` dan `app/` dan gagal bila ada teks pemain yang belum berpasangan. Bahasa tidak masuk simpanan, sidik jari, atau pesan room, dan pesan server diterjemahkan di HP, jadi server di Altare tidak perlu dipasang ulang dan dua HP berbeda bahasa tetap sejalan (diuji). Di layar awal, tombol Pengaturan diberi keterangan "Language" supaya yang tidak bisa berbahasa Indonesia menemukannya. README dan situs punya halaman Inggris (`README.en.md`, `situs/en.html`), dengan foto dan video yang direkam ulang dari game berbahasa Inggris pada adegan yang sama. `apk.yml` menerbitkan `perubahan_en.txt`. Diperiksa lewat Robolectric dalam bahasa Inggris, tegak dan mendatar: layar awal, pengaturan, panduan, persiapan, permainan, statistik, layar akhir, room, dan editor peta. Langkah berikutnya: digabung atas izin pemilik, lalu dicoba di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): PR #25 (cheat baru, berisi juga PR #24: game tanpa musik) digabung atas persetujuan pemilik dan terbit sebagai build 310. Diperiksa: `Kedatuan.apk`, salinannya, dan arsip `build-310` sama persis, sertifikat kuncinya sama dengan build 308, `versi.txt` berisi 310, dan `perubahan.txt` memuat kedua barisnya. Langkah berikutnya: pemilik mencobanya di HP. Belum dicoba di HP.
