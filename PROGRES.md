@@ -20,6 +20,24 @@ Rancangan:
 - [ ] Digabung ke `main` atas persetujuan pemilik
 - [ ] Dicoba di HP
 
+## Sedang dikerjakan: mode bangun dan objek terpilih lebih jelas (permintaan pemilik 2026-12-29 22:23)
+**Cabang:** `claude/project-thread-u2j1or`, dari `main`. Perilaku warga menganggur, indikator pekerja, dan pengaturannya dari pesan yang sama dikerjakan di cabang lain yang juga mengubah `TampilanWilayah.kt`, jadi gambar dan hitungan baru di sini ditaruh di berkas sendiri.
+
+Rancangan:
+- Arti warnanya tetap: hijau bisa menjadi tengah bangunan, jadi mengetuk hijau selalu sah. Yang ditandai seluruh tanah kota (di dalam garis emas), untuk semua bangunan termasuk pagar, menara, dermaga, dan saat memindahkan.
+- Ceklis di kanan dan silang di kiri bangunan, ikut bergerak bersamanya, dan tetap di dalam layar bila bangunannya di tepi. Pagar: di kedua sisi garis yang ditarik.
+- Garis tepi mengikuti bentuk gambarnya: emas untuk milik sendiri dan alam, merah untuk musuh, biru untuk sekutu. Yang terpilih terus bergaris tepi; yang hanya diketuk (pohon, tambang, lawan, hewan) beberapa detik.
+- Hanya tampilan: simpanan, room, dan server tidak berubah.
+
+- [ ] Hijau dan merah di seluruh area bangun, uji
+- [ ] Tombol ceklis dan silang di samping bangunan, uji
+- [ ] Garis tepi pada yang dipilih dan diketuk, uji
+- [ ] Panduan, petunjuk, README, dan situs dua bahasa; catatan rilis
+- [ ] Dipotret lewat Robolectric, tegak dan mendatar
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main`
+- [ ] Dicoba di HP
+
 ## Selesai, menunggu dicoba di HP: tampilan tetap pas saat HP diputar (permintaan pemilik 2026-12-29 20:28)
 **Cabang:** `claude/project-thread-fea60l`, dari `main`. Hanya `app/`; tidak bersinggungan dengan halaman "Dukung Kedatuan" (PR #29), yang hanya mengubah situs.
 
