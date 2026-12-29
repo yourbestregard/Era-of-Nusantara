@@ -204,8 +204,8 @@ Diilhami mata-mata, anjing, dan Yuri di Red Alert 2, dengan nama dan aturan send
   4. *Pamalayu* (1275): sebagai Melayu, menghadapi atau merangkul utusan Singhasari.
 - **Mahligai Agung** (keajaiban dunia AoE II): bangunan raksasa; bertahan 10 menit setelah berdiri berarti menang.
 
-## Usulan unit baru (diminta pemilik 2026-12-29, belum dipilih)
-Belum ada yang dibuat. Paket 1 disarankan lebih dulu, karena menutup celah terbesar: tidak ada satuan darat yang menembak lebih jauh daripada menara (pemanah 5 petak, menara 6 atau 8), dan kuda hanya dimiliki Bima dan Umalulu.
+## Usulan unit baru (dipilih pemilik 2026-12-29: semuanya, berurutan)
+Paket 1, 2, lalu 3; pemilik mencoba tiap paket di HP sebelum paket berikutnya. Paket 1 didahulukan karena menutup celah terbesar: tidak ada satuan darat yang menembak lebih jauh daripada menara (pemanah 5 petak, menara 6 atau 8), dan kuda hanya dimiliki Bima dan Umalulu.
 
 | Paket | Satuan | Kelas dan serangan | Gunanya | Penangkalnya |
 |---|---|---|---|---|

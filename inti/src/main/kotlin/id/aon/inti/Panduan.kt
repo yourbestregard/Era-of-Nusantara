@@ -117,6 +117,7 @@ object Panduan {
                 dwi("Ketuk satu orang untuk memilihnya. Ketuk dua kali untuk memilih semua yang sejenis di layar.", "Tap a person to select them. Double-tap to select everyone of the same kind on the screen."),
                 dwi("Tahan jari sebentar lalu seret untuk memilih banyak orang. Bisa juga dengan tombol Blok, lalu seret.", "Hold your finger down for a moment, then drag to select many people. You can also press the Box button, then drag."),
                 dwi("Tombol Warga dan Pasukan memilih semuanya sekaligus. Tombol Batal melepas pilihan.", "The Villagers and Troops buttons select everyone at once. The Cancel button clears the selection."),
+                dwi("Yang sedang dipilih atau baru diketuk diberi garis tepi: emas untuk milikmu dan benda alam, merah untuk musuh, biru untuk sekutu.", "Whatever is selected or was just tapped gets an outline: gold for your own and for things in nature, red for enemies, blue for allies."),
                 contoh = Contoh.Orang(JenisUnit.WARGA),
             ),
             Butir(
@@ -136,8 +137,8 @@ object Panduan {
             ),
             Butir(
                 dwi("Membangun", "Building"),
-                dwi("Pilih warga, lalu ketuk gambar bangunan di bawah layar. Seret rancangannya atau ketuk tanah untuk memindah letaknya, lalu tekan Letakkan.", "Select a villager, then tap a building picture at the bottom of the screen. Drag the plan or tap the ground to move it, then press Place."),
-                dwi("Kotak hijau di sekelilingnya boleh menjadi tengah bangunan, yang merah tidak.", "The green squares around it are valid centers for the building, the red ones are not."),
+                dwi("Pilih warga, lalu ketuk gambar bangunan di bawah layar. Seret rancangannya atau ketuk tanah untuk memindah letaknya, lalu ketuk ceklis di sebelah kanannya. Silang di sebelah kirinya membatalkan.", "Select a villager, then tap a building picture at the bottom of the screen. Drag the plan or tap the ground to move it, then tap the tick on its right. The cross on its left cancels."),
+                dwi("Selama memilih letak, seluruh tanah kotamu ditandai: petak hijau boleh menjadi tengah bangunan, yang merah tidak.", "While you choose a place, all of your city land is marked: a green tile can be the center of the building, a red one cannot."),
                 dwi("Gambar yang pudar berarti bahannya belum cukup atau zamannya belum tiba. Ketuk saja untuk membaca syaratnya.", "A faded picture means you lack materials or have not reached the right age. Tap it to read what it needs."),
                 dwi("Makin banyak warga yang membangun, makin cepat jadinya.", "The more villagers build, the sooner it is done."),
                 contoh = Contoh.Gedung(JenisBangunan.RUMAH),
@@ -646,7 +647,7 @@ object Panduan {
             ),
             Butir(
                 dwi("Pagar dan benteng", "Palisades and brick walls"),
-                dwi("Pilih warga, buka Pertahanan, pilih pagarnya, lalu tarik dengan satu jari dari titik ke titik dan tekan Letakkan. Dua jari menggeser peta.", "Select a villager, open Defenses, choose a wall, then draw with one finger from point to point and press Place. Two fingers move the map."),
+                dwi("Pilih warga, buka Pertahanan, pilih pagarnya, lalu tarik dengan satu jari dari titik ke titik dan ketuk ceklis di sebelah kanan garisnya. Dua jari menggeser peta.", "Select a villager, open Defenses, choose a wall, then draw with one finger from point to point and tap the tick to the right of the line. Two fingers move the map."),
                 dwi("Pagar yang memotong jalan menjadi gerbang. Gerbang terbuka sendiri untuk orangmu dan tertutup bagi lawan.", "A wall that crosses a road becomes a gate there. Gates open by themselves for your people and stay closed to enemies."),
                 dwi("Ketuk satu petak pagar untuk menjadikannya gerbang atau membongkarnya.", "Tap one wall tile to turn it into a gate or to demolish it."),
                 contoh = Contoh.Gedung(JenisBangunan.PAGAR),

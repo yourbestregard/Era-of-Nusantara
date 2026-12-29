@@ -40,22 +40,28 @@ class LukisKapal(
 
     fun gambar(c: Canvas, w: Warga, zoom: Float) {
         if (w.berjalan) jejak(c, w.x, w.y, w.arah, setengahPanjang(w.jenis))
-        // Perahu kecil lebih mudah diombang-ambingkan daripada jung.
-        oleng(c, rupa(w), w.x, w.y, if (w.jenis == JenisUnit.PERAHU) 2.2f else 1.1f, w.id * 1.7f, zoom)
+        oleng(c, w.x, w.y, ringan(w), w.id * 1.7f) { sprite(c, rupa(w), w.x, w.y, zoom) }
     }
 
     /** Kapal saudagar asing [s] di [l]; asalnya bergantian menurut nomornya. */
     fun saudagar(c: Canvas, s: Saudagar, l: Saudagar.Letak, zoom: Float) {
         jejak(c, l.x, l.y, l.arah, SETENGAH_SAUDAGAR)
-        oleng(c, gambar.saudagar[s.nomor % 2][l.arah], l.x, l.y, 1f, s.nomor * 2.3f, zoom)
+        oleng(c, l.x, l.y, 1f, s.nomor * 2.3f) { sprite(c, gambar.saudagar[s.nomor % 2][l.arah], l.x, l.y, zoom) }
     }
 
-    private fun oleng(c: Canvas, s: Gambar.Sprite, x: Float, y: Float, ringan: Float, benih: Float, zoom: Float) {
+    /** Olengan yang sama dengan [gambar], untuk garis tepi yang digambar [aksi] di sekeliling kapal [w]. */
+    fun tepi(c: Canvas, w: Warga, aksi: (Gambar.Sprite) -> Unit) = oleng(c, w.x, w.y, ringan(w), w.id * 1.7f) { aksi(rupa(w)) }
+    fun tepiSaudagar(c: Canvas, s: Saudagar, l: Saudagar.Letak, aksi: (Gambar.Sprite) -> Unit) = oleng(c, l.x, l.y, 1f, s.nomor * 2.3f) { aksi(gambar.saudagar[s.nomor % 2][l.arah]) }
+
+    /** Perahu kecil lebih mudah diombang-ambingkan daripada jung. */
+    private fun ringan(w: Warga) = if (w.jenis == JenisUnit.PERAHU) 2.2f else 1.1f
+
+    private inline fun oleng(c: Canvas, x: Float, y: Float, ringan: Float, benih: Float, aksi: () -> Unit) {
         val jam = SystemClock.uptimeMillis()
         c.save()
         c.rotate(ringan * sin(jam / 760f + benih), kamera.keLayarX(x, y), kamera.keLayarY(x, y))
         c.translate(0f, kamera.skala * 0.022f * sin(jam / 520f + benih))
-        sprite(c, s, x, y, zoom)
+        aksi()
         c.restore()
     }
 

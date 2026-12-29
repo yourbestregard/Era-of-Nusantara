@@ -2,7 +2,44 @@
 
 Terakhir diperbarui: 2026-12-29
 
-## Dikerjakan: warga menganggur, jumlah pengumpul, dan pilihannya di Pengaturan (permintaan pemilik 2026-12-29 22:23)
+## Sedang dikerjakan: lumbung di luar zona bangun (permintaan pemilik 2026-12-29 22:37)
+**Cabang:** `claude/project-thread-q1u79b`, dari `main`. Penggabungan ladang dan peternakan dari pesan yang sama dikerjakan di thread lain. Penanda hijau dan merah untuk seluruh area bangun ada di cabang `claude/project-thread-u2j1or`; yang untuk lumbung diselaraskan dengannya.
+
+Aturan yang disetujui pemilik (22:38):
+- Di tanah kota sendiri tidak berubah. Di luarnya, lumbung boleh berdiri di tanah yang sudah pernah dilihat (bila kabut perang menyala), paling dekat 8 petak dari batas tanah kerajaan lain yang belum kalah. Kampung merdeka tidak dihitung.
+- Lumbung tidak lagi menambah tanah kota, di mana pun letaknya, supaya tidak bisa dijadikan pijakan untuk barak atau menara di dekat lawan.
+- Bot membangunnya di dekat sumber daya yang jauh dari tempat setorannya.
+
+- [ ] Aturan letak dan alasannya untuk pemain, uji
+- [ ] Yang menghitung seluruh kota (jalan, pegawai, pagar, penjagaan bot) tidak ikut terseret ke lumbung yang jauh, uji
+- [ ] Bot memakai lumbung luar, uji
+- [ ] Batas kawasan dan penanda hijau dan merah untuk lumbung
+- [ ] Panduan, keterangan bangunan, dan catatan rilis dua bahasa
+- [ ] Dipotret lewat Robolectric, tegak dan mendatar
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+## Dikerjakan: satu bangunan Ladang menggantikan kebun, sawah, dan tiga kandang (permintaan pemilik 2026-12-29 22:37)
+**Cabang:** `claude/project-thread-b22wgq`, dari `main`. Lumbung di luar tanah kota dari pesan yang sama dikerjakan di thread lain; perilaku warga menganggur di `claude/project-thread-8da2br`.
+
+Rancangan:
+- Satu jenis bangunan, 3 x 3 petak dan berpagar: petak tanaman, dan kandang kecil di sisi pintunya. Tanaman dan hewannya berganti tiap zaman (ayam, domba, kerbau), jadi terlihat berkembang.
+- Laju panen dan isinya naik sendiri begitu kerajaannya naik zaman, tanpa membangun ulang.
+- Kelebihan Mataram, Bali, Umalulu, Kutai, dan Ternate serta bonus sungai meluap berlaku untuk Ladang, dengan angka yang dihitung ulang.
+- Simpanan lama tetap terbuka: kelima bangunan lama dibaca sebagai Ladang. Server tidak berubah.
+
+- [ ] Logika di `inti/`: bangunan, hasil tiap zaman, hewan, musim, bot
+- [ ] Kelebihan kerajaan diseimbangkan lagi
+- [ ] Simpanan lama dibuka sebagai Ladang, uji
+- [ ] Gambar Ladang tiga zaman dan tampilannya
+- [ ] Menu bangun, "Cara bermain", petunjuk, README, dan situs dua bahasa; catatan rilis
+- [ ] Dipotret lewat Robolectric, tegak dan mendatar
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+## Disetujui digabung (PR #32): warga menganggur, jumlah pengumpul, dan pilihannya di Pengaturan (permintaan pemilik 2026-12-29 22:23)
 **Cabang:** `claude/project-thread-8da2br`, dari `main`. Mode bangun, garis tepi objek terpilih, dan ide unit baru dikerjakan di thread lain.
 
 Rancangan:
@@ -19,11 +56,11 @@ Rancangan:
 - [x] Pilihan di Pengaturan, berlaku juga di room, ikut tersimpan
 - [x] Uji, layar "Cara bermain", catatan rilis dua bahasa
 - [x] Dipotret lewat Robolectric, tegak dan mendatar
-- [ ] APK dirakit di PR
+- [x] APK dirakit di PR
 - [ ] Digabung ke `main` atas persetujuan pemilik
 - [ ] Dicoba di HP
 
-## Sedang dikerjakan: mode bangun dan objek terpilih lebih jelas (permintaan pemilik 2026-12-29 22:23)
+## Disetujui digabung (PR #33, lewat PR #32): mode bangun dan objek terpilih lebih jelas (permintaan pemilik 2026-12-29 22:23)
 **Cabang:** `claude/project-thread-u2j1or`, dari `main`. Perilaku warga menganggur, indikator pekerja, dan pengaturannya dari pesan yang sama dikerjakan di cabang lain yang juga mengubah `TampilanWilayah.kt`, jadi gambar dan hitungan baru di sini ditaruh di berkas sendiri.
 
 Rancangan:
@@ -32,22 +69,32 @@ Rancangan:
 - Garis tepi mengikuti bentuk gambarnya: emas untuk milik sendiri dan alam, merah untuk musuh, biru untuk sekutu. Yang terpilih terus bergaris tepi; yang hanya diketuk (pohon, tambang, lawan, hewan) beberapa detik.
 - Hanya tampilan: simpanan, room, dan server tidak berubah.
 
-- [ ] Hijau dan merah di seluruh area bangun, uji
-- [ ] Tombol ceklis dan silang di samping bangunan, uji
-- [ ] Garis tepi pada yang dipilih dan diketuk, uji
-- [ ] Panduan, petunjuk, README, dan situs dua bahasa; catatan rilis
-- [ ] Dipotret lewat Robolectric, tegak dan mendatar
-- [ ] APK dirakit di PR
+- [x] Hijau dan merah di seluruh area bangun, uji
+- [x] Tombol ceklis dan silang di samping bangunan, uji
+- [x] Garis tepi pada yang dipilih dan diketuk, uji
+- [x] Panduan, petunjuk, README, dan situs dua bahasa; catatan rilis
+- [x] Dipotret lewat Robolectric, tegak dan mendatar
+- [x] APK dirakit di PR
 - [ ] Digabung ke `main`
 - [ ] Dicoba di HP
 
-## Menunggu pilihan pemilik: usulan unit baru (permintaan pemilik 2026-12-29 22:23)
-**Cabang:** `claude/project-thread-orsz11`. Baru usulan; kode dan gambar game tidak berubah.
+## Sedang dikerjakan: unit baru Paket 1 (permintaan pemilik 2026-12-29 22:23, dipilih 22:44)
+**Cabang:** `claude/project-thread-orsz11`, dari `main`. Pemilik memilih ketiga paket di `RANCANGAN.md` ("Usulan unit baru") secara berurutan; Paket 2 dan 3 menunggu Paket 1 dicoba di HP. Cabang `claude/project-thread-8da2br` (warga menganggur) dan `claude/project-thread-u2j1or` (mode bangun) juga mengubah `TampilanWilayah.kt` dan `Permainan.kt`, jadi `main` disatukan lagi sebelum digabung.
 
-- [x] Sepuluh usulan dalam tiga paket, dengan penangkal, dasar sejarah, dan angka awal: `RANCANGAN.md`, bagian "Usulan unit baru"
-- [x] Kuda, tameng, dan bedil dicoba dalam pertarungan simulasi di salinan kode
-- [ ] Pemilik memilih paket atau satuannya
-- [ ] Dibuat di game (belum dimulai)
+- [x] Sepuluh usulan dalam tiga paket; kuda, tameng, dan bedil dicoba dalam simulasi di salinan kode
+- [ ] Penunggang kuda dan Kandang Kuda, uji
+- [ ] Pembawa tameng, uji
+- [ ] Juru api: bangunan terbakar, padam, dan pengaruh musim, uji
+- [ ] Cetbang darat: dipasang, jarak terdekat, ledakan, uji
+- [ ] Keseimbangan lewat simulasi
+- [ ] Komputer memakai dan menghadapi keempatnya
+- [ ] Simpanan dan room
+- [ ] Gambar tanpa wajah, bunyi tanpa musik
+- [ ] Tampilan, panduan, README dan situs dua bahasa, catatan rilis
+- [ ] Dipotret lewat Robolectric, tegak dan mendatar
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
 
 ## Selesai, menunggu dicoba di HP: tampilan tetap pas saat HP diputar (permintaan pemilik 2026-12-29 20:28)
 **Cabang:** `claude/project-thread-fea60l`, dari `main`. Hanya `app/`; tidak bersinggungan dengan halaman "Dukung Kedatuan" (PR #29), yang hanya mengubah situs.
@@ -1039,6 +1086,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): Mode bangun dan objek terpilih lebih jelas. `Permainan.lahanBangun` menggantikan `petakSah` dan menandai seluruh tanah kota; dengan `Pandangan` hanya petak di layar yang dihitung (sekitar 1 milidetik di komputer untuk 1.681 petak), jadi thread lumbung di luar zona bisa memakainya untuk seluruh peta. Orang yang sedang berjalan tidak dihitung supaya tandanya tidak berkedip, dan orang lawan yang tidak tampak tidak dibocorkan; ceklisnya tetap memakai `bisaBangun`, dan alasannya kini menyebut bila yang menghalangi hanya orang. Warnanya digambar di tanah, di bawah bangunan dan pohon (sempat dicoba di atasnya: seluruh kota tampak kemerahan), sebagai persegi yang digabung, bukan bitmap satu piksel per petak, karena bitmap itu tergambar kabur di batas petaknya. Letak ceklis dan silang di `TombolRancangan`; di garis pagar yang lebar keduanya turun ke bawah garis supaya ujungnya tetap bisa ditarik. Tombol Lepaskan dan Urung milik tuah candi tetap di bawah karena bukan bangunan. Garis tepi (`GarisTepi`, `Siluet`) dibuat sekali per gambar dan perbesaran, dengan jatah 4 milidetik tiap bingkai. 560 uji `inti` lulus; game aslinya dipotret lewat Robolectric, tegak dan mendatar, siang dan malam, dekat dan jauh. Belum dicoba di HP, termasuk kelancarannya.
 - **2026-12-29** (Claude Opus 5.6): Warga menganggur, jumlah pengumpul, dan pilihannya di Pengaturan, di cabang `claude/project-thread-8da2br`. Aturannya di `Senggang.kt`; rancangannya di bagian teratas berkas ini. Muatan yang jenisnya lain kini disetor dulu bagi semua warga, juga warga bot; sebelumnya hilang. Pilihannya perintah room baru (`CARI_KERJA`), dan simpanan naik ke versi 17 (versi lama tetap terbuka). Bar atas saat tegak lebih tinggi 6 dp supaya memuat angkanya. 560 uji lulus. Diperiksa lewat Robolectric: tegak, mendatar, layar 360 dp, dan bahasa Inggris; di room dengan server lokal, hanya kerajaan yang mengubah pilihannya yang berubah, di kedua HP, tanpa selisih. Alatnya di berkas proyek, `alat/robolectric/uji35`. Langkah berikutnya: digabung atas persetujuan pemilik, lalu dicoba di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Usulan sepuluh unit baru dalam tiga paket ditulis di `RANCANGAN.md`; menunggu pilihan pemilik. Kode tidak berubah. Kuda, tameng, dan bedil diadu di salinan kode, satu pertarungan tiap pasangan; tujuh lainnya belum dicoba karena memerlukan aturan baru.
 - **2026-12-29** (Claude Opus 5.6): PR #31 (tampilan saat HP diputar) digabung atas pilihan pemilik dan terbit sebagai build 323. Diperiksa: `Kedatuan.apk`, salinannya, dan arsip `build-323` sama persis, sertifikat kuncinya sama dengan build 316, `versi.txt` berisi 323, dan `perubahan.txt` serta `perubahan_en.txt` memuat barisnya. Langkah berikutnya: pemilik mencobanya di HP. Belum dicoba di HP.

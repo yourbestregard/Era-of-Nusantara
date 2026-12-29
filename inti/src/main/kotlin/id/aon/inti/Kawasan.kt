@@ -15,6 +15,52 @@ class Bulatan(val x: Int, val y: Int, val jari: Float) {
  */
 class Kawasan internal constructor(val inti: Bulatan, val luas: List<Bulatan>, val lain: List<Bulatan>)
 
+/** Petak yang tampak di layar isometrik: [jumlah] = rentang x + y, [selisih] = rentang x - y. */
+class Pandangan(val jumlah: IntRange, val selisih: IntRange) {
+    fun memuat(x: Int, y: Int) = x + y in jumlah && x - y in selisih
+    fun memuat(p: Pandangan) = p.jumlah.first >= jumlah.first && p.jumlah.last <= jumlah.last && p.selisih.first >= selisih.first && p.selisih.last <= selisih.last
+}
+
+/**
+ * Tempat mendirikan satu jenis bangunan petak demi petak, untuk ditandai selama pemain memilih letak.
+ * Kotaknya mulai di ([x], [y]); petak yang bukan tanah untuk bangunan itu atau tidak ditanyakan [LUAR].
+ */
+class LahanBangun internal constructor(val x: Int, val y: Int, val lebar: Int, val tinggi: Int, private val isi: ByteArray) {
+    /** [BISA] = boleh menjadi tengah bangunan, [TIDAK] = tanah kota yang tidak bisa ditempati, atau [LUAR]. */
+    fun di(px: Int, py: Int): Byte = if (px - x in 0 until lebar && py - y in 0 until tinggi) isi[(py - y) * lebar + px - x] else LUAR
+
+    /**
+     * Semua petak bernilai [nilai] sebagai persegi yang tidak bertumpuk (kiri, atas, kanan, bawah berurutan,
+     * dihitung dari sudut [x], [y]), supaya yang digambar sedikit.
+     */
+    fun persegi(nilai: Byte): FloatArray {
+        val hasil = ArrayList<Float>()
+        // Deret yang sama persis dengan baris di atasnya diteruskan ke bawah: kuncinya kiri dan kanan, isinya baris awalnya.
+        var buka = HashMap<Int, Int>()
+        for (py in 0..tinggi) {
+            val baris = HashMap<Int, Int>()
+            var px = 0
+            while (py < tinggi && px < lebar) {
+                if (isi[py * lebar + px] != nilai) { px++; continue }
+                val mulai = px
+                while (px < lebar && isi[py * lebar + px] == nilai) px++
+                val kunci = mulai * (lebar + 1) + px
+                baris[kunci] = buka.remove(kunci) ?: py
+            }
+            for ((kunci, atas) in buka) { hasil.add(kunci / (lebar + 1) + 0f); hasil.add(atas + 0f); hasil.add(kunci % (lebar + 1) + 0f); hasil.add(py + 0f) }
+            buka = baris
+        }
+        return hasil.toFloatArray()
+    }
+
+    companion object {
+        const val LUAR: Byte = 0
+        const val TIDAK: Byte = 1
+        const val BISA: Byte = 2
+        internal val KOSONG = LahanBangun(0, 0, 0, 0, ByteArray(0))
+    }
+}
+
 /**
  * Aturan tempat mendirikan bangunan. Tanah inti di sekitar pusat kota selalu milik kerajaannya. Tiap
  * bangunan yang sudah jadi menambah tanah di sekelilingnya, jadi kota meluas setapak demi setapak,
@@ -81,6 +127,49 @@ internal class TanahKota(private val pihak: List<Pihak>) {
             for (b in o.gedung) if (meluaskan(b)) tambah(b, Permainan.JARI_LUAS)
         }
         return Kawasan(inti, luas, lain)
+    }
+
+    /**
+     * Tanah [s] untuk [jenis] sebagai kotak petak, sama dengan memeriksa [muat] satu per satu tetapi jauh lebih
+     * cepat: tiap lingkaran cukup diwarnai sekali. Hanya di dalam ([kiri], [atas]) sampai ([kanan], [bawah]);
+     * null bila di sana tidak ada tanahnya.
+     */
+    fun petakan(s: Pihak, jenis: JenisBangunan, kiri: Int, atas: Int, kanan: Int, bawah: Int, kecuali: Bangunan? = null): Petakan? {
+        if (s.gedung.isEmpty()) return null
+        val lebih = lebih(jenis)
+        val luas = s.gedung.filter { it !== kecuali && meluaskan(it) }
+        val jari = Permainan.JARI_LUAS + lebih
+        val jariInti = Permainan.JARI_KAWASAN + lebih
+        val bulatan = luas.map { Bulatan(it.x, it.y, jari) } + Bulatan(s.candi.x, s.candi.y, jariInti)
+        val x0 = maxOf(kiri, bulatan.minOf { it.x - it.jari.toInt() })
+        val y0 = maxOf(atas, bulatan.minOf { it.y - it.jari.toInt() })
+        val x1 = minOf(kanan, bulatan.maxOf { it.x + it.jari.toInt() })
+        val y1 = minOf(bawah, bulatan.maxOf { it.y + it.jari.toInt() })
+        if (x1 < x0 || y1 < y0) return null
+        val hasil = Petakan(x0, y0, x1 - x0 + 1, y1 - y0 + 1)
+        for (b in luas) hasil.bulatan(b.x, b.y, jari, true)
+        for (o in pihak) if (o !== s && !o.kalah && o.gedung.isNotEmpty()) {
+            hasil.bulatan(o.candi.x, o.candi.y, Permainan.JARI_KAWASAN, false)
+            for (b in o.gedung) if (meluaskan(b)) hasil.bulatan(b.x, b.y, Permainan.JARI_LUAS, false)
+        }
+        // Tanah inti selalu milik kerajaannya, jadi paling akhir.
+        hasil.bulatan(s.candi.x, s.candi.y, jariInti, true)
+        return hasil
+    }
+
+    /** Kotak petak bertanda, mulai di ([x], [y]). */
+    class Petakan(val x: Int, val y: Int, val lebar: Int, val tinggi: Int) {
+        private val isi = BooleanArray(lebar * tinggi)
+        fun di(px: Int, py: Int) = px - x in 0 until lebar && py - y in 0 until tinggi && isi[(py - y) * lebar + px - x]
+
+        fun bulatan(bx: Int, by: Int, jari: Float, nilai: Boolean) {
+            val r = jari.toInt()
+            for (py in maxOf(y, by - r)..minOf(y + tinggi - 1, by + r)) for (px in maxOf(x, bx - r)..minOf(x + lebar - 1, bx + r)) {
+                val dx = px - bx
+                val dy = py - by
+                if (dx * dx + dy * dy <= jari * jari) isi[(py - y) * lebar + px - x] = nilai
+            }
+        }
     }
 
     /** Berubah setiap kali bentuk kawasan mungkin berubah. */

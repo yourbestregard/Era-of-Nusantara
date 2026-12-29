@@ -64,7 +64,7 @@ Seluruh antarmuka dan teks dalam gim tersedia dalam **bahasa Indonesia dan Inggr
 - **Tuah Candi** — Kekuatan pamungkas tiap kerajaan sejak Kemaharajaan, dari *Kutukan Telaga Batu* Sriwijaya, amukan gajah rimba Melayu, sampai badai Ternate. Terisi dalam 6 menit dengan hitung mundur yang terlihat semua pemain, lalu diarahkan ke tempat pilihanmu. Komputer pun memakainya dan menyingkir darinya. Bisa dimatikan sebelum bermain.
 - **Telik Sandi, Anjing Penjaga, Dukun & Tabib** — Telik sandi menyamar sebagai prajurit lawan, lalu menyusup untuk mencuri emas, menghentikan barak, atau mengintip kota. Anjing penjaga mengendusnya dan menggonggong saat ada penyergap. Dukun mengendalikan satu orang lawan selama ia hidup, sedangkan tabib melindungi pasukan dari mantranya dan merawat yang terluka. Korbannya selalu diberi tahu, dan komputer pun memakai serta menangkal ketiganya.
 - **Layar Akhir Bergrafik** — Sesudah permainan selesai tampil grafik kekuatan tiap kerajaan dari waktu ke waktu, hasil bumi, lawan yang dikalahkan, dan gelar menurut cara bermainmu.
-- **Menata Kota** — Bangunan bisa dipindahkan atau dibongkar, puingnya bisa dibersihkan, dan rancangan bangunan baru bisa diseret dengan kotak hijau dan merah sebagai penunjuk letak. Warga bisa dikirim ke sebuah bangunan langsung dari kartunya.
+- **Menata Kota** — Bangunan bisa dipindahkan atau dibongkar, puingnya bisa dibersihkan, dan rancangan bangunan baru bisa diseret, dan selama itu seluruh tanah kota ditandai hijau (bisa ditempati) dan merah (tidak bisa). Warga bisa dikirim ke sebuah bangunan langsung dari kartunya.
 - **Istana & Pegawai Kerajaan** — Istana mempercepat kerja dan menambah penduduk. Pegawainya menarik pajak dari rumah ke rumah, menyalakan obor, berpatroli, memperbaiki bangunan, dan ikut bertahan.
 - **Jalan, Jembatan & Sumur** — Pegawai tukang menyambung jalan sampai ke depan pintu tiap bangunan, membuat jembatan kayu yang melengkung mengikuti jalannya, menggali sumur, dan membongkar ruas lama yang tidak dipakai. Jalur yang sering dilewati orang ikut dijadikan jalan, sungai yang sering direnangi diberi jembatan, dan jalur yang lama sepi dibongkar lagi. Bila senggang, tukang memungut puing, menguras sumur kotor, dan menyapu alun-alun. Orang berjalan lebih cepat di jalan.
 - **Siang & Malam** — Siang 2,5 menit dan malam 1,5 menit: obor menyala, warga pulang tidur atau meronda. Perempuan dan anak-anak punya kegiatan sendiri dan saling mengobrol, dan anak yang tumbuh dewasa menjadi warga baru.
@@ -307,11 +307,12 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 ## Kontrol Singkat
 
 - **Ketuk unit** — Memilih satu warga atau prajurit; ketuk dua kali untuk memilih semua yang sejenis di layar.
+- **Garis tepi** — Yang sedang dipilih atau baru diketuk diberi garis di sekeliling bentuknya: emas untuk milik sendiri dan benda alam, merah untuk musuh, biru untuk sekutu.
 - **Tahan lalu seret** *(atau tombol **Blok**)* — Memilih banyak unit sekaligus.
 - **Tombol Warga / Pasukan** — Memilih semua warga atau semua pasukan. Tekan *Pasukan* sekali lagi untuk memilih kapal.
 - **Tombol 1, 2, 3 di tepi kanan** — Regu: tahan untuk menyimpan pilihan, ketuk untuk memilih, ketuk dua kali untuk melihat ke sana. Tombol di atasnya melompat ke warga yang menganggur.
 - **Tombol kentongan di tepi kanan** — Semua warga, perempuan, dan anak berlindung di candi, istana, rumah, atau menara; ketuk lagi untuk kembali bekerja. Memerah saat kota diserang.
-- **Pagar dan benteng** — Pilih warga, buka *Pertahanan*, pilih pagarnya, lalu tarik dengan satu jari dari titik ke titik (dua jari menggeser peta) dan tekan *Letakkan*. Ketuk satu petak pagar untuk menjadikannya gerbang atau membongkarnya.
+- **Pagar dan benteng** — Pilih warga, buka *Pertahanan*, pilih pagarnya, lalu tarik dengan satu jari dari titik ke titik (dua jari menggeser peta) dan ketuk ceklis di sebelah kanan garisnya. Ketuk satu petak pagar untuk menjadikannya gerbang atau membongkarnya.
 - **Naik kapal** — Pilih orang lalu ketuk jung; jung merapat sendiri untuk menjemput. Mendarat: pilih jung yang berisi lalu ketuk daratan, atau tekan *Turunkan* untuk menurunkan semuanya di pantai terdekat.
 - **Menangkap ikan** — Pilih perahu nelayan lalu ketuk ikan di laut.
 - **Berburu** — Pilih warga lalu ketuk rusa.
@@ -331,7 +332,7 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 - **Membebaskan** — Pilih tabib lalu ketuk orang sendiri yang disihir.
 - **Ketuk kampung** — Membaca hasilnya, mengirim upeti, atau memilih pedagang. Dengan pasukan terpilih: datang merebutnya. Dengan pedagang terpilih: berdagang ke sana.
 - **Ketuk bangunan** — Melihat kartu keterangan (biaya, lama bangun, hasil), melatih unit, meneliti zaman, berdagang di pasar, atau mengatur pintu kandang. Tombol *Pindah*, *Bongkar*, *Kirim warga*, dan *Alihkan warga* juga ada di sini.
-- **Memilih letak bangunan** — Seret rancangannya atau ketuk tanah, lalu tekan *Letakkan*. Kotak hijau boleh menjadi tengah bangunan, yang merah tidak.
+- **Memilih letak bangunan** — Seret rancangannya atau ketuk tanah, lalu ketuk ceklis di sebelah kanannya; silang di sebelah kirinya membatalkan. Seluruh tanah kota ditandai: petak hijau boleh menjadi tengah bangunan, yang merah tidak.
 - **Ketuk tunggul atau puing** *(dengan warga terpilih)* — Membersihkannya.
 
 ---

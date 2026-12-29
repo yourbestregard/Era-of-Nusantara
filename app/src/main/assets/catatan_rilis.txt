@@ -1,6 +1,9 @@
 YANG BARU
 
 29 Desember 2026
+- Mendirikan bangunan kini lebih jelas: seluruh tanah kotamu ditandai hijau (bisa ditempati) dan merah (tidak bisa), bukan hanya di sekitar rancangannya. Berlaku juga saat memagari dan memindahkan bangunan.
+- Tombol Letakkan dan Urung di bawah layar diganti ceklis dan silang di samping bangunannya: ceklis di kanan untuk membangun, silang di kiri untuk membatalkan.
+- Garis tepi: warga, pasukan, bangunan, pohon, tambang, hewan, atau kampung yang kamu pilih atau ketuk kini diberi garis di sekeliling bentuknya. Emas untuk milikmu dan benda alam, merah untuk musuh, biru untuk sekutu.
 - Warga yang selesai membangun kini kembali sendiri ke pekerjaan sebelumnya sesudah beberapa detik, dan membantu bangunan lain yang belum jadi lebih dulu. Bila sumbernya sudah habis, ia mencari yang sejenis di sekitarnya, lalu jenis lain.
 - Warga yang semenit menganggur dan tidak menemukan apa pun di dekatnya langsung mengumpulkan yang paling diperlukan kerajaanmu. Kalau kamu lebih suka mereka tetap diam, matikan "Mencari kerja sendiri" di Pengaturan; hanya kerajaanmu yang terpengaruh.
 - Di bawah tiap sumber daya di baris atas kini tertulis banyaknya warga yang sedang mengumpulkannya.

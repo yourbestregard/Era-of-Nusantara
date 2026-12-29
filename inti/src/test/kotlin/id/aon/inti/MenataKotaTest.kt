@@ -213,8 +213,9 @@ class MenataKotaTest {
             p.bisaBangun(JenisBangunan.BARAK, barak.x + dx, barak.y + dy, kecuali = barak)
         }
         assertTrue(!p.bisaBangun(JenisBangunan.BARAK, barak.x + dx, barak.y + dy))
-        val sah = p.petakSah(JenisBangunan.BARAK, barak.x, barak.y, 1, barak)
-        assertTrue(sah[(dy + 1) * 3 + dx + 1] && !sah[4], "letak lama sendiri tidak dihitung pindah")
+        val lahan = p.lahanBangun(JenisBangunan.BARAK, barak)
+        assertEquals(LahanBangun.BISA, lahan.di(barak.x + dx, barak.y + dy))
+        assertEquals(LahanBangun.TIDAK, lahan.di(barak.x, barak.y), "letak lama sendiri tidak dihitung pindah")
         assertTrue(p.suruhPindah(p.pihak[0], barak, barak.x + dx, barak.y + dy))
         assertTrue(p.petakPuing().isEmpty(), "puingnya tertutup bangunan")
     }
