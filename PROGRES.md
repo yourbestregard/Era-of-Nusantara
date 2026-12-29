@@ -2,6 +2,16 @@
 
 Terakhir diperbarui: 2026-12-29
 
+## Sedang dikerjakan: game tanpa musik (permintaan pemilik 2026-12-29 18:05)
+**Cabang:** `claude/project-thread-kp3dq5`. Suara selain musik tetap ada. Bersinggungan dengan PR #23 (visual gameplay) di `README.md`, `situs/index.html`, `AGENTS.md`, dan `ASET.md`; musik di videonya dihapus di cabang itu.
+
+- [ ] Musik latar dihapus: dua berkas lagunya, pemutarnya, dan pilihan "Musik latar" di bagian audio
+- [ ] Nada pendek yang dimainkan alat musik (menang, kalah, zaman baru, bangunan dan pasukan jadi, diserang di Sriwijaya, tuah, mantra dukun, menyusup) diganti bunyi yang bukan musik. Ditanyakan kepada pemilik, bisa berubah menurut jawabannya
+- [ ] Bagian musik di `tools/buat_suara.py` dihapus
+- [ ] Aturan tanpa musik masuk `AGENTS.md`; README, situs, `ASET.md`, `RANCANGAN.md`, catatan rilis
+- [ ] Uji, APK dirakit di PR
+- [ ] Dicoba di HP
+
 ## Selesai, menunggu digabung: visual gameplay untuk README dan situs (permintaan pemilik 2026-12-29 17:25)
 **Cabang:** `claude/project-thread-kqg37n`. Semuanya direkam dari aplikasi asli (build sesudah PR #22, jadi tanpa wajah), bukan gambar rekaan. Hanya `README.md` dan `situs/` yang berubah; kode game tidak disentuh.
 
