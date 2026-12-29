@@ -454,7 +454,7 @@ class TampilanWilayah(
             }
             Bunyi.MUSIM -> {
                 val musim = permainan.musim
-                suara.bunyikan(if (musim == Musim.HUJAN) Bunyi.MUSIM else Bunyi.BANGUNAN_SELESAI)
+                if (musim == Musim.HUJAN) suara.bunyikan(Bunyi.MUSIM) else suara.kemarau()
                 pesan = "Musim ${musim.nama.lowercase()} tiba: ${musim.pengaruh}"
             }
             Bunyi.TUAH_SIAP -> if (milikku) {

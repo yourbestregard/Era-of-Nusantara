@@ -33,7 +33,8 @@ class MainActivity : Activity() {
     // Sprite dimuat sekali saja, juga saat memulai permainan baru.
     private val gambar by lazy { Gambar(assets) }
     private val simpanan by lazy { BerkasSimpan(this) }
-    private val suara by lazy { Suara(this) }
+    // Dimuat sejak aplikasi dibuka, supaya bunyi pertama di permainan tidak terlambat.
+    private lateinit var suara: Suara
 
     /** Multiplayer; ada sejak "Main bersama" dibuka sampai pemain kembali ke layar persiapan. */
     private var bersama: Bersama? = null
@@ -54,6 +55,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         pakaiRefreshTertinggi()
         Gaya.siapkan(assets)
+        suara = Suara(this)
         awal = LayarAwal(this, { lanjutkan() }, { siapkan() }, { bukaPanduan() }, { bukaPeta { bukaAwal() } }) {
             Pengaturan(this, suara, diAwal = true, { muatWilayah()?.permainan }).tampilkan()
         }
@@ -62,15 +64,11 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        // Permainan yang sudah tamat tidak memutar musik lagi.
-        val layar = if (tampak == Tampak.BERSAMA) wilayahBersama else wilayah.takeIf { diWilayah }
-        suara.putarMusik(layar?.takeIf { !it.tamat }?.let(::musik))
         berkala.postDelayed(simpanBerkala, SELANG_SIMPAN)
     }
 
     override fun onPause() {
         berkala.removeCallbacks(simpanBerkala)
-        suara.putarMusik(null)
         simpanGame()
         editor?.takeIf { tampak == Tampak.EDITOR }?.amankan()
         super.onPause()
@@ -86,8 +84,6 @@ class MainActivity : Activity() {
             .maxByOrNull { it.refreshRate } ?: return
         window.attributes = window.attributes.apply { preferredDisplayModeId = terbaik.modeId }
     }
-
-    private fun musik(layar: TampilanWilayah) = RupaKerajaan.dari(layar.permainan.kerajaan.kode).rumpun
 
     private fun buatWilayah(susunan: Susunan, peta: Peta = susunan.buatPeta()) = TampilanWilayah(
         this, gambar, suara, Permainan(peta, susunan),
@@ -130,7 +126,7 @@ class MainActivity : Activity() {
         persiapan = null
         layar.dijeda = false
         setContentView(layar)
-        suara.putarMusik(musik(layar))
+        suara.rumpun = RupaKerajaan.dari(layar.permainan.kerajaan.kode).rumpun
     }
 
     /** Menu jeda: permainan berhenti selama menu terbuka. */
@@ -169,7 +165,6 @@ class MainActivity : Activity() {
     private fun siapkan() {
         val dariWilayah = diWilayah && wilayah?.tamat == false
         simpanGame()
-        suara.putarMusik(null)
         tampak = Tampak.PERSIAPAN
         daftarPeta = null
         editor = null
@@ -189,7 +184,6 @@ class MainActivity : Activity() {
     /** Semua peta dan editornya. Peta yang dipilih langsung dipakai di layar sebelum bermain. */
     private fun bukaPeta(tab: LayarPeta.Tab = LayarPeta.Tab.BAWAAN, kembali: () -> Unit) {
         simpanGame()
-        suara.putarMusik(null)
         tampak = Tampak.PETA
         persiapan = null
         editor = null
@@ -281,7 +275,6 @@ class MainActivity : Activity() {
         daftarPeta = null
         persiapan = null
         wilayahBersama = null
-        suara.putarMusik(null)
         setContentView(layar)
         layar.susun()
     }
@@ -312,7 +305,7 @@ class MainActivity : Activity() {
         wilayahBersama = layar
         tampak = Tampak.BERSAMA
         setContentView(layar)
-        suara.putarMusik(musik(layar))
+        suara.rumpun = RupaKerajaan.dari(layar.permainan.kerajaan.kode).rumpun
     }
 
     /** Menu saat bermain bersama; permainannya tetap berjalan. */
@@ -375,7 +368,6 @@ class MainActivity : Activity() {
         persiapan = null
         daftarPeta = null
         editor = null
-        suara.putarMusik(null)
         awal.lanjutan = judulLanjutan()
         setContentView(awal)
     }

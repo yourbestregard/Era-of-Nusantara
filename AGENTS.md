@@ -35,6 +35,7 @@ Jangan menulis "sudah dicoba di HP" kecuali pemilik proyek yang melaporkannya.
 - Game strategi real-time orisinal bertema kerajaan Nusantara, nama: **Kedatuan** (dipilih pemilik 2026-12-28; sebelumnya Age of Nusantara). `Tentang.kt` memuat nama dan teks asal-usulnya; `TentangTest` menagih nama yang sama di `strings.xml` dan teks yang sama di README dan situs. Package name aplikasi (`applicationId`): `id.kedatuan.game`, dipilih pemilik 2026-12-29; jangan diganti lagi. Build 293 ke bawah bernama `id.aon.game`, jadi di HP keduanya aplikasi yang berbeda. `namespace`, paket kode `id.aon.*`, dan berkas simpanan tetap memakai nama lama karena tidak terlihat pemain.
 - Bernuansa seperti Age of Empires II, tetapi jangan menyalin aset game lain. Gambar dan suara diutamakan buatan sendiri; aset berlisensi bebas (utamakan CC0) boleh bila hasilnya jauh lebih bagus, dengan sumber dan lisensi dicatat di `ASET.md`.
 - **Tanpa wajah** (prinsip pemilik, 2026-12-29): makhluk hidup tidak boleh digambar utuh. Orang dan hewan di mana pun (sprite, ikon, lambang, situs, README, foto contoh) digambar tanpa mata, alis, hidung, mulut, dan kumis; benda berupa kepala (haluan kapal, topeng, ukiran) juga tidak diberi mata. Bentuk kepala, rambut, janggut, tutup kepala, serta tanduk, gading, belalai, moncong, dan paruh boleh, supaya jenisnya dikenali. Berlaku juga untuk aset dari luar.
+- **Tanpa musik** (prinsip pemilik, 2026-12-29): tidak ada musik di game, situs, video, atau karya lain proyek ini. Tanda kejadian juga tidak memakai melodi, gong, atau alat musik. Yang boleh: kentongan dan ketukan kayu, suara orang dan hewan, alam, benda, dan senjata. Berlaku juga untuk suara dari luar.
 - Semua teks di game berbahasa Indonesia.
 - Harus jalan di portrait dan landscape. Main sendiri melawan komputer sepenuhnya offline; internet hanya untuk main bersama, peta komunitas, dan tombol pembaruan.
 - Perangkat uji pemilik: Motorola Edge 60 Fusion (Android 17, RAM 12 GB).
@@ -59,11 +60,12 @@ Jangan menulis "sudah dicoba di HP" kecuali pemilik proyek yang melaporkannya.
 | `tools/gambar_kapal.py` | Kapal delapan arah, dermaga, dan ikan. `python3 tools/gambar_kapal.py [awal nama ...]`, sekitar semenit untuk semuanya |
 | `tools/gambar_khas.py` | Satuan khas tiap kerajaan (pejalan kaki, berkuda, pendobrak, dan tiga kapal), langsung berwarna kerajaannya. `python3 tools/gambar_khas.py [kode atau awal nama ...]`, sekitar lima menit untuk semuanya |
 | `tools/buat_logo.py` | Pembuat ikon aplikasi dan lambang (perlu playwright dan Chromium) |
-| `tools/buat_suara.py` | Perakit semua suara dari rekaman berlisensi bebas (cara mengambil sumbernya ada di kepala berkas; perlu numpy dan ffmpeg); `panah`, `kentongan`, `laut`, `uang`, `rimba`, `tuah`, atau `sandi` di belakangnya hanya membuat bunyi yang dibuat sendiri, hasilnya di `app/src/main/assets/suara/` |
+| `tools/buat_suara.py` | Perakit semua suara, tanpa musik, dari rekaman berlisensi bebas (cara mengambil sumbernya ada di kepala berkas; perlu numpy dan ffmpeg); `panah`, `kentongan`, `laut`, `uang`, `rimba`, `tuah`, `sandi`, atau `tanda` di belakangnya hanya membuat bunyi yang dibuat sendiri, hasilnya di `app/src/main/assets/suara/` |
 | `app/src/main/assets/gambar/` | WebP hasil skrip dan `jangkar.txt` (titik kaki sprite) |
 | `tools/gambar_lontar.py` | Urat daun lontar serta goresan peta dan jung di layar awal, hasilnya di `app/src/main/assets/lontar/` |
 | `tools/buat_huruf.py` | Huruf game dari Mukta dan Yatra One (perlu fonttools), hasilnya di `app/src/main/assets/huruf/` |
 | `situs/` | Website statis resmi (`index.html`, `style.css`, `script.js`), terbit lewat `pages.yml`. Dua tombol berlink tetap, lihat "Rilis Beta dan Stabil" |
+| `situs/aset/cuplikan/` | Video, animasi, dan foto permainan untuk README dan situs, direkam dari aplikasi asli lewat Robolectric (bukan gambar rekaan). Videonya tanpa musik, sesuai prinsip pemilik (2026-12-29). Alat perekamnya di berkas proyek, `alat/robolectric/cuplikan/`, dengan cara pakainya di `alat/robolectric/BACA.md`. Rekam ulang bila tampilan game berubah banyak, dan jangan memakai rekaman build 296 ke bawah (masih berwajah) |
 | `.github/workflows/apk.yml` | Uji, rakit APK, terbitkan ke Releases |
 
 ## Rilis Beta dan Stabil

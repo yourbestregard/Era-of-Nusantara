@@ -12,26 +12,31 @@ Terakhir diperbarui: 2026-12-29
 - [x] Baru dari ide Claude: zaman dan tempaan instan, batas penduduk dilonggarkan, buka seluruh peta, kebal, tuah selalu siap, tombol pulihkan semua
 - [x] Ikut tersimpan bersama permainannya, simpanan lama tetap terbuka, uji
 - [x] Dipotret lewat Robolectric, catatan rilis
+- [x] Cabang tanpa musik disatukan ke sini supaya terbit sekali (pilihan pemilik 2026-12-29 18:19)
 - [ ] APK dirakit di PR
 - [ ] Dicoba di HP
 
-## Sedang dikerjakan: game tanpa musik (permintaan pemilik 2026-12-29 18:05)
-**Cabang:** `claude/project-thread-kp3dq5`. Suara selain musik tetap ada. Bersinggungan dengan PR #23 (visual gameplay) di `README.md`, `situs/index.html`, `AGENTS.md`, dan `ASET.md`; musik di videonya dihapus di cabang itu.
+## Selesai di PR, menunggu digabung: game tanpa musik (permintaan pemilik 2026-12-29 18:05)
+**Cabang:** `claude/project-thread-kp3dq5`. Suara selain musik tetap ada. Musik di video situs sudah dihapus terpisah lewat PR #23.
 
-- [ ] Musik latar dihapus: dua berkas lagunya, pemutarnya, dan pilihan "Musik latar" di bagian audio
-- [ ] Nada pendek yang dimainkan alat musik (menang, kalah, zaman baru, bangunan dan pasukan jadi, diserang di Sriwijaya, tuah, mantra dukun, menyusup) diganti bunyi yang bukan musik. Ditanyakan kepada pemilik, bisa berubah menurut jawabannya
-- [ ] Bagian musik di `tools/buat_suara.py` dihapus
-- [ ] Aturan tanpa musik masuk `AGENTS.md`; README, situs, `ASET.md`, `RANCANGAN.md`, catatan rilis
-- [ ] Uji, APK dirakit di PR
-- [ ] Dicoba di HP
+- [x] Musik latar dihapus: dua berkas lagunya, pemutarnya, dan pilihan "Musik latar" di bagian audio
+- [x] Nada pendek yang dimainkan alat musik diganti bunyi yang bukan musik, sesuai pilihan pemilik (18:07): menang, kalah, zaman baru, bangunan dan pasukan jadi, diserang di Sriwijaya, tuah siap, tuah dilepas, perisai, pemulihan, mantra dukun dan lepasnya, menyusup, dan kemarau tiba
+- [x] Bagian musik di `tools/buat_suara.py` dihapus
+- [x] Aturan tanpa musik masuk `AGENTS.md` dan `CLAUDE.md`; README, situs, `ASET.md`, `RANCANGAN.md`, catatan rilis
+- [x] Dicoba lewat Robolectric: Pengaturan tegak dan mendatar, dan semua kejadian punya bunyi di kedua rumpun
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` bersama cheat baru (`claude/project-thread-s77vww`), pilihan pemilik 2026-12-29 18:19, supaya cukup sekali memperbarui
+- [ ] Dicoba di HP, terutama apakah sorak dan bunyi barunya enak didengar (dibuat tanpa bisa didengarkan)
 
-## Sedang dikerjakan: visual gameplay untuk README dan situs (permintaan pemilik 2026-12-29 17:25)
+## Di `main` (PR #23), selesai: visual gameplay untuk README dan situs (permintaan pemilik 2026-12-29 17:25)
 **Cabang:** `claude/project-thread-kqg37n`. Semuanya direkam dari aplikasi asli (build sesudah PR #22, jadi tanpa wajah), bukan gambar rekaan. Hanya `README.md` dan `situs/` yang berubah; kode game tidak disentuh.
 
-- [ ] Adegan dari permainan asli: kota siang dan malam, pertempuran, laut, tuah candi, layar tegak dan mendatar
-- [ ] Video pendek untuk situs dan animasi untuk README
-- [ ] Dipasang di README dan situs, diperiksa di layar lebar dan layar HP
-- [ ] PR dibuka
+- [x] Adegan dari permainan asli: kota siang dan malam, pertempuran, laut, tuah candi, peta, layar tegak dan mendatar. Kotanya tumbuh sendiri selama sekitar 21 menit permainan; barisan di pertempuran, laut, dan tuah ditambahkan supaya ramai
+- [x] Video 29 detik untuk situs (`kedatuan.mp4`, 5,3 MB, tanpa musik atas permintaan pemilik 2026-12-29 18:05, baru diunduh saat terlihat) dan animasi 13 detik untuk README (`cuplikan.webp`, 3,4 MB)
+- [x] Bagian "Cuplikan" di README dan situs, serta gambar pratinjau saat tautan situs dibagikan (`pratinjau.jpg`, 1280 × 640, juga cocok untuk *Social preview* GitHub)
+- [x] Situs diperiksa di lebar 1280 dan 390 piksel: semua gambar termuat, video berputar saat terlihat dan berhenti saat ditinggalkan
+- [x] PR #23 dibuka
+- [x] Digabung ke `main` atas pilihan pemilik (2026-12-29 18:13); situs dan README yang terbit sudah diperiksa
 
 ## Di `main` (PR #22, build 297), menunggu dicoba di HP: semua karakter tanpa wajah (permintaan pemilik 2026-12-29 13:56)
 **Cabang:** `claude/project-thread-anfn1s`. Prinsip pemilik: makhluk hidup tidak digambar utuh. Yang dihilangkan: mata, alis, hidung, mulut, dan kumis, pada orang maupun hewan (hewan adalah tafsiran Claude dari "makhluk hidup"). Yang tetap: bentuk kepala, rambut, janggut, tutup kepala, dan ciri jenis hewannya (belalai, gading, tanduk, telinga, moncong, paruh), supaya tiap satuan dan arah hadapnya masih mudah dikenali.
@@ -892,6 +897,9 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 
 ## Catatan kerja (terbaru di atas)
 - **2026-12-29** (Claude Opus 5.6): Cheat diperbarui di cabang `claude/project-thread-s77vww`. Isinya satu enum `Cheat` di `inti/`, disimpan sebagai satu angka di tiap kerajaan (simpanan versi 16; versi lama tetap terbuka beserta dua cheat lamanya). Dengan bangun instan warga tidak disuruh datang, jadi pekerjaannya tidak terputus, kecuali untuk ladang yang langsung digarap. Cheat tetap tidak ada di room, jadi tidak lewat `Penyuruh`. `tambahPasukan` kini hanya untuk uji. 535 uji lulus; menunya dicoba lewat Robolectric di layar tegak dan mendatar. Belum dicoba di HP.
+- **2026-12-29** (Claude Opus 5.6): Game tanpa musik. Pemutar musik (`MediaPlayer`) hilang dari `Suara`; `Suara.rumpun` tinggal menentukan tanda bunyi. `Suara` kini dibuat di `onCreate`, karena dulu ikut termuat lewat pemutar musik. Tanda kejadian dibuat ulang oleh `tanda()` di `tools/buat_suara.py` tanpa rekaman: ketukan batang kayu (Sriwijaya) dan bambu (Melayu), debap langkah, dan sorak orang banyak yang tidak selaras. Kerajaan lain runtuh kini berbunyi bangunan roboh, bukan bunyi zaman baru, karena bunyi itu sekarang sorak. Diperiksa lewat spektrogram: garis nada yang bertingkat sudah tidak ada. `tuah_kutukan`, `tuah_amuk`, dan `tuah_badai` tidak memuat musik dan berkasnya tidak diganti; menjalankan skripnya lagi menghasilkan acakan yang sedikit lain. Assets berkurang 2,3 MB.
+- **2026-12-29** (Claude Opus 5.6): PR #23 digabung atas pilihan pemilik, dengan squash supaya versi video yang bermusik tidak masuk riwayat `main`. Diperiksa sesudahnya: berkas yang disajikan situs sama persis dengan yang di repositori, video berputar tanpa jalur suara, semua gambar termuat di lebar 1280 dan 390 piksel, dan README memuat semua gambarnya. Tidak ada build baru karena kode game tidak berubah. Tulisan "Musik Daerah" di situs masih ada dan dikerjakan di cabang game tanpa musik.
+- **2026-12-29** (Claude Opus 5.6): Visual gameplay untuk README dan situs. Semuanya direkam dari aplikasi asli lewat Robolectric dengan gambar tanpa wajah (PR #22), bukan gambar rekaan. Alat perekam dan penyusunnya disimpan di berkas proyek (`alat/robolectric/cuplikan/`), supaya bisa direkam ulang saat tampilan game berubah. Kode game tidak disentuh, jadi tidak ada build baru; situs terbit sendiri begitu PR-nya digabung. Videonya semula bermusik; musiknya dibuang atas permintaan pemilik tanpa menyandikan ulang gambarnya.
 - **2026-12-29** (Claude Opus 5.6): PR #22 digabung atas pilihan pemilik dan terbit sebagai build 297. Diperiksa sesudahnya: `Kedatuan.apk` dan salinannya sama persis, sertifikat kuncinya sama dengan build 295, ke-17.181 berkas gambarnya sama dengan yang di repositori, dan situs memuat gambar baru (`pages.yml` dijalankan dengan tangan karena berkas yang berubah lebih dari 300). Langkah berikutnya: pemilik memperbarui game lewat tombolnya dan melihatnya di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Semua orang dan hewan tanpa wajah. Yang diubah skripnya, lalu semua gambar orang, hewan, dan kapal dibuat ulang dan dibandingkan satu per satu dengan yang lama: 11.975 berkas berubah, ukuran dan titik kakinya (`jangkar.txt`) tetap, dan yang berbeda hanya kepala dan haluan. Moncong putih, moncong merah muda, loreng dahi, dan kancing kekang kuda ikut dihapus karena dari jauh masih terbaca sebagai wajah atau mata; kuda tunggang kini memakai pita kekang. Lambang tuah, kepala balok pendobrak, dan tongkat dukun tidak bermata lagi, dan tanda telik sandi (`LukisSandi.tudung`) menjadi tudung kosong. Gambar di situs disusun ulang dari sprite baru dengan letak yang sama. Aturannya di `AGENTS.md`, "Tanpa wajah". Dua kesalahan lama di skrip dibetulkan: `buat_gambar.py` tanpa argumen berhenti di `kebun` karena ada dua fungsi bernama `tanah`, dan `gambar_kota.py` tanpa argumen berhenti karena menganggap kampung merdeka sebuah kerajaan. Permainan, kota, datu, tuah, telik sandi, layar awal, dan panduan dipotret lewat Robolectric. Langkah berikutnya: pemilik memilih digabung atau tidak. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): PR #21 digabung atas pilihan pemilik dan terbit sebagai build 295, build pertama bernama `id.kedatuan.game`. Diperiksa: `Kedatuan.apk` dan salinannya sama persis, sidik jari kuncinya sama dengan build sebelumnya, `catatan.txt` diawali pemberitahuan pindah, dan situs memuat cara pindahnya. Langkah berikutnya: pemilik memasangnya di HP. Belum dicoba di HP.

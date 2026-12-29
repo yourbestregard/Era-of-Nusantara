@@ -9,7 +9,7 @@ import kotlin.math.sqrt
 /**
  * Rupa satu kerajaan. Bangunan pusat, rumah, istana, lumbung, dan baraknya punya gambar sendiri.
  * Orang, kapal, dermaga, menara, benteng, bengkel, balai tabib, dan pasar memakai gambar [rumpun] ("sriwijaya" atau
- * "melayu", juga menentukan musiknya) yang kainnya diganti menjadi [warna]. Satuan khas bergambar sendiri.
+ * "melayu", juga menentukan tanda bunyinya) yang kainnya diganti menjadi [warna]. Satuan khas bergambar sendiri.
  */
 class RupaKerajaan private constructor(val kode: String, val rumpun: String, val warna: Int) {
     val pewarna = if (kode == rumpun) null else Pewarna(rumpun, warna)
