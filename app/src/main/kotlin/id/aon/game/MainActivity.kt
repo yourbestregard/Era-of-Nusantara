@@ -1,6 +1,7 @@
 package id.aon.game
 
 import android.app.Activity
+import android.content.res.Configuration
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -60,6 +61,12 @@ class MainActivity : Activity() {
         suara = Suara(this)
         awal = LayarAwal(this, { lanjutkan() }, { siapkan() }, { bukaPanduan() }, { bukaPeta { bukaAwal() } }) { pengaturanAwal() }
         if (savedInstanceState?.getBoolean("diWilayah") == true && muatWilayah() != null) lanjutkan() else bukaAwal()
+    }
+
+    /** HP diputar: layarnya tidak dibuat ulang, jadi panel yang sedang terbuka menyesuaikan diri. */
+    override fun onConfigurationChanged(baru: Configuration) {
+        super.onConfigurationChanged(baru)
+        Panel.diputar(baru)
     }
 
     override fun onResume() {

@@ -1,6 +1,7 @@
 package id.aon.game
 
 import android.app.Activity
+import android.content.res.Configuration
 import android.graphics.Color
 import android.view.Gravity
 import android.view.View
@@ -28,6 +29,7 @@ class HalamanDaftar(
     private val daftar = wadah()
     /** Isian nama dibuat sekali supaya tulisannya tidak hilang saat halaman disegarkan. */
     private val isianNama = alat.isian(dwi("Nama kamu", "Your name"), "", Bersama.PANJANG_NAMA) { pakaiNama(it) }
+    private val gambarNama = gambarPusat(kerajaan)
     private val kartuNama = susunKartuNama()
 
     init { tata() }
@@ -47,11 +49,19 @@ class HalamanDaftar(
         isiDaftar()
     }
 
+    override fun onConfigurationChanged(baru: Configuration) {
+        super.onConfigurationChanged(baru)
+        gambarNama.layoutParams = ukuranGambar()
+    }
+
     // ---- Nama ----
+
+    /** Lebih kecil saat mendatar supaya isian dan tombolnya tidak perlu digulir. */
+    private fun ukuranGambar() = LayoutParams(px(if (mendatar) 72 else 110), px(if (mendatar) 62 else 96))
 
     private fun susunKartuNama() = kotak().apply {
         gravity = Gravity.CENTER_HORIZONTAL
-        addView(gambarPusat(kerajaan), LayoutParams(px(if (mendatar) 72 else 110), px(if (mendatar) 62 else 96)))
+        addView(gambarNama, ukuranGambar())
         addView(alat.teks(dwi("Siapa namamu?", "What is your name?"), 23f).apply {
             typeface = Huruf.JUDUL
             gravity = Gravity.CENTER

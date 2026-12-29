@@ -1,6 +1,7 @@
 YANG BARU
 
 29 Desember 2026
+- Memutar HP selagi sebuah menu, panel, atau layar terbuka kini langsung menyesuaikan tampilannya, ke posisi tegak maupun mendatar, tanpa perlu ditutup lalu dibuka ulang. Statistik permainan berganti sendiri antara satu dan dua kolom.
 - Cara bermain: saat HP tegak, tombol Tutup, Sebelumnya, Daftar isi, dan Berikutnya kini tampak utuh di dalam panelnya, tidak lagi terpotong tepi bawah layar.
 - Baru: bahasa Inggris. Semua tulisan di game kini tersedia dalam bahasa Indonesia dan bahasa Inggris, dan bisa diganti kapan saja di Pengaturan. Suara para tokohnya tetap berbahasa Indonesia. Teman satu room boleh memakai bahasa yang berbeda.
 - Cheat di Pengaturan diperbarui, hanya untuk main sendiri. Baru: bangun instan, latih instan, zaman dan tempaan instan, batas penduduk 200, buka seluruh peta, kebal, tuah selalu siap, dan tombol untuk memulihkan semua pasukan dan bangunan. Kata sandinya berganti, dan tombol "Tambah unit" dihapus.

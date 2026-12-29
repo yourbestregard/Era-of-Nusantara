@@ -1,6 +1,7 @@
 package id.aon.game
 
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -79,6 +80,12 @@ class PetaTitik(konteks: Context, private val tinggiMaks: Int = 360, private val
         val l = MeasureSpec.getSize(lebar)
         val p = peta
         setMeasuredDimension(l, if (p == null) 0 else minOf(l * p.tinggi / p.lebar, (tinggiMaks * dp).toInt(), resources.displayMetrics.run { heightPixels * (if (widthPixels > heightPixels) 40 else 47) / 100 }) + (8 * dp).toInt())
+    }
+
+    // Tingginya mengikuti tinggi layar, jadi diukur lagi saat HP diputar walau lebarnya tetap.
+    override fun onConfigurationChanged(baru: Configuration) {
+        super.onConfigurationChanged(baru)
+        requestLayout()
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) = aturLetak()
@@ -165,8 +172,17 @@ class DeretKerajaan(konteks: Context, private val alat: Perabot, private val gam
         }
         if (dilihat != terakhir) {
             terakhir = dilihat
-            isi[dilihat]?.kotak?.let { k -> post { smoothScrollTo(k.left - (width - k.width) / 2, 0) } }
+            isi[dilihat]?.kotak?.let { k -> post { smoothScrollTo(letak(k), 0) } }
         }
+    }
+
+    /** Geseran yang menaruh [k] di tengah. */
+    private fun letak(k: View) = k.left - (width - k.width) / 2
+
+    /** Yang dipilih kembali ke tengah saat HP diputar. */
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        if (w != oldw && oldw > 0) isi[terakhir]?.kotak?.let { k -> post { scrollTo(letak(k), 0) } }
     }
 }
 

@@ -7,11 +7,12 @@ Terakhir diperbarui: 2026-12-29
 
 Ukurannya: tampilan yang diputar saat terbuka harus sama dengan yang ditutup lalu dibuka ulang. Itu diperiksa untuk setiap panel dan layar, tegak ke mendatar dan sebaliknya.
 
-- [ ] Alat uji yang membandingkan "diputar" dengan "dibuka ulang"
-- [ ] Panel (menu, Pengaturan, Statistik, rincian peta, obrolan, dan lainnya)
-- [ ] Layar penuh (awal, sebelum bermain, peta, editor, room, permainan, layar akhir)
-- [ ] Layar yang sedang tidak tampak saat HP diputar, lalu dibuka lagi
-- [ ] Catatan rilis dua bahasa, APK dirakit di PR
+- [x] Alat uji yang membandingkan "diputar" dengan "dibuka ulang"
+- [x] Panel (menu, Pengaturan, Statistik, rincian peta, obrolan, dan lainnya)
+- [x] Layar penuh (awal, sebelum bermain, peta, editor, room, permainan, layar akhir)
+- [x] Layar yang sedang tidak tampak saat HP diputar, lalu dibuka lagi
+- [x] Catatan rilis dua bahasa
+- [ ] APK dirakit di PR
 - [ ] Digabung ke `main` atas persetujuan pemilik
 - [ ] Dicoba di HP
 
@@ -991,6 +992,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): Tampilan tetap pas saat HP diputar selagi terbuka. Sebabnya: `MainActivity` tidak dibuat ulang saat diputar, sedangkan lebar jendela `Panel` dihitung dalam piksel dari ukuran layar saat dibuka, dan kabar perputaran ke jendela dialog tidak dijamin Android (dugaan, tidak bisa dipastikan tanpa HP). Sekarang jendelanya selebar layar dan kotaknya diukur di `onMeasure` dari ruang yang ada; `MainActivity.onConfigurationChanged` memanggil `Panel.diputar`. Tinggi jendelanya sengaja `WRAP_CONTENT` (yang setinggi layar meminta semua ruangnya lewat bingkainya), karena jendela yang `MATCH_PARENT` dua arah dianggap layar penuh oleh Android dan bisa memunculkan lagi bilah sistem. Statistik membagi kartunya ke satu atau dua kolom menurut ruang itu. `LayarBersiap` dan `LayarEditor` memeriksa arah layar saat tampil lagi, sebab layar yang sedang tertutup (misalnya room selagi pemilik memilih peta) tidak dikabari. Editor peta tetap memperlihatkan seluruh peta. Panel baru cukup memakai `Panel.tampil`; jangan menghitung ukuran dari `displayMetrics` saat dibuka. Diperiksa di Robolectric dengan letak jendela Android 15: 26 tampilan, dua arah, dua ukuran layar, dengan dan tanpa kabar ke dialognya. Kode lama, di ukuran HP pemilik: Statistik, isian nama, editor peta, dan room yang tertutup selagi diputar selalu berbeda; Cara bermain dan obrolan berbeda bila dialognya tidak dikabari. Di layar 360 dp: 6 dari 9 panel, atau semuanya bila tidak dikabari. Kode baru sama semua, dan di ukuran HP pemilik panel yang baru dibuka tidak berubah sepiksel pun dari build 316. Alatnya di berkas proyek, `alat/robolectric/uji34`. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): PR #29 dan #30 (halaman "Dukung Kedatuan" dan keterangan Mastercard) digabung atas permintaan pemilik; kedua halaman di situs sama persis dengan di `main`, dan tombol Sponsor sudah dilihat pemilik di GitHub. PR #29 ikut merakit build 320 yang isi gamenya sama dengan build 316: `Kedatuan.apk`, salinannya, dan arsip `build-320` sama persis, dan `versi.txt` berisi 320. PR #30 tidak merakit APK.
 - **2026-12-29** (Claude Opus 5.6): Halaman "Dukung Kedatuan" di situs (`dukung.html` dan `support.html`), dituju tombol Sponsor lewat `.github/FUNDING.yml` dan ditautkan dari kaki situs serta README. Kode bank 028 dicocokkan dengan [artikel OCBC](https://www.ocbc.id/en/article/2026/07/27/kode-bank-ocbc); nomor dan nama disalin persis dari pesan pemilik. Diperiksa di Chromium pada lebar 320, 412, 915, dan 1366 piksel: tidak ada yang keluar layar, tombol salin menyalin nomor yang benar, dan semua tautan dalam situs hidup. Dua uji baru di `TentangTest`. Game tidak berubah, tetapi menggabungkannya tetap merakit build baru karena ujinya ada di `inti/`. Langkah berikutnya: digabung atas pilihan pemilik, lalu tombol Sponsor diperiksa di GitHub; bila belum tampak, pemilik menyalakannya di Settings, Features, Sponsorships.
 - **2026-12-29** (Claude Opus 5.6): Repositori dilepas dari jaringan fork oleh pemilik. Dokumentasi GitHub menyebut PR, komentar, dan bintang akan hilang, tetapi ternyata semuanya utuh dan ID repositorinya tetap. Dibandingkan dengan cadangan yang dibuat beberapa menit sebelumnya: ref git, isi PR, dan sidik jari semua berkas rilis sama. Build 317 dan Pages 23 dijalankan dengan tangan untuk memastikan Actions, kunci rilis, dan situs tetap jalan; build 317 tidak diterbitkan, jadi rilis terakhir tetap 316. Tidak ada yang perlu dipasang lagi. Cadangannya tetap di berkas proyek, `cadangan-kedatuan/`.
