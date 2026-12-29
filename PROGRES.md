@@ -2,6 +2,24 @@
 
 Terakhir diperbarui: 2026-12-29
 
+## Sedang dikerjakan: lumbung di luar zona bangun (permintaan pemilik 2026-12-29 22:37)
+**Cabang:** `claude/project-thread-q1u79b`, dari `main`. Penggabungan ladang dan peternakan dari pesan yang sama dikerjakan di thread lain. Penanda hijau dan merah untuk seluruh area bangun ada di cabang `claude/project-thread-u2j1or`; yang untuk lumbung diselaraskan dengannya.
+
+Aturan yang disetujui pemilik (22:38):
+- Di tanah kota sendiri tidak berubah. Di luarnya, lumbung boleh berdiri di tanah yang sudah pernah dilihat (bila kabut perang menyala), paling dekat 8 petak dari batas tanah kerajaan lain yang belum kalah. Kampung merdeka tidak dihitung.
+- Lumbung tidak lagi menambah tanah kota, di mana pun letaknya, supaya tidak bisa dijadikan pijakan untuk barak atau menara di dekat lawan.
+- Bot membangunnya di dekat sumber daya yang jauh dari tempat setorannya.
+
+- [ ] Aturan letak dan alasannya untuk pemain, uji
+- [ ] Yang menghitung seluruh kota (jalan, pegawai, pagar, penjagaan bot) tidak ikut terseret ke lumbung yang jauh, uji
+- [ ] Bot memakai lumbung luar, uji
+- [ ] Batas kawasan dan penanda hijau dan merah untuk lumbung
+- [ ] Panduan, keterangan bangunan, dan catatan rilis dua bahasa
+- [ ] Dipotret lewat Robolectric, tegak dan mendatar
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
 ## Dikerjakan: warga menganggur, jumlah pengumpul, dan pilihannya di Pengaturan (permintaan pemilik 2026-12-29 22:23)
 **Cabang:** `claude/project-thread-8da2br`, dari `main`. Mode bangun, garis tepi objek terpilih, dan ide unit baru dikerjakan di thread lain.
 
