@@ -2,6 +2,25 @@
 
 Terakhir diperbarui: 2026-12-29
 
+## Dikerjakan: satu bangunan Ladang menggantikan kebun, sawah, dan tiga kandang (permintaan pemilik 2026-12-29 22:37)
+**Cabang:** `claude/project-thread-b22wgq`, dari `main`. Lumbung di luar tanah kota dari pesan yang sama dikerjakan di thread lain; perilaku warga menganggur di `claude/project-thread-8da2br`.
+
+Rancangan:
+- Satu jenis bangunan, 3 x 3 petak dan berpagar: petak tanaman, dan kandang kecil di sisi pintunya. Tanaman dan hewannya berganti tiap zaman (ayam, domba, kerbau), jadi terlihat berkembang.
+- Laju panen dan isinya naik sendiri begitu kerajaannya naik zaman, tanpa membangun ulang.
+- Kelebihan Mataram, Bali, Umalulu, Kutai, dan Ternate serta bonus sungai meluap berlaku untuk Ladang, dengan angka yang dihitung ulang.
+- Simpanan lama tetap terbuka: kelima bangunan lama dibaca sebagai Ladang. Server tidak berubah.
+
+- [ ] Logika di `inti/`: bangunan, hasil tiap zaman, hewan, musim, bot
+- [ ] Kelebihan kerajaan diseimbangkan lagi
+- [ ] Simpanan lama dibuka sebagai Ladang, uji
+- [ ] Gambar Ladang tiga zaman dan tampilannya
+- [ ] Menu bangun, "Cara bermain", petunjuk, README, dan situs dua bahasa; catatan rilis
+- [ ] Dipotret lewat Robolectric, tegak dan mendatar
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
 ## Dikerjakan: warga menganggur, jumlah pengumpul, dan pilihannya di Pengaturan (permintaan pemilik 2026-12-29 22:23)
 **Cabang:** `claude/project-thread-8da2br`, dari `main`. Mode bangun, garis tepi objek terpilih, dan ide unit baru dikerjakan di thread lain.
 
