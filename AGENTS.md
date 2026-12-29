@@ -37,7 +37,7 @@ Jangan menulis "sudah dicoba di HP" kecuali pemilik proyek yang melaporkannya.
 - Semua teks di game berbahasa Indonesia.
 - Harus jalan di portrait dan landscape. Main sendiri melawan komputer sepenuhnya offline; internet hanya untuk main bersama, peta komunitas, dan tombol pembaruan.
 - Perangkat uji pemilik: Motorola Edge 60 Fusion (Android 17, RAM 12 GB).
-- Repositori ini (`yourbestregard/Era-of-Nusantara`) adalah fork dari `bhinneka45/Era-of-Nusantara` dan tempat rilis resmi. Jangan mengubah apa pun di repositori asal.
+- Repositori ini (`yourbestregard/Kedatuan`) adalah fork dari `bhinneka45/Era-of-Nusantara` dan tempat rilis resmi. Jangan mengubah apa pun di repositori asal. Namanya `Era-of-Nusantara` sampai 2026-12-29; GitHub mengalihkan alamat lama, dan versi game yang sudah terpasang (build 291 ke bawah) masih memakainya untuk memperbarui, jadi jangan pernah membuat repositori baru bernama itu di akun ini.
 
 ## Struktur kode
 | Lokasi | Isi |

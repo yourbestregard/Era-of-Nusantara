@@ -34,7 +34,7 @@ class Pengaturan(
     private val bolehCheat: Boolean = true,
 ) {
     private companion object {
-        const val RILIS = "https://github.com/yourbestregard/Era-of-Nusantara/releases/download/uji"
+        const val RILIS = "https://github.com/yourbestregard/Kedatuan/releases/download/uji"
         const val KREDIT = "Alat musik dan efek suara: rekaman CC0 (VCSL, Kenney, dan kawan-kawan)."
         const val TANPA_BROWSER = "Tidak ada browser di HP ini."
         // Kode cheat permintaan pemilik; bukan rahasia keamanan.

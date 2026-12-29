@@ -4,9 +4,9 @@
   <p><strong>Game strategi real-time (RTS) bertema kerajaan Nusantara untuk Android.</strong><br/>Offline, berbahasa Indonesia, mendukung orientasi portrait maupun landscape.</p>
 
   <p>
-    <a href="https://yourbestregard.github.io/Era-of-Nusantara/"><strong>Website Resmi</strong></a> ·
-    <a href="https://github.com/yourbestregard/Era-of-Nusantara/releases/tag/uji"><strong>Unduh APK (Versi Uji)</strong></a> ·
-    <a href="https://github.com/yourbestregard/Era-of-Nusantara/releases"><strong>Arsip Build</strong></a> ·
+    <a href="https://yourbestregard.github.io/Kedatuan/"><strong>Website Resmi</strong></a> ·
+    <a href="https://github.com/yourbestregard/Kedatuan/releases/tag/uji"><strong>Unduh APK (Versi Uji)</strong></a> ·
+    <a href="https://github.com/yourbestregard/Kedatuan/releases"><strong>Arsip Build</strong></a> ·
     <a href="PROGRES.md"><strong>Progres Pengembangan</strong></a>
   </p>
 </div>
@@ -258,7 +258,7 @@ Modal awal dan kecepatan kerja semua tingkat sama dengan pemain. Tiap lawan bole
 
 **Syarat minimum:** Android 8.0 (API 26) atau lebih baru.
 
-1. Buka [Website Resmi](https://yourbestregard.github.io/Era-of-Nusantara/) atau halaman [Rilis `uji`](https://github.com/yourbestregard/Era-of-Nusantara/releases/tag/uji).
+1. Buka [Website Resmi](https://yourbestregard.github.io/Kedatuan/) atau halaman [Rilis `uji`](https://github.com/yourbestregard/Kedatuan/releases/tag/uji).
 2. Unduh berkas `Kedatuan.apk`.
 3. Buka berkas APK yang telah diunduh; jika diminta, izinkan pemasangan dari sumber tidak dikenal.
 4. Untuk pembaruan berikutnya, buka menu **Pengaturan → Periksa pembaruan** dari layar awal gim.
@@ -312,7 +312,7 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 ## Struktur Repositori
 
 ```text
-Era-of-Nusantara/
+Kedatuan/
 ├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 526 uji unit
 ├── app/                     # Aplikasi Android (tampilan isometrik, sentuhan, suara, pembaruan)
 │   └── src/main/assets/     # Sprite WebP (2×), suara OGG, logo, dan catatan_rilis.txt
