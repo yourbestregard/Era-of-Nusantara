@@ -75,13 +75,23 @@ Rancangan:
 - [ ] Digabung ke `main`
 - [ ] Dicoba di HP
 
-## Menunggu pilihan pemilik: usulan unit baru (permintaan pemilik 2026-12-29 22:23)
-**Cabang:** `claude/project-thread-orsz11`. Baru usulan; kode dan gambar game tidak berubah.
+## Sedang dikerjakan: unit baru Paket 1 (permintaan pemilik 2026-12-29 22:23, dipilih 22:44)
+**Cabang:** `claude/project-thread-orsz11`, dari `main`. Pemilik memilih ketiga paket di `RANCANGAN.md` ("Usulan unit baru") secara berurutan; Paket 2 dan 3 menunggu Paket 1 dicoba di HP. Cabang `claude/project-thread-8da2br` (warga menganggur) dan `claude/project-thread-u2j1or` (mode bangun) juga mengubah `TampilanWilayah.kt` dan `Permainan.kt`, jadi `main` disatukan lagi sebelum digabung.
 
-- [x] Sepuluh usulan dalam tiga paket, dengan penangkal, dasar sejarah, dan angka awal: `RANCANGAN.md`, bagian "Usulan unit baru"
-- [x] Kuda, tameng, dan bedil dicoba dalam pertarungan simulasi di salinan kode
-- [ ] Pemilik memilih paket atau satuannya
-- [ ] Dibuat di game (belum dimulai)
+- [x] Sepuluh usulan dalam tiga paket; kuda, tameng, dan bedil dicoba dalam simulasi di salinan kode
+- [ ] Penunggang kuda dan Kandang Kuda, uji
+- [ ] Pembawa tameng, uji
+- [ ] Juru api: bangunan terbakar, padam, dan pengaruh musim, uji
+- [ ] Cetbang darat: dipasang, jarak terdekat, ledakan, uji
+- [ ] Keseimbangan lewat simulasi
+- [ ] Komputer memakai dan menghadapi keempatnya
+- [ ] Simpanan dan room
+- [ ] Gambar tanpa wajah, bunyi tanpa musik
+- [ ] Tampilan, panduan, README dan situs dua bahasa, catatan rilis
+- [ ] Dipotret lewat Robolectric, tegak dan mendatar
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
 
 ## Selesai, menunggu dicoba di HP: tampilan tetap pas saat HP diputar (permintaan pemilik 2026-12-29 20:28)
 **Cabang:** `claude/project-thread-fea60l`, dari `main`. Hanya `app/`; tidak bersinggungan dengan halaman "Dukung Kedatuan" (PR #29), yang hanya mengubah situs.
