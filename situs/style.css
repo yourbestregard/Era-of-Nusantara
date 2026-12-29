@@ -31,6 +31,7 @@
 /* Bilah daun: tulisan di atasnya bertinta, bukan emas. */
 .site-header,
 .feature-item,
+.shot,
 .building-card,
 .age-card,
 .table-wrap,
@@ -595,6 +596,64 @@ code {
   gap: 22px;
 }
 
+/* Cuplikan permainan */
+.shot-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 28px;
+  border: 2px solid var(--tali);
+  border-radius: var(--radius);
+  background: var(--kain-tua);
+}
+
+.shots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.shots-tegak {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.shots-title {
+  margin: 48px 0 22px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  text-align: center;
+}
+
+.shot {
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.shot a {
+  display: block;
+}
+
+.shot img {
+  width: 100%;
+  border-bottom: 1px solid var(--bingkai);
+}
+
+.shot figcaption {
+  padding: 12px 16px 14px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.shot figcaption strong {
+  display: block;
+  color: var(--gold);
+}
+
 .building-card {
   border-radius: var(--radius);
   overflow: hidden;
@@ -1078,6 +1137,7 @@ td strong {
 /* Responsive */
 @media (max-width: 980px) {
   .features-grid,
+  .shots-grid,
   .buildings-grid,
   .ages-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1135,6 +1195,7 @@ td strong {
       linear-gradient(180deg, rgba(64, 16, 11, 0.45) 0%, rgba(64, 16, 11, 0.8) 60%, var(--bg) 100%);
   }
 
+  .shots-grid:not(.shots-tegak),
   .features-grid,
   .buildings-grid,
   .ages-grid,
@@ -1158,5 +1219,24 @@ td strong {
 
   .section {
     padding: 64px 0;
+  }
+}
+
+/* Tiga layar tegak tetap berjajar; di layar sempit digeser ke samping. */
+.shots-tegak {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 760px) {
+  .shots-tegak {
+    grid-template-columns: repeat(3, 68%);
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+
+  .shots-tegak .shot {
+    scroll-snap-align: start;
   }
 }

@@ -9,7 +9,28 @@
     <a href="https://github.com/yourbestregard/Kedatuan/releases"><strong>Arsip Build</strong></a> ·
     <a href="PROGRES.md"><strong>Progres Pengembangan</strong></a>
   </p>
+
+  <a href="https://yourbestregard.github.io/Kedatuan/#cuplikan"><img src="situs/aset/cuplikan/cuplikan.webp" alt="Cuplikan permainan: membangun kota Majapahit, pertempuran Sriwijaya, perang laut Ternate, malam hari, dan tuah candi Melayu" width="720" /></a>
+  <p><sub>Direkam langsung dari dalam gim. Ketuk untuk menonton video lengkapnya di website.</sub></p>
 </div>
+
+---
+
+## Cuplikan Permainan
+
+| Kota Majapahit di tepi laut | Pertempuran Sriwijaya dan Pajajaran |
+| :---: | :---: |
+| <img src="situs/aset/cuplikan/kota.webp" alt="Kota Majapahit dengan candi, alun-alun, dermaga, dan pasar di tepi laut" width="420" /> | <img src="situs/aset/cuplikan/pertempuran.webp" alt="Pasukan dan gajah perang Sriwijaya beradu dengan Pajajaran di padang rumput" width="420" /> |
+| **Perang laut Ternate dan Gowa** | **Malam: obor menyala, warga pulang** |
+| <img src="situs/aset/cuplikan/laut.webp" alt="Kora-kora dan jung perang Ternate berhadapan dengan armada Gowa" width="420" /> | <img src="situs/aset/cuplikan/malam.webp" alt="Kota Majapahit pada malam hari dengan obor menyala" width="420" /> |
+| **Tuah candi: Amuk Gajah Rimba** | **Peta seluruh Nusantara, 21 kerajaan** |
+| <img src="situs/aset/cuplikan/tuah.webp" alt="Kawanan gajah liar menerjang barisan lawan" width="420" /> | <img src="situs/aset/cuplikan/peta.webp" alt="Peta seluruh Nusantara dengan 21 kerajaan dan kekuatannya" width="420" /> |
+
+Bisa dimainkan tegak maupun mendatar:
+
+| Layar awal | Memilih kerajaan | Kota Bali |
+| :---: | :---: | :---: |
+| <img src="situs/aset/cuplikan/tegak_awal.webp" alt="Layar awal Kedatuan bergaya naskah lontar" width="250" /> | <img src="situs/aset/cuplikan/tegak_pilih.webp" alt="Layar memilih kerajaan dengan Majapahit terpilih" width="250" /> | <img src="situs/aset/cuplikan/tegak_kota.webp" alt="Kota Bali dimainkan dengan HP tegak" width="250" /> |
 
 ---
 
