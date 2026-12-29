@@ -47,7 +47,7 @@ Penyebab: petanya dibuka saat jari menyentuh tombol, lalu saat jari diangkat, an
 - [x] APK dirakit di PR, digabung ke `main` atas persetujuan pemilik (2026-12-29 18:57); rilis `uji` diperiksa
 - [ ] Dicoba di HP
 
-## Di `main` (PR #25), menunggu dicoba di HP: cheat diperbarui (permintaan pemilik 2026-12-29 18:09)
+## Di `main` (PR #25, build 310), menunggu dicoba di HP: cheat diperbarui (permintaan pemilik 2026-12-29 18:09)
 **Cabang:** `claude/project-thread-s77vww`. Cheat tetap hanya untuk main sendiri, tidak di room. Bersinggungan dengan `claude/project-thread-kp3dq5` (tanpa musik) hanya di layar Pengaturan. `Keadaan.VERSI` naik menjadi 16; simpanan lama tetap terbuka.
 
 - [x] Kata sandi `yourbestregard`, papan ketiknya huruf, cukup diketik sekali selama game terbuka
@@ -62,7 +62,7 @@ Penyebab: petanya dibuka saat jari menyentuh tombol, lalu saat jari diangkat, an
 - [x] Digabung ke `main`: sempat ditunda pemilik (2026-12-29 18:42), lalu ia menyetujui urutan "terbitkan dulu cheat, game tanpa musik, tombol peta, dan bahasa Inggris" (18:57)
 - [ ] Dicoba di HP
 
-## Di `main` (PR #24 lewat PR #25), menunggu dicoba di HP: game tanpa musik (permintaan pemilik 2026-12-29 18:05)
+## Di `main` (PR #24 lewat PR #25, build 310), menunggu dicoba di HP: game tanpa musik (permintaan pemilik 2026-12-29 18:05)
 **Cabang:** `claude/project-thread-kp3dq5`. Suara selain musik tetap ada. Musik di video situs sudah dihapus terpisah lewat PR #23.
 
 - [x] Musik latar dihapus: dua berkas lagunya, pemutarnya, dan pilihan "Musik latar" di bagian audio
@@ -942,6 +942,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): PR #25 (cheat baru, berisi juga PR #24: game tanpa musik) digabung atas persetujuan pemilik dan terbit sebagai build 310. Diperiksa: `Kedatuan.apk`, salinannya, dan arsip `build-310` sama persis, sertifikat kuncinya sama dengan build 308, `versi.txt` berisi 310, dan `perubahan.txt` memuat kedua barisnya. Langkah berikutnya: pemilik mencobanya di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): PR #26 (tombol Peta) digabung atas persetujuan pemilik dan terbit sebagai build 308. Diperiksa: `Kedatuan.apk`, salinannya, dan arsip `build-308` sama persis, dan `perubahan.txt` memuat barisnya. Langkah berikutnya: pemilik mencobanya di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Cheat diperbarui di cabang `claude/project-thread-s77vww`. Isinya satu enum `Cheat` di `inti/`, disimpan sebagai satu angka di tiap kerajaan (simpanan versi 16; versi lama tetap terbuka beserta dua cheat lamanya). Dengan bangun instan warga tidak disuruh datang, jadi pekerjaannya tidak terputus, kecuali untuk ladang yang langsung digarap. Cheat tetap tidak ada di room, jadi tidak lewat `Penyuruh`. `tambahPasukan` kini hanya untuk uji. 535 uji lulus; menunya dicoba lewat Robolectric di layar tegak dan mendatar. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Game tanpa musik. Pemutar musik (`MediaPlayer`) hilang dari `Suara`; `Suara.rumpun` tinggal menentukan tanda bunyi. `Suara` kini dibuat di `onCreate`, karena dulu ikut termuat lewat pemutar musik. Tanda kejadian dibuat ulang oleh `tanda()` di `tools/buat_suara.py` tanpa rekaman: ketukan batang kayu (Sriwijaya) dan bambu (Melayu), debap langkah, dan sorak orang banyak yang tidak selaras. Kerajaan lain runtuh kini berbunyi bangunan roboh, bukan bunyi zaman baru, karena bunyi itu sekarang sorak. Diperiksa lewat spektrogram: garis nada yang bertingkat sudah tidak ada. `tuah_kutukan`, `tuah_amuk`, dan `tuah_badai` tidak memuat musik dan berkasnya tidak diganti; menjalankan skripnya lagi menghasilkan acakan yang sedikit lain. Assets berkurang 2,3 MB.
