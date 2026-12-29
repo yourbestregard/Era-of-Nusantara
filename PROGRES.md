@@ -2,7 +2,7 @@
 
 Terakhir diperbarui: 2026-12-29
 
-## Sedang dikerjakan: cheat diperbarui (permintaan pemilik 2026-12-29 18:09)
+## Selesai di PR #25, ditunda pemilik: cheat diperbarui (permintaan pemilik 2026-12-29 18:09)
 **Cabang:** `claude/project-thread-s77vww`. Cheat tetap hanya untuk main sendiri, tidak di room. Bersinggungan dengan `claude/project-thread-kp3dq5` (tanpa musik) hanya di layar Pengaturan. `Keadaan.VERSI` naik menjadi 16; simpanan lama tetap terbuka.
 
 - [x] Kata sandi `yourbestregard`, papan ketiknya huruf, cukup diketik sekali selama game terbuka
@@ -13,7 +13,8 @@ Terakhir diperbarui: 2026-12-29
 - [x] Ikut tersimpan bersama permainannya, simpanan lama tetap terbuka, uji
 - [x] Dipotret lewat Robolectric, catatan rilis
 - [x] Cabang tanpa musik disatukan ke sini supaya terbit sekali (pilihan pemilik 2026-12-29 18:19)
-- [ ] APK dirakit di PR
+- [x] APK dirakit di PR #25
+- [ ] Digabung ke `main`: pemilik memilih "Tunda dulu" (2026-12-29 18:42); jangan digabung sebelum ia mengizinkan. PR #24 ikut menunggu
 - [ ] Dicoba di HP
 
 ## Selesai di PR, menunggu digabung: game tanpa musik (permintaan pemilik 2026-12-29 18:05)
