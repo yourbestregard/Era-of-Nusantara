@@ -106,7 +106,7 @@ internal class Kesaktian(private val p: Permainan) {
         if (!p.susunan.aturan.tuah) return
         for (s in p.pihak) {
             if (s.kalah || s.zaman < Tuah.ZAMAN || s.tuah >= Tuah.LAMA_ISI || Tuah.dari(s.kerajaan.kode) == null) continue
-            s.tuah = minOf(Tuah.LAMA_ISI, s.tuah + detik)
+            s.tuah = if (s.nyala(Cheat.TUAH)) Tuah.LAMA_ISI else minOf(Tuah.LAMA_ISI, s.tuah + detik)
             if (s.tuah >= Tuah.LAMA_ISI) p.catat(Bunyi.TUAH_SIAP, s.candi.x.toFloat(), s.candi.y.toFloat(), s.nomor)
         }
         for (t in aktif) {

@@ -6,15 +6,19 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.text.InputType
+import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import id.aon.inti.JenisUnit
 import id.aon.inti.Pembaruan
 import id.aon.inti.Permainan
 import id.aon.inti.Tentang
+import id.aon.inti.aturCheat
+import id.aon.inti.cheat
+import id.aon.inti.cheatTersedia
+import id.aon.inti.pulihkanSemua
 import java.io.FileNotFoundException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -38,7 +42,9 @@ class Pengaturan(
         const val KREDIT = "Alat musik dan efek suara: rekaman CC0 (VCSL, Kenney, dan kawan-kawan)."
         const val TANPA_BROWSER = "Tidak ada browser di HP ini."
         // Kode cheat permintaan pemilik; bukan rahasia keamanan.
-        const val SANDI_CHEAT = "1234"
+        const val SANDI_CHEAT = "yourbestregard"
+        /** Kata sandinya cukup diketik sekali selama game terbuka. */
+        var cheatTerbuka = false
     }
 
     private val terpasang: Long = layar.packageManager.getPackageInfo(layar.packageName, 0).let {
@@ -57,7 +63,7 @@ class Pengaturan(
             panel.bagian("Cheat")
             val cheat = LinearLayout(layar).apply { orientation = LinearLayout.VERTICAL }
             panel.isi.addView(cheat)
-            panel.tombol("Buka cheat", wadah = cheat) { mintaSandi(cheat) }
+            panel.tombol("Buka cheat", wadah = cheat) { bukaCheat(cheat) }
         }
         if (diAwal) {
             panel.bagian("Pembaruan")
@@ -80,38 +86,43 @@ class Pengaturan(
         panel.tampil()
     }
 
-    private fun mintaSandi(wadah: LinearLayout) {
-        if (permainan() == null) {
-            Toast.makeText(layar, "Mulai permainan dulu", Toast.LENGTH_SHORT).show()
-            return
-        }
-        wadah.removeAllViews()
-        val isian = EditText(layar).apply {
-            inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
-            hint = "Kata sandi"
-            typeface = Huruf.ISI
-            setTextColor(Gaya.TEKS)
-            setHintTextColor(Gaya.REDUP)
-        }
-        wadah.addView(isian)
-        panel.tombol("Masuk", wadah = wadah) {
-            if (isian.text.toString() == SANDI_CHEAT) menuCheat(wadah)
-            else Toast.makeText(layar, "Kata sandi salah", Toast.LENGTH_SHORT).show()
-        }
+    private fun bukaCheat(wadah: LinearLayout) {
+        val p = permainan()
+        if (p == null) Toast.makeText(layar, "Mulai permainan dulu", Toast.LENGTH_SHORT).show()
+        else if (cheatTerbuka) menuCheat(wadah, p)
+        else mintaSandi(wadah, p)
     }
 
-    private fun menuCheat(wadah: LinearLayout) {
-        val p = permainan() ?: return
-        wadah.removeAllViews()
-        fun saklar(teks: String, nyala: Boolean, ubah: (Boolean) -> Unit) = wadah.addView(panel.centang(teks, nyala, ubah))
-        fun tambah(jenis: JenisUnit, banyak: Int) = panel.tombol("Tambah $banyak ${jenis.nama}", wadah = wadah) {
-            val n = p.tambahPasukan(jenis, banyak)
-            val pesan = if (n > 0) "+$n ${jenis.nama} (penduduk ${p.penduduknya})" else "Sudah maksimum"
-            Toast.makeText(layar, pesan, Toast.LENGTH_SHORT).show()
+    private fun mintaSandi(wadah: LinearLayout, p: Permainan) {
+        fun periksa(isian: EditText) {
+            if (isian.text.toString().trim() != SANDI_CHEAT) {
+                Toast.makeText(layar, "Kata sandi salah", Toast.LENGTH_SHORT).show()
+                return
+            }
+            cheatTerbuka = true
+            layar.getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(isian.windowToken, 0)
+            menuCheat(wadah, p)
         }
-        saklar("Sumber daya tak terbatas", p.sumberTakTerbatas) { p.sumberTakTerbatas = it }
-        saklar("Bangun gratis", p.bangunGratis) { p.bangunGratis = it }
-        for (j in JenisUnit.values()) if (!j.liar && (j.khas == null || j.khas?.kerajaan == p.kerajaan.kode)) tambah(j, if (j.tempat > 1 || j.laut) 2 else 5)
+        wadah.removeAllViews()
+        val isian = panel.isian("Kata sandi", "", 40, selesai = ::periksa).apply {
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            // Jenis isian kata sandi mengganti hurufnya.
+            typeface = Huruf.ISI
+        }
+        wadah.addView(isian)
+        panel.tombol("Masuk", wadah = wadah) { periksa(isian) }
+    }
+
+    private fun menuCheat(wadah: LinearLayout, p: Permainan) {
+        wadah.removeAllViews()
+        for (c in p.cheatTersedia) panel.saklar(wadah, c.nama, c.arti, p.cheat(c)) {
+            p.aturCheat(c, it)
+            menuCheat(wadah, p)
+        }
+        panel.tombol("Pulihkan semua pasukan dan bangunan", wadah = wadah) {
+            val n = p.pulihkanSemua()
+            Toast.makeText(layar, if (n > 0) "$n orang dan bangunan pulih" else "Tidak ada yang terluka atau rusak", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun tombol(teks: String, aksi: () -> Unit) {

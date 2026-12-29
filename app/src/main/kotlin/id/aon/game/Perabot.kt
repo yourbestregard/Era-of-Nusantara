@@ -93,18 +93,20 @@ open class Perabot(private val konteks: Context) {
     /** Daftar [Pilihan] permainan dengan saklarnya; [ubah] null = hanya bisa dilihat. */
     fun aturan(wadah: LinearLayout, aturan: Aturan, ubah: ((Pilihan, Boolean) -> Unit)?) {
         bagian("Pilihan permainan", wadah)
-        for (p in Pilihan.values()) {
-            val nyala = p in aturan.nyala
-            val baris = LinearLayout(konteks).apply { gravity = Gravity.CENTER_VERTICAL }
-            val tulisan = LinearLayout(konteks).apply { orientation = LinearLayout.VERTICAL }
-            tulisan.addView(teks(p.nama, 14f, tebal = true))
-            tulisan.addView(teks(p.arti, 11.5f, Gaya.REDUP))
-            baris.addView(tulisan, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-            val keadaan = if (nyala) "Nyala" else "Mati"
-            if (ubah == null) baris.addView(teks(keadaan, 13f, if (nyala) Gaya.AKSEN else Gaya.REDUP).apply { setPadding(px(10), 0, 0, 0) })
-            else kecil(baris, keadaan, 72, utama = nyala) { ubah(p, !nyala) }.contentDescription = "${p.nama}: $keadaan"
-            wadah.addView(baris, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = px(6) })
-        }
+        for (p in Pilihan.values()) saklar(wadah, p.nama, p.arti, p in aturan.nyala, ubah?.let { { v -> it(p, v) } })
+    }
+
+    /** Satu baris bernama [nama] dengan saklarnya; [ubah] null = hanya bisa dilihat. */
+    fun saklar(wadah: LinearLayout, nama: String, arti: String, nyala: Boolean, ubah: ((Boolean) -> Unit)?) {
+        val baris = LinearLayout(konteks).apply { gravity = Gravity.CENTER_VERTICAL }
+        val tulisan = LinearLayout(konteks).apply { orientation = LinearLayout.VERTICAL }
+        tulisan.addView(teks(nama, 14f, tebal = true))
+        tulisan.addView(teks(arti, 11.5f, Gaya.REDUP))
+        baris.addView(tulisan, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        val keadaan = if (nyala) "Nyala" else "Mati"
+        if (ubah == null) baris.addView(teks(keadaan, 13f, if (nyala) Gaya.AKSEN else Gaya.REDUP).apply { setPadding(px(10), 0, 0, 0) })
+        else kecil(baris, keadaan, 72, utama = nyala) { ubah(!nyala) }.contentDescription = "$nama: $keadaan"
+        wadah.addView(baris, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = px(6) })
     }
 
     /** Tombol kecil di ujung sebuah baris; [lebar] 0 = selebar tulisannya. */

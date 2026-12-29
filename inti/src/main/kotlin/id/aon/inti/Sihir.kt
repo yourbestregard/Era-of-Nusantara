@@ -13,7 +13,7 @@ internal class Sihir(private val p: Permainan) {
         o.asal < 0 && p.bermusuhan(d.pihak, o.pihak) && !kebal(o)
 
     /** Di dekat tabib atau balai tabib kerajaannya sendiri orang tidak mempan disihir. */
-    fun kebal(o: Warga) = p.pengobatan.didampingi(o) || p.pihak[o.pihak].gedung.any {
+    fun kebal(o: Warga) = p.kebal(o.pihak) || p.pengobatan.didampingi(o) || p.pihak[o.pihak].gedung.any {
         it.jenis == JenisBangunan.BALAI_TABIB && it.selesai && !it.runtuh && it.kacau <= 0f && hypot(it.x + 0.5f - o.x, it.y + 0.5f - o.y) <= Permainan.JARI_TABIB
     }
 

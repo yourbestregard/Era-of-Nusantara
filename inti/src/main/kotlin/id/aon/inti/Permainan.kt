@@ -547,9 +547,16 @@ internal class Pihak(val nomor: Int, val kerajaan: Kerajaan, var kendali: Kendal
     var komputer: Komputer? = null
     /** Bangunan pusatnya sudah roboh, atau datunya gugur. */
     var kalah = false
-    /** Cheat: semua biaya tidak memotong stok, dan bangunan tanpa biaya. */
-    var takTerbatas = false
-    var bangunGratis = false
+    /** [Cheat] yang menyala, satu bit tiap jenis. */
+    var cheat = 0
+    fun nyala(c: Cheat) = cheat and (1 shl c.ordinal) != 0
+    fun atur(c: Cheat, nyala: Boolean) { cheat = if (nyala) cheat or (1 shl c.ordinal) else cheat and (1 shl c.ordinal).inv() }
+    var takTerbatas: Boolean
+        get() = nyala(Cheat.SUMBER)
+        set(v) = atur(Cheat.SUMBER, v)
+    var bangunGratis: Boolean
+        get() = nyala(Cheat.GRATIS)
+        set(v) = atur(Cheat.GRATIS, v)
     val unit = ArrayList<Warga>()
     val gedung = ArrayList<Bangunan>()
     val stok = IntArray(Sumber.values().size)
@@ -574,7 +581,7 @@ internal class Pihak(val nomor: Int, val kerajaan: Kerajaan, var kendali: Kendal
     val lajuKerja get() = zaman.lajuKerja * (if (berIstana) 1f + zaman.bonusIstana else 1f) *
         (1f + Ilmu.PERKAKAS_PER_TINGKAT * ilmu[Ilmu.PERKAKAS.ordinal])
     /** Ibu kota menampung [Permainan.KAPASITAS_AWAL], tiap rumah menambah. Tambahan istana berlaku juga di atas batas rumah. */
-    val kapasitas get() = (if (berIstana) zaman.pendudukIstana else 0) + kelebihan.kapasitas + minOf(
+    val kapasitas get() = if (nyala(Cheat.PENDUDUK)) Permainan.KAPASITAS_CHEAT else (if (berIstana) zaman.pendudukIstana else 0) + kelebihan.kapasitas + minOf(
         Permainan.KAPASITAS_MAKS,
         Permainan.KAPASITAS_AWAL + gedung.count {
             it.jenis == JenisBangunan.RUMAH && it.gambar == null && it.selesai && !it.runtuh
@@ -893,7 +900,7 @@ class Permainan(
             val z = zamanBerikut(s) ?: continue
             if (s.naik < 0f) continue
             s.naik += detik
-            if (s.naik < z.lama) continue
+            if (s.naik < z.lama && !s.nyala(Cheat.RISET)) continue
             s.naik = -1f
             s.zaman = z
             catat(Bunyi.ZAMAN, s.candi.x.toFloat(), s.candi.y.toFloat(), s.nomor)
@@ -957,23 +964,8 @@ class Permainan(
         if (!s.takTerbatas) s.stok[jenis.ordinal] -= n
     }
 
-    /** Cheat: munculkan unit di dekat candi tanpa biaya dan batas rumah. Mengembalikan jumlahnya. */
-    fun tambahPasukan(jenis: JenisUnit, jumlah: Int): Int {
-        val n = minOf(jumlah, UNIT_CHEAT_MAKS - saya.unit.size)
-        if (n <= 0) return 0
-        val x = candi.x
-        val y = candi.y + 2
-        kerapatan.catat(pihak)
-        val baru = List(n) { Warga(x + 0.5f, y + 0.5f, jenis, sudut) }
-        val cari = cari(baru[0])
-        val tempat = kerapatan.bagikan(baru, cari, x, y, if (jenis.laut) perairan.utama else cari.nomorDaratan(y * peta.lebar + x))
-        for ((w, t) in tempat) {
-            w.x = t % peta.lebar + 0.5f
-            w.y = t / peta.lebar + 0.5f
-            daftarkan(w)
-        }
-        return tempat.size
-    }
+    /** Cheat: orang dan bangunan pihak [nomor] tidak bisa terluka. */
+    internal fun kebal(nomor: Int) = pihak.getOrNull(nomor)?.nyala(Cheat.KEBAL) == true
 
     private val jam get() = waktu.mod(DETIK_SIANG + DETIK_MALAM)
     val malam get() = jam >= DETIK_SIANG
@@ -1404,6 +1396,8 @@ class Permainan(
 
     internal fun suruhLanjutkan(regu: List<Warga>, b: Bangunan): Int {
         if (b.runtuh || b.selesai && !b.rusak) return 0
+        // Sebentar lagi berdiri sendiri; hanya ladang yang tetap perlu penggarap.
+        if (!b.selesai && b.jenis.panen <= 0f && pihak[b.pihak].nyala(Cheat.BANGUN)) return 0
         var berangkat = 0
         var tukang = pihak[b.pihak].unit.count { it.proyek === b }
         for (w in regu) if (!w.prajurit) {
@@ -1807,7 +1801,7 @@ class Permainan(
             val l = b.dilatih ?: continue
             // Yang sedang dipindahkan menunggu bangunannya berdiri lagi.
             if (b.runtuh || !b.selesai || b.kacau > 0f) continue
-            val lama = lamaLatih(b, l)
+            val lama = if (s.nyala(Cheat.LATIH)) 0f else lamaLatih(b, l)
             b.lamaLatih = minOf(lama, b.lamaLatih + detik)
             if (b.lamaLatih < lama) continue
             val t = petakKeluar(b, l.unit) ?: continue // terkepung: tunggu
@@ -2206,18 +2200,38 @@ class Permainan(
         if (b.selesai) return perbaiki(w, b, kerja)
         b.kemajuan = minOf(b.jenis.lamaBangun, b.kemajuan + kerja)
         if (b.selesai) {
-            b.puingDi = -1
-            if (b.jenis.pertahanan) { jadikan(b); bebaskanYangTerkurung(b) }
-            else if (b.jenis.berpagar) {
-                // Pagar berdiri: daratan dan jalur yang sedang ditempuh dihitung ulang.
-                tempati(b)
-                daratanBerubah(b)
-                alihkanJalur()
-            }
+            resmikan(b)
             // Ruas pagar banyak: tanda bunyinya hanya untuk yang terakhir.
-            if (!b.jenis.dinding) pihak[b.pihak].catatan.membangun++
             if (!b.jenis.dinding || pertahanan.ruasBerikut(w, b) == null) catat(Bunyi.BANGUNAN_SELESAI, b.x.toFloat(), b.y.toFloat(), b.pihak)
             usaiMembangun(w, b)
+        }
+    }
+
+    /** [b] baru saja jadi. */
+    private fun resmikan(b: Bangunan) {
+        b.puingDi = -1
+        if (b.jenis.pertahanan) { jadikan(b); bebaskanYangTerkurung(b) }
+        else if (b.jenis.berpagar) {
+            // Pagar berdiri: daratan dan jalur yang sedang ditempuh dihitung ulang.
+            tempati(b)
+            daratanBerubah(b)
+            alihkanJalur()
+        }
+        if (!b.jenis.dinding) pihak[b.pihak].catatan.membangun++
+    }
+
+    /** Cheat: semua yang sedang didirikan langsung jadi, tanpa menunggu tukangnya. */
+    private fun bangunSeketika() {
+        for (s in pihak) {
+            if (!s.nyala(Cheat.BANGUN)) continue
+            val jadi = s.gedung.filter { !it.selesai && !it.runtuh }
+            if (jadi.isEmpty()) continue
+            for (b in jadi) {
+                b.kemajuan = b.jenis.lamaBangun
+                resmikan(b)
+            }
+            for (b in jadi.distinctBy { if (it.jenis.dinding) 0 else it.id }) catat(Bunyi.BANGUNAN_SELESAI, b.x.toFloat(), b.y.toFloat(), s.nomor)
+            for (w in s.unit) w.proyek?.takeIf { it in jadi }?.let { w.jalur.clear(); usaiMembangun(w, it) }
         }
     }
 
@@ -2900,6 +2914,7 @@ class Permainan(
             s.unit.removeAll { it.nyawa <= 0 }
         }
         riwayat.majukan(detik)
+        bangunSeketika()
         majukanLatihan(detik)
         majukanIsiUlang(detik)
         majukanKawanan(detik)
@@ -2931,7 +2946,7 @@ class Permainan(
             }
         }
         if (!hujan || waktu.toInt() == (waktu - detik).toInt()) return
-        for (s in pihak) for (w in s.unit) if (!w.jenis.laut && !w.tidur && w.jenis.khas?.perenang != true && berarus(w.x.toInt(), w.y.toInt())) {
+        for (s in pihak) if (!s.nyala(Cheat.KEBAL)) for (w in s.unit) if (!w.jenis.laut && !w.tidur && w.jenis.khas?.perenang != true && berarus(w.x.toInt(), w.y.toInt())) {
             w.nyawa = maxOf(minOf(1, w.nyawa), w.nyawa - Musim.LUKA_ARUS)
             w.lamaTenang = 0f
         }
@@ -3625,7 +3640,7 @@ class Permainan(
     /** Terkena tuah pihak [nomor]. Datu tidak pernah gugur karenanya. */
     internal fun lukaiOlehTuah(korban: Warga, luka: Float, nomor: Int) {
         val terasa = (luka * kesaktian.tahanan(korban.pihak, korban.x, korban.y)).roundToInt()
-        if (korban.jenis == JenisUnit.DATU && korban.nyawa <= maxOf(1, terasa)) korban.nyawa = 1
+        if (korban.jenis == JenisUnit.DATU && !kebal(korban.pihak) && korban.nyawa <= maxOf(1, terasa)) korban.nyawa = 1
         else kurangi(korban, terasa, terdengar = false)
         if (korban.nyawa <= 0) pihak[nomor].catatan.catatKemenangan(korban)
     }
@@ -3634,6 +3649,7 @@ class Permainan(
     internal fun gempurOlehTuah(b: Bangunan, luka: Float, nomor: Int) {
         if (b.pihak == sudut) peringatkan(b.x.toFloat(), b.y.toFloat())
         pihak[b.pihak].terancam = DETIK_AMAN
+        if (kebal(b.pihak)) return
         val sisa = b.nyawa - maxOf(1, (luka * kesaktian.tahanan(b.pihak, b.x + 0.5f, b.y + 0.5f)).roundToInt())
         b.nyawa = maxOf(if (b.jenis == JenisBangunan.CANDI) 1 else 0, sisa)
         if (!b.runtuh) return
@@ -3646,6 +3662,7 @@ class Permainan(
         if (terdengar) catat(Bunyi.PUKUL, korban.x, korban.y, korban.pihak)
         korban.kena = DETIK_KEDIP
         korban.lamaTenang = 0f
+        if (kebal(korban.pihak)) return
         korban.nyawa -= maxOf(1, luka)
         if (korban.nyawa > 0) return
         korban.jalur.clear()
@@ -3727,7 +3744,7 @@ class Permainan(
         val luka = penyerang.daya * penyerang.jenis.gempur * (if (penyerang.jenis.golongan == JenisUnit.GAJAH) 1f else b.jenis.tahan) * (1f + Ilmu.BILAH_PER_TINGKAT * tingkatIlmu(penyerang, Ilmu.BILAH)) *
             (if (disemangati(penyerang)) Datu.SEMANGAT else 1f) *
             kesaktian.serangan(penyerang.pihak, penyerang.x, penyerang.y) * kesaktian.tahanan(b.pihak, b.x + 0.5f, b.y + 0.5f)
-        b.nyawa = maxOf(0, b.nyawa - maxOf(1, luka.roundToInt()))
+        if (!kebal(b.pihak)) b.nyawa = maxOf(0, b.nyawa - maxOf(1, luka.roundToInt()))
         if (!pihak[b.pihak].manusia && penyerang.nyawa > 0) panggil(pihak[b.pihak], b.x + 0.5f, b.y + 0.5f, penyerang)
         if (!b.runtuh) return
         pihak[penyerang.pihak].catatan.merobohkan++
@@ -3778,7 +3795,7 @@ class Permainan(
             val i = s.tempa ?: continue
             if (!s.bengkelBekerja) continue
             s.lamaTempa += detik
-            if (s.lamaTempa < lamaTempa(i, s.nomor)) continue
+            if (s.lamaTempa < lamaTempa(i, s.nomor) && !s.nyala(Cheat.RISET)) continue
             s.ilmu[i.ordinal]++
             s.tempa = null
             val b = s.gedung.first { it.jenis == JenisBangunan.BENGKEL && it.selesai && !it.runtuh }
@@ -3914,6 +3931,24 @@ class Permainan(
     /** Hanya untuk uji. */
     internal fun tambah(w: Warga) = daftarkan(w)
 
+    /** Hanya untuk uji: munculkan unit di dekat candi tanpa biaya dan batas rumah. Mengembalikan jumlahnya. */
+    internal fun tambahPasukan(jenis: JenisUnit, jumlah: Int): Int {
+        val n = minOf(jumlah, UNIT_UJI_MAKS - saya.unit.size)
+        if (n <= 0) return 0
+        val x = candi.x
+        val y = candi.y + 2
+        kerapatan.catat(pihak)
+        val baru = List(n) { Warga(x + 0.5f, y + 0.5f, jenis, sudut) }
+        val cari = cari(baru[0])
+        val tempat = kerapatan.bagikan(baru, cari, x, y, if (jenis.laut) perairan.utama else cari.nomorDaratan(y * peta.lebar + x))
+        for ((w, t) in tempat) {
+            w.x = t % peta.lebar + 0.5f
+            w.y = t / peta.lebar + 0.5f
+            daftarkan(w)
+        }
+        return tempat.size
+    }
+
     /** Hanya untuk uji. */
     internal fun lukaiUntukUji(korban: Warga, penyerang: Warga) = lukai(korban, penyerang)
 
@@ -3960,7 +3995,8 @@ class Permainan(
         const val MUATAN_MAKS = 10
         const val MUATAN_PERAHU = 15
         const val STOK_CHEAT = 99999
-        const val UNIT_CHEAT_MAKS = 100
+        const val KAPASITAS_CHEAT = 200
+        internal const val UNIT_UJI_MAKS = 100
         const val DETIK_PER_SATUAN = 0.6f
         const val DETIK_TARUH = 1f
         const val KAPASITAS_AWAL = 10

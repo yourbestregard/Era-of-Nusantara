@@ -181,8 +181,8 @@ class Kabut internal constructor(private val p: Permainan) {
     }
 }
 
-/** Kerajaan [nomor] melihat semuanya: kabutnya dimatikan, permainannya usai, atau ia hanya menonton. */
-fun Permainan.tanpaKabut(nomor: Int = sudut) = !susunan.aturan.kabut || penonton || hasil != null || kalah(nomor)
+/** Kerajaan [nomor] melihat semuanya: kabutnya dimatikan, permainannya usai, ia hanya menonton, atau memakai cheat. */
+fun Permainan.tanpaKabut(nomor: Int = sudut) = !susunan.aturan.kabut || penonton || hasil != null || kalah(nomor) || pihak[nomor].nyala(Cheat.PETA)
 
 /** Kerajaan [nomor] sedang melihat orang, kapal, atau hewan [w]. */
 fun Permainan.tampak(w: Warga, nomor: Int = sudut): Boolean {
