@@ -321,7 +321,7 @@ internal class Keadaan(private val p: Permainan) {
     }
 
     companion object {
-        const val VERSI = 17
+        const val VERSI = 18
         private const val VERSI_TERTUA = 8
         /** Sejak versi ini ada kapal. */
         private const val KAPAL = 10
@@ -338,7 +338,7 @@ internal class Keadaan(private val p: Permainan) {
         /** Sejak versi ini cheat lebih dari dua. */
         private const val CHEAT = 16
         /** Sejak versi ini bangunan bisa terbakar, dan ada cetbang darat yang harus dipasang. */
-        private const val KEPUNG = 17
+        private const val KEPUNG = 18
 
         /** Simpanan [versi] masih bisa dibuka. */
         fun terbaca(versi: Int) = versi in VERSI_TERTUA..VERSI

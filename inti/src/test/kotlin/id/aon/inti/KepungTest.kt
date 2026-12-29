@@ -9,11 +9,11 @@ import kotlin.test.assertTrue
 /** Paket menyerbu dan mengepung: penunggang kuda, pembawa tameng, juru api, dan cetbang darat. */
 class KepungTest {
     /** Tanah datar tanpa siapa pun, dua kerajaan di zaman tertinggi; [kendali] milik pihak 1. */
-    private fun arena(kendali: Kendali = Kendali.MANUSIA): Permainan {
+    private fun arena(kendali: Kendali = Kendali.MANUSIA, kesulitan: Kesulitan = Kesulitan.SEDANG): Permainan {
         val kota = listOf(Kerajaan("sriwijaya", 6f, 20f), Kerajaan("melayu", LEBAR - 7f, 20f))
         val p = Permainan(
             Peta(LEBAR, TINGGI, Array(LEBAR * TINGGI) { Medan.DATARAN }, kota, kota.map { Benda("candi_${it.kode}", it.x.toInt(), it.y.toInt(), 1, 1) }),
-            Susunan(listOf(Peserta("sriwijaya", Kendali.MANUSIA), Peserta("melayu", kendali)), 0, bantuOtomatis = false),
+            Susunan(listOf(Peserta("sriwijaya", Kendali.MANUSIA), Peserta("melayu", kendali, kesulitan)), 0, bantuOtomatis = false),
         )
         p.pihak.forEach { it.unit.clear(); it.zaman = Zaman.KEMAHARAJAAN }
         return p
@@ -285,6 +285,54 @@ class KepungTest {
         assertEquals(p.cap(), q.cap())
         repeat(400) { p.perbarui(0.05f); q.perbarui(0.05f); assertEquals(p.cap(), q.cap(), "berbeda di detik ${p.waktu}") }
         assertTrue(rumah.nyawa < rumah.nyawaPenuh)
+    }
+
+    /** Kota milik komputer yang sudah jadi, berisi warga dan persediaan, untuk melihat apa yang dilakukannya. */
+    private fun kotaKomputer(k: Kesulitan, vararg jenis: JenisBangunan): Permainan {
+        val p = arena(Kendali.KOMPUTER, k)
+        val x = LEBAR - 7
+        val letak = listOf(x to 12, x to 28, x - 7 to 12, x - 7 to 28, x - 8 to 20)
+        jenis.forEachIndexed { i, j -> gedung(p, j, letak[i].first, letak[i].second) }
+        repeat(10) { gedung(p, JenisBangunan.RUMAH, x - 16 + it / 5 * 3, 12 + it % 5 * 4) }
+        repeat(14) { taruh(p, JenisUnit.WARGA, x - 4 + it % 7, 16 + it / 7 * 8, 1) }
+        p.pihak[1].stok.fill(3000)
+        return p
+    }
+
+    private fun semuaLatihan(p: Permainan) = p.pihak[1].let { s -> s.unit.map { it.jenis } + s.gedung.flatMap { b -> b.daftarLatih.map { it.unit } } }.toSet()
+
+    @Test fun komputerMelatihSatuanBaruKecualiYangMudah() {
+        val baru = setOf(JenisUnit.KUDA, JenisUnit.TAMENG, JenisUnit.JURU_API, JenisUnit.CETBANG_DARAT)
+        for (k in listOf(Kesulitan.MUDAH, Kesulitan.SEDANG, Kesulitan.SULIT)) {
+            val p = kotaKomputer(k, JenisBangunan.BARAK, JenisBangunan.BENGKEL, JenisBangunan.KANDANG_KUDA)
+            maju(p, 240f)
+            val punya = semuaLatihan(p)
+            assertTrue(JenisUnit.PRAJURIT in punya, "${k.nama}: $punya")
+            assertEquals(if (k == Kesulitan.MUDAH) emptySet() else baru, punya intersect baru, "${k.nama}")
+        }
+    }
+
+    @Test fun komputerDiPedalamanTidakMenungguDermaga() {
+        // Peta ini tidak berlaut: dulu kayunya ditahan untuk dermaga, dan bengkelnya tidak pernah dibangun.
+        val p = kotaKomputer(Kesulitan.SEDANG, JenisBangunan.BARAK)
+        p.waktu = Kesulitan.SEDANG.seranganPertama
+        maju(p, 200f)
+        val jenis = p.pihak[1].gedung.map { it.jenis }
+        assertTrue(JenisBangunan.DERMAGA !in jenis)
+        assertTrue(JenisBangunan.BENGKEL in jenis && JenisBangunan.KANDANG_KUDA in jenis, "$jenis")
+    }
+
+    @Test fun juruApiKomputerBerpencarMenyulutRumah() {
+        val p = arena(Kendali.KOMPUTER, Kesulitan.SULIT)
+        val rumah = List(3) { gedung(p, JenisBangunan.RUMAH, 14, 12 + it * 7, 0) }
+        gedung(p, JenisBangunan.BENTENG, 18, 20, 0)
+        val penyulut = List(3) { taruh(p, JenisUnit.JURU_API, 26, 18 + it, 1) }
+        val prajurit = List(12) { taruh(p, JenisUnit.PRAJURIT, 28 + it / 6, 17 + it % 6, 1) }
+        p.waktu = Kesulitan.SULIT.seranganPertama
+        var terbakar = 0
+        repeat(60) { maju(p, 1f); terbakar = maxOf(terbakar, rumah.count { it.api > 0f || it.runtuh }) }
+        assertTrue((penyulut + prajurit).any { it.menyerbu })
+        assertTrue(terbakar >= 2, "hanya $terbakar rumah terbakar")
     }
 
     private companion object {

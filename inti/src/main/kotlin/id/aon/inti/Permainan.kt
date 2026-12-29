@@ -3322,7 +3322,7 @@ class Permainan(
 
     /** Ruas pagar lawan yang paling mudah ditembus [w] dalam perjalanan ke [b]: dekat, tipis, atau sudah retak. */
     private fun penghalang(w: Warga, b: Bangunan): Bangunan? = pihak[b.pihak].gedung
-        .filter { it !== b && it.jenis.pertahanan && it.selesai && !it.runtuh }
+        .filter { it !== b && it.jenis.pertahanan && it.selesai && !it.runtuh && (w.jenis != JenisUnit.JURU_API || it.jenis.mudahTerbakar) }
         .sortedBy {
             hypot(it.x + 0.5f - w.x, it.y + 0.5f - w.y) + 1.5f * hypot((it.x - b.x).toFloat(), (it.y - b.y).toFloat()) +
                 it.nyawa / it.jenis.tahan / NYAWA_SEPETAK
