@@ -7,7 +7,9 @@ android {
     namespace = "id.aon.game"
     compileSdk = 35
     defaultConfig {
-        applicationId = "id.aon.game"
+        // Pengenal aplikasi di HP dan Play Store, dipilih pemilik 2026-12-29. Jangan diganti lagi: HP menganggap
+        // nama lain sebagai aplikasi baru, jadi permainan tersimpan dan peta pemain tidak ikut.
+        applicationId = "id.kedatuan.game"
         minSdk = 26
         targetSdk = 35
         versionCode = (System.getenv("NOMOR_BUILD") ?: "1").toInt()
