@@ -64,6 +64,7 @@ Jangan menulis "sudah dicoba di HP" kecuali pemilik proyek yang melaporkannya.
 | `tools/gambar_lontar.py` | Urat daun lontar serta goresan peta dan jung di layar awal, hasilnya di `app/src/main/assets/lontar/` |
 | `tools/buat_huruf.py` | Huruf game dari Mukta dan Yatra One (perlu fonttools), hasilnya di `app/src/main/assets/huruf/` |
 | `situs/` | Website statis resmi (`index.html`, `style.css`, `script.js`), terbit lewat `pages.yml`. Dua tombol berlink tetap, lihat "Rilis Beta dan Stabil" |
+| `situs/aset/cuplikan/` | Video, animasi, dan foto permainan untuk README dan situs, direkam dari aplikasi asli lewat Robolectric (bukan gambar rekaan). Alat perekamnya di berkas proyek, `alat/robolectric/cuplikan/`, dengan cara pakainya di `alat/robolectric/BACA.md`. Rekam ulang bila tampilan game berubah banyak, dan jangan memakai rekaman build 296 ke bawah (masih berwajah) |
 | `.github/workflows/apk.yml` | Uji, rakit APK, terbitkan ke Releases |
 
 ## Rilis Beta dan Stabil
