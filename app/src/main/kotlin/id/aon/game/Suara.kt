@@ -2,13 +2,11 @@ package id.aon.game
 
 import android.content.Context
 import android.media.AudioAttributes
-import android.media.MediaPlayer
 import android.media.SoundPool
 import android.os.SystemClock
 import id.aon.inti.Bunyi
-import java.io.IOException
 
-/** Efek suara dan musik latar dari assets/suara (rekaman asli, dirakit oleh tools/buat_suara.py). */
+/** Efek suara dari assets/suara (dirakit oleh tools/buat_suara.py). Game ini sengaja tanpa musik, lihat AGENTS.md. */
 class Suara(private val konteks: Context) {
     private val pilihan = konteks.getSharedPreferences("suara", Context.MODE_PRIVATE)
     private val atribut = AudioAttributes.Builder()
@@ -23,14 +21,14 @@ class Suara(private val konteks: Context) {
     private val tanda: Map<String, Map<Bunyi, IntArray>> = listOf("sriwijaya", "melayu").associateWith { kerajaan ->
         Bunyi.values().associateWith { ragam("${it.name.lowercase()}_$kerajaan") }
     }
-    /** Kerajaan pemain, penentu tanda bunyi; tetap diingat saat musik berhenti. */
-    private var kerajaanPemain = "sriwijaya"
+    /** Rumpun kerajaan pemain ([RupaKerajaan.rumpun]), penentu tanda bunyi. */
+    var rumpun = "sriwijaya"
+        set(v) {
+            if (v in tanda) field = v
+        }
     private val pilih = ragam("pilih")
+    private val tonggeret = ragam("kemarau")
     private val terakhir = LongArray(Bunyi.values().size)
-    private var musik: MediaPlayer? = null
-    /** Kerajaan yang musiknya diminta; null = hening. */
-    private var diinginkan: String? = null
-    private var diputar: String? = null
 
     private fun ragam(nama: String): IntArray {
         val pola = Regex("${nama}_\\d+\\.ogg")
@@ -44,23 +42,11 @@ class Suara(private val konteks: Context) {
         if (ragam.isNotEmpty()) kolam.play(ragam.random(), v, v, utama, 0, nada)
     }
 
-    var volumeMusik = pilihan.getInt("volumeMusik", 100)
-        set(v) {
-            field = v
-            pilihan.edit().putInt("volumeMusik", v).apply()
-            musik?.let(::aturVolume)
-        }
-
     var volumeEfek = pilihan.getInt("volumeEfek", 100)
         set(v) {
             field = v
             pilihan.edit().putInt("volumeEfek", v).apply()
         }
-
-    private fun aturVolume(m: MediaPlayer) {
-        val v = VOLUME_MUSIK * volumeMusik / 100f
-        m.setVolume(v, v)
-    }
 
     var efekHidup = pilihan.getBoolean("efek", true)
         set(v) {
@@ -68,17 +54,8 @@ class Suara(private val konteks: Context) {
             pilihan.edit().putBoolean("efek", v).apply()
         }
 
-    var musikHidup = pilihan.getBoolean("musik", true)
-        set(v) {
-            field = v
-            pilihan.edit().putBoolean("musik", v).apply()
-            aturMusik()
-        }
-
     /** Banyak unit bekerja serentak: tiap jenis bunyi diberi jarak supaya tidak jadi bising. */
     fun bunyikan(b: Bunyi) {
-        // Permainan tamat: musik latar berhenti supaya bunyi menang atau kalah terdengar jelas.
-        if (b == Bunyi.MENANG || b == Bunyi.KALAH) hentikanMusik()
         if (!efekHidup) return
         val kini = SystemClock.uptimeMillis()
         if (kini - terakhir[b.ordinal] < jeda(b)) return
@@ -97,11 +74,11 @@ class Suara(private val konteks: Context) {
         }
         // Nada sedikit diacak agar ulangan tidak terdengar sama persis.
         val nada = if (b <= Bunyi.PUKUL || b == Bunyi.PANAH || b == Bunyi.CETBANG || b == Bunyi.JARING) 0.94f + Math.random().toFloat() * 0.12f else 1f
-        val khas = tanda.getValue(kerajaanPemain).getValue(b)
+        val khas = tanda.getValue(rumpun).getValue(b)
         // Kabar yang tidak punya rekaman sendiri memakai tanda bunyi yang serupa.
         val pengganti = when (b) {
             Bunyi.DEWASA, Bunyi.PANGKAT -> Bunyi.UNIT_JADI
-            Bunyi.KERAJAAN_RUNTUH -> Bunyi.ZAMAN
+            Bunyi.KERAJAAN_RUNTUH -> Bunyi.ROBOH
             Bunyi.TEMPA, Bunyi.KAMPUNG_DIRANGKUL, Bunyi.KAMPUNG_DIREBUT -> Bunyi.BANGUNAN_SELESAI
             Bunyi.KAMPUNG_DISERANG, Bunyi.KAMPUNG_LEPAS, Bunyi.DAMAI_RETAK, Bunyi.BERMUSUHAN -> Bunyi.DISERANG
             Bunyi.DAMAI_DIAJUKAN, Bunyi.DAMAI_DITOLAK -> Bunyi.UNIT_JADI
@@ -109,7 +86,7 @@ class Suara(private val konteks: Context) {
             Bunyi.CUKAI_DIBAYAR -> Bunyi.CUKAI
             else -> null
         }
-        if (pengganti != null) return mainkan(tanda.getValue(kerajaanPemain).getValue(pengganti).takeIf { it.isNotEmpty() } ?: efek.getValue(pengganti), keras, 1f, utama = 2)
+        if (pengganti != null) return mainkan(tanda.getValue(rumpun).getValue(pengganti).takeIf { it.isNotEmpty() } ?: efek.getValue(pengganti), keras, 1f, utama = 2)
         if (khas.isNotEmpty()) mainkan(khas, keras, nada, utama = 2) else mainkan(efek.getValue(b), keras, nada)
     }
 
@@ -133,6 +110,11 @@ class Suara(private val konteks: Context) {
         if (efekHidup) mainkan(pilih, 0.6f, 1f)
     }
 
+    /** Tonggeret berderik, penanda musim kemarau tiba. */
+    fun kemarau() {
+        if (efekHidup) mainkan(tonggeret, 0.7f, 1f)
+    }
+
     private fun jeda(b: Bunyi) = when (b) {
         Bunyi.TEBANG, Bunyi.TAMBANG, Bunyi.PETIK, Bunyi.BANGUN -> 300L
         // Suara hewan panjang: sesekali saja.
@@ -143,57 +125,9 @@ class Suara(private val konteks: Context) {
         else -> 0L
     }
 
-    /** Musik menurut rumpun kerajaan pemain ([RupaKerajaan.rumpun]) selama layar permainan tampak; null = berhenti. */
-    fun putarMusik(kerajaan: String?) {
-        diinginkan = kerajaan
-        diinginkan?.let { if (it in tanda) kerajaanPemain = it }
-        aturMusik()
-    }
-
-    /** Berhenti sama sekali; permainan berikutnya memulai lagu dari awal. */
-    private fun hentikanMusik() {
-        diinginkan = null
-        musik?.release()
-        musik = null
-        diputar = null
-    }
-
-    private fun aturMusik() {
-        val mau = diinginkan?.takeIf { musikHidup }
-        if (mau == null) {
-            musik?.takeIf { it.isPlaying }?.pause()
-            return
-        }
-        if (mau != diputar) {
-            musik?.release()
-            musik = buatMusik(mau)
-            diputar = mau.takeIf { musik != null }
-        }
-        musik?.takeIf { !it.isPlaying }?.start()
-    }
-
-    private fun buatMusik(kerajaan: String): MediaPlayer? = try {
-        MediaPlayer().apply {
-            setAudioAttributes(atribut)
-            konteks.assets.openFd("suara/musik_$kerajaan.ogg").use { setDataSource(it.fileDescriptor, it.startOffset, it.length) }
-            isLooping = true
-            aturVolume(this)
-            prepare()
-        }
-    } catch (e: IOException) {
-        null
-    }
-
-    fun lepas() {
-        musik?.release()
-        musik = null
-        diputar = null
-        kolam.release()
-    }
+    fun lepas() = kolam.release()
 
     private companion object {
-        /** Volume musik pada slider penuh; di bawah efek supaya tanda bunyi tetap terdengar. */
-        const val VOLUME_MUSIK = 0.4f
         /** Bunyi hujan di latar, supaya yang lain tetap terdengar. */
         const val VOLUME_HUJAN = 0.22f
     }

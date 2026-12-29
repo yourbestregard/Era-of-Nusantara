@@ -1,6 +1,7 @@
 YANG BARU
 
 29 Desember 2026
+- Musik dihapus dari game, beserta pilihannya di Pengaturan. Suara lain tetap ada. Tanda kejadian yang dulu dimainkan dengan alat musik kini memakai kentongan, sorak warga, angin, dan air; musim kemarau ditandai derik tonggeret.
 - Semua orang dan hewan kini digambar tanpa wajah: tanpa mata, hidung, dan mulut. Pakaian, tutup kepala, dan senjatanya tetap, jadi tiap pasukan masih mudah dikenali. Tanda telik sandi berganti dari topeng menjadi tudung.
 - Penting: Kedatuan kini aplikasi baru yang terpasang di samping yang lama, bukan menimpanya. Permainan tersimpan, pengaturan, dan peta buatanmu tidak ikut pindah. Peta yang sudah dikirim ke komunitas hanya bisa diperbarui dan dihapus dari aplikasi lama, jadi kirim dan bereskan petamu di sana dulu. Sesudah itu hapus aplikasi lama, lalu pasang yang baru.
 - Nama baru: Kedatuan, sebelumnya Age of Nusantara. Asal-usulnya bisa dibaca di Pengaturan, bagian Tentang.

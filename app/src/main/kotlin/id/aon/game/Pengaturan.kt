@@ -35,7 +35,7 @@ class Pengaturan(
 ) {
     private companion object {
         const val RILIS = "https://github.com/yourbestregard/Kedatuan/releases/download/uji"
-        const val KREDIT = "Alat musik dan efek suara: rekaman CC0 (VCSL, Kenney, dan kawan-kawan)."
+        const val KREDIT = "Efek suara: rekaman CC0 (Kenney, DJ WoodZ, VCSL, dan kawan-kawan) dan buatan sendiri."
         const val TANPA_BROWSER = "Tidak ada browser di HP ini."
         // Kode cheat permintaan pemilik; bukan rahasia keamanan.
         const val SANDI_CHEAT = "1234"

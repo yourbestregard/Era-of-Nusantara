@@ -54,7 +54,7 @@ Seluruh antarmuka dan teks dalam gim berbahasa Indonesia, serta dirancang untuk 
 - **Kawasan Kota yang Meluas** — Tanah kota terbentang 20 petak dari candi, dan setiap bangunan yang sudah jadi (selain pagar dan menara) menambah 10 petak di sekelilingnya. Pagar dan menara boleh 2 petak di luar batasnya. Tanah kerajaan lain tidak bisa dibangun selama kerajaannya masih berdiri. Batasnya tampak di peta saat memilih letak, dan aturan yang sama berlaku bagi lawan.
 - **Pembangunan & Pertempuran** — Pembangunan tampil dalam 3 tahap; pertempuran mendukung pilihan satuan, blok banyak unit, animasi tempur mulus, unit gugur, dan peringatan serangan.
 - **Tiga Zaman** — Penelitian di Candi (*Wanua* → *Kedatuan* → *Kemaharajaan*) untuk mempercepat kerja warga, meningkatkan nyawa dan daya serang unit, serta membuka satuan dan bangunan baru.
-- **Audio & Musik Asli per Kerajaan** — Efek suara dan musik latar dirakit dari rekaman berlisensi CC0, dalam dua ragam (Sriwijaya dan Melayu) yang dibagi menurut kerajaannya, serta slider volume musik dan efek.
+- **Suara Tanpa Musik** — Bunyi kerja, pertempuran, hewan, hujan, dan laut, dengan kentongan dan sorak warga sebagai penanda kejadian. Gim ini sengaja tidak memakai musik; volume suaranya bisa diatur lewat slider.
 - **Simpan Otomatis & Pembaruan Dalam Gim** — Permainan tersimpan otomatis tiap 60 detik atau saat aplikasi ditinggalkan. Versi terbaru dapat diperiksa dari menu *Pengaturan*, lalu diunduh lewat browser.
 
 ---
@@ -89,7 +89,7 @@ Pilihan kerajaan menentukan letak kota, tetangga, dan cara bermain. Kelebihannya
 
 Bangunan pusat, rumah, istana, lumbung, dan barak tiap kerajaan bergambar sendiri; pakaian, menara, benteng, bengkel, dan balai tabib memakai warna kerajaannya. Kerajaan sepulau saling mendatangi lewat darat; yang di pulau lain diseberangi dengan kapal dari dermaga.
 
-> Desain visual dan musik merupakan rekaan artistik yang terinspirasi sumber sejarah Nusantara, bukan rekonstruksi arkeologis mutlak.
+> Desain visual merupakan rekaan artistik yang terinspirasi sumber sejarah Nusantara, bukan rekonstruksi arkeologis mutlak.
 
 ---
 
@@ -330,7 +330,7 @@ Kedatuan/
 │   ├── gambar_satwa.py      # Rusa, harimau, dan warga yang berburu
 │   ├── gambar_sandi.py      # Telik sandi, anjing penjaga, dukun, dan tabib
 │   ├── gambar_khas.py       # Satuan khas tiap kerajaan
-│   ├── buat_suara.py        # Perakit seluruh efek & musik CC0 (memerlukan numpy & ffmpeg)
+│   ├── buat_suara.py        # Perakit seluruh efek suara (memerlukan numpy & ffmpeg)
 │   ├── buat_logo.py         # Generator lambang & ikon adaptif Android (jung dan matahari di daun lontar)
 │   └── uji_lokal.sh         # Uji logika inti/ tanpa Android SDK
 ├── .github/workflows/       # CI/CD build APK & rilis (apk.yml) + GitHub Pages (pages.yml)
@@ -377,5 +377,5 @@ Seiring banyaknya ide baru, pengembangannya berjalan pesat dan perlahan menempuh
 ## Kredit & Lisensi Aset
 
 - **Sprite & Logo:** Dibuat prosedural di repositori ini (`tools/buat_gambar.py`, `tools/gambar_kerajaan.py`, `tools/gambar_kapal.py`, `tools/gambar_khas.py`, `tools/buat_logo.py`). Tekstur dasar rumput memakai `Grass 5.png` (LuminousDragonGames, CC0).
-- **Audio & Musik:** Dirakit melalui `tools/buat_suara.py` dari sumber berlisensi **CC0 1.0** (Versilian Studios VCSL, Kenney & kontributor di CC0-Public-Domain-Sounds, dan DJ WoodZ Animal-Sounds); bunyi panah, kentongan, dan laut dibuat sendiri. Rincian lengkap tersedia di [`ASET.md`](ASET.md).
+- **Suara:** Dirakit melalui `tools/buat_suara.py` dari sumber berlisensi **CC0 1.0** (Kenney & kontributor di CC0-Public-Domain-Sounds, DJ WoodZ Animal-Sounds, dan Versilian Studios VCSL); bunyi panah, kentongan, laut, sorak, dan tanda kejadian lainnya dibuat sendiri. Tidak ada musik. Rincian lengkap tersedia di [`ASET.md`](ASET.md).
 - **Kunci APK:** build `main` memakai kunci rilis rahasia dari GitHub Secrets; `app/uji.keystore` (sandi `android`) hanya untuk build pengujian.
