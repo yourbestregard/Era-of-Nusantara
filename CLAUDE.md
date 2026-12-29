@@ -7,7 +7,7 @@
 Game strategi real-time orisinal untuk Android, bertema kerajaan Nusantara.
 
 ## Aturan
-- Semua teks di game berbahasa Indonesia.
+- Semua teks di game ditulis dalam bahasa Indonesia dan Inggris sekaligus, lewat `dwi("...", "...")` atau `"..." en "..."` (rinciannya di `AGENTS.md`). Suara orang tetap berbahasa Indonesia.
 - Gambar dan suara diutamakan buatan sendiri; aset berlisensi bebas boleh (catat di `ASET.md`). Jangan menyalin aset game lain.
 - Orang dan hewan selalu digambar tanpa wajah (prinsip pemilik; rinciannya di `AGENTS.md`).
 - Tanpa musik, juga pada tanda kejadian, video, dan situs (prinsip pemilik; rinciannya di `AGENTS.md`).

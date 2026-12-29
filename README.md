@@ -339,7 +339,7 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 
 ```text
 Kedatuan/
-├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 526 uji unit
+├── inti/                    # Logika permainan Kotlin murni (tanpa Android) dan ujinya
 ├── app/                     # Aplikasi Android (tampilan isometrik, sentuhan, suara, pembaruan)
 │   └── src/main/assets/     # Sprite WebP (2×), suara OGG, logo, serta catatan_rilis.txt dan catatan_rilis_en.txt
 ├── situs/                   # Website statis resmi (diterbitkan otomatis ke GitHub Pages)
