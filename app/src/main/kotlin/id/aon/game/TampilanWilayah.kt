@@ -1704,7 +1704,7 @@ class TampilanWilayah(
         val jenis = rencana ?: return emptyList()
         if (jenis.dinding) {
             val r = garis ?: return emptyList()
-            val biaya = listOfNotNull(dwi("${r.ruas.size} petak", jamak(r.ruas.size, "tile")), dwi("${r.kayu} kayu", "${r.kayu} wood").takeIf { r.kayu > 0 }, dwi("${r.batu} batu", "${r.batu} stone").takeIf { r.batu > 0 })
+            val biaya = listOfNotNull(dwi("${r.ruas.size} petak", "${jamak(r.ruas.size, "tile")}"), dwi("${r.kayu} kayu", "${r.kayu} wood").takeIf { r.kayu > 0 }, dwi("${r.batu} batu", "${r.batu} stone").takeIf { r.batu > 0 })
             return listOf(
                 Aksi("", "", true) { urungRencana(); pesan = dwi("Selesai memagari", "Finished building walls") },
                 Aksi("", biaya.joinToString(", "), permainan.alasanTidakBisaPagar(r) == null) { letakkan() },
@@ -1749,7 +1749,7 @@ class TampilanWilayah(
         ceklis.kotak.set(t.xCeklis - jari, t.y - jari, t.xCeklis + jari, t.y + jari)
         hud.gambarSilang(c, silang.kotak)
         hud.gambarCeklis(c, ceklis.kotak, ceklis.aktif)
-        if (ceklis.rincian.isNotEmpty()) hud.gambarLabel(c, ceklis.rincian, ceklis.kotak, samping - 4 * dp)
+        if (ceklis.rincian.isNotEmpty()) hud.gambarLabel(c, ceklis.rincian, ceklis.kotak, samping - 4 * dp, listOfNotNull(pangkal, ujung).map { (x, y) -> kamera.keLayarX(x + 0.5f, y + 0.5f) to kamera.keLayarY(x + 0.5f, y + 0.5f) })
     }
 
     private fun susunAksi(): List<Aksi> {

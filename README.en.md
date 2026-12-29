@@ -64,7 +64,7 @@ All menus and text in the game are available in **Indonesian and English**, and 
 - **Sacred Powers:** The ultimate power of each kingdom from the Kemaharajaan Age, from the *Curse of Telaga Batu* of Sriwijaya and the jungle elephants of Melayu to the storm of Ternate. It charges in 6 minutes with a countdown that every player can see, and you aim it wherever you like. The computer uses it too, and moves out of its way. It can be turned off before a game.
 - **Spies, Guard Dogs, Shamans & Healers:** Spies disguise themselves as enemy soldiers, then sneak in to steal gold, halt a barracks, or look into a city. Guard dogs sniff them out and bark at ambushers. A shaman controls one enemy for as long as the shaman lives, while a healer protects troops from the spell and treats the wounded. Victims are always told, and the computer both uses and counters them.
 - **End Screen with a Chart:** After the game you see each kingdom's strength over time, what was gathered, the enemies defeated, and a title that matches how you played.
-- **Shaping the City:** Buildings can be moved or demolished, their rubble can be cleared, and the outline of a new building can be dragged, with green and red squares showing where it may go. Villagers can be sent to a building straight from its card.
+- **Shaping the City:** Buildings can be moved or demolished, their rubble can be cleared, and the plan of a new building can be dragged, while all of the city land is marked green (free) and red (not free). Villagers can be sent to a building straight from its card.
 - **Palace & Royal Officials:** The palace speeds up work and raises the population limit. Its officials collect taxes from house to house, light torches, go on patrol, repair buildings, and help with the defense.
 - **Roads, Bridges & Wells:** Workmen extend roads to the door of every building, build wooden bridges that curve along with the road, dig wells, and remove old stretches that are no longer used. Paths that people walk often become roads, rivers that people often swim get a bridge, and paths left quiet for long are removed again. When they have time to spare, the workmen pick up rubble, clean dirty wells, and sweep the town square. People walk faster on roads.
 - **Day & Night:** Day lasts 2.5 minutes and night 1.5 minutes: torches are lit, and villagers go home to sleep or stand watch. Women and children have their own activities and chat with each other, and children who grow up become new villagers.
@@ -307,11 +307,12 @@ The full explanation is in the game, under the **How to play** button.
 ## Controls in Brief
 
 - **Tap a unit:** Selects one villager or soldier; tap twice to select everyone of the same kind on the screen.
+- **Outline:** Whatever is selected or was just tapped gets a line around its shape: gold for your own and for things in nature, red for enemies, blue for allies.
 - **Hold and drag** *(or the **Box** button)*: Selects many units at once.
 - **Villagers / Troops buttons:** Select all villagers or all troops. Press *Troops* once more to select ships.
 - **Buttons 1, 2, 3 on the right edge:** Squads: hold to save the selection, tap to select, tap twice to look there. The button above them jumps to an idle villager.
 - **Alarm drum button on the right edge:** All villagers, women, and children take shelter in the temple, palace, houses, or towers; tap again to go back to work. It turns red when the city is under attack.
-- **Palisades and brick walls:** Select a villager, open *Defenses*, choose a wall, then drag with one finger from point to point (two fingers move the map) and press *Place*. Tap one tile of a wall to turn it into a gate or demolish it.
+- **Palisades and brick walls:** Select a villager, open *Defenses*, choose a wall, then drag with one finger from point to point (two fingers move the map) and tap the tick to the right of the line. Tap one tile of a wall to turn it into a gate or demolish it.
 - **Boarding a ship:** Select people and tap a jong; it comes ashore by itself to pick them up. To land: select a loaded jong and tap the land, or press *Unload* to let everyone off at the nearest coast.
 - **Fishing:** Select a fishing boat and tap the fish in the sea.
 - **Hunting:** Select a villager and tap a deer.
@@ -331,7 +332,7 @@ The full explanation is in the game, under the **How to play** button.
 - **Freeing:** Select a healer and tap one of your own bewitched people.
 - **Tap a village:** Read what it gives, send tribute, or select a trader. With troops selected: go and take it. With a trader selected: do business there.
 - **Tap a building:** See its card (cost, build time, yield), train units, research ages, trade at the market, or control the pen gate. The *Move*, *Demolish*, *Send villager*, and *Reassign villager* buttons are here too.
-- **Choosing a building site:** Drag the outline or tap the ground, then press *Place*. A green square may be the middle of the building, a red one may not.
+- **Choosing a building site:** Drag the plan or tap the ground, then tap the tick on its right; the cross on its left cancels. All of the city land is marked: a green tile may be the middle of the building, a red one may not.
 - **Tap a stump or rubble** *(with a villager selected)*: Clears it.
 
 ---

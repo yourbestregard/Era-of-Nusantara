@@ -1,6 +1,9 @@
 WHAT'S NEW
 
 29 December 2026
+- Placing a building is now clearer: all of your city land is marked green (free) and red (not free), not just the area around the plan. This also applies when you draw walls and move buildings.
+- The Place and Cancel buttons at the bottom of the screen are replaced by a tick and a cross beside the building: the tick on the right builds, the cross on the left cancels.
+- Outlines: the villagers, troops, buildings, trees, mines, animals, or villages you select or tap now get a line around their shape. Gold for your own and for things in nature, red for enemies, blue for allies.
 - Turning the phone while a menu, panel, or screen is open now adjusts it right away, both upright and sideways, with no need to close and reopen it. Game statistics switches between one and two columns on its own.
 - How to play: with the phone upright, the Close, Previous, Contents, and Next buttons now show in full inside their panel, no longer cut off by the bottom edge of the screen.
 - New: English. All text in the game is now available in Indonesian and English, and you can switch at any time in Settings. The characters' voices stay in Indonesian. Friends in the same room can each use a different language.

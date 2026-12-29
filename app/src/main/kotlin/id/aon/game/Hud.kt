@@ -370,13 +370,17 @@ class Hud(private val dp: Float, private val lukis: Lukis) {
         cat.style = Paint.Style.FILL
     }
 
-    /** Bilah kecil bertulisan [isi] di bawah [tombol], tidak melewati [kanan]. */
-    fun gambarLabel(c: Canvas, isi: String, tombol: RectF, kanan: Float) {
+    /**
+     * Bilah kecil bertulisan [isi] di bawah [tombol], atau di atasnya bila di bawah akan menutupi salah satu
+     * [titik] (x, y) yang masih bisa ditarik; tidak melewati [kanan].
+     */
+    fun gambarLabel(c: Canvas, isi: String, tombol: RectF, kanan: Float, titik: List<Pair<Float, Float>>) {
         lukis.tulisan.textSize = 12 * dp
         val lebar = lukis.tulisan.measureText(isi) + 16 * dp
-        // Rata dengan sisi kiri tombolnya, supaya tidak menutupi ujung garis di sebelah kirinya.
         val x = minOf(tombol.left, kanan - lebar)
         pil.set(x, tombol.bottom + 5 * dp, x + lebar, tombol.bottom + 25 * dp)
+        val sela = 10 * dp
+        if (titik.any { (tx, ty) -> tx in pil.left - sela..pil.right + sela && ty in pil.top - sela..pil.bottom + sela }) pil.offset(0f, -tombol.height() - 30 * dp)
         Gaya.panel(c, lukis.cat, pil, dp)
         tulis(c, isi, pil.centerX(), pil.centerY() + 4.5f * dp, 12f, Gaya.TEKS)
     }

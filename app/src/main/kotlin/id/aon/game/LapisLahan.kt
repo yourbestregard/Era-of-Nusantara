@@ -87,9 +87,13 @@ internal class LapisLahan(private val permainan: Permainan, private val dp: Floa
         matriks.setValues(isiMatriks)
         c.save()
         c.concat(matriks)
+        // Malam menggelapkan tanahnya, jadi warnanya dipekatkan supaya tetap terbaca.
+        val malam = (permainan.gelap * PEKAT_MALAM).toInt()
         catPetak.color = HIJAU
+        catPetak.alpha = Color.alpha(HIJAU) + malam
         for (i in hijau.indices step 4) c.drawRect(hijau[i], hijau[i + 1], hijau[i + 2], hijau[i + 3], catPetak)
         catPetak.color = MERAH
+        catPetak.alpha = Color.alpha(MERAH) + malam
         for (i in merah.indices step 4) c.drawRect(merah[i], merah[i + 1], merah[i + 2], merah[i + 3], catPetak)
         c.restore()
         matriks.mapPoints(garisLayar, garis)
@@ -99,7 +103,8 @@ internal class LapisLahan(private val permainan: Permainan, private val dp: Floa
 
     private companion object {
         val HIJAU = Color.argb(120, 80, 235, 80)
-        val MERAH = Color.argb(96, 225, 60, 45)
+        val MERAH = Color.argb(128, 232, 40, 62)
+        const val PEKAT_MALAM = 70
         /** Milidetik antara dua hitungan. */
         const val SELANG = 300L
         /** Petak di luar layar yang ikut dihitung, supaya menggeser peta tidak menghitung ulang tiap bingkai. */
