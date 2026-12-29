@@ -174,10 +174,6 @@ def ukiran_haluan(m, lambung, logam, kain, melayu):
             m.batang(a, b, r, logam, 7); m.bola(*b, r, r, r, logam, 7, 5)
     q = lambung.titik(0, 0, 1)
     m.batang(q, q + (-0.06, 0, 0.13), 0.028, TUA, 6); m.bola(q[0] - 0.06, 0, q[2] + 0.15, 0.035, 0.035, 0.035, logam, 7, 5)
-    for s in (-1, 1):       # sepasang mata di haluan
-        e = lambung.titik(0.9, s, 0.68)
-        m.bola(*e, 0.035, 0.018, 0.035, (240, 236, 224), 8, 6)
-        m.bola(e[0] + 0.006, e[1] + s * 0.012, e[2], 0.017, 0.012, 0.017, (26, 20, 18), 6, 5)
 
 def cetbang(m, x, y, z, arah):
     """Meriam perunggu kecil di atas cagak."""
@@ -458,7 +454,6 @@ def ikan(fase, ragam):
         q = lambda a, b: (x + a * c_ - b * s_, y - z + a * s_ + b * c_)
         d.polygon([q(15, 0), q(5, -6), q(-7, -4), q(-19, -8), q(-15, 0), q(-19, 8), q(-7, 4), q(5, 6)], fill=(206, 220, 228, 255), outline=(60, 78, 92, 255))
         d.polygon([q(13, 1), q(4, 5), q(-7, 3), q(-2, 1)], fill=(244, 248, 250, 255))
-        d.ellipse((*[v - 1.6 for v in q(9, -1.5)], *[v + 1.6 for v in q(9, -1.5)]), fill=(20, 20, 24, 255))
         if t in (0, 1):
             for k in range(5):
                 dx, dy = acak.uniform(-14, 14), acak.uniform(4, 20)

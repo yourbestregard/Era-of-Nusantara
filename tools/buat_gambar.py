@@ -7,6 +7,9 @@ Hanya satuan tempur baru dan bengkel (sekitar satu menit): python3 tools/buat_ga
 Hanya menara, pagar, benteng, gerbang, dan balai tabib (setengah menit): python3 tools/buat_gambar.py pertahanan
 Hanya warna dunia, yaitu tanah, laut, jalan, pohon, dan gunung (sepuluh detik): python3 tools/buat_gambar.py tanah
 Bangunan khas kerajaan selain Sriwijaya dan Melayu ada di tools/gambar_kerajaan.py (setengah menit).
+
+Prinsip pemilik (2026-12-29): makhluk hidup tidak digambar utuh. Orang dan hewan di semua skrip gambar tidak
+punya wajah: tanpa mata, alis, hidung, mulut, dan kumis. Bentuk kepala, rambut, dan ciri jenisnya boleh.
 """
 import math, multiprocessing, os, random, re, sys
 import numpy as np
@@ -440,11 +443,6 @@ def warga(fase, kerajaan, bawa=None, aksi=None, taruh=None, prajurit=False, sera
                 arah_ = (np.array(ujung) - bahu) / np.linalg.norm(np.array(ujung) - bahu)
                 m.batang(titik - arah_ * 0.012, titik + arah_ * 0.012, r_, logam, 8)
     m.bola(0, 0, 0.395 + naik, 0.064, 0.064, 0.064, kulit)
-    for sisi in (-0.024, 0.024):    # mata dan alis
-        m.bola(0.059, sisi, 0.4 + naik, 0.008, 0.011, 0.008, (250, 244, 232), 6, 4)
-        m.bola(0.066, sisi, 0.4 + naik, 0.005, 0.006, 0.006, hitam, 6, 4)
-        m.batang((0.061, sisi - 0.016, 0.415 + naik), (0.061, sisi + 0.016, 0.415 + naik), 0.0035, hitam, 4)
-    m.batang((0.058, -0.016, 0.37 + naik), (0.058, 0.016, 0.37 + naik), 0.004, (120, 60, 50), 4)
     m.bola(-0.014, 0, 0.418 + naik, 0.07, 0.07, 0.052, hitam)
     if tukang:      # caping bambu berikat warna kerajaan
         m.kerucut(0, 0, 0.458 + naik, 0.07, 0.068, 0.016, ikat, 12)
@@ -620,10 +618,6 @@ def perempuan(fase, kerajaan, aksi=None, t=0):
         m.batang(bahu, ujung, 0.019, kulit)
     kz = z + 0.16
     m.bola(0, 0, kz, 0.058, 0.058, 0.06, kulit)
-    for sisi in (-0.021, 0.021):
-        m.bola(0.054, sisi, kz + 0.005, 0.008, 0.01, 0.008, (250, 244, 232), 6, 4)
-        m.bola(0.06, sisi, kz + 0.005, 0.005, 0.006, 0.006, hitam, 6, 4)
-    m.batang((0.053, -0.012, kz - 0.023), (0.053, 0.012, kz - 0.023), 0.004, (150, 60, 60), 4)
     m.bola(-0.015, 0, kz + 0.022, 0.066, 0.066, 0.05, hitam)
     m.bola(-0.065, 0, kz, 0.042, 0.042, 0.042, hitam, 8, 5)         # sanggul di tengkuk
     m.bola(-0.075, 0.03, kz + 0.022, 0.015, 0.015, 0.015, (250, 244, 232), 6, 4)   # bunga
@@ -669,10 +663,6 @@ def anak(fase, kerajaan, main=None, putri=False):
         m.batang((0, sisi * 0.05, 0.19 + naik), ujung, 0.017, kulit)
     kz = 0.26 + naik
     m.bola(0, 0, kz, 0.058, 0.058, 0.058, kulit)
-    for sisi in (-0.022, 0.022):
-        m.bola(0.053, sisi, kz + 0.004, 0.009, 0.011, 0.009, (250, 244, 232), 6, 4)
-        m.bola(0.06, sisi, kz + 0.004, 0.006, 0.007, 0.007, hitam, 6, 4)
-    m.batang((0.052, -0.012, kz - 0.022), (0.052, 0.012, kz - 0.022), 0.004, (150, 60, 50), 4)
     m.bola(-0.014, 0, kz + 0.022, 0.062, 0.062, 0.046, hitam)
     if putri:       # sanggul kecil berbunga
         m.bola(-0.066, 0, kz + 0.012, 0.038, 0.038, 0.038, hitam, 8, 5)
@@ -1149,7 +1139,7 @@ def peternakan(isi=True):
 def kerbau(jalan=None, makan=None):
     """Kerbau menghadap +x. jalan/makan = saat (0..1) dalam satu putaran gerak."""
     m = Model()
-    kulit, gelap, moncong, tanduk = (104, 96, 100), (62, 56, 60), (150, 128, 126), (222, 210, 180)
+    kulit, gelap, moncong, tanduk = (104, 96, 100), (62, 56, 60), (112, 103, 106), (222, 210, 180)
     ayun = 0 if jalan is None else jalan * math.tau
     naik = 0 if jalan is None else 0.012 * abs(math.sin(ayun))
     kunyah = 0 if makan is None else math.sin(makan * math.tau)
@@ -1172,8 +1162,6 @@ def kerbau(jalan=None, makan=None):
     miring = 0.02 if makan is None else -0.05
     m.bola(hx + 0.11, hy, hz - 0.03 + miring * 0.3, 0.07, 0.07, 0.058, moncong, 10, 7)
     for s in (-1, 1):
-        m.bola(hx + 0.17, hy + s * 0.032, hz - 0.02, 0.012, 0.014, 0.012, (40, 30, 30), 6, 4)
-        m.bola(hx + 0.085, hy + s * 0.072, hz + 0.04, 0.016, 0.016, 0.016, (18, 12, 10), 6, 4)
         m.bola(hx - 0.02, hy + s * 0.13, hz + 0.035, 0.03, 0.065, 0.03, gelap, 8, 5)    # telinga
         # tanduk panjang melengkung ke belakang
         titik = [(hx + 0.01, hy + s * 0.07, hz + 0.07), (hx - 0.01, hy + s * 0.19, hz + 0.11),
@@ -1250,7 +1238,6 @@ def gajah(kerajaan, jalan=None, serang=None, rebah=0.0):
         for p, q, w in ((c, a, gelap), (e, c, gelap), (d, e, gelap)):
             m.batang(p, q, 0.014, w, 5)
         m.segiempat(a, b, d, c, warnai(kulit, 0.88)); m.segitiga(c, d, e, warnai(kulit, 0.88))
-        m.bola(hx + 0.11, s * 0.115, hz + 0.02, 0.018, 0.016, 0.018, (18, 12, 10), 6, 4)
         # gading
         gx = hx + 0.13
         t = [np.array((gx, s * 0.085, hz - 0.1)), np.array((gx + 0.11, s * 0.115, hz - 0.15)), np.array((gx + 0.22, s * 0.1, hz - 0.12 + 0.04 * angkat))]
@@ -1425,8 +1412,6 @@ def ayam(jalan=None, makan=None, warna=(150, 82, 44)):
     for dx in (-0.012, 0.012):
         m.bola(hx + dx, 0, hz + 0.045, 0.014, 0.008, 0.018, (204, 40, 34), 6, 4)
     m.bola(hx + 0.035, 0, hz - 0.028, 0.008, 0.008, 0.016, (204, 40, 34), 6, 4)
-    for s in (-1, 1):
-        m.bola(hx + 0.03, s * 0.025, hz + 0.016, 0.007, 0.007, 0.007, (16, 10, 8), 6, 4)
     return m
 
 def domba(jalan=None, makan=None):
@@ -1453,7 +1438,6 @@ def domba(jalan=None, makan=None):
     m.bola(hx - 0.005, 0, hz + 0.052, 0.045, 0.045, 0.03, bulu, 8, 5)
     for s in (-1, 1):
         m.bola(hx - 0.01, s * 0.075, hz + 0.012, 0.022, 0.042, 0.018, muka, 8, 5)
-        m.bola(hx + 0.052, s * 0.043, hz + 0.018, 0.01, 0.01, 0.01, (14, 10, 8), 6, 4)
     m.bola(-0.21, 0, 0.26 + naik, 0.04, 0.038, 0.048, bulu, 8, 5)
     return m
 
@@ -2678,7 +2662,7 @@ def alam():
         simpan(f'gunung_{i}', gunung(random.Random(30 + i)), 440, 420, 220, 310, derau=10, benih=i, warna='gunung')
         simpan(f'gunung_emas_{i}', gunung(random.Random(30 + i), emas=True), 440, 420, 220, 310, derau=10, benih=i, warna='gunung')
 
-def tanah():
+def dunia():
     """Semua warna dunia: tanah, laut, jalan, rumput, pohon, dan gunung."""
     petak()
     hiasan()
@@ -2687,7 +2671,7 @@ def tanah():
 
 def main():
     os.makedirs(KELUAR, exist_ok=True)
-    kelompok = {'satuan': satuan, 'pertahanan': pertahanan, 'tanah': tanah}
+    kelompok = {'satuan': satuan, 'pertahanan': pertahanan, 'tanah': dunia}
     if sys.argv[1:2] and sys.argv[1] in kelompok:   # hanya kelompok ini; daftar jangkar yang lain dipertahankan
         lama = open(f'{KELUAR}/jangkar.txt').read().splitlines()
         kelompok[sys.argv[1]]()

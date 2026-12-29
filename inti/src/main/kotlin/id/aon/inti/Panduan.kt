@@ -394,7 +394,7 @@ object Panduan {
             satuan(Latihan.TELIK_SANDI),
             Butir(
                 "Memakai telik sandi",
-                "Ia tampak seperti prajurit kerajaan yang didekatinya, jadi tidak diserang siapa pun. Di layarmu ia bertanda topeng.",
+                "Ia tampak seperti prajurit kerajaan yang didekatinya, jadi tidak diserang siapa pun. Di layarmu ia bertanda tudung.",
                 "Ketuk pusat kota, lumbung, atau pasar lawan: ia mencuri ${Sandi.PERSEN_CURIAN}% emasnya, paling banyak ${Sandi.CURIAN_TERBANYAK}.",
                 "Barak, dermaga, bengkel, balai tabib, atau menara: bangunannya berhenti bekerja ${Sandi.LAMA_KACAU.toInt()} detik.",
                 "Rumah atau istana: ${Sandi.LAMA_INTIP.toInt()} detik kamu melihat semua yang dilihat lawan, beserta isi gudangnya.",

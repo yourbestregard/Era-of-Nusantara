@@ -338,8 +338,6 @@ def jung_cina():
         for i in range(1, 19):
             d = np.array((0, s * 0.006, 0))
             m.segiempat(l.titik(i / 20, s, 0.8) + d, l.titik((i + 1) / 20, s, 0.8) + d, l.titik((i + 1) / 20, s, 0.95) + d, l.titik(i / 20, s, 0.95) + d, merah if i % 3 else (232, 224, 206))
-        e = l.titik(0.93, s, 0.6)
-        m.bola(*e, 0.06, 0.022, 0.06, (242, 240, 232), 10, 7); m.bola(e[0] + 0.01, e[1] + s * 0.016, e[2], 0.03, 0.014, 0.03, (24, 20, 20), 8, 6)
     # papan persegi di haluan dan buritan, ciri lambung jung
     h, b = l.titik(1, 0, 1), l.titik(0, 0, 1)
     for p, arah, tinggi, separuh in ((h, 1, 0.26, 0.2), (b, -1, 0.42, 0.26)):

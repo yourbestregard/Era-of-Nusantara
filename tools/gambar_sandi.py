@@ -17,7 +17,7 @@ KAIN = WARNA['sriwijaya']
 MALAM = (52, 48, 60)
 SIHIR = 8       # bingkai satu putaran merapal
 RAWAT = 8       # bingkai satu putaran memercikkan air
-GIGIT = 8       # bingkai satu gigitan; 0 = giginya mengenai lawan
+GIGIT = 8       # bingkai satu terkaman; 0 = mengenai lawan
 
 def merunduk(m, condong):
     """Badan condong ke depan, kaki tetap di tempatnya."""
@@ -34,7 +34,7 @@ def telik(fase=0, rebah=0.0):
     ayun = 0.07 * math.cos(langkah) if fase else 0
     m = orang(TELIK, fase, tangan=((0.11 - ayun * 0.6, -0.075, 0.27 + z), (0.105, 0.02, 0.3 + z)))
     kz = 0.395 + z
-    # kain penutup muka: hanya matanya yang tampak
+    # kain penutup muka
     m.kerucut(0.004, 0, kz - 0.062, 0.058, 0.07, 0.05, KAIN, 14); m.bola(0.03, 0, kz - 0.03, 0.044, 0.056, 0.032, KAIN, 12, 7)
     m.batang((-0.06, 0.02, kz - 0.02), (-0.12, 0.05, kz - 0.12), 0.016, KAIN)
     # selimut gelap dari bahu sampai lutut, tepinya sewarna kerajaannya
@@ -56,14 +56,13 @@ DUKUN = dict(bawah='kain', atas='jubah', kepala='polos', senjata='kosong', gerak
 RAPAL = ((0, 1.0, 1.0, 0.0), (0.25, 0.86, 0.85, 1.0), (0.5, 1.0, 1.0, 0.2), (0.75, 0.86, 0.85, -0.8), (1, 1.0, 1.0, 0.0))
 
 def tongkat(m, h, condong, naik):
-    """Tongkat berukir sepanjang badan; di puncaknya tengkorak burung, bulu enggang, dan batu hijau."""
+    """Tongkat berukir sepanjang badan; di puncaknya paruh enggang, bulu enggang, dan batu hijau."""
     d = np.array((math.sin(condong), 0, math.cos(condong)))
     h = np.array(h, float)
     bawah, atas = h - d * (h[2] / d[2] - 0.01 - naik), h + d * 0.33
     m.batang(bawah, atas, 0.015, (104, 68, 42), 7)
     for k in range(4): m.bola(*(h + d * (0.1 + 0.055 * k)), 0.022, 0.022, 0.019, (134, 90, 54) if k % 2 else (84, 54, 36), 7, 5)
     m.bola(*(atas + d * 0.02), 0.04, 0.036, 0.036, GADING, 10, 7); m.kerucut(atas[0] + 0.035, atas[1], atas[2] + 0.005, 0.02, 0.004, 0.02, (222, 176, 80), 6)
-    for s in (-1, 1): m.bola(*(atas + d * 0.026 + (0.027, s * 0.02, 0)), 0.011, 0.011, 0.012, HITAM, 6, 4)
     m.bola(*(atas + d * 0.066), 0.02, 0.02, 0.024, (90, 226, 150), 8, 6)
     for k in range(-2, 3):      # bulu enggang
         p = atas + (-0.02, k * 0.012, 0.03); q = p + (-0.05, k * 0.05, 0.13 - abs(k) * 0.022)
@@ -152,8 +151,8 @@ def tabib(fase=0, rawat=None, rebah=0.0):
     return tergeletak(m, rebah) if rebah else m
 
 # ---------- anjing penjaga ----------
-# (saat, badan depan terangkat, kepala terjulur, mulut menganga)
-TERKAM = ((0, 0.35, 1.0, 0.35), (0.18, 0.1, 0.7, 0.1), (0.45, 0.0, 0.0, 0.0), (0.72, 0.8, 0.35, 0.9), (0.9, 0.7, 0.9, 1.0), (1, 0.35, 1.0, 0.35))
+# (saat, badan depan terangkat, kepala terjulur)
+TERKAM = ((0, 0.35, 1.0), (0.18, 0.1, 0.7), (0.45, 0.0, 0.0), (0.72, 0.8, 0.35), (0.9, 0.7, 0.9), (1, 0.35, 1.0))
 
 def anjing(lari=None, gigit=None, duduk=False, rebah=0.0):
     """Anjing kampung cokelat jingga, bertelinga tegak, berekor melingkar, dan berkalung kain. Menghadap +x."""
@@ -162,7 +161,7 @@ def anjing(lari=None, gigit=None, duduk=False, rebah=0.0):
     a = (lari or 0) * math.tau
     naik = 0.06 * max(0.0, math.sin(a)) if lari is not None else 0
     jungkit = 0.045 * math.cos(a) if lari is not None else -0.075 if duduk else 0
-    angkat, julur, nganga = kurva(TERKAM, gigit) if gigit is not None else (0, 0, 0.55 if lari is not None else 0)
+    angkat, julur = kurva(TERKAM, gigit) if gigit is not None else (0, 0)
     tengah = 0.235 + naik - (0.055 if duduk else 0)
     badan = lambda x: tengah + (jungkit if not duduk else 0.075) * x / 0.14
     for x, y, fase in ((0.13, 0.045, 0), (0.13, -0.045, 0.5), (-0.13, 0.05, 0), (-0.13, -0.05, 0.4)):
@@ -187,12 +186,8 @@ def anjing(lari=None, gigit=None, duduk=False, rebah=0.0):
     m.batang(p - arah * 0.024, p + arah * 0.024, 0.066, KAIN, 12); m.batang(p + arah * 0.022, p + arah * 0.03, 0.067, EMAS, 12)
     m.segitiga(p + (0.03, -0.045, -0.02), p + (0.03, 0.045, -0.02), p + (0.055, 0, -0.105), KAIN); m.bola(*(p + (0.062, 0, -0.03)), 0.014, 0.014, 0.014, EMAS, 7, 5)
     # kepala
-    m.bola(*k, 0.06, 0.056, 0.054, bulu, 11, 8); m.batang(k + (0.02, 0, -0.012), k + (0.098, 0, -0.026), 0.029, bulu, 8); m.bola(*(k + (0.1, 0, -0.027)), 0.027, 0.025, 0.022, perut, 8, 5)
-    m.bola(*(k + (0.122, 0, -0.016)), 0.012, 0.014, 0.011, HITAM, 7, 5)
-    m.batang(k + (0.03, 0, -0.03 - 0.008 * nganga), k + (0.09, 0, -0.045 - 0.034 * nganga), 0.017, perut, 7)
-    if nganga > 0.3: m.batang(k + (0.045, 0, -0.034 - 0.008 * nganga), k + (0.1, 0, -0.042 - 0.02 * nganga), 0.013, (206, 84, 84), 6)
+    m.bola(*k, 0.06, 0.056, 0.054, bulu, 11, 8); m.batang(k + (0.02, 0, -0.012), k + (0.098, 0, -0.026), 0.029, bulu, 8); m.bola(*(k + (0.1, 0, -0.027)), 0.027, 0.025, 0.022, bulu, 8, 5)
     for s in (-1, 1):
-        m.bola(*(k + (0.043, s * 0.029, 0.013)), 0.011, 0.01, 0.012, HITAM, 6, 4); m.bola(*(k + (0.05, s * 0.031, 0.017)), 0.004, 0.004, 0.004, PUTIH, 4, 3)
         dasar, puncak = k + (-0.012, s * 0.034, 0.038), k + (-0.03 - 0.02 * julur, s * 0.05, 0.112 - 0.014 * julur)
         for g, w in ((0.0, bulu), (0.006, gelap)):
             m.segitiga(dasar + (0.026 - g, -s * 0.014, g), dasar + (0.004, s * 0.024 - s * g, -0.008), puncak - (0, 0, g * 2), w); m.segitiga(dasar + (-0.026, 0, 0), dasar + (0.004, s * 0.024, -0.008), puncak, w)

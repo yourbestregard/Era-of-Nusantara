@@ -1,6 +1,6 @@
 # Aset dan lisensi
 
-Sprite di `app/src/main/assets/gambar/` dibuat sendiri oleh `tools/buat_gambar.py`, `tools/gambar_kerajaan.py`, `tools/gambar_kota.py`, `tools/gambar_kapal.py`, `tools/gambar_kampung.py`, `tools/gambar_satwa.py`, `tools/gambar_datu.py`, `tools/gambar_tuah.py`, `tools/gambar_sandi.py`, dan `tools/gambar_khas.py` (lisensi mengikuti proyek). Satu aset gambar dari luar:
+Sprite di `app/src/main/assets/gambar/` dibuat sendiri oleh `tools/buat_gambar.py`, `tools/gambar_kerajaan.py`, `tools/gambar_kota.py`, `tools/gambar_kapal.py`, `tools/gambar_kampung.py`, `tools/gambar_satwa.py`, `tools/gambar_datu.py`, `tools/gambar_tuah.py`, `tools/gambar_sandi.py`, dan `tools/gambar_khas.py` (lisensi mengikuti proyek). Orang dan hewannya sengaja tanpa wajah (lihat `AGENTS.md`); aset dari luar juga harus begitu. Satu aset gambar dari luar:
 
 | Berkas | Dipakai untuk | Sumber | Pembuat | Lisensi |
 |---|---|---|---|---|
