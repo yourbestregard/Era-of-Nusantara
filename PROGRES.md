@@ -2,6 +2,15 @@
 
 Terakhir diperbarui: 2026-12-29
 
+## Dikerjakan: package name `id.kedatuan.game` (permintaan pemilik 2026-12-29 12:57, dipilih 13:05)
+**Cabang:** `claude/project-thread-szxhhv`. Yang diganti hanya `applicationId`; `namespace` dan paket kode `id.aon.*` tidak terlihat pemain dan tetap. Belum ada aplikasi bernama itu di Play Store (diperiksa 2026-12-29).
+
+- [ ] `applicationId` diganti, beserta ujinya
+- [ ] Pemain build 293 ke bawah diberi tahu lewat tombol pembaruannya bahwa ini aplikasi baru: `catatan.txt` di rilis `uji` selalu diawali pemberitahuan itu, dan aplikasi baru membaca `perubahan.txt`
+- [ ] README, situs, catatan rilis, dan `AGENTS.md`
+- [ ] Digabung ke `main`, rilisnya diperiksa
+- [ ] Dicoba di HP
+
 ## Di `main` (PR #19, build 288), sebagian sudah dicoba pemilik di HP: tahap 28, editor peta dan peta komunitas (permintaan pemilik 2026-12-28 18:14)
 **Cabang:** `claude/project-thread-wp5avb`, PR #19, dari `main` sesudah PR #15 dan **sudah berisi cabang PR #17 dan PR #18**. Urutan menggabungkan: PR #17, PR #18, lalu PR #19, supaya ketiganya terbit bersama. Berjalan bersamaan dengan tahap 27 (unit baru), tim dan diplomasi, dan usulan tampilan. Menyentuh `Peta`, `Susunan`, `Persiapan`, `Simpanan`, `jaringan/`, `server/`, layar sebelum bermain, dan layar room. `Keadaan.VERSI` tidak dinaikkan: petanya ditulis di kepala simpanan.
 
