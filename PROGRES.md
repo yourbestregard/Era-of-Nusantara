@@ -57,7 +57,7 @@ Rancangan:
 - [x] Digabung ke `main` lewat PR #18 (2026-12-29 12:25), bersama tahap 28 dan 29; terbit sebagai build 288
 - [ ] Dicoba di HP
 
-## Tahap 30: gaya Lontar (dipilih pemilik 2026-12-28 18:45)
+## Di `main` (PR 16, build 291), menunggu dicoba di HP: tahap 30, gaya Lontar (dipilih pemilik 2026-12-28 18:45)
 **Cabang:** `claude/project-thread-szxhhv`, di PR 16 bersama nama dan ikon baru; pemilik memilih menunggu gaya ini selesai sebelum PR-nya digabung (19:03). Contohnya di kanvas usulan (tautannya di bagian berikut) dan `/mnt/project-files/usulan-gaya/gaya-lontar.jpg`. Tahap 27, 28, dan 29 dikerjakan thread lain; layar barunya ikut berganti rupa sendiri selama memakai `Gaya`, `Perabot`, dan `Panel`.
 
 **2026-12-29 05:31:** pemilik memilih PR 16 (nama, ikon, dan gaya Lontar) digabung paling akhir, sesudah PR 17, 18 (termasuk Tabib), dan 19. Isinya sudah selesai di cabangnya; sekarang cabang itu digabungkan dengan `claude/project-thread-wp5avb` (sudah berisi PR 17 dan 18) dan semua layar barunya disesuaikan di sana, jadi cabang lain tidak perlu mengubah warnanya sendiri.
@@ -71,7 +71,7 @@ Rancangan:
 - [x] APK dirakit di PR 16
 - [x] Kode PR #17, #18 (sampai `e3717745`), dan #19 sudah disatukan ke cabang ini, dan semua layar barunya memakai gaya Lontar: pilihan peta dan titik muncul, tim, statistik dan damai, room, editor peta, serta tanda telik sandi, anjing penjaga, dan dukun. `Gaya.EMAS`, `Gaya.DASAR`, dan `sudut` pada `Gaya.panel` dan `Perabot.latar` sengaja tidak ada lagi, supaya layar yang belum disesuaikan gagal dirakit dan tidak terbit dengan tulisan yang tidak terbaca
 - [x] Unit Tabib (tahap 27e, PR #18 `827ea6e9`) disatukan dan disesuaikan
-- [x] Digabung ke `main` lewat PR 16 (2026-12-29), paling akhir sesudah PR #17, #18, dan #19 sesuai pilihan pemilik (05:31)
+- [x] Digabung ke `main` lewat PR 16 (2026-12-29 12:34) dan terbit sebagai build 291, paling akhir sesudah PR #17, #18, dan #19 sesuai pilihan pemilik (05:31)
 - [ ] Dicoba di HP
 
 ## Usulan gaya tampilan dan nama baru (permintaan pemilik 2026-12-28 18:14)
@@ -836,6 +836,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): PR 16 digabung ke `main` dan terbit sebagai build 291. Diperiksa sesudahnya: rilis `uji` memuat `Kedatuan.apk` dan salinannya `AgeOfNusantara.apk` yang sama persis, sidik jari kuncinya sama dengan build 288, dan situsnya sudah bernama Kedatuan tanpa gambar rusak. Langkah berikutnya: pemilik mencoba di HP, lalu mengganti nama repositori di Settings GitHub, baru tautan di `Pengaturan.kt`, README, `situs/`, dan `AGENTS.md` disesuaikan. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Gaya Lontar disatukan dengan tahap 27, 28, dan 29. Tombol dan cap kini lewat `Perabot.warnai` dan `isiCap`, jadi warna tulisannya selalu mengikuti warna latarnya. Bilah atas dan palet editor berada di atas bilah daun; "Terima damai" hijau di kartu maupun di layar statistik. Baris panjang di kartu bangunan, pesan, dan keterangan permainan tersimpan disambung ke baris berikutnya, tidak lagi dikecilkan sampai sulit dibaca. Nama panjang di tombol bergambar ("Pengawal Batanghari", "Zaman Kemaharajaan") ditulis dua baris. Peta buatan di layar persiapan tidak lagi terpotong saat mendatar. Tabib (tahap 27e) ikut disatukan; panduan, kartu balai tabib, dan lingkarannya di medan sudah terbaca tanpa diubah. 526 uji `inti/` lulus; semua layar dipotret tegak dan mendatar di komputer. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): PR #17, #18, dan #19 digabung ke `main` atas izin pemilik dan terbit sekali sebagai build 288; dua penggabungan pertama ditandai `[skip ci]` supaya rilis `uji` tidak sempat berisi sebagian saja. Sesudah PR #17 masuk, GitHub menganggap PR #18 dan #19 bentrok karena riwayatnya bersilang, padahal git di sini menggabungkannya bersih; menggabungkan `main` ke cabangnya membereskannya. Isi `main` sama dengan yang diuji di PR #19 (526 uji), selain satu baris catatan. Modul server peta belum terpasang di Altare. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Unit tabib (PR #18) disatukan ke cabang editor peta; hanya catatan yang bentrok. Komputer tingkat Sulit memainkan lagi kesembilan peta dengan tabib: tujuh selesai dalam 13 sampai 38 menit permainan, Simpang Sungai dan Gugus Pulau belum selesai di menit ke-50 walau sudah ada kerajaan yang runtuh. Layar persiapan, simpan dan lanjutkan, serta room dua pemain diperiksa lagi lewat Robolectric, portrait dan landscape, tanpa selisih. 526 uji `inti/` lulus. Belum dicoba di HP.
