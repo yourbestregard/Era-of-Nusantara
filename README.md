@@ -11,7 +11,7 @@
   </p>
 
   <a href="https://yourbestregard.github.io/Kedatuan/#cuplikan"><img src="situs/aset/cuplikan/cuplikan.webp" alt="Cuplikan permainan: membangun kota Majapahit, pertempuran Sriwijaya, perang laut Ternate, malam hari, dan tuah candi Melayu" width="720" /></a>
-  <p><sub>Direkam langsung dari dalam gim. Ketuk untuk menonton videonya dengan musik di website.</sub></p>
+  <p><sub>Direkam langsung dari dalam gim. Ketuk untuk menonton video lengkapnya di website.</sub></p>
 </div>
 
 ---

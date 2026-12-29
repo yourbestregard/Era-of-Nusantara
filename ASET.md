@@ -7,7 +7,7 @@ Sprite di `app/src/main/assets/gambar/` dibuat sendiri oleh `tools/buat_gambar.p
 | `tools/aset/rumput.jpg` (asal `Grass 5.png`) | tekstur dasar tanah berumput | https://github.com/zuujis-cc0/opengameart-texture-14 | LuminousDragonGames | CC0 1.0 |
 
 `app/src/main/assets/lontar/` (urat daun lontar, goresan peta dan jung) dibuat sendiri oleh `tools/gambar_lontar.py`.
-`situs/aset/cuplikan/` direkam dari permainannya sendiri; musik di `kedatuan.mp4` adalah `musik_sriwijaya.ogg` dari game (CC0, sumbernya di tabel di bawah).
+`situs/aset/cuplikan/` direkam dari permainannya sendiri. Videonya tanpa suara.
 
 ## Huruf
 Dibuat dari dua keluarga huruf bebas oleh `tools/buat_huruf.py`: hanya huruf Latin yang dibawa, ukurannya disesuaikan, dan namanya diganti. Teks lisensi aslinya ikut di `app/src/main/assets/huruf/`.
