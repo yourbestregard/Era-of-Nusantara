@@ -5,13 +5,13 @@ Terakhir diperbarui: 2026-12-29
 ## Sedang dikerjakan: cheat diperbarui (permintaan pemilik 2026-12-29 18:09)
 **Cabang:** `claude/project-thread-s77vww`. Cheat tetap hanya untuk main sendiri, tidak di room. Bersinggungan dengan `claude/project-thread-kp3dq5` (tanpa musik) hanya di layar Pengaturan. `Keadaan.VERSI` naik menjadi 16; simpanan lama tetap terbuka.
 
-- [ ] Kata sandi `yourbestregard`, papan ketiknya huruf
-- [ ] Tombol "Tambah unit" dihapus
-- [ ] Tetap ada: sumber daya tak terbatas, bangun gratis
-- [ ] Baru dari permintaan: bangun instan, latih instan
-- [ ] Baru dari ide Claude: zaman dan tempaan instan, batas penduduk dilonggarkan, buka seluruh peta, kebal, tuah selalu siap, tombol pulihkan semua
-- [ ] Ikut tersimpan bersama permainannya, simpanan lama tetap terbuka, uji
-- [ ] Dipotret lewat Robolectric, catatan rilis
+- [x] Kata sandi `yourbestregard`, papan ketiknya huruf, cukup diketik sekali selama game terbuka
+- [x] Tombol "Tambah unit" dihapus
+- [x] Tetap ada: sumber daya tak terbatas, bangun gratis
+- [x] Baru dari permintaan: bangun instan, latih instan
+- [x] Baru dari ide Claude: zaman dan tempaan instan, batas penduduk dilonggarkan, buka seluruh peta, kebal, tuah selalu siap, tombol pulihkan semua
+- [x] Ikut tersimpan bersama permainannya, simpanan lama tetap terbuka, uji
+- [x] Dipotret lewat Robolectric, catatan rilis
 - [ ] APK dirakit di PR
 - [ ] Dicoba di HP
 
@@ -891,6 +891,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): Cheat diperbarui di cabang `claude/project-thread-s77vww`. Isinya satu enum `Cheat` di `inti/`, disimpan sebagai satu angka di tiap kerajaan (simpanan versi 16; versi lama tetap terbuka beserta dua cheat lamanya). Dengan bangun instan warga tidak disuruh datang, jadi pekerjaannya tidak terputus, kecuali untuk ladang yang langsung digarap. Cheat tetap tidak ada di room, jadi tidak lewat `Penyuruh`. `tambahPasukan` kini hanya untuk uji. 535 uji lulus; menunya dicoba lewat Robolectric di layar tegak dan mendatar. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): PR #22 digabung atas pilihan pemilik dan terbit sebagai build 297. Diperiksa sesudahnya: `Kedatuan.apk` dan salinannya sama persis, sertifikat kuncinya sama dengan build 295, ke-17.181 berkas gambarnya sama dengan yang di repositori, dan situs memuat gambar baru (`pages.yml` dijalankan dengan tangan karena berkas yang berubah lebih dari 300). Langkah berikutnya: pemilik memperbarui game lewat tombolnya dan melihatnya di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Semua orang dan hewan tanpa wajah. Yang diubah skripnya, lalu semua gambar orang, hewan, dan kapal dibuat ulang dan dibandingkan satu per satu dengan yang lama: 11.975 berkas berubah, ukuran dan titik kakinya (`jangkar.txt`) tetap, dan yang berbeda hanya kepala dan haluan. Moncong putih, moncong merah muda, loreng dahi, dan kancing kekang kuda ikut dihapus karena dari jauh masih terbaca sebagai wajah atau mata; kuda tunggang kini memakai pita kekang. Lambang tuah, kepala balok pendobrak, dan tongkat dukun tidak bermata lagi, dan tanda telik sandi (`LukisSandi.tudung`) menjadi tudung kosong. Gambar di situs disusun ulang dari sprite baru dengan letak yang sama. Aturannya di `AGENTS.md`, "Tanpa wajah". Dua kesalahan lama di skrip dibetulkan: `buat_gambar.py` tanpa argumen berhenti di `kebun` karena ada dua fungsi bernama `tanah`, dan `gambar_kota.py` tanpa argumen berhenti karena menganggap kampung merdeka sebuah kerajaan. Permainan, kota, datu, tuah, telik sandi, layar awal, dan panduan dipotret lewat Robolectric. Langkah berikutnya: pemilik memilih digabung atau tidak. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): PR #21 digabung atas pilihan pemilik dan terbit sebagai build 295, build pertama bernama `id.kedatuan.game`. Diperiksa: `Kedatuan.apk` dan salinannya sama persis, sidik jari kuncinya sama dengan build sebelumnya, `catatan.txt` diawali pemberitahuan pindah, dan situs memuat cara pindahnya. Langkah berikutnya: pemilik memasangnya di HP. Belum dicoba di HP.
