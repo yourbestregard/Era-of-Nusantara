@@ -2,6 +2,17 @@
 
 Terakhir diperbarui: 2026-12-29
 
+## Sedang dikerjakan: tombol Peta sekali tekan (permintaan pemilik 2026-12-29 18:44)
+**Cabang:** `claude/project-thread-k83g6j`, dari `main`. Hanya `TampilanWilayah` dan `PetaBesar`; tidak ada teks layar baru, jadi tidak mengganggu cabang bahasa Inggris dan PR #25.
+
+Penyebab: petanya dibuka saat jari menyentuh tombol, lalu saat jari diangkat, angkatan itu dibaca sebagai ketukan di dalam peta dan menutupnya lagi.
+
+- [ ] Tombol Peta terbuka saat jari diangkat, seperti tombol lain
+- [ ] Peta ditutup dengan tombol "Tutup" (atau tombol kembali HP); ketukan di tempat kosong tidak lagi menutupnya. Mengetuk tempat di peta atau nama kerajaan tetap membawa pemain ke sana
+- [ ] Diperiksa lewat Robolectric, tegak dan mendatar
+- [ ] APK dirakit di PR
+- [ ] Dicoba di HP
+
 ## Sedang dikerjakan: pilihan bahasa Inggris (permintaan pemilik 2026-12-29 18:42)
 **Cabang:** `claude/project-thread-46ln1f`, berangkat dari cabang cheat baru (`claude/project-thread-s77vww`, PR #25, juga berisi PR #24) karena keduanya mengubah layar Pengaturan. Jangan digabung sebelum pemilik mengizinkan isi PR #25 ikut terbit; penggabungannya sedang ia tunda.
 
