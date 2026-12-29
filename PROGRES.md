@@ -2,6 +2,14 @@
 
 Terakhir diperbarui: 2026-12-29
 
+## Sedang dikerjakan: visual gameplay untuk README dan situs (permintaan pemilik 2026-12-29 17:25)
+**Cabang:** `claude/project-thread-kqg37n`. Semuanya direkam dari aplikasi asli (build sesudah PR #22, jadi tanpa wajah), bukan gambar rekaan. Hanya `README.md` dan `situs/` yang berubah; kode game tidak disentuh.
+
+- [ ] Adegan dari permainan asli: kota siang dan malam, pertempuran, laut, tuah candi, layar tegak dan mendatar
+- [ ] Video pendek untuk situs dan animasi untuk README
+- [ ] Dipasang di README dan situs, diperiksa di layar lebar dan layar HP
+- [ ] PR dibuka
+
 ## Di `main` (PR #22, build 297), menunggu dicoba di HP: semua karakter tanpa wajah (permintaan pemilik 2026-12-29 13:56)
 **Cabang:** `claude/project-thread-anfn1s`. Prinsip pemilik: makhluk hidup tidak digambar utuh. Yang dihilangkan: mata, alis, hidung, mulut, dan kumis, pada orang maupun hewan (hewan adalah tafsiran Claude dari "makhluk hidup"). Yang tetap: bentuk kepala, rambut, janggut, tutup kepala, dan ciri jenis hewannya (belalai, gading, tanduk, telinga, moncong, paruh), supaya tiap satuan dan arah hadapnya masih mudah dikenali.
 
