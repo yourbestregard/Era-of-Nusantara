@@ -3,6 +3,7 @@ package id.aon.game
 import android.graphics.Canvas
 import android.graphics.Color
 import android.os.SystemClock
+import id.aon.inti.Benda
 import id.aon.inti.JenisBangunan
 import id.aon.inti.KameraIso
 import id.aon.inti.Kampung
@@ -41,18 +42,22 @@ internal class LukisKampung(
     fun berdiri(tampak: (Int, Int) -> Boolean, aksi: (Gambar.Sprite, Float, Float, Boolean) -> Unit) {
         for (k in permainan.kampung) {
             if (!tampak(k.letak.x, k.letak.y)) continue
-            for (b in k.letak.benda) {
-                val s = when (b.gambar) {
-                    "balai" -> balai[k.nomor]
-                    "barang" -> barang[k.nomor]
-                    else -> gambar.gedung(JenisBangunan.RUMAH, RupaKerajaan.dari(k.letak.rupa), if (b.gambar == "rumah_1") 1 else 0)
-                }
-                aksi(s, b.x + 0.5f, b.y + 0.5f, b.gambar != "barang")
-            }
+            for (b in k.letak.benda) aksi(rupa(k, b), b.x + 0.5f, b.y + 0.5f, b.gambar != "barang")
             aksi(panji(k), k.x + PANJI_X, k.y + PANJI_Y, false)
             aksi(obor, k.x + OBOR_X, k.y + OBOR_Y, false)
             if (!permainan.malam && k.perebut < 0 && !k.bentrok && permainan.terlihat(k.x, k.y)) penduduk(k) { s, x, y -> aksi(s, x, y, false) }
         }
+    }
+
+    private fun rupa(k: Kampung, b: Benda) = when (b.gambar) {
+        "balai" -> balai[k.nomor]
+        "barang" -> barang[k.nomor]
+        else -> gambar.gedung(JenisBangunan.RUMAH, RupaKerajaan.dari(k.letak.rupa), if (b.gambar == "rumah_1") 1 else 0)
+    }
+
+    /** Balai dan rumah-rumah kampung [k], untuk garis tepinya. */
+    fun gedung(k: Kampung, aksi: (Gambar.Sprite, Float, Float) -> Unit) {
+        for (b in k.letak.benda) if (b.gambar != "barang") aksi(rupa(k, b), b.x + 0.5f, b.y + 0.5f)
     }
 
     /** Obor di halaman balai menyala malam hari. */

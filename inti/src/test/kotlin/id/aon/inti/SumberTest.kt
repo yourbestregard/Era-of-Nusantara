@@ -78,9 +78,13 @@ class SumberTest {
         p.perintahkan(w.x, w.y + 2)
         maju(p, 10)
         assertTrue(w.tugas == null && w.muatan == bawa && !p.adaKegiatan)
+        // Emasnya disetor dulu, baru mengambil batu.
         val (bx, by) = terdekat(p, Sumber.BATU)
         p.kumpulkan(bx, by)
-        assertEquals(0, w.muatan)
+        assertTrue(w.muatan == bawa && w.jenisMuatan == Sumber.EMAS && w.tugas == Sumber.BATU)
+        maju(p, 40)
+        assertEquals(bawa, p.stok(Sumber.EMAS))
+        assertTrue(w.jenisMuatan == Sumber.BATU || p.stok(Sumber.BATU) > 0)
     }
 
     @Test fun simpanDanPulihkan() {

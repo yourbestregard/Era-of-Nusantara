@@ -26,7 +26,7 @@ import java.net.URL
 import kotlin.concurrent.thread
 
 /**
- * Pengaturan, sama di layar awal dan di dalam permainan: bahasa, audio, dan cheat. Pembaruan aplikasi
+ * Pengaturan, sama di layar awal dan di dalam permainan: bahasa, audio, perilaku warga, dan cheat. Pembaruan aplikasi
  * (memeriksa, lalu membuka APK rilis uji di browser) dan asal-usul game hanya di layar awal ([diAwal]).
  */
 class Pengaturan(
@@ -72,6 +72,10 @@ class Pengaturan(
         panel.isi.addView(panel.teks(dwi("Suara para tokohnya tetap berbahasa Indonesia.", "The characters' voices stay in Indonesian."), 12f, Gaya.REDUP))
         panel.bagian(dwi("Audio", "Audio"))
         panel.isi.addView(panelAudio(layar, panel, suara))
+        panel.bagian(dwi("Perilaku warga", "Villager behavior"))
+        val warga = LinearLayout(layar).apply { orientation = LinearLayout.VERTICAL }
+        panel.isi.addView(warga)
+        perilakuWarga(warga)
         if (bolehCheat) {
             panel.bagian(dwi("Cheat", "Cheats"))
             val cheat = LinearLayout(layar).apply { orientation = LinearLayout.VERTICAL }
@@ -97,6 +101,22 @@ class Pengaturan(
         }
         panel.dialog.setOnCancelListener { ditutup() }
         panel.tampil()
+    }
+
+    private fun perilakuWarga(wadah: LinearLayout) {
+        val pilihan = PilihanWarga(layar)
+        wadah.removeAllViews()
+        panel.saklar(
+            wadah, dwi("Mencari kerja sendiri", "Find work on their own"),
+            dwi(
+                "Warga yang semenit menganggur di siang hari mencari kerja. Bila mati, ia diam menunggu perintahmu. Hanya berlaku untuk kerajaanmu.",
+                "A villager idle for a minute by day looks for work. When off, they wait for your orders. This only affects your kingdom.",
+            ),
+            pilihan.cariKerja,
+        ) {
+            pilihan.cariKerja = it
+            perilakuWarga(wadah)
+        }
     }
 
     private fun bukaCheat(wadah: LinearLayout) {

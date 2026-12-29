@@ -37,7 +37,7 @@ enum class Langkah(judul: Dwi, isi: Dwi, val contoh: Contoh) {
     ),
     RUMAH(
         "Dirikan rumah" en "Build a house",
-        "Pilih warga, ketuk gambar Rumah (${JenisBangunan.RUMAH.kayu} kayu), lalu Letakkan. Tiap rumah menampung ${Permainan.PER_RUMAH} orang lagi." en "Select a villager, tap the House picture (${JenisBangunan.RUMAH.kayu} wood), then Place. Each house holds ${Permainan.PER_RUMAH} more people.",
+        "Pilih warga, ketuk gambar Rumah (${JenisBangunan.RUMAH.kayu} kayu), lalu ketuk ceklis di sampingnya. Tiap rumah menampung ${Permainan.PER_RUMAH} orang lagi." en "Select a villager, tap the House picture (${JenisBangunan.RUMAH.kayu} wood), then tap the tick beside it. Each house holds ${Permainan.PER_RUMAH} more people.",
         Contoh.Gedung(JenisBangunan.RUMAH),
     ),
     LADANG(

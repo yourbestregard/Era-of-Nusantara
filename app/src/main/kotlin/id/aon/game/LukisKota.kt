@@ -51,6 +51,11 @@ internal class LukisKota(
     fun lantaiPasar(c: Canvas, b: Bangunan, zoom: Float) =
         sprite(c, bagianPasar(b.pihak)[0].gambar, b.x + 0.5f, b.y + 0.5f, zoom)
 
+    /** Lantai pasar [b] beserta semua lapaknya. */
+    fun pasar(c: Canvas, b: Bangunan, zoom: Float) {
+        for (i in bagianPasar(b.pihak)) sprite(c, i.gambar, b.x + 0.5f + i.x, b.y + 0.5f + i.y, zoom)
+    }
+
     private val pasar = HashMap<Int, List<Benda>>()
 
     /** Lantai pasar, lalu lapak dan barangnya. */
