@@ -2,17 +2,21 @@
 
 Terakhir diperbarui: 2026-12-29
 
-## Sedang dikerjakan: tombol layar "Cara bermain" terpotong saat tegak (permintaan pemilik 2026-12-29 19:22)
-**Cabang:** `claude/project-thread-fea60l`, dari `main`. Hanya `Panel.kt`; tidak ada teks layar baru, jadi tidak mengganggu cabang bahasa Inggris.
+## Menunggu digabung: tombol layar "Cara bermain" terpotong saat tegak (permintaan pemilik 2026-12-29 19:22)
+**Cabang:** `claude/project-thread-fea60l`, dari `main`. Hanya `Panel.kt` dan deret tombol di `PanelPanduan.kt`; tidak ada teks layar baru, jadi yang perlu diterjemahkan di cabang bahasa Inggris hanya satu baris catatan rilis. Sebaiknya masuk sebelum fork dilepas, karena PR yang masih terbuka akan hilang.
 
-Dugaan penyebab: tinggi panelnya dihitung dari tinggi layar penuh, padahal saat HP tegak sistem menaruh jendelanya di bawah lubang kamera. Bagian bawahnya, tempat Tutup, Sebelumnya, Daftar isi, dan Berikutnya, jadi keluar layar.
+Penyebab: tinggi panelnya dihitung dari tinggi layar penuh, padahal saat HP tegak sistem menaruh jendelanya di bawah lubang kamera. Bagian bawahnya, tempat tombolnya, jadi keluar layar. Saat mendatar lubang kamera ada di samping, jadi tidak terasa.
 
-- [ ] Tinggi panel mengikuti ruang yang benar-benar tersedia
-- [ ] Layar lain yang memakai panel yang sama diperiksa
-- [ ] Diperiksa lewat Robolectric, tegak dan mendatar
+- [x] Tinggi panel mengikuti ruang yang diberikan sistem, juga bila bilah tombol HP tampak
+- [x] Ukurannya dihitung lagi bila HP diputar saat panelnya terbuka (dulu tombolnya ikut keluar layar)
+- [x] Di layar sempit (360 dp) tulisan "Sebelumnya" mengecil, tidak lagi pecah dua baris
+- [x] Diperiksa lewat Robolectric, tegak dan mendatar, di ukuran HP pemilik dan HP kecil
+- [x] Layar lain dengan panel yang sama diperiksa: Pengaturan dan Statistik pas saat dibuka
 - [ ] APK dirakit di PR
 - [ ] Digabung ke `main` atas persetujuan pemilik
 - [ ] Dicoba di HP
+
+Ditemukan, belum diperbaiki (sudah begitu sebelumnya): Statistik yang dibuka saat mendatar lalu HP diputar tegak terpotong di kanan, karena dua kolomnya tidak disusun ulang. Di HP kecil (640 dp) yang mendatar, Statistik juga terpotong sedikit di kanan.
 
 ## Sedang dikerjakan: melepas repositori dari jaringan fork (permintaan pemilik 2026-12-29 18:57)
 **Cabang:** `claude/project-thread-3iwv98`, hanya catatan. Dilepas sesudah PR #25 dan bahasa Inggris masuk `main`, karena tidak bisa dibatalkan. Cadangan dan alatnya di berkas proyek, `cadangan-kedatuan/` (cara pakainya di `BACA.md` di sana).
@@ -954,6 +958,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): Tombol layar "Cara bermain" tidak lagi terpotong saat tegak. Jendela panel yang setinggi layar kini `MATCH_PARENT` dengan jarak 12 dp di atas dan bawah, bukan `heightPixels - 24 dp`, jadi sistem sendiri yang mengurangi lubang kamera dan bilah tombol. Robolectric tidak mengenal lubang kamera, maka letak jendelanya dihitung dengan `WindowLayout` milik Android 15: kode lama menghasilkan tombol terpotong di tempat yang sama dengan tangkapan layar pemilik (atas tombol di piksel 2641, di tangkapan layar sekitar 2651), kode baru memuat semuanya. Alatnya di berkas proyek, `alat/robolectric/uji33/`. `inti/` tidak berubah. Langkah berikutnya: digabung atas persetujuan pemilik, lalu dicoba di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): PR #25 (cheat baru, berisi juga PR #24: game tanpa musik) digabung atas persetujuan pemilik dan terbit sebagai build 310. Diperiksa: `Kedatuan.apk`, salinannya, dan arsip `build-310` sama persis, sertifikat kuncinya sama dengan build 308, `versi.txt` berisi 310, dan `perubahan.txt` memuat kedua barisnya. Langkah berikutnya: pemilik mencobanya di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): PR #26 (tombol Peta) digabung atas persetujuan pemilik dan terbit sebagai build 308. Diperiksa: `Kedatuan.apk`, salinannya, dan arsip `build-308` sama persis, dan `perubahan.txt` memuat barisnya. Langkah berikutnya: pemilik mencobanya di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Cheat diperbarui di cabang `claude/project-thread-s77vww`. Isinya satu enum `Cheat` di `inti/`, disimpan sebagai satu angka di tiap kerajaan (simpanan versi 16; versi lama tetap terbuka beserta dua cheat lamanya). Dengan bangun instan warga tidak disuruh datang, jadi pekerjaannya tidak terputus, kecuali untuk ladang yang langsung digarap. Cheat tetap tidak ada di room, jadi tidak lewat `Penyuruh`. `tambahPasukan` kini hanya untuk uji. 535 uji lulus; menunya dicoba lewat Robolectric di layar tegak dan mendatar. Belum dicoba di HP.

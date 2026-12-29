@@ -2,6 +2,7 @@ package id.aon.game
 
 import android.app.Activity
 import android.app.Dialog
+import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
@@ -42,10 +43,18 @@ class Panel(private val layar: Activity, judul: String) : Perabot(layar) {
     }
     /** Paling tinggi kotaknya di jendela untuk mengetik; 0 berarti mengikuti isinya. */
     private var tinggiMaks = 0
+    private var lebarMaks = 0
+    private var setinggiLayar = false
     private val bingkai = object : FrameLayout(layar) {
         override fun onMeasure(lebar: Int, tinggi: Int) {
             if (tinggiMaks > 0) kotak.layoutParams.height = minOf(tinggiMaks, MeasureSpec.getSize(tinggi) - paddingTop - paddingBottom)
             super.onMeasure(lebar, tinggi)
+        }
+
+        // Layarnya tidak dibuat ulang saat HP diputar, jadi ukuran jendelanya dihitung lagi di sini.
+        override fun onConfigurationChanged(baru: Configuration) {
+            super.onConfigurationChanged(baru)
+            if (setinggiLayar) aturUkuran()
         }
     }.apply { addView(kotak) }
     val dialog = Dialog(layar).apply {
@@ -63,15 +72,30 @@ class Panel(private val layar: Activity, judul: String) : Perabot(layar) {
 
     /** [penuh] = setinggi layar, supaya ukurannya tetap walau isinya berganti. */
     fun tampil(lebarMaks: Int = 380, penuh: Boolean = false) {
-        dialog.show()
-        dialog.window?.apply {
-            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-            val ukuran = layar.resources.displayMetrics
-            setLayout(
-                minOf(ukuran.widthPixels - px(32), px(lebarMaks)),
-                if (penuh) ukuran.heightPixels - px(24) else ViewGroup.LayoutParams.WRAP_CONTENT,
-            )
+        if (penuh) {
+            bingkai.setPadding(0, px(12), 0, px(12))
+            // Tepi di luar kotaknya tetap menutup jendela, seperti dialog lain.
+            bingkai.setOnClickListener { dialog.cancel() }
+            kotak.isClickable = true
         }
+        this.lebarMaks = lebarMaks
+        setinggiLayar = penuh
+        buka()
+    }
+
+    private fun buka() {
+        dialog.show()
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        aturUkuran()
+    }
+
+    private fun aturUkuran() {
+        dialog.window?.setLayout(
+            minOf(layar.resources.displayMetrics.widthPixels - px(32), px(lebarMaks)),
+            // Bukan dihitung dari tinggi layar: saat HP tegak jendelanya ditaruh sistem di bawah
+            // lubang kamera, jadi bagian bawahnya akan keluar layar.
+            if (setinggiLayar) ViewGroup.LayoutParams.MATCH_PARENT else ViewGroup.LayoutParams.WRAP_CONTENT,
+        )
     }
 
     /**
@@ -99,11 +123,9 @@ class Panel(private val layar: Activity, judul: String) : Perabot(layar) {
                 kotak.post { pendek(kini) }
             }
         }
-        dialog.show()
-        dialog.window?.apply {
-            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-            setLayout(minOf(layar.resources.displayMetrics.widthPixels - px(32), px(lebarMaks)), ViewGroup.LayoutParams.MATCH_PARENT)
-        }
+        this.lebarMaks = lebarMaks
+        setinggiLayar = true
+        buka()
     }
 
     fun tutup() = dialog.dismiss()
