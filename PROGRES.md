@@ -19,7 +19,7 @@ Penyebab: tinggi panelnya dihitung dari tinggi layar penuh, padahal saat HP tega
 
 Ditemukan, belum diperbaiki (sudah begitu sebelumnya): Statistik yang dibuka saat mendatar lalu HP diputar tegak terpotong di kanan, karena dua kolomnya tidak disusun ulang. Di HP kecil (640 dp) yang mendatar, Statistik juga terpotong sedikit di kanan.
 
-## Sedang dikerjakan: melepas repositori dari jaringan fork (permintaan pemilik 2026-12-29 18:57)
+## Selesai: melepas repositori dari jaringan fork (permintaan pemilik 2026-12-29 18:57)
 **Cabang:** `claude/project-thread-3iwv98`, hanya catatan. Dilepas sesudah PR #25 dan bahasa Inggris masuk `main`, karena tidak bisa dibatalkan. Cadangan dan alatnya di berkas proyek, `cadangan-kedatuan/` (cara pakainya di `BACA.md` di sana).
 
 Yang ditemukan:
@@ -31,9 +31,11 @@ Yang ditemukan:
 - [x] Skrip cadangan (git, rilis dan APK, PR, pengaturan) dan pemeriksanya, dicoba: 67 ref dan 24 berkas rilis cocok
 - [x] Pemilik memilih **tombol Leave fork network** (19:07), sesudah diberi tahu bahwa PR, komentar, dan bintang hilang permanen
 - [x] Cadangan akhir dibuat sesudah PR #24 sampai #28 di `main` (build 316), langsung sesudah commit catatan ini. **Sejak ini jangan mendorong apa pun ke `main` sampai pemeriksaan di bawah selesai**
-- [ ] Dilepas (oleh pemilik atau GitHub Support)
-- [ ] Diperiksa: `fork: false`, cabang, tag, rilis, nomor build, Actions, situs, tombol pembaruan, alihan alamat lama; yang hilang dipasang lagi
-- [ ] `AGENTS.md` diperbarui (tidak lagi berupa fork)
+- [x] Dilepas oleh pemilik lewat tombol (20:18)
+- [x] Diperiksa: `fork: false` dan ID repositori tetap. Tidak ada yang hilang: 73 ref, 28 PR beserta isinya, 23 rilis dengan 29 berkas, dan 2 bintang sama dengan cadangan. Situs, tombol pembaruan, dan alihan alamat lama hidup; Pages diterbitkan ulang dengan berhasil; nomor run Actions berlanjut (117)
+- [x] Rahasia kunci rilis masih terpasang: build manual 317 di cabang ini (tidak menerbitkan rilis) lulus dan sidik jari kuncinya sama dengan build 316
+- [x] `main` boleh diubah lagi
+- [x] `AGENTS.md` diperbarui (tidak lagi berupa fork)
 
 ## Di `main` (PR #28, build 314), menunggu dicoba di HP: pilihan bahasa Inggris (permintaan pemilik 2026-12-29 18:42)
 **Cabang:** `claude/project-thread-46ln1f`, sudah berisi `main` dengan PR #25 dan #26. Pemilik menyetujui urutannya: bahasa Inggris terbit dulu, baru repositori dicadangkan dan dilepas dari fork (18:57).
@@ -961,6 +963,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): Repositori dilepas dari jaringan fork oleh pemilik. Dokumentasi GitHub menyebut PR, komentar, dan bintang akan hilang, tetapi ternyata semuanya utuh dan ID repositorinya tetap. Dibandingkan dengan cadangan yang dibuat beberapa menit sebelumnya: ref git, isi PR, dan sidik jari semua berkas rilis sama. Build 317 dan Pages 23 dijalankan dengan tangan untuk memastikan Actions, kunci rilis, dan situs tetap jalan; build 317 tidak diterbitkan, jadi rilis terakhir tetap 316. Tidak ada yang perlu dipasang lagi. Cadangannya tetap di berkas proyek, `cadangan-kedatuan/`.
 - **2026-12-29** (Claude Opus 5.6): PR #27 (tombol layar "Cara bermain") digabung atas pilihan pemilik dan terbit sebagai build 316. Diperiksa: `Kedatuan.apk`, salinannya, dan arsip `build-316` sama persis, sertifikat kuncinya sama dengan build 314, `versi.txt` berisi 316, dan `perubahan.txt` serta `perubahan_en.txt` memuat barisnya. Langkah berikutnya: pemilik mencobanya di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Tombol layar "Cara bermain" tidak lagi terpotong saat tegak. Jendela panel yang setinggi layar kini `MATCH_PARENT` dengan jarak 12 dp di atas dan bawah, bukan `heightPixels - 24 dp`, jadi sistem sendiri yang mengurangi lubang kamera dan bilah tombol. Robolectric tidak mengenal lubang kamera, maka letak jendelanya dihitung dengan `WindowLayout` milik Android 15: kode lama menghasilkan tombol terpotong di tempat yang sama dengan tangkapan layar pemilik (atas tombol di piksel 2641, di tangkapan layar sekitar 2651), kode baru memuat semuanya. Alatnya di berkas proyek, `alat/robolectric/uji33/`. `inti/` tidak berubah. Langkah berikutnya: digabung atas persetujuan pemilik, lalu dicoba di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Pilihan bahasa Inggris. Sekitar 1.600 pasang teks ditulis berdampingan di kodenya (`Bahasa.kt`), jadi tidak ada berkas terjemahan yang bisa tertinggal; `BahasaTest` membaca semua sumber `inti/` dan `app/` dan gagal bila ada teks pemain yang belum berpasangan. Bahasa tidak masuk simpanan, sidik jari, atau pesan room, dan pesan server diterjemahkan di HP, jadi server di Altare tidak perlu dipasang ulang dan dua HP berbeda bahasa tetap sejalan (diuji). Di layar awal, tombol Pengaturan diberi keterangan "Language" supaya yang tidak bisa berbahasa Indonesia menemukannya. README dan situs punya halaman Inggris (`README.en.md`, `situs/en.html`), dengan foto dan video yang direkam ulang dari game berbahasa Inggris pada adegan yang sama. `apk.yml` menerbitkan `perubahan_en.txt`. Diperiksa lewat Robolectric dalam bahasa Inggris, tegak dan mendatar: layar awal, pengaturan, panduan, persiapan, permainan, statistik, layar akhir, room, dan editor peta. Langkah berikutnya: digabung atas izin pemilik, lalu dicoba di HP. Belum dicoba di HP.

@@ -40,7 +40,7 @@ Jangan menulis "sudah dicoba di HP" kecuali pemilik proyek yang melaporkannya.
 - README dan situs juga dua bahasa: mengubah `README.md` atau `situs/index.html` berarti mengubah `README.en.md` atau `situs/en.html` juga (`TentangTest` membandingkan jumlah isinya). Istilah Inggrisnya mengikuti yang di game. Catatan lain (`PROGRES.md`, `PERMINTAAN.md`, kode, commit) tetap berbahasa Indonesia.
 - Harus jalan di portrait dan landscape. Main sendiri melawan komputer sepenuhnya offline; internet hanya untuk main bersama, peta komunitas, dan tombol pembaruan.
 - Perangkat uji pemilik: Motorola Edge 60 Fusion (Android 17, RAM 12 GB).
-- Repositori ini (`yourbestregard/Kedatuan`) adalah fork dari `bhinneka45/Era-of-Nusantara` dan tempat rilis resmi. Jangan mengubah apa pun di repositori asal. Namanya `Era-of-Nusantara` sampai 2026-12-29; GitHub mengalihkan alamat lama, dan versi game yang sudah terpasang (build 291 ke bawah) masih memakainya untuk memperbarui, jadi jangan pernah membuat repositori baru bernama itu di akun ini.
+- Repositori ini (`yourbestregard/Kedatuan`) berawal sebagai fork dari `bhinneka45/Era-of-Nusantara`, dilepas dari jaringan fork-nya oleh pemilik pada 2026-12-29, dan menjadi tempat rilis resmi. Teks asal-usul yang menghargai bhinneka45 tetap dipertahankan. Jangan mengubah apa pun di repositori asal. Namanya `Era-of-Nusantara` sampai 2026-12-29; GitHub mengalihkan alamat lama, dan versi game yang sudah terpasang (build 291 ke bawah) masih memakainya untuk memperbarui, jadi jangan pernah membuat repositori baru bernama itu di akun ini.
 
 ## Struktur kode
 | Lokasi | Isi |
