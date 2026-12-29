@@ -22,7 +22,7 @@ Rancangan:
 - [x] Disatukan sekali lagi sesudah unit tabib (27e) selesai di PR #18; 526 uji lulus
 - [x] APK dengan unit tabib dirakit di PR #19 (86 MB)
 - [x] Digabung atas izin pemilik (2026-12-29 12:22), bersama tahap 27 dan 29; terbit sekali sebagai build 288
-- [ ] Modul server baru dipasang di Altare (`nusantara-server-versi2-peta.zip`)
+- [x] Modul server baru dipasang pemilik di Altare (2026-12-29 12:36; `/health` memuat `"peta":0`, berkasnya sama persis dengan `server/nusantara`). Menulis peta ke disk server baru terbukti saat peta pertama dikirim dari HP
 - [ ] Dicoba di HP
 
 ## Di `main` (PR #17, build 288), menunggu dicoba di HP: tahap 29, tim, perdamaian, dan statistik (permintaan pemilik 2026-12-28 18:14)
