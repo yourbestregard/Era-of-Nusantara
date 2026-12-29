@@ -2,6 +2,23 @@
 
 Terakhir diperbarui: 2026-12-29
 
+## Sedang dikerjakan: pilihan bahasa Inggris (permintaan pemilik 2026-12-29 18:42)
+**Cabang:** `claude/project-thread-46ln1f`, berangkat dari cabang cheat baru (`claude/project-thread-s77vww`, PR #25, juga berisi PR #24) karena keduanya mengubah layar Pengaturan. Jangan digabung sebelum pemilik mengizinkan isi PR #25 ikut terbit; penggabungannya sedang ia tunda.
+
+Rancangan:
+- Kedua bahasa ditulis berdampingan di kodenya: `dwi("Kayu", "Wood")`, jadi teks baru selalu diisi dua bahasa sekaligus.
+- Bahasa adalah pilihan tiap HP. Tidak ikut ke simpanan, sidik jari permainan, atau pesan room, jadi pemain berbahasa berbeda bisa main bersama dan modul server tidak berubah.
+- Suara orang tetap berbahasa Indonesia. Nama kerajaan, tempat, dan satuan khas tetap memakai nama aslinya.
+
+- [ ] Pilihan bahasa di Pengaturan, diingat HP, langsung berlaku
+- [ ] Teks `inti/`: bangunan, satuan, alasan, kerajaan, tuah, panduan, petunjuk, pesan room
+- [ ] Teks `app/`: semua layar, tombol, dan pemberitahuan
+- [ ] Uji yang menagih terjemahan untuk setiap teks baru
+- [ ] Dipotret lewat Robolectric, tegak dan mendatar
+- [ ] Catatan rilis, README, `AGENTS.md`
+- [ ] APK dirakit di PR
+- [ ] Dicoba di HP
+
 ## Selesai di PR #25, ditunda pemilik: cheat diperbarui (permintaan pemilik 2026-12-29 18:09)
 **Cabang:** `claude/project-thread-s77vww`. Cheat tetap hanya untuk main sendiri, tidak di room. Bersinggungan dengan `claude/project-thread-kp3dq5` (tanpa musik) hanya di layar Pengaturan. `Keadaan.VERSI` naik menjadi 16; simpanan lama tetap terbuka.
 
