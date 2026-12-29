@@ -15,7 +15,7 @@ Ukurannya: tampilan yang diputar saat terbuka harus sama dengan yang ditutup lal
 - [ ] Digabung ke `main` atas persetujuan pemilik
 - [ ] Dicoba di HP
 
-## Menunggu digabung: halaman "Dukung Kedatuan" dan tombol Sponsor (permintaan pemilik 2026-12-29 20:20)
+## Terbit (PR #29): halaman "Dukung Kedatuan" dan tombol Sponsor (permintaan pemilik 2026-12-29 20:20)
 **Cabang:** `claude/project-thread-gbzlzb`. Hanya situs, README, dan `.github/FUNDING.yml`; game tidak berubah.
 
 Rancangan: `FUNDING.yml` hanya menerima akun layanan donasi atau tautan, jadi isinya tautan ke halaman di situs. Rekeningnya hanya ditulis di halaman itu, tidak di catatan ini. Nomor kartu Mastercard atau Visa tidak pernah ditulis di mana pun.
@@ -26,7 +26,7 @@ Rancangan: `FUNDING.yml` hanya menerima akun layanan donasi atau tautan, jadi is
 - [x] Tautan dari kaki situs dan README, dalam kedua bahasa
 - [x] Uji: kedua halaman sama isinya, rekeningnya sama, dan tautan `FUNDING.yml` menuju berkas yang ada
 - [x] Diperiksa di ukuran HP dan komputer
-- [ ] Digabung ke `main`
+- [x] Digabung ke `main` atas permintaan pemilik (20:31); kedua halaman di situs sama persis dengan di `main`
 - [ ] Tombol Sponsor tampak di GitHub (mungkin perlu dinyalakan pemilik di Settings, Features, Sponsorships)
 
 ## Di `main` (PR #27, build 316), menunggu dicoba di HP: tombol layar "Cara bermain" terpotong saat tegak (permintaan pemilik 2026-12-29 19:22)
