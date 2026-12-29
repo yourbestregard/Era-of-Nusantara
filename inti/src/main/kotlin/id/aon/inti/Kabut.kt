@@ -166,7 +166,7 @@ class Kabut internal constructor(private val p: Permainan) {
         /** Jarak pandang di siang hari, dalam petak. */
         fun jari(w: Warga) = when {
             w.jenis.laut -> if (w.jenis == JenisUnit.PERAHU) 7 else 10
-            w.jenis.khas?.berkuda == true || w.jenis == JenisUnit.ANJING -> 10
+            w.jenis.berkuda || w.jenis == JenisUnit.ANJING -> 10
             w.jenis.jarakJauh -> 9
             w.tempur -> 8
             else -> 7

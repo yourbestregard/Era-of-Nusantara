@@ -105,7 +105,7 @@ internal class Kerapatan(private val peta: Peta) {
         a.laut != b.laut -> 0f
         a.laut -> if (a.besar && b.besar) JARAK_KAPAL else JARAK_PERAHU
         a.golongan == JenisUnit.GAJAH && b.golongan == JenisUnit.GAJAH -> JARAK_GAJAH
-        a.golongan == JenisUnit.GAJAH || b.golongan == JenisUnit.GAJAH -> JARAK_ORANG_GAJAH
+        a.golongan == JenisUnit.GAJAH || b.golongan == JenisUnit.GAJAH || a == JenisUnit.CETBANG_DARAT || b == JenisUnit.CETBANG_DARAT -> JARAK_ORANG_GAJAH
         else -> JARAK_ORANG
     }
 

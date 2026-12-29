@@ -107,7 +107,7 @@ internal class Sandi(private val p: Permainan) {
     /** null bila [b] tidak bisa disusupi. */
     fun siasat(b: Bangunan): Siasat? = when (b.jenis) {
         JenisBangunan.CANDI, JenisBangunan.LUMBUNG, JenisBangunan.PASAR -> Siasat.CURI
-        JenisBangunan.BARAK, JenisBangunan.DERMAGA, JenisBangunan.BENGKEL, JenisBangunan.BALAI_TABIB, JenisBangunan.MENARA -> Siasat.KACAU
+        JenisBangunan.BARAK, JenisBangunan.DERMAGA, JenisBangunan.BENGKEL, JenisBangunan.BALAI_TABIB, JenisBangunan.MENARA, JenisBangunan.KANDANG_KUDA -> Siasat.KACAU
         JenisBangunan.ISTANA, JenisBangunan.RUMAH -> Siasat.INTIP
         else -> null
     }

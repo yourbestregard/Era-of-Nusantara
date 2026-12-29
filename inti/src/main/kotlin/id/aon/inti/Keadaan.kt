@@ -121,7 +121,7 @@ internal class Keadaan(private val p: Permainan) {
         k.daftar(b.orangDalam.map { it.id })
         k.bulat(b.puingDi); k.benar(b.puingBersih)
         if (b.jenis.pesisir) { k.bulat(b.cukai); k.daftar(b.sudahBayar) }
-        k.bulat(b.dikenal); k.pecahan(b.kacau)
+        k.bulat(b.dikenal); k.pecahan(b.kacau); k.pecahan(b.api); k.bulat(b.disulut)
         val c = b.kawanan
         k.benar(c != null)
         if (c == null) return
@@ -150,6 +150,7 @@ internal class Keadaan(private val p: Permainan) {
         if (versi >= KAMPUNG && jenis.pesisir) { b.cukai = k.bulat(); b.sudahBayar.addAll(k.daftar()) }
         if (versi >= KAMPUNG) b.dikenal = k.bulat()
         if (versi >= SANDI) b.kacau = k.pecahan()
+        if (versi >= KEPUNG) { b.api = k.pecahan(); b.disulut = k.bulat() }
         b.gambar?.let { p.peta.geserBenda(it, b.x, b.y) }
         if (k.benar()) {
             val c = Kawanan(jenis.ternak!!, 0)
@@ -189,6 +190,7 @@ internal class Keadaan(private val p: Permainan) {
         if (w.jenis.dagang) k.bulat(w.niaga)
         k.pecahan(w.racun); k.bulat(w.dayaRacun); k.pecahan(w.tertahan); k.pecahan(w.lari); k.bulat(w.tabuh); k.bulat(w.tangkisan)
         k.benar(w.padam); k.pecahan(w.ketahuan); k.pecahan(w.tersorot); k.bulat(w.tampakOleh); k.bulat(w.dikenal); k.benar(w.berburu); k.bulat(w.asal); k.pecahan(w.jedaGonggong); k.pecahan(w.bebas)
+        if (w.jenis.lamaPasang > 0f) k.pecahan(w.pasang)
     }
 
     private fun unit(k: Pembaca): Warga {
@@ -224,6 +226,7 @@ internal class Keadaan(private val p: Permainan) {
         if (versi >= KAMPUNG) { w.padam = k.benar(); w.ketahuan = k.pecahan(); w.tersorot = k.pecahan(); w.tampakOleh = k.bulat(); w.dikenal = k.bulat(); w.berburu = k.benar() }
         else w.dikenal = 1 shl nomor
         if (versi >= SANDI) { w.asal = k.bulat(); w.jedaGonggong = k.pecahan(); w.bebas = k.pecahan() }
+        if (jenis.lamaPasang > 0f) w.pasang = k.pecahan()
         if (w.asal >= 0) w.sifat = p.pihak[w.asal].kelebihan
         return w
     }
@@ -318,7 +321,7 @@ internal class Keadaan(private val p: Permainan) {
     }
 
     companion object {
-        const val VERSI = 16
+        const val VERSI = 17
         private const val VERSI_TERTUA = 8
         /** Sejak versi ini ada kapal. */
         private const val KAPAL = 10
@@ -334,6 +337,8 @@ internal class Keadaan(private val p: Permainan) {
         private const val SANDI = 15
         /** Sejak versi ini cheat lebih dari dua. */
         private const val CHEAT = 16
+        /** Sejak versi ini bangunan bisa terbakar, dan ada cetbang darat yang harus dipasang. */
+        private const val KEPUNG = 17
 
         /** Simpanan [versi] masih bisa dibuka. */
         fun terbaca(versi: Int) = versi in VERSI_TERTUA..VERSI

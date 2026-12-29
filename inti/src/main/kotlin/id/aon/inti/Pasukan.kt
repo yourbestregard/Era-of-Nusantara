@@ -1,5 +1,7 @@
 package id.aon.inti
 
+import kotlin.math.roundToInt
+
 /**
  * Jenis unit. Urutannya ikut tersimpan: tambahkan hanya di akhir.
  *
@@ -10,7 +12,8 @@ package id.aon.inti
  * yang hanya dimiliki satu kerajaan; untung-ruginya melawan satuan lain mengikuti [golongan].
  *
  * Laju dan jedanya sengaja berbeda semua. Yang unggul atas satuan lain bisa mengejarnya, atau
- * menembaknya dari jauh. Bila angkanya diubah, periksa lagi `PasukanTest.tiapSatuanPunyaPenangkal`.
+ * menembaknya dari jauh; hanya tombak prajurit yang menunggu kudanya datang. Bila angkanya diubah,
+ * periksa lagi `PasukanTest.tiapSatuanPunyaPenangkal` dan `KepungTest`.
  */
 enum class JenisUnit(
     nama: Dwi,
@@ -159,7 +162,17 @@ enum class JenisUnit(
     /** Mengendalikan satu orang lawan selama ia hidup; [jeda] = lama mantranya. Lihat [Sihir]. */
     DUKUN("dukun" en "shaman", 44, 12, 0, 0, jeda = 3.6f, laju = 0.85f, jangkau = 4.5f),
     /** Melindungi yang di dekatnya dari dukun, merawat yang terluka, dan membebaskan yang dikendalikan; tidak bersenjata. Lihat [Pengobatan]. */
-    TABIB("tabib" en "healer", 40, 11, 0, 0, jeda = 2.05f, laju = 0.88f);
+    TABIB("tabib" en "healer", 40, 11, 0, 0, jeda = 2.05f, laju = 0.88f),
+
+    // ---------- menyerbu dan mengepung ----------
+    /** Mendahului siapa pun: menyerbu pemanah, dukun, dan cetbang, tetapi tertahan tombak prajurit. */
+    KUDA("penunggang kuda" en "horse rider", 66, 18, 8, 2, jeda = 0.92f, laju = 1.58f),
+    /** Tameng besarnya menahan panah bagi kawan di dekatnya; pukulannya lemah, dan pedang menembusnya. */
+    TAMENG("pembawa tameng" en "shield bearer", 95, 28, 5, 1, jeda = 1.5f, laju = 0.8f),
+    /** Melempar obor yang membakar bangunan, hampir tidak melukai orang. Lihat [Kebakaran]. */
+    JURU_API("juru api" en "torch thrower", 45, 12, 3, 1, jeda = 2.6f, laju = 1.15f, jangkau = 3f),
+    /** Meriam beroda: menembak lebih jauh daripada menara, tetapi harus dipasang dulu dan tidak bisa menembak yang dekat. */
+    CETBANG_DARAT("cetbang darat" en "field cetbang", 60, 15, 26, 6, jeda = 5f, laju = 0.6f, jangkau = 9f, tempat = 2);
 
     val nama by nama
     /** Nama Nusantara (mis. pepadu, kora-kora) dan "deer" tidak diberi akhiran jamak dalam bahasa Inggris. */
@@ -175,7 +188,16 @@ enum class JenisUnit(
     /** Perlu ruang lebih dari satu petak. */
     internal val besar get() = golongan == GAJAH || laut && this != PERAHU
     /** Bisa masuk menara. */
-    val muatMenara get() = golongan != GAJAH && !laut && !dagang && !liar && !khusus && khas?.berkuda != true
+    val muatMenara get() = golongan != GAJAH && !laut && !dagang && !liar && !khusus && !berkuda && this != CETBANG_DARAT
+    val berkuda get() = this == KUDA || khas?.berkuda == true
+    /** Menembakkan peluru, bukan panah: tameng tidak menahannya. */
+    val meriam get() = this == JUNG_PERANG || this == CETBANG_DARAT || this == PADEWAKANG
+    /** Pelurunya pecah dan melukai yang di sekitar titik jatuhnya. */
+    internal val meledak get() = this == JUNG_PERANG || this == CETBANG_DARAT
+    /** Lebih dekat daripada ini tidak bisa ditembaknya. */
+    val jangkauTerdekat get() = if (this == CETBANG_DARAT) 3f else 0f
+    /** Detik berhenti yang diperlukannya sebelum bisa menembak. */
+    val lamaPasang get() = if (this == CETBANG_DARAT) 3f else 0f
     /** Untuk berperang; warga, perahu nelayan, kapal angkut, telik sandi, dan tabib tidak. */
     val tempur get() = this != WARGA && daya > 0 && !dagang || this == DUKUN
     /** Bertugas sendiri, bukan bagian dari barisan pasukan: tidak merebut kampung dan tidak naik pangkat. */
@@ -192,6 +214,12 @@ enum class JenisUnit(
     private fun lawan(lawan: JenisUnit, tembus: Boolean): Float = when {
         this == PRAJURIT && lawan == PEMANAH -> 1.25f
         this == PRAJURIT && lawan == GAJAH -> 2f
+        // Kuda berlari ke ujung tombaknya.
+        this == PRAJURIT && lawan == KUDA -> 1.75f
+        this == KUDA && (lawan == PEMANAH || lawan == DUKUN || lawan == TABIB) -> 1.5f
+        this == KUDA && lawan == CETBANG_DARAT -> 1.75f
+        this == PENDEKAR && lawan == TAMENG -> 1.5f
+        (this == PEMANAH || this == LANCARAN) && lawan == TAMENG -> 0.4f
         this == PENDEKAR && lawan == PRAJURIT -> 1.5f
         this == PEMANAH && lawan == PENDEKAR -> 1.75f
         // Perisai prajurit menahan sebagian anak panah.
@@ -200,9 +228,9 @@ enum class JenisUnit(
         this == LANCARAN && lawan == JUNG_PERANG -> 1.6f
         this == LANCARAN && lawan.laut -> 1.25f
         // Perahu yang gesit sulit dibidik cetbang; orang di darat tersebar.
-        this == JUNG_PERANG && (lawan == LANCARAN || !lawan.laut) -> 0.7f
-        // Lambung kapal menahan anak panah dan tombak dari darat.
-        !laut && this != GAJAH && lawan.laut && !tembus -> 0.6f
+        (this == JUNG_PERANG || this == CETBANG_DARAT) && (lawan == LANCARAN || !lawan.laut) -> 0.7f
+        // Lambung kapal menahan anak panah dan tombak dari darat, bukan peluru.
+        !laut && this != GAJAH && this != CETBANG_DARAT && lawan.laut && !tembus -> 0.6f
         // Warga melawan dengan alat kerjanya; dukun tidak bisa menghindar.
         this == ANJING && lawan == WARGA -> 0.6f
         this == ANJING && lawan == DUKUN -> 1.5f
@@ -213,25 +241,29 @@ enum class JenisUnit(
     /**
      * Pengali kerusakan terhadap bangunan. Gajah tetap yang terbaik, tetapi seekor pun perlu sekitar
      * sembilan hantaman untuk merobohkan sebuah rumah (lihat `PasukanTest.bangunanTidakRobohSekejap`).
-     * Cetbang jung perang sedikit di bawah gajah, karena menembak dari jauh.
+     * Cetbang jung perang sedikit di bawah gajah, karena menembak dari jauh. Juru api tidak merusak
+     * langsung: bangunannya terbakar.
      */
     val gempur get() = khas?.gempur ?: when (golongan) {
-        GAJAH -> 1.5f
+        GAJAH, CETBANG_DARAT -> 1.5f
         PRAJURIT -> 0.5f
         PENDEKAR, WARGA -> 0.4f
         PEMANAH -> 0.15f
         JUNG_PERANG -> 1f
         LANCARAN -> 0.1f
+        KUDA, TAMENG -> 0.3f
         DATU -> 0.5f
         else -> 0f
     }
+    /** Tebalnya dinding tidak mengurangi serangannya, lihat [JenisBangunan.tahan]. */
+    internal val pendobrak get() = golongan == GAJAH || this == CETBANG_DARAT
 
     /** Satu baris untuk pemain: untuk apa satuan ini. */
     val keunggulan get() = when (this) {
         WARGA -> dwi("bekerja dan membangun", "works and builds")
         PRAJURIT -> dwi("tangguh, unggul atas pemanah dan gajah", "sturdy, beats archers and elephants")
         PEMANAH -> dwi("memanah dari jauh, unggul atas pendekar", "shoots from afar, beats swordsmen")
-        PENDEKAR -> dwi("tercepat, unggul atas prajurit", "the fastest, beats spearmen")
+        PENDEKAR -> dwi("cepat, unggul atas prajurit", "fast, beats spearmen")
         GAJAH -> dwi("lamban, menghantam kerumunan dan bangunan", "slow, smashes crowds and buildings")
         PERAHU -> dwi("menangkap ikan untuk makanan", "catches fish for food")
         JUNG -> dwi("mengangkut $muat orang menyeberang laut (gajah dihitung dua)", "carries $muat people across the sea (an elephant counts as two)")
@@ -245,6 +277,13 @@ enum class JenisUnit(
         ANJING -> dwi("mengendus telik sandi dan penyergap; menjaga satu tempat", "sniffs out spies and ambushers; guards one place")
         DUKUN -> dwi("mengendalikan satu orang lawan selama ia sendiri hidup", "controls one enemy for as long as the shaman lives")
         TABIB -> dwi("melindungi dari mantra dukun, merawat yang terluka; tidak bersenjata", "protects against shaman spells and tends the wounded; unarmed")
+        KUDA -> dwi("tercepat, menyerbu pemanah, dukun, dan cetbang; kalah oleh prajurit", "the fastest, raids archers, shamans, and cetbang; loses to spearmen")
+        TAMENG -> dwi(
+            "kawan sejauh ${JARI_TAMENG.toInt()} petak darinya menerima ${persen(1f - TAHAN_TAMENG)}% lebih sedikit luka dari panah dan menara",
+            "friends within ${JARI_TAMENG.toInt()} tiles take ${persen(1f - TAHAN_TAMENG)}% less damage from arrows and towers",
+        )
+        JURU_API -> dwi("membakar bangunan; lemah melawan orang, dan bata tidak terbakar", "sets buildings on fire; weak against people, and brick does not burn")
+        CETBANG_DARAT -> dwi("menembak ${jangkau.toInt()} petak, lebih jauh daripada menara; berhenti ${lamaPasang.toInt()} detik dulu", "fires ${jangkau.toInt()} tiles, farther than a tower; must stop for ${lamaPasang.toInt()} seconds first")
         DATU -> dwi("pasukan sejauh ${Datu.JARI.toInt()} petak darinya menyerang lebih kuat; bila ia gugur, kerajaannya runtuh", "troops within ${Datu.JARI.toInt()} tiles attack harder; if the datu falls, the kingdom falls")
         else -> khas!!.teks
     }
@@ -265,6 +304,11 @@ enum class JenisUnit(
         /** Pecahan peluru cetbang: lawan lain sejauh ini dari titik jatuhnya mendapat [BAGIAN_LEDAK] kerusakannya. */
         const val JARI_LEDAK = 1.4f
         const val BAGIAN_LEDAK = 0.4f
+
+        /** Pembawa tameng: sejauh ini kawannya terlindung, dan pengali luka dari panah dan menara. */
+        const val JARI_TAMENG = 3f
+        const val TAHAN_TAMENG = 0.6f
+        private fun persen(n: Float) = (n * 100).roundToInt()
 
         /** Bagian kerusakan bagi lawan sejauh [jarak] petak dari titik hantaman; makin jauh makin ringan. */
         fun bagianInjak(jarak: Float): Float = when {
@@ -320,7 +364,12 @@ enum class Latihan(
     TELIK_SANDI(JenisUnit.TELIK_SANDI, JenisBangunan.BARAK, 60, 40, 22f, zaman = Zaman.KEDATUAN, batas = 3),
     ANJING(JenisUnit.ANJING, JenisBangunan.BARAK, 50, 0, 12f, batas = 5),
     DUKUN(JenisUnit.DUKUN, JenisBangunan.BALAI_TABIB, 80, 90, 32f, zaman = Zaman.KEMAHARAJAAN, batas = 3),
-    TABIB(JenisUnit.TABIB, JenisBangunan.BALAI_TABIB, 60, 70, 26f, zaman = Zaman.KEDATUAN, batas = 3);
+    TABIB(JenisUnit.TABIB, JenisBangunan.BALAI_TABIB, 60, 70, 26f, zaman = Zaman.KEDATUAN, batas = 3),
+
+    KUDA(JenisUnit.KUDA, JenisBangunan.KANDANG_KUDA, 85, 45, 18f, zaman = Zaman.KEDATUAN),
+    TAMENG(JenisUnit.TAMENG, JenisBangunan.BARAK, 45, 0, 16f, kayu = 60, zaman = Zaman.KEDATUAN),
+    JURU_API(JenisUnit.JURU_API, JenisBangunan.BENGKEL, 50, 30, 18f, kayu = 30, zaman = Zaman.KEDATUAN),
+    CETBANG_DARAT(JenisUnit.CETBANG_DARAT, JenisBangunan.BENGKEL, 0, 110, 40f, kayu = 140, zaman = Zaman.KEMAHARAJAAN);
 
     /** Satuan khas: sejak zaman Kedatuan, di tempat golongannya. */
     constructor(khas: JenisUnit, makanan: Int, emas: Int, lama: Float = 17f, kayu: Int = 0) :
@@ -384,8 +433,8 @@ class Panah internal constructor(
         internal set
     internal var lama = 0.1f
     /** Peluru meriam, bukan anak panah; hanya peluru cetbang yang pecahannya melukai sekitarnya. */
-    val peluru get() = pecah || penyerang?.jenis == JenisUnit.PADEWAKANG
-    internal val pecah get() = penyerang?.jenis == JenisUnit.JUNG_PERANG
+    val peluru get() = penyerang?.jenis?.meriam == true
+    internal val pecah get() = penyerang?.jenis?.meledak == true
     /** Satuan yang melepasnya; null = menara. */
     val dari get() = penyerang?.jenis
     /** Panah beruntun dari menara menunggu gilirannya. */

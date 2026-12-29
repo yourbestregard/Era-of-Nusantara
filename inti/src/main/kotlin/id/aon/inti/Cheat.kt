@@ -39,6 +39,6 @@ fun Permainan.pulihkanSemua(): Int {
         w.racunDari = null
         if (w.nyawa < w.nyawaPenuh) { w.nyawa = w.nyawaPenuh; n++ }
     }
-    for (b in bangunan) if (b.rusak) { b.nyawa = b.nyawaPenuh; n++ }
+    for (b in bangunan) if (b.rusak) { b.nyawa = b.nyawaPenuh; b.api = 0f; n++ }
     return n
 }
