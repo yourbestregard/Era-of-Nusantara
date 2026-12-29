@@ -2,13 +2,13 @@
 
 Terakhir diperbarui: 2026-12-29
 
-## Dikerjakan: package name `id.kedatuan.game` (permintaan pemilik 2026-12-29 12:57, dipilih 13:05)
+## Di `main` (PR #21, build 295): package name `id.kedatuan.game` (permintaan pemilik 2026-12-29 12:57, dipilih 13:05)
 **Cabang:** `claude/project-thread-szxhhv`. Yang diganti hanya `applicationId`; `namespace` dan paket kode `id.aon.*` tidak terlihat pemain dan tetap. Belum ada aplikasi bernama itu di Play Store (diperiksa 2026-12-29).
 
 - [x] `applicationId` diganti, beserta ujinya
 - [x] Pemain build 293 ke bawah diberi tahu lewat tombol pembaruannya bahwa ini aplikasi baru: `catatan.txt` di rilis `uji` selalu diawali pemberitahuan itu, dan aplikasi baru membaca `perubahan.txt`
 - [x] README, situs, catatan rilis, dan `AGENTS.md`
-- [ ] Digabung ke `main`, rilisnya diperiksa
+- [x] Digabung ke `main` atas pilihan pemilik (2026-12-29 13:10); rilis `uji` diperiksa: package name, kunci tanda tangan, dan kedua berkas catatannya benar
 - [ ] Dicoba di HP
 
 ## Di `main` (PR #19, build 288), sebagian sudah dicoba pemilik di HP: tahap 28, editor peta dan peta komunitas (permintaan pemilik 2026-12-28 18:14)
@@ -846,6 +846,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): PR #21 digabung atas pilihan pemilik dan terbit sebagai build 295, build pertama bernama `id.kedatuan.game`. Diperiksa: `Kedatuan.apk` dan salinannya sama persis, sidik jari kuncinya sama dengan build sebelumnya, `catatan.txt` diawali pemberitahuan pindah, dan situs memuat cara pindahnya. Langkah berikutnya: pemilik memasangnya di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Package name menjadi `id.kedatuan.game`. Hanya `applicationId`; kode tetap `id.aon.*`. Akibat bagi pemain: aplikasinya terpasang di samping yang lama; permainan tersimpan, pengaturan, peta buatan, dan kunci HP tidak ikut, jadi peta komunitas yang dikirim dari aplikasi lama tidak bisa diperbarui atau dihapus dari yang baru (server mengenali pembuat dari kunci itu). Aplikasi lama (build 293 ke bawah) akan terus menawarkan pembaruan, maka `catatan.txt` yang dibacanya selalu diawali pemberitahuan pindah; aplikasi baru membaca `perubahan.txt`. Build 293 diperiksa: rilis `uji` dan situs sudah menunjuk ke repositori `Kedatuan`. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Semua tautan mengikuti nama repositori baru, `yourbestregard/Kedatuan`: tombol pembaruan, README, situs (sekarang di https://yourbestregard.github.io/Kedatuan/), dan panduan AI. Tautan ke repositori asal `bhinneka45/Era-of-Nusantara` tetap. Diperiksa: alamat unduhan lama masih dialihkan GitHub, jadi build 291 ke bawah tetap bisa memperbarui; alamat situs lama sudah tidak ada. Sesi Claude yang memakai nama lama tetap harus menulis nama lama di `gh api`.
 - **2026-12-29** (Claude Opus 5.6): PR 16 digabung ke `main` dan terbit sebagai build 291. Diperiksa sesudahnya: rilis `uji` memuat `Kedatuan.apk` dan salinannya `AgeOfNusantara.apk` yang sama persis, sidik jari kuncinya sama dengan build 288, dan situsnya sudah bernama Kedatuan tanpa gambar rusak. Langkah berikutnya: pemilik mencoba di HP, lalu mengganti nama repositori di Settings GitHub, baru tautan di `Pengaturan.kt`, README, `situs/`, dan `AGENTS.md` disesuaikan. Belum dicoba di HP.
