@@ -19,6 +19,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import id.aon.inti.Aturan
 import id.aon.inti.Pilihan
+import id.aon.inti.dwi
 
 /** Tulisan dan tombol bergaya game, dipakai semua dialog dan layar persiapan. */
 open class Perabot(private val konteks: Context) {
@@ -92,7 +93,7 @@ open class Perabot(private val konteks: Context) {
 
     /** Daftar [Pilihan] permainan dengan saklarnya; [ubah] null = hanya bisa dilihat. */
     fun aturan(wadah: LinearLayout, aturan: Aturan, ubah: ((Pilihan, Boolean) -> Unit)?) {
-        bagian("Pilihan permainan", wadah)
+        bagian(dwi("Pilihan permainan", "Game options"), wadah)
         for (p in Pilihan.values()) saklar(wadah, p.nama, p.arti, p in aturan.nyala, ubah?.let { { v -> it(p, v) } })
     }
 
@@ -103,7 +104,7 @@ open class Perabot(private val konteks: Context) {
         tulisan.addView(teks(nama, 14f, tebal = true))
         tulisan.addView(teks(arti, 11.5f, Gaya.REDUP))
         baris.addView(tulisan, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        val keadaan = if (nyala) "Nyala" else "Mati"
+        val keadaan = if (nyala) dwi("Nyala", "On") else dwi("Mati", "Off")
         if (ubah == null) baris.addView(teks(keadaan, 13f, if (nyala) Gaya.AKSEN else Gaya.REDUP).apply { setPadding(px(10), 0, 0, 0) })
         else kecil(baris, keadaan, 72, utama = nyala) { ubah(!nyala) }.contentDescription = "$nama: $keadaan"
         wadah.addView(baris, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = px(6) })

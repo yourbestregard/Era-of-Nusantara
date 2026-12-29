@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import id.aon.inti.Tim
+import id.aon.inti.dwi
 
 /** Warna dan tombol tim, sama di semua layar. */
 object RupaTim {
@@ -27,17 +28,17 @@ object RupaTim {
 
     /** Tombol kecil di sebuah baris: huruf timnya, atau "Netral". */
     fun tombol(alat: Perabot, baris: LinearLayout, nama: String, tim: Int, lebar: Int = 52, aksi: () -> Unit) =
-        alat.kecil(baris, if (tim == Tim.NETRAL) "Netral" else Tim.nama(tim), lebar, aksi = aksi).apply {
+        alat.kecil(baris, if (tim == Tim.NETRAL) dwi("Netral", "Neutral") else Tim.nama(tim), lebar, aksi = aksi).apply {
             if (tim != Tim.NETRAL) alat.warnai(this, warna(tim))
-            contentDescription = "Tim $nama: ${Tim.nama(tim)}"
+            contentDescription = dwi("Tim $nama: ${Tim.nama(tim)}", "$nama's team: ${Tim.nama(tim)}")
         }
 
     /** Dialog memilih tim kerajaan [nama]. */
     fun pilih(layar: Activity, nama: String, kini: Int, aksi: (Int) -> Unit) {
-        val panel = Panel(layar, "Tim $nama")
-        panel.isi.addView(panel.teks("Yang setim tidak saling menyerang, saling membukakan gerbang, berbagi pandangan, dan menang bersama. Yang netral melawan semuanya.", 13f, Gaya.REDUP))
+        val panel = Panel(layar, dwi("Tim $nama", "$nama's team"))
+        panel.isi.addView(panel.teks(dwi("Yang setim tidak saling menyerang, saling membukakan gerbang, berbagi pandangan, dan menang bersama. Yang netral melawan semuanya.", "Teammates do not attack each other, open their gates to each other, share their view, and win together. Neutral kingdoms are against everyone."), 13f, Gaya.REDUP))
         fun aturKe(tim: Int) { panel.tutup(); if (tim != kini) aksi(tim) }
-        panel.tombol("Netral", utama = kini == Tim.NETRAL) { aturKe(Tim.NETRAL) }
+        panel.tombol(dwi("Netral", "Neutral"), utama = kini == Tim.NETRAL) { aturKe(Tim.NETRAL) }
         for (deret in (1..Tim.BANYAK).chunked(4)) {
             val baris = LinearLayout(layar)
             panel.isi.addView(baris, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
@@ -50,5 +51,5 @@ object RupaTim {
         panel.tampil()
     }
 
-    const val ARTI = "Yang setim tidak saling menyerang, berbagi pandangan, dan menang bersama."
+    val ARTI get() = dwi("Yang setim tidak saling menyerang, berbagi pandangan, dan menang bersama.", "Teammates do not attack each other, share their view, and win together.")
 }

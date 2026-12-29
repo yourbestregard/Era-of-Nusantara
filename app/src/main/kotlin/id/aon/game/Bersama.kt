@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import id.aon.inti.dwi
 import id.aon.inti.jaringan.AlamatServer
 import id.aon.inti.jaringan.Dunia
 import id.aon.inti.jaringan.IsiRuang
@@ -105,7 +106,7 @@ class Bersama(
 
     /** Kirim perintah pemain; terjadinya nanti, pada giliran yang sama di semua HP. */
     fun perintah(isi: String) {
-        if (tersambung && main.siap) sambungan?.perintah(isi) else pendengar?.kabar("Sambungan terputus, perintah tidak terkirim")
+        if (tersambung && main.siap) sambungan?.perintah(isi) else pendengar?.kabar(dwi("Sambungan terputus, perintah tidak terkirim", "Connection lost, your order was not sent"))
     }
 
     fun gantiNama(baru: String) {
@@ -157,7 +158,7 @@ class Bersama(
     }
 
     private fun gagalMemuat() {
-        pendengar?.kabar("Permainan di room ini tidak bisa dimuat")
+        pendengar?.kabar(dwi("Permainan di room ini tidak bisa dimuat", "The game in this room could not be loaded"))
         keluarRoom()
     }
 

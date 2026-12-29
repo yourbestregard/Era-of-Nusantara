@@ -16,6 +16,7 @@ import id.aon.inti.Permainan
 import id.aon.inti.Peta
 import id.aon.inti.Tuah
 import id.aon.inti.TuahAktif
+import id.aon.inti.dwi
 import id.aon.inti.lamaMain
 import id.aon.inti.sisaTuah
 import id.aon.inti.terlihat
@@ -508,7 +509,7 @@ internal class LukisTuah(private val permainan: Permainan, private val kamera: K
             val siap = sisa <= 0f
             Gaya.panel(c, lukis.cat, r, dp, if (siap) SIAGA else Gaya.PANEL, if (siap && jam / 400 % 2 == 0L) Gaya.TERANG else Gaya.BINGKAI)
             lambang(c, permainan.kerajaanDari(n).kode, r.left + 13 * dp, r.centerY(), 11.5f * dp)
-            hud.tulis(c, if (siap) "Siap!" else lamaMain(ceil(sisa)), r.left + 45 * dp, r.centerY() + 4.5f * dp, 12f, if (siap) Gaya.TERANG else if (sisa < 60f) Gaya.AKSEN else Gaya.TEKS, lebar = 34 * dp, tebal = true)
+            hud.tulis(c, if (siap) dwi("Siap!", "Ready!") else lamaMain(ceil(sisa)), r.left + 45 * dp, r.centerY() + 4.5f * dp, 12f, if (siap) Gaya.TERANG else if (sisa < 60f) Gaya.AKSEN else Gaya.TEKS, lebar = 34 * dp, tebal = true)
             hitungan.add(r to n)
         }
         return if (hitungan.isEmpty()) atas else atas + tinggi + 6 * dp
@@ -518,7 +519,7 @@ internal class LukisTuah(private val permainan: Permainan, private val kamera: K
     fun kabar(n: Int): String {
         val t = permainan.tuah(n) ?: return ""
         val sisa = permainan.sisaTuah(n) ?: return ""
-        return "${permainan.kerajaanDari(n).nama}: ${t.nama} (${t.jenis.nama}), ${if (sisa <= 0f) "sudah siap dilepas" else "siap ${lamaMain(ceil(sisa))} lagi"}"
+        return dwi("${permainan.kerajaanDari(n).nama}: ${t.nama} (${t.jenis.nama}), ${if (sisa <= 0f) "sudah siap dilepas" else "siap ${lamaMain(ceil(sisa))} lagi"}", "${permainan.kerajaanDari(n).nama}: ${t.nama} (${t.jenis.nama}), ${if (sisa <= 0f) "ready to release" else "ready in ${lamaMain(ceil(sisa))}"}")
     }
 
     fun lambang(c: Canvas, kode: String, x: Float, y: Float, jari: Float, pekat: Float = 1f) {

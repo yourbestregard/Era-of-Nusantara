@@ -15,6 +15,9 @@ import id.aon.inti.PetaBawaan
 import id.aon.inti.PetaBuatan
 import id.aon.inti.Rancangan
 import id.aon.inti.StandarPeta
+import id.aon.inti.Dwi
+import id.aon.inti.dwi
+import id.aon.inti.en
 import id.aon.inti.jaringan.LayananPeta
 import id.aon.inti.jaringan.RingkasPeta
 
@@ -34,7 +37,11 @@ class LayarPeta(
     private val bukaEditor: (Rancangan, PetaBuatan) -> Unit,
     val kembali: () -> Unit,
 ) : LayarBersiap(layar) {
-    enum class Tab(val nama: String) { BAWAAN("Bawaan"), KOMUNITAS("Komunitas"), BUATANKU("Buatanku") }
+    enum class Tab(nama: Dwi) {
+        BAWAAN("Bawaan" en "Built-in"), KOMUNITAS("Komunitas" en "Community"), BUATANKU("Buatanku" en "My maps");
+
+        val nama by nama
+    }
 
     private val urusan = UrusanPeta(layar, koleksi)
     private val pilihTab = wadah()
@@ -47,6 +54,7 @@ class LayarPeta(
     private var isi = ArrayList<RingkasPeta>()
     private var jumlah = 0
     private var keadaan = ""
+    private var memuat = false
     /** Menandai permintaan terakhir, supaya jawaban yang terlambat tidak menimpa. */
     private var permintaan = 0
 
@@ -55,7 +63,7 @@ class LayarPeta(
         buka(tab)
     }
 
-    override fun kepala() = kepala("‹ Kembali", if (untukRoom) "Peta untuk room" else "Peta", "") { kembali() }
+    override fun kepala() = kepala(dwi("‹ Kembali", "‹ Back"), if (untukRoom) dwi("Peta untuk room", "Map for the room") else dwi("Peta", "Maps"), "") { kembali() }
     override fun satuKolom() = listOf<View>(pilihTab, saring) to listOf<View>(daftar)
     override fun duaKolom() = listOf<View>(pilihTab, saring) to listOf<View>(daftar)
 
@@ -68,7 +76,7 @@ class LayarPeta(
         susunTab()
         susunSaring()
         kaki.removeAllViews()
-        if (!untukRoom) alat.tombol("Buat peta baru", utama = true, wadah = kaki) { urusan.buatBaru { r -> sunting(r, r.jadi(pembuat = koleksi.pembuat)) } }.apply {
+        if (!untukRoom) alat.tombol(dwi("Buat peta baru", "Create a new map"), utama = true, wadah = kaki) { urusan.buatBaru { r -> sunting(r, r.jadi(pembuat = koleksi.pembuat)) } }.apply {
             textSize = 16f
             minHeight = px(48)
         }
@@ -80,11 +88,11 @@ class LayarPeta(
     private fun sunting(r: Rancangan, asal: PetaBuatan, draf: Boolean = false) {
         val lama = koleksi.gudang.draf
         if (draf || lama == null) return bukaEditor(r, asal)
-        val panel = Panel(layar, "Ada peta yang belum disimpan")
-        panel.isi.addView(panel.teks("\"${lama.judul.ifEmpty { "Peta tanpa judul" }}\" belum disimpan. Kalau membuka peta lain, perubahannya dibuang.", 13.5f))
-        panel.tombol("Lanjutkan yang belum disimpan", utama = true) { panel.tutup(); bukaEditor(lama.rancangan(), lama) }
-        panel.tombol("Buang dan buka yang ini") { panel.tutup(); koleksi.gudang.draf = null; bukaEditor(r, asal) }
-        panel.tombol("Batal") { panel.tutup() }
+        val panel = Panel(layar, dwi("Ada peta yang belum disimpan", "There is an unsaved map"))
+        panel.isi.addView(panel.teks(dwi("\"${lama.judul.ifEmpty { "Peta tanpa judul" }}\" belum disimpan. Kalau membuka peta lain, perubahannya dibuang.", "\"${lama.judul.ifEmpty { "Untitled map" }}\" has not been saved. If you open another map, its changes are discarded."), 13.5f))
+        panel.tombol(dwi("Lanjutkan yang belum disimpan", "Continue the unsaved one"), utama = true) { panel.tutup(); bukaEditor(lama.rancangan(), lama) }
+        panel.tombol(dwi("Buang dan buka yang ini", "Discard and open this one")) { panel.tutup(); koleksi.gudang.draf = null; bukaEditor(r, asal) }
+        panel.tombol(dwi("Batal", "Cancel")) { panel.tutup() }
         panel.tampil()
     }
 
@@ -92,9 +100,9 @@ class LayarPeta(
         pilihTab.removeAllViews()
         alat.deret(pilihTab, Tab.values().map { it.nama }, nyala = tab.ordinal, ukuran = 14f) { if (it != tab.ordinal) buka(Tab.values()[it]) }
         pilihTab.addView(alat.teks(when (tab) {
-            Tab.BAWAAN -> "Ada di dalam game, bisa dimainkan tanpa internet."
-            Tab.KOMUNITAS -> "Kiriman para pemain. Yang sudah pernah dimainkan bisa dibuka lagi tanpa internet."
-            Tab.BUATANKU -> if (untukRoom) "Peta buatanmu yang sudah dikirim ke komunitas." else "Tersimpan di HP ini. Kirim ke komunitas supaya bisa dimainkan orang lain."
+            Tab.BAWAAN -> dwi("Ada di dalam game, bisa dimainkan tanpa internet.", "Included in the game, playable without internet.")
+            Tab.KOMUNITAS -> dwi("Kiriman para pemain. Yang sudah pernah dimainkan bisa dibuka lagi tanpa internet.", "Sent in by players. Maps you have played before can be opened again without internet.")
+            Tab.BUATANKU -> if (untukRoom) dwi("Peta buatanmu yang sudah dikirim ke komunitas.", "Your maps that you have sent to the community.") else dwi("Tersimpan di HP ini. Kirim ke komunitas supaya bisa dimainkan orang lain.", "Saved on this phone. Send them to the community so others can play them.")
         }, 12.5f, Gaya.TERANG).apply { gravity = Gravity.CENTER; setPadding(px(22), px(8), px(22), px(4)) })
     }
 
@@ -108,9 +116,9 @@ class LayarPeta(
             minta(dariAwal = true)
             susunDaftar()
         }
-        val isian = alat.isian("Cari judul atau pembuat", kataCari, 28, EditorInfo.IME_ACTION_SEARCH) { cari(it) }
+        val isian = alat.isian(dwi("Cari judul atau pembuat", "Search title or author"), kataCari, 28, EditorInfo.IME_ACTION_SEARCH) { cari(it) }
         baris.addView(isian, LayoutParams(0, WRAP_CONTENT, 1f))
-        alat.kecil(baris, "Cari", 64) { cari(isian) }
+        alat.kecil(baris, dwi("Cari", "Search"), 64) { cari(isian) }
         saring.addView(baris, LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         val semua = LayananPeta.Urut.values()
         alat.deret(saring, semua.map { it.nama }, nyala = urut.ordinal, ukuran = 12.5f) {
@@ -124,18 +132,20 @@ class LayarPeta(
     private fun minta(dariAwal: Boolean) {
         val ini = ++permintaan
         if (dariAwal) isi.clear()
-        keadaan = "Memuat…"
+        keadaan = dwi("Memuat…", "Loading…")
+        memuat = true
         val u = urut
         val c = kataCari
         val lewati = isi.size
         val milik = tab == Tab.BUATANKU
         koleksi.jalankan({ it.daftar(u, if (milik) "" else c, lewati, milik) }, { alasan ->
-            if (ini == permintaan) { keadaan = alasan; susunDaftar() }
+            if (ini == permintaan) { keadaan = alasan; memuat = false; susunDaftar() }
         }) { h ->
             if (ini != permintaan) return@jalankan
             isi.addAll(h.isi.filter { b -> isi.none { it.kode == b.kode } })
             jumlah = h.jumlah
             keadaan = ""
+            memuat = false
             susunDaftar()
         }
     }
@@ -153,10 +163,10 @@ class LayarPeta(
     }
 
     private fun daftarBawaan() {
-        kartu(null, "Nusantara", "Peta utama game", "21 kerajaan di tempat aslinya · ${ukuranPeta(Nusantara.LEBAR, Nusantara.TINGGI)}") { rincian(null, null) }
+        kartu(null, "Nusantara", dwi("Peta utama game", "The game's main map"), dwi("21 kerajaan di tempat aslinya · ${ukuranPeta(Nusantara.LEBAR, Nusantara.TINGGI)}", "21 kingdoms in their real places · ${ukuranPeta(Nusantara.LEBAR, Nusantara.TINGGI)}")) { rincian(null, null) }
         val kode = PetaBawaan.RESEP.map { PetaBuatan.BAWAAN + it.kode }
         for ((i, r) in PetaBawaan.RESEP.withIndex()) {
-            kartu(kode[i], r.judul, r.gaya.arti, "${r.titik} titik muncul · ${ukuranPeta(r.sisi, r.sisi)}") { bukaRincian(kode[i], null) }
+            kartu(kode[i], r.judul, r.gaya.arti, dwi("${r.titik} titik muncul · ${ukuranPeta(r.sisi, r.sisi)}", "${r.titik} starting points · ${ukuranPeta(r.sisi, r.sisi)}")) { bukaRincian(kode[i], null) }
         }
         gambarkan(kode)
     }
@@ -164,16 +174,16 @@ class LayarPeta(
     private fun daftarBuatanku() {
         val milik = koleksi.gudang.milik()
         koleksi.gudang.draf?.let { d ->
-            val k = kartu(null, d.judul.ifEmpty { "Peta tanpa judul" }, "Belum disimpan", "Ketuk untuk melanjutkan menyunting", LukisanPeta.dari(d)) { sunting(d.rancangan(), d, draf = true) }
+            val k = kartu(null, d.judul.ifEmpty { dwi("Peta tanpa judul", "Untitled map") }, dwi("Belum disimpan", "Not saved yet"), dwi("Ketuk untuk melanjutkan menyunting", "Tap to continue editing"), LukisanPeta.dari(d)) { sunting(d.rancangan(), d, draf = true) }
             k.background = alat.latar(Gaya.TOMBOL, Gaya.AKSEN)
         }
-        if (milik.isEmpty() && koleksi.gudang.draf == null) return kosong("Belum ada peta buatanmu.\nKetuk \"Buat peta baru\" untuk mulai melukis.")
+        if (milik.isEmpty() && koleksi.gudang.draf == null) return kosong(dwi("Belum ada peta buatanmu.\nKetuk \"Buat peta baru\" untuk mulai melukis.", "You have no maps of your own yet.\nTap \"Create a new map\" to start painting."))
         for (m in milik) {
             val p = m.peta
             val lulus = StandarPeta.lulus(p)
             kartu(
-                p.kode, p.judul, if (m.terkirim != null) "Sudah dikirim ke komunitas" else if (lulus) "Siap dimainkan" else "Belum memenuhi standar",
-                "${p.titik.size} titik muncul · ${ukuranPeta(p.lebar, p.tinggi)}", LukisanPeta.dari(p),
+                p.kode, p.sebutan, if (m.terkirim != null) dwi("Sudah dikirim ke komunitas", "Sent to the community") else if (lulus) dwi("Siap dimainkan", "Ready to play") else dwi("Belum memenuhi standar", "Does not meet the requirements yet"),
+                dwi("${p.titik.size} titik muncul · ${ukuranPeta(p.lebar, p.tinggi)}", "${p.titik.size} starting points · ${ukuranPeta(p.lebar, p.tinggi)}"), LukisanPeta.dari(p),
             ) { rincian(p, null) }
         }
     }
@@ -182,32 +192,32 @@ class LayarPeta(
         for (r in isi) kartuServer(r)
         gambarkan(isi.map { it.kode })
         when {
-            keadaan == "Memuat…" -> kosong(keadaan)
+            memuat -> kosong(keadaan)
             keadaan.isNotEmpty() -> {
                 kosong(keadaan)
-                alat.tombol("Coba lagi", wadah = daftar) { minta(dariAwal = false); susunDaftar() }
+                alat.tombol(dwi("Coba lagi", "Try again"), wadah = daftar) { minta(dariAwal = false); susunDaftar() }
                 if (isi.isEmpty() && !untukRoom) daftarUnduhan()
             }
             isi.isEmpty() -> kosong(when {
-                tab == Tab.BUATANKU -> "Belum ada petamu di komunitas.\nBuat dan kirim dulu lewat menu Peta di layar awal."
-                kataCari.isNotEmpty() -> "Tidak ada peta yang cocok dengan \"$kataCari\"."
-                else -> "Belum ada kiriman.\nJadilah yang pertama mengirim peta."
+                tab == Tab.BUATANKU -> dwi("Belum ada petamu di komunitas.\nBuat dan kirim dulu lewat menu Peta di layar awal.", "None of your maps are in the community yet.\nCreate and send one from the Maps menu on the start screen.")
+                kataCari.isNotEmpty() -> dwi("Tidak ada peta yang cocok dengan \"$kataCari\".", "No map matches \"$kataCari\".")
+                else -> dwi("Belum ada kiriman.\nJadilah yang pertama mengirim peta.", "Nothing here yet.\nBe the first to send a map.")
             })
-            isi.size < jumlah -> alat.tombol("Tampilkan lagi (${jumlah - isi.size})", wadah = daftar) { minta(dariAwal = false); susunDaftar() }
+            isi.size < jumlah -> alat.tombol(dwi("Tampilkan lagi (${jumlah - isi.size})", "Show more (${jumlah - isi.size})"), wadah = daftar) { minta(dariAwal = false); susunDaftar() }
         }
     }
 
     private fun kartuServer(r: RingkasPeta) = kartu(
-        r.kode, r.judul, "Oleh ${r.pembuat}" + if (r.milik) " (kamu)" else "",
-        "${r.titik} titik muncul · ${ukuranPeta(r.lebar, r.tinggi)}" + if (r.dimainkan > 0) " · dimainkan ${r.dimainkan}×" else "",
+        r.kode, r.sebutan, dwi("Oleh ${r.pembuat}", "By ${r.pembuat}") + if (r.milik) dwi(" (kamu)", " (you)") else "",
+        dwi("${r.titik} titik muncul · ${ukuranPeta(r.lebar, r.tinggi)}", "${r.titik} starting points · ${ukuranPeta(r.lebar, r.tinggi)}") + if (r.dimainkan > 0) dwi(" · dimainkan ${r.dimainkan}×", " · played ${r.dimainkan}×") else "",
     ) { bukaRincian(r.kode, r) }
 
     /** Tanpa internet: yang pernah diunduh masih bisa dimainkan sendiri. */
     private fun daftarUnduhan() {
         val ada = koleksi.gudang.unduhan().filter { kataCari.isEmpty() || it.judul.contains(kataCari, true) || it.pembuat.contains(kataCari, true) }
         if (ada.isEmpty()) return
-        alat.bagian("Tersimpan di HP ini", daftar, Gaya.TERANG)
-        for (p in ada) kartu(p.kode, p.judul, "Oleh ${p.pembuat}", "${p.titik.size} titik muncul · ${ukuranPeta(p.lebar, p.tinggi)}", LukisanPeta.dari(p)) { rincian(p, null) }
+        alat.bagian(dwi("Tersimpan di HP ini", "Saved on this phone"), daftar, Gaya.TERANG)
+        for (p in ada) kartu(p.kode, p.sebutan, dwi("Oleh ${p.pembuat}", "By ${p.pembuat}"), dwi("${p.titik.size} titik muncul · ${ukuranPeta(p.lebar, p.tinggi)}", "${p.titik.size} starting points · ${ukuranPeta(p.lebar, p.tinggi)}"), LukisanPeta.dari(p)) { rincian(p, null) }
     }
 
     private fun gambarkan(kode: List<String>) = koleksi.gambarkan(kode) { p -> kecil[p.kode]?.setImageBitmap(LukisanPeta.dari(p)) }
@@ -243,18 +253,18 @@ class LayarPeta(
     private fun bukaRincian(kode: String, r: RingkasPeta?) {
         val ada = koleksi.cari(kode)
         if (ada != null) return rincian(ada, r)
-        urusan.kabar("Mengunduh peta…")
+        urusan.kabar(dwi("Mengunduh peta…", "Downloading the map…"))
         koleksi.pakai(kode, urusan::kabar) { if (isAttachedToWindow) rincian(it, r) }
     }
 
     /** Peta lebih besar beserta semua yang bisa dilakukan dengannya. [r] = datanya di server bila dibuka dari sana. */
     private fun rincian(p: PetaBuatan?, r: RingkasPeta?) {
-        val panel = Panel(layar, p?.judul ?: "Nusantara")
+        val panel = Panel(layar, p?.sebutan ?: "Nusantara")
         if (p != null) {
             panel.isi.addView(PetaTitik(layar, 300).apply { tampilkan(p) }, LayoutParams(MATCH_PARENT, WRAP_CONTENT))
             val bahan = listOfNotNull(
-                "Oleh ${p.pembuat}".takeIf { p.pembuat.isNotEmpty() }, "${p.titik.size} titik muncul", ukuranPeta(p.lebar, p.tinggi),
-                "${p.kampung.size} kampung merdeka".takeIf { p.kampung.isNotEmpty() },
+                dwi("Oleh ${p.pembuat}", "By ${p.pembuat}").takeIf { p.pembuat.isNotEmpty() }, dwi("${p.titik.size} titik muncul", "${p.titik.size} starting points"), ukuranPeta(p.lebar, p.tinggi),
+                dwi("${p.kampung.size} kampung merdeka", "${p.kampung.size} free ${if (p.kampung.size == 1) "village" else "villages"}").takeIf { p.kampung.isNotEmpty() },
             )
             panel.isi.addView(panel.teks(bahan.joinToString(" · "), 13f, Gaya.REDUP).apply { gravity = Gravity.CENTER; setPadding(0, px(6), 0, 0) })
         } else {
@@ -264,7 +274,7 @@ class LayarPeta(
             panel.isi.addView(panel.teks(keteranganPeta(null), 13f, Gaya.REDUP).apply { gravity = Gravity.CENTER; setPadding(0, px(6), 0, 0) })
         }
         fun aksi(judul: String, utama: Boolean = false, kerja: () -> Unit) = panel.tombol(judul, utama) { panel.tutup(); kerja() }
-        aksi(if (untukRoom) "Pakai di room ini" else "Mainkan", utama = true) {
+        aksi(if (untukRoom) dwi("Pakai di room ini", "Use in this room") else dwi("Mainkan", "Play"), utama = true) {
             val syarat = p?.let(StandarPeta::periksa).orEmpty()
             when {
                 p != null && syarat.any { !it.terpenuhi } -> urusan.tampilkanSyarat(syarat, null) { sunting(p.rancangan(), p) }
@@ -275,42 +285,42 @@ class LayarPeta(
         }
         if (p != null && !untukRoom) {
             if (p.lokal) {
-                aksi("Sunting") { sunting(p.rancangan(), p) }
+                aksi(dwi("Sunting", "Edit")) { sunting(p.rancangan(), p) }
                 val terkirim = koleksi.gudang.milik(p.kode)?.terkirim
-                aksi(if (terkirim == null) "Kirim ke komunitas" else "Perbarui di komunitas") { urusan.kirim(p) { if (isAttachedToWindow && tab == Tab.BUATANKU) buka(tab) } }
+                aksi(if (terkirim == null) dwi("Kirim ke komunitas", "Send to the community") else dwi("Perbarui di komunitas", "Update in the community")) { urusan.kirim(p) { if (isAttachedToWindow && tab == Tab.BUATANKU) buka(tab) } }
             }
-            if (p.lokal || p.bawaan) aksi("Sunting salinannya") {
-                sunting(p.rancangan(), p.dengan(PetaBuatan.LOKAL, "Salinan ${p.judul}".take(PetaBuatan.PANJANG_JUDUL), koleksi.pembuat))
+            if (p.lokal || p.bawaan) aksi(dwi("Sunting salinannya", "Edit a copy")) {
+                sunting(p.rancangan(), p.dengan(PetaBuatan.LOKAL, dwi("Salinan ${p.judul}", "Copy of ${p.sebutan}").take(PetaBuatan.PANJANG_JUDUL), koleksi.pembuat))
             }
-            if (p.lokal) aksi("Hapus") { tanyaHapus(p, koleksi.gudang.milik(p.kode)?.terkirim) }
-            else if (r?.milik == true) aksi("Hapus dari komunitas") { tanyaHapus(p, r.kode) }
+            if (p.lokal) aksi(dwi("Hapus", "Delete")) { tanyaHapus(p, koleksi.gudang.milik(p.kode)?.terkirim) }
+            else if (r?.milik == true) aksi(dwi("Hapus dari komunitas", "Delete from the community")) { tanyaHapus(p, r.kode) }
         }
-        panel.tombol("Tutup") { panel.tutup() }
+        panel.tombol(dwi("Tutup", "Close")) { panel.tutup() }
         panel.tampil(420)
     }
 
     private fun tanyaHapus(p: PetaBuatan, terkirim: String?) {
-        val panel = Panel(layar, "Hapus \"${p.judul}\"?")
-        panel.isi.addView(panel.teks("Yang sudah dihapus tidak bisa dikembalikan.", 13f, Gaya.REDUP))
+        val panel = Panel(layar, dwi("Hapus \"${p.judul}\"?", "Delete \"${p.sebutan}\"?"))
+        panel.isi.addView(panel.teks(dwi("Yang sudah dihapus tidak bisa dikembalikan.", "Deleted maps cannot be recovered."), 13f, Gaya.REDUP))
         fun dariServer(sesudah: () -> Unit) = koleksi.jalankan({ it.hapus(terkirim!!) }, urusan::kabar) {
             koleksi.lupakanUnduhan(terkirim!!)
             sesudah()
-            urusan.kabar("Peta sudah dihapus dari komunitas")
+            urusan.kabar(dwi("Peta sudah dihapus dari komunitas", "The map was deleted from the community"))
             buka(tab)
         }
         if (p.lokal) {
-            panel.tombol("Hapus dari HP ini", utama = true) {
+            panel.tombol(dwi("Hapus dari HP ini", "Delete from this phone"), utama = true) {
                 panel.tutup()
                 koleksi.gudang.hapus(p.kode)
                 buka(tab)
             }
-            if (terkirim != null) panel.tombol("Hapus dari komunitas saja") { panel.tutup(); dariServer { koleksi.gudang.simpan(p, null) } }
-            if (terkirim != null) panel.tombol("Hapus dari keduanya") { panel.tutup(); dariServer { koleksi.gudang.hapus(p.kode) } }
-        } else panel.tombol("Hapus dari komunitas", utama = true) {
+            if (terkirim != null) panel.tombol(dwi("Hapus dari komunitas saja", "Delete from the community only")) { panel.tutup(); dariServer { koleksi.gudang.simpan(p, null) } }
+            if (terkirim != null) panel.tombol(dwi("Hapus dari keduanya", "Delete from both")) { panel.tutup(); dariServer { koleksi.gudang.hapus(p.kode) } }
+        } else panel.tombol(dwi("Hapus dari komunitas", "Delete from the community"), utama = true) {
             panel.tutup()
             dariServer { koleksi.gudang.milik().filter { it.terkirim == terkirim }.forEach { koleksi.gudang.simpan(it.peta, null) } }
         }
-        panel.tombol("Batal") { panel.tutup() }
+        panel.tombol(dwi("Batal", "Cancel")) { panel.tutup() }
         panel.tampil()
     }
 }

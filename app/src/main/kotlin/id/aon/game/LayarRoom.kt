@@ -6,6 +6,7 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.Toast
+import id.aon.inti.dwi
 
 /**
  * Layar multiplayer sebelum bermain. Isinya berganti sendiri menurut keadaan: mengisi nama, daftar room
@@ -38,6 +39,9 @@ class LayarRoom(
         }
     }
 
+    /** Halamannya dibuat ulang saat berikutnya disusun, supaya semua tulisannya berganti. */
+    fun gantiBahasa() { halaman = null }
+
     private fun <T : LayarBersiap> ganti(baru: T): T {
         removeAllViews()
         addView(baru, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
@@ -55,15 +59,15 @@ class LayarRoom(
     fun mundur() = if (bersama.ruang != null) tanyaKeluar() else kembali()
 
     private fun tanyaKeluar() {
-        val panel = Panel(layar, "Keluar dari room?")
+        val panel = Panel(layar, dwi("Keluar dari room?", "Leave the room?"))
         if (bersama.ruang?.akuTuan == true && (bersama.ruang?.orang?.size ?: 0) > 1) {
-            panel.isi.addView(panel.teks("Pemilik room akan digantikan orang lain di room ini."))
+            panel.isi.addView(panel.teks(dwi("Pemilik room akan digantikan orang lain di room ini.", "Someone else in this room will become the host.")))
         }
-        panel.tombol("Keluar room", utama = true) {
+        panel.tombol(dwi("Keluar room", "Leave room"), utama = true) {
             bersama.keluarRoom()
             panel.tutup()
         }
-        panel.tombol("Tetap di sini") { panel.tutup() }
+        panel.tombol(dwi("Tetap di sini", "Stay here")) { panel.tutup() }
         panel.tampil()
     }
 }

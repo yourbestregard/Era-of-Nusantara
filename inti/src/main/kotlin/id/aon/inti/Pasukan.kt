@@ -162,6 +162,11 @@ enum class JenisUnit(
     TABIB("tabib" en "healer", 40, 11, 0, 0, jeda = 2.05f, laju = 0.88f);
 
     val nama by nama
+    /** Nama Nusantara (mis. pepadu, kora-kora) dan "deer" tidak diberi akhiran jamak dalam bahasa Inggris. */
+    private val tanpaJamak = nama.indonesia == nama.inggris || nama.inggris == "deer"
+
+    /** Mis. "3 warga" atau "3 villagers". */
+    fun sebanyak(n: Int) = dwi("$n ${this.nama}", if (tanpaJamak) "$n ${this.nama}" else jamak(n, this.nama))
 
     /** Satuan biasa yang paling mirip dengannya; satuan biasa bergolongan dirinya sendiri. */
     val golongan: JenisUnit = golongan ?: this

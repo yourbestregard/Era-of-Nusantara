@@ -24,6 +24,7 @@ import id.aon.inti.Medan
 import id.aon.inti.PetaBuatan
 import id.aon.inti.Rancangan
 import id.aon.inti.StandarPeta
+import id.aon.inti.dwi
 
 /**
  * Editor peta: palet kuas, kanvas, dan tombol untuk memeriksa, mencoba, menyimpan, dan mengirim. Aturan
@@ -74,7 +75,7 @@ class LayarEditor(
         bingkai.addView(kanvas, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         bingkai.addView(petunjuk, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { setMargins(px(8), 0, px(8), px(8)) })
         val semua = alat.tombol("⛶", wadah = LinearLayout(layar)) { kanvas.lihatSemua() }.apply {
-            contentDescription = "Lihat seluruh peta"
+            contentDescription = dwi("Lihat seluruh peta", "See the whole map")
             textSize = 18f
             setPadding(0, 0, 0, 0)
         }
@@ -131,19 +132,19 @@ class LayarEditor(
             contentDescription = arti
             textSize = 17f
         }
-        ikon("‹", "Kembali") { keluar() }
+        ikon("‹", dwi("Kembali", "Back")) { keluar() }
         kepala.addView(LinearLayout(layar).apply {
             orientation = VERTICAL
             setPadding(px(8), 0, 0, 0)
             addView(tulisJudul)
             addView(tulisKeadaan)
-            contentDescription = "Ubah judul dan nama pembuat"
+            contentDescription = dwi("Ubah judul dan nama pembuat", "Change title and author")
             setOnClickListener { ubahJudul() }
         }, LayoutParams(0, WRAP_CONTENT, 1f))
-        tombolUrung = ikon("↶", "Urungkan") { if (rancangan.urungkan()) { kanvas.segarkan(); berubah() } }
-        tombolUlang = ikon("↷", "Ulangi") { if (rancangan.ulangi()) { kanvas.segarkan(); berubah() } }
-        tombolPeriksa = alat.kecil(kepala, "Periksa", 76) { tampilkanSyarat() }
-        alat.kecil(kepala, "Menu", 52, utama = true) { menu() }
+        tombolUrung = ikon("↶", dwi("Urungkan", "Undo")) { if (rancangan.urungkan()) { kanvas.segarkan(); berubah() } }
+        tombolUlang = ikon("↷", dwi("Ulangi", "Redo")) { if (rancangan.ulangi()) { kanvas.segarkan(); berubah() } }
+        tombolPeriksa = alat.kecil(kepala, dwi("Periksa", "Check"), 76) { tampilkanSyarat() }
+        alat.kecil(kepala, dwi("Menu", "Menu"), 52, utama = true) { menu() }
     }
 
     /** Sesudah isinya berubah: tombol, draf, dan pemeriksaan standarnya menyusul. */
@@ -156,17 +157,17 @@ class LayarEditor(
     private val sudahDisimpan get() = tersimpan == rancangan.perubahan
 
     private fun perbarui() {
-        tulisJudul.text = judul.ifEmpty { "Tanpa judul" }
-        tulisKeadaan.text = "${ukuranPeta(rancangan.lebar, rancangan.tinggi)} · ${rancangan.titik.size} titik" + if (sudahDisimpan) " · tersimpan" else ""
+        tulisJudul.text = judul.ifEmpty { dwi("Tanpa judul", "Untitled") }
+        tulisKeadaan.text = dwi("${ukuranPeta(rancangan.lebar, rancangan.tinggi)} · ${rancangan.titik.size} titik", "${ukuranPeta(rancangan.lebar, rancangan.tinggi)} · ${rancangan.titik.size} ${if (rancangan.titik.size == 1) "point" else "points"}") + if (sudahDisimpan) dwi(" · tersimpan", " · saved") else ""
         tombolUrung.aktif(rancangan.bisaUrung)
         tombolUlang.aktif(rancangan.bisaUlang)
         val a = kanvas.alat
         petunjuk.text = when {
-            a == AlatEditor.GESER -> "Geser peta dengan satu jari. Ketuk titik muncul atau kampung untuk mengaturnya."
-            a == AlatEditor.TITIK -> "Ketuk peta untuk menaruh titik muncul. Kerajaan mana pun boleh memilihnya."
-            a == AlatEditor.KAMPUNG -> "Ketuk peta untuk menaruh kampung merdeka. Boleh juga tanpa kampung."
-            a == AlatEditor.IKAN -> "Ikan hanya bisa ditaruh di laut."
-            else -> "Usap dengan satu jari untuk melukis, dua jari untuk menggeser dan memperbesar."
+            a == AlatEditor.GESER -> dwi("Geser peta dengan satu jari. Ketuk titik muncul atau kampung untuk mengaturnya.", "Move the map with one finger. Tap a starting point or village to edit it.")
+            a == AlatEditor.TITIK -> dwi("Ketuk peta untuk menaruh titik muncul. Kerajaan mana pun boleh memilihnya.", "Tap the map to place a starting point. Any kingdom may choose it.")
+            a == AlatEditor.KAMPUNG -> dwi("Ketuk peta untuk menaruh kampung merdeka. Boleh juga tanpa kampung.", "Tap the map to place a free village. Villages are optional.")
+            a == AlatEditor.IKAN -> dwi("Ikan hanya bisa ditaruh di laut.", "Fish can only be placed in the sea.")
+            else -> dwi("Usap dengan satu jari untuk melukis, dua jari untuk menggeser dan memperbesar.", "Swipe with one finger to paint, two fingers to move and zoom.")
         }
     }
 
@@ -193,7 +194,7 @@ class LayarEditor(
                     contentDescription = a.nama
                     setOnClickListener { kanvas.alat = a; kanvas.invalidate(); tata(resources.configuration); perbarui() }
                     addView(IkonAlat(layar, a, gambar, nyala), LayoutParams(px(34), px(27)))
-                    addView(alat.teks(if (a == AlatEditor.TITIK) "Titik" else a.nama, 11f, if (nyala) Gaya.TERANG else Gaya.TEKS, tebal = true).apply { maxLines = 1; gravity = Gravity.CENTER })
+                    addView(alat.teks(if (a == AlatEditor.TITIK) dwi("Titik", "Point") else a.nama, 11f, if (nyala) Gaya.TERANG else Gaya.TEKS, tebal = true).apply { maxLines = 1; gravity = Gravity.CENTER })
                 }
                 baris.addView(b, LayoutParams(0, px(50), 1f).apply { setMargins(px(2), px(2), px(2), px(2)) })
             }
@@ -203,12 +204,12 @@ class LayarEditor(
         val kuas = LinearLayout(layar).apply { gravity = Gravity.CENTER_VERTICAL }
         val cermin = LinearLayout(layar).apply { gravity = Gravity.CENTER_VERTICAL }
         val dipakai = kanvas.alat.ubin != null
-        pilihan("Kuas", kuas, 34)
+        pilihan(dwi("Kuas", "Brush"), kuas, 34)
         for (g in LEBAR_KUAS) alat.kecil(kuas, "$g", if (tegakLurus) 26 else 34, utama = kanvas.garis == g && dipakai, nyala = dipakai) {
             kanvas.garis = g
             tata(resources.configuration)
-        }.apply { contentDescription = "Kuas selebar $g petak"; (layoutParams as MarginLayoutParams).apply { marginStart = px(3); height = px(34) } }
-        pilihan("Cermin", cermin, 42)
+        }.apply { contentDescription = dwi("Kuas selebar $g petak", "Brush $g tiles wide"); (layoutParams as MarginLayoutParams).apply { marginStart = px(3); height = px(34) } }
+        pilihan(dwi("Cermin", "Mirror"), cermin, 42)
         alat.kecil(cermin, rancangan.cermin.nama, 104, utama = rancangan.cermin != Cermin.TIDAK) { pilihCermin() }.apply { layoutParams.height = px(34) }
         if (tegakLurus) {
             palet.addView(kuas, LayoutParams(MATCH_PARENT, WRAP_CONTENT))
@@ -221,8 +222,8 @@ class LayarEditor(
     }
 
     private fun pilihCermin() {
-        val panel = Panel(layar, "Cermin")
-        panel.isi.addView(panel.teks("Yang kamu lukis ikut dilukis di sisi lain, supaya semua pemain mendapat tanah yang sama.", 13f, Gaya.REDUP))
+        val panel = Panel(layar, dwi("Cermin", "Mirror"))
+        panel.isi.addView(panel.teks(dwi("Yang kamu lukis ikut dilukis di sisi lain, supaya semua pemain mendapat tanah yang sama.", "What you paint is also painted on the other side, so every player gets the same land."), 13f, Gaya.REDUP))
         for (c in Cermin.values()) if (c != Cermin.EMPAT || rancangan.lebar == rancangan.tinggi) panel.tombol(c.nama, utama = c == rancangan.cermin) {
             rancangan.cermin = c
             panel.tutup()
@@ -234,20 +235,20 @@ class LayarEditor(
     // ---- Titik muncul dan kampung ----
 
     private fun menuTitik(nomor: Int) {
-        val panel = Panel(layar, "Titik muncul ${nomor + 1}")
-        panel.isi.addView(panel.teks("Tempat satu kerajaan memulai permainan.", 13f, Gaya.REDUP))
-        panel.tombol("Hapus titik ini", utama = true) { panel.tutup(); rancangan.buangTitik(nomor); kanvas.segarkan(); berubah() }
-        panel.tombol("Batal") { panel.tutup() }
+        val panel = Panel(layar, dwi("Titik muncul ${nomor + 1}", "Starting point ${nomor + 1}"))
+        panel.isi.addView(panel.teks(dwi("Tempat satu kerajaan memulai permainan.", "Where one kingdom begins the game."), 13f, Gaya.REDUP))
+        panel.tombol(dwi("Hapus titik ini", "Delete this point"), utama = true) { panel.tutup(); rancangan.buangTitik(nomor); kanvas.segarkan(); berubah() }
+        panel.tombol(dwi("Batal", "Cancel")) { panel.tutup() }
         panel.tampil(320)
     }
 
     private fun menuKampung(nomor: Int) {
         val k = rancangan.kampung[nomor].letak
-        val panel = Panel(layar, "Kampung ${k.nama}")
-        panel.isi.addView(panel.teks("Penghasil ${k.barang}. Kerajaan yang merangkulnya mendapat ${k.hasil}.", 13f, Gaya.REDUP))
-        panel.tombol("Ganti dengan kampung lain", utama = true) { panel.tutup(); rancangan.gantiKampung(nomor); kanvas.segarkan(); berubah(); menuKampung(nomor) }
-        panel.tombol("Hapus kampung ini") { panel.tutup(); rancangan.buangKampung(nomor); kanvas.segarkan(); berubah() }
-        panel.tombol("Selesai") { panel.tutup() }
+        val panel = Panel(layar, dwi("Kampung ${k.nama}", "Village of ${k.nama}"))
+        panel.isi.addView(panel.teks(dwi("Penghasil ${k.barang}. Kerajaan yang merangkulnya mendapat ${k.hasil}.", "Produces ${k.barang}. The kingdom that befriends it receives ${k.hasil}."), 13f, Gaya.REDUP))
+        panel.tombol(dwi("Ganti dengan kampung lain", "Replace with another village"), utama = true) { panel.tutup(); rancangan.gantiKampung(nomor); kanvas.segarkan(); berubah(); menuKampung(nomor) }
+        panel.tombol(dwi("Hapus kampung ini", "Delete this village")) { panel.tutup(); rancangan.buangKampung(nomor); kanvas.segarkan(); berubah() }
+        panel.tombol(dwi("Selesai", "Done")) { panel.tutup() }
         panel.tampil(340)
     }
 
@@ -273,7 +274,7 @@ class LayarEditor(
     private fun tandaiSyarat(hasil: List<StandarPeta.Syarat>) {
         syarat = hasil
         val kurang = hasil.count { !it.terpenuhi }
-        tombolPeriksa.text = if (kurang == 0) "✓ Lengkap" else "$kurang kurang"
+        tombolPeriksa.text = if (kurang == 0) dwi("✓ Lengkap", "✓ Complete") else dwi("$kurang kurang", "$kurang missing")
         alat.warnai(tombolPeriksa, if (kurang == 0) Perabot.SIAP else Perabot.JINGGA)
     }
 
@@ -289,7 +290,7 @@ class LayarEditor(
         kanvas.segarkan()
         berubah()
         val sisa = StandarPeta.periksa(jadi()).filter { !it.terpenuhi }
-        urusan.kabar(if (sisa.isEmpty()) "Semua syarat terpenuhi" else "Masih perlu kamu perbaiki: ${sisa.joinToString(", ") { it.nama.lowercase() }}")
+        urusan.kabar(if (sisa.isEmpty()) dwi("Semua syarat terpenuhi", "All requirements are met") else dwi("Masih perlu kamu perbaiki: ${sisa.joinToString(", ") { it.nama.lowercase() }}", "You still need to fix: ${sisa.joinToString(", ") { it.nama.lowercase() }}"))
         sisa.firstOrNull()?.kurang?.firstOrNull()?.let { rancangan.titik.getOrNull(it) }?.let { kanvas.lihat(it.x, it.y) }
     }
 
@@ -305,7 +306,7 @@ class LayarEditor(
     private fun simpan(p: PetaBuatan): PetaBuatan? = try {
         koleksi.gudang.simpan(p, koleksi.gudang.milik(p.kode)?.terkirim).also(::terimaSimpanan)
     } catch (_: java.io.IOException) {
-        urusan.kabar("Gagal menyimpan. Periksa ruang kosong di HP")
+        urusan.kabar(dwi("Gagal menyimpan. Periksa ruang kosong di HP", "Could not save. Check the free space on your phone"))
         null
     }
 
@@ -321,37 +322,37 @@ class LayarEditor(
     /** Simpan, menanyakan judul dan pembuatnya bila belum ada, lalu [lanjut]. */
     private fun simpanLalu(lanjut: (PetaBuatan) -> Unit) {
         if (judul.isNotEmpty() && pembuat.isNotEmpty()) simpan(jadi())?.let(lanjut)
-        else urusan.tanyaJudul(jadi(), "Simpan") { p -> simpan(p)?.let(lanjut) }
+        else urusan.tanyaJudul(jadi(), dwi("Simpan", "Save")) { p -> simpan(p)?.let(lanjut) }
     }
 
-    private fun ubahJudul() = urusan.tanyaJudul(jadi(), "Simpan") { p -> if (simpan(p) != null) urusan.kabar("Tersimpan di Buatanku") }
+    private fun ubahJudul() = urusan.tanyaJudul(jadi(), dwi("Simpan", "Save")) { p -> if (simpan(p) != null) urusan.kabar(dwi("Tersimpan di Buatanku", "Saved in My maps")) }
 
     private fun menu() {
-        val panel = Panel(layar, "Menu editor")
+        val panel = Panel(layar, dwi("Menu editor", "Editor menu"))
         fun pilihan(tulisan: String, utama: Boolean = false, aksi: () -> Unit) = panel.tombol(tulisan, utama) { panel.tutup(); aksi() }
-        pilihan("Simpan", utama = true) { simpanLalu { urusan.kabar("Tersimpan di Buatanku") } }
-        pilihan("Coba main") {
+        pilihan(dwi("Simpan", "Save"), utama = true) { simpanLalu { urusan.kabar(dwi("Tersimpan di Buatanku", "Saved in My maps")) } }
+        pilihan(dwi("Coba main", "Try it out")) {
             val hasil = StandarPeta.periksa(jadi())
             if (hasil.any { !it.terpenuhi }) urusan.tampilkanSyarat(hasil, ::lengkapi) else simpanLalu(coba)
         }
-        pilihan("Kirim ke komunitas") {
+        pilihan(dwi("Kirim ke komunitas", "Send to the community")) {
             val hasil = StandarPeta.periksa(jadi())
             if (hasil.any { !it.terpenuhi }) urusan.tampilkanSyarat(hasil, ::lengkapi)
             else urusan.kirim(jadi(), ::terimaSimpanan)
         }
-        pilihan("Ubah judul dan pembuat") { ubahJudul() }
-        pilihan("Keluar dari editor") { keluar() }
-        panel.tombol("Lanjut menyunting") { panel.tutup() }
+        pilihan(dwi("Ubah judul dan pembuat", "Change title and author")) { ubahJudul() }
+        pilihan(dwi("Keluar dari editor", "Leave the editor")) { keluar() }
+        panel.tombol(dwi("Lanjut menyunting", "Keep editing")) { panel.tutup() }
         panel.tampil(340)
     }
 
     /** Tombol kembali. Yang belum disimpan ditanyakan dulu. */
     fun keluar() {
         if (sudahDisimpan || rancangan.perubahan == 0 && koleksi.gudang.draf == null) return tutup()
-        val panel = Panel(layar, "Simpan petanya dulu?")
-        panel.tombol("Simpan lalu keluar", utama = true) { panel.tutup(); simpanLalu { tutup() } }
-        panel.tombol("Keluar tanpa menyimpan") { panel.tutup(); buang() }
-        panel.tombol("Lanjut menyunting") { panel.tutup() }
+        val panel = Panel(layar, dwi("Simpan petanya dulu?", "Save the map first?"))
+        panel.tombol(dwi("Simpan lalu keluar", "Save and leave"), utama = true) { panel.tutup(); simpanLalu { tutup() } }
+        panel.tombol(dwi("Keluar tanpa menyimpan", "Leave without saving")) { panel.tutup(); buang() }
+        panel.tombol(dwi("Lanjut menyunting", "Keep editing")) { panel.tutup() }
         panel.tampil(340)
     }
 

@@ -14,6 +14,7 @@ import id.aon.inti.Sumber
 import id.aon.inti.Warga
 import id.aon.inti.curiga
 import id.aon.inti.diintip
+import id.aon.inti.dwi
 import id.aon.inti.hampirBebas
 import id.aon.inti.stokMilik
 import id.aon.inti.tampak
@@ -79,7 +80,7 @@ internal class LukisSandi(
     }
 
     /** Tulisan di atas bangunan [b] yang sedang dikacaukan. */
-    fun kacau(b: Bangunan) = "Dikacaukan ${b.kacau.toInt() + 1} dtk"
+    fun kacau(b: Bangunan) = dwi("Dikacaukan ${b.kacau.toInt() + 1} dtk", "Sabotaged ${b.kacau.toInt() + 1} s")
 
     /** Persediaan dan kekuatan kerajaan yang sedang diintip, di kiri atas; mengembalikan letak bawahnya. */
     fun intipan(c: Canvas, kiri: Float, kanan: Float, atas: Float): Float {
@@ -88,12 +89,12 @@ internal class LukisSandi(
             val orang = permainan.warga(n)
             val baris = listOf(
                 Sumber.values().joinToString(" · ") { "${it.nama} ${permainan.stokMilik(n, it)}" },
-                "Pasukan ${orang.count { it.tempur && !it.pegawai }} · warga ${orang.count { it.jenis == JenisUnit.WARGA && !it.pegawai }}",
+                dwi("Pasukan ${orang.count { it.tempur && !it.pegawai }} · warga ${orang.count { it.jenis == JenisUnit.WARGA && !it.pegawai }}", "Troops ${orang.count { it.tempur && !it.pegawai }} · villagers ${orang.count { it.jenis == JenisUnit.WARGA && !it.pegawai }}"),
             )
             kotak.set(kiri, y, minOf(kanan, kiri + 270 * dp), y + 56 * dp)
             Gaya.panel(c, lukis.cat, kotak, dp, bingkai = UNGU)
             val lebar = kotak.width() - 12 * dp
-            hud.tulis(c, "Mengintip ${permainan.kerajaanDari(n).nama} · ${sisa.toInt() + 1} dtk", kotak.centerX(), y + 17 * dp, 12.5f, UNGU, tebal = true, lebar = lebar)
+            hud.tulis(c, dwi("Mengintip ${permainan.kerajaanDari(n).nama} · ${sisa.toInt() + 1} dtk", "Spying on ${permainan.kerajaanDari(n).nama} · ${sisa.toInt() + 1} s"), kotak.centerX(), y + 17 * dp, 12.5f, UNGU, tebal = true, lebar = lebar)
             for ((i, isi) in baris.withIndex()) hud.tulis(c, isi, kotak.centerX(), y + (33 + 15 * i) * dp, 10.5f, Gaya.TEKS, lebar = lebar)
             y = kotak.bottom + 6 * dp
         }
@@ -192,9 +193,9 @@ internal class LukisSandi(
 
         /** Yang akan terjadi bila telik sandi menyusup, untuk tulisan sesudah diperintah. */
         fun tujuan(s: Siasat) = when (s) {
-            Siasat.CURI -> "mencuri emas"
-            Siasat.KACAU -> "mengacaukannya"
-            Siasat.INTIP -> "mengintip kerajaannya"
+            Siasat.CURI -> dwi("mencuri emas", "steal gold")
+            Siasat.KACAU -> dwi("mengacaukannya", "sabotage it")
+            Siasat.INTIP -> dwi("mengintip kerajaannya", "spy on the kingdom")
         }
     }
 }

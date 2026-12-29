@@ -11,12 +11,14 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import id.aon.inti.Bahasa
 import id.aon.inti.Pembaruan
 import id.aon.inti.Permainan
 import id.aon.inti.Tentang
 import id.aon.inti.aturCheat
 import id.aon.inti.cheat
 import id.aon.inti.cheatTersedia
+import id.aon.inti.dwi
 import id.aon.inti.pulihkanSemua
 import java.io.FileNotFoundException
 import java.net.HttpURLConnection
@@ -24,7 +26,7 @@ import java.net.URL
 import kotlin.concurrent.thread
 
 /**
- * Pengaturan, sama di layar awal dan di dalam permainan: audio dan cheat. Pembaruan aplikasi
+ * Pengaturan, sama di layar awal dan di dalam permainan: bahasa, audio, dan cheat. Pembaruan aplikasi
  * (memeriksa, lalu membuka APK rilis uji di browser) dan asal-usul game hanya di layar awal ([diAwal]).
  */
 class Pengaturan(
@@ -33,13 +35,15 @@ class Pengaturan(
     private val diAwal: Boolean,
     private val permainan: () -> Permainan?,
     private val ditutup: () -> Unit = {},
+    /** Bahasa baru sudah dipakai: susun ulang layar di belakangnya, lalu buka lagi pengaturan ini. */
+    private val bahasaBerganti: () -> Unit,
     /** false saat bermain bersama: cheat di satu HP akan membuat permainannya berbeda dari yang lain. */
     private val bolehCheat: Boolean = true,
 ) {
     private companion object {
         const val RILIS = "https://github.com/yourbestregard/Kedatuan/releases/download/uji"
-        const val KREDIT = "Efek suara: rekaman CC0 (Kenney, DJ WoodZ, VCSL, dan kawan-kawan) dan buatan sendiri."
-        const val TANPA_BROWSER = "Tidak ada browser di HP ini."
+        val KREDIT get() = dwi("Efek suara: rekaman CC0 (Kenney, DJ WoodZ, VCSL, dan kawan-kawan) dan buatan sendiri.", "Sound effects: CC0 recordings (Kenney, DJ WoodZ, VCSL, and others) and our own.")
+        val TANPA_BROWSER get() = dwi("Tidak ada browser di HP ini.", "There is no browser on this phone.")
         // Kode cheat permintaan pemilik; bukan rahasia keamanan.
         const val SANDI_CHEAT = "yourbestregard"
         /** Kata sandinya cukup diketik sekali selama game terbuka. */
@@ -51,33 +55,43 @@ class Pengaturan(
         if (Build.VERSION.SDK_INT >= 28) it.longVersionCode else it.versionCode.toLong()
     }
     private var sibuk = false
-    private val panel = Panel(layar, "Pengaturan")
+    private val panel = Panel(layar, dwi("Pengaturan", "Settings"))
     private lateinit var keterangan: TextView
     private lateinit var tombolBaru: Button
 
     fun tampilkan() {
-        panel.bagian("Audio")
+        // Ditulis dalam dua bahasa, supaya ditemukan juga oleh yang tidak mengerti bahasa yang sedang dipakai.
+        panel.bagian("Bahasa / Language")
+        val bahasa = Bahasa.values()
+        panel.deret(panel.isi, bahasa.map { it.nama }, nyala = Bahasa.kini.ordinal, ukuran = 14f) {
+            if (bahasa[it] == Bahasa.kini) return@deret
+            PilihanBahasa(layar).ganti(bahasa[it])
+            panel.tutup()
+            bahasaBerganti()
+        }
+        panel.isi.addView(panel.teks(dwi("Suara para tokohnya tetap berbahasa Indonesia.", "The characters' voices stay in Indonesian."), 12f, Gaya.REDUP))
+        panel.bagian(dwi("Audio", "Audio"))
         panel.isi.addView(panelAudio(layar, panel, suara))
         if (bolehCheat) {
-            panel.bagian("Cheat")
+            panel.bagian(dwi("Cheat", "Cheats"))
             val cheat = LinearLayout(layar).apply { orientation = LinearLayout.VERTICAL }
             panel.isi.addView(cheat)
-            panel.tombol("Buka cheat", wadah = cheat) { bukaCheat(cheat) }
+            panel.tombol(dwi("Buka cheat", "Open cheats"), wadah = cheat) { bukaCheat(cheat) }
         }
         if (diAwal) {
-            panel.bagian("Pembaruan")
+            panel.bagian(dwi("Pembaruan", "Updates"))
             keterangan = panel.teks("", 12f, Gaya.REDUP)
-            keterangan.text = "Versi terpasang: build $terpasang"
+            keterangan.text = dwi("Versi terpasang: build $terpasang", "Installed version: build $terpasang")
             panel.isi.addView(keterangan)
-            tombolBaru = panel.tombol("Periksa pembaruan") { periksa() }
-            panel.bagian("Tentang ${Tentang.NAMA}")
+            tombolBaru = panel.tombol(dwi("Periksa pembaruan", "Check for updates")) { periksa() }
+            panel.bagian(dwi("Tentang ${Tentang.NAMA}", "About ${Tentang.NAMA}"))
             panel.isi.addView(panel.teks(Tentang.asalUsul.joinToString("\n\n")))
-            panel.tombol("Buka repositori bhinneka45") {
+            panel.tombol(dwi("Buka repositori bhinneka45", "Open the bhinneka45 repository")) {
                 if (!bukaAlamat(Tentang.ASAL)) Toast.makeText(layar, TANPA_BROWSER, Toast.LENGTH_SHORT).show()
             }
             panel.isi.addView(panel.teks(KREDIT, 11f, Gaya.REDUP))
         }
-        panel.tombol(if (diAwal) "Tutup" else "Kembali", utama = true) {
+        panel.tombol(if (diAwal) dwi("Tutup", "Close") else dwi("Kembali", "Back"), utama = true) {
             panel.tutup()
             ditutup()
         }
@@ -87,7 +101,7 @@ class Pengaturan(
 
     private fun bukaCheat(wadah: LinearLayout) {
         val p = permainan()
-        if (p == null) Toast.makeText(layar, "Mulai permainan dulu", Toast.LENGTH_SHORT).show()
+        if (p == null) Toast.makeText(layar, dwi("Mulai permainan dulu", "Start a game first"), Toast.LENGTH_SHORT).show()
         else if (cheatTerbuka) menuCheat(wadah, p)
         else mintaSandi(wadah, p)
     }
@@ -95,7 +109,7 @@ class Pengaturan(
     private fun mintaSandi(wadah: LinearLayout, p: Permainan) {
         fun periksa(isian: EditText) {
             if (isian.text.toString().trim() != SANDI_CHEAT) {
-                Toast.makeText(layar, "Kata sandi salah", Toast.LENGTH_SHORT).show()
+                Toast.makeText(layar, dwi("Kata sandi salah", "Wrong password"), Toast.LENGTH_SHORT).show()
                 return
             }
             cheatTerbuka = true
@@ -103,13 +117,13 @@ class Pengaturan(
             menuCheat(wadah, p)
         }
         wadah.removeAllViews()
-        val isian = panel.isian("Kata sandi", "", 40, selesai = ::periksa).apply {
+        val isian = panel.isian(dwi("Kata sandi", "Password"), "", 40, selesai = ::periksa).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             // Jenis isian kata sandi mengganti hurufnya.
             typeface = Huruf.ISI
         }
         wadah.addView(isian)
-        panel.tombol("Masuk", wadah = wadah) { periksa(isian) }
+        panel.tombol(dwi("Masuk", "Enter"), wadah = wadah) { periksa(isian) }
     }
 
     private fun menuCheat(wadah: LinearLayout, p: Permainan) {
@@ -118,9 +132,9 @@ class Pengaturan(
             p.aturCheat(c, it)
             menuCheat(wadah, p)
         }
-        panel.tombol("Pulihkan semua pasukan dan bangunan", wadah = wadah) {
+        panel.tombol(dwi("Pulihkan semua pasukan dan bangunan", "Heal all troops and repair all buildings"), wadah = wadah) {
             val n = p.pulihkanSemua()
-            Toast.makeText(layar, if (n > 0) "$n orang dan bangunan pulih" else "Tidak ada yang terluka atau rusak", Toast.LENGTH_SHORT).show()
+            Toast.makeText(layar, if (n > 0) dwi("$n orang dan bangunan pulih", "$n people and buildings restored") else dwi("Tidak ada yang terluka atau rusak", "Nobody is hurt and nothing is damaged"), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -133,7 +147,7 @@ class Pengaturan(
     }
 
     private fun tulis(pesan: String) {
-        keterangan.text = "Versi terpasang: build $terpasang\n\n$pesan"
+        keterangan.text = dwi("Versi terpasang: build $terpasang\n\n$pesan", "Installed version: build $terpasang\n\n$pesan")
     }
 
     /** Jalankan [kerja] di utas latar; hasilnya diolah di utas tampilan. */
@@ -149,10 +163,10 @@ class Pengaturan(
                 if (layar.isDestroyed) return@runOnUiThread
                 hasil.onSuccess(selesai).onFailure {
                     tulis(
-                        if (it is FileNotFoundException) "Info versi belum tersedia di rilis."
-                        else "Gagal. Periksa koneksi internet, lalu coba lagi.",
+                        if (it is FileNotFoundException) dwi("Info versi belum tersedia di rilis.", "Version information is not available in the release yet.")
+                        else dwi("Gagal. Periksa koneksi internet, lalu coba lagi.", "Failed. Check your internet connection, then try again."),
                     )
-                    tombol("Coba lagi") { periksa() }
+                    tombol(dwi("Coba lagi", "Try again")) { periksa() }
                 }
             }
         }
@@ -164,24 +178,24 @@ class Pengaturan(
         useCaches = false
     }
 
-    private fun periksa(): Unit = latar("Memeriksa...", {
+    private fun periksa(): Unit = latar(dwi("Memeriksa...", "Checking..."), {
         val isi = buka("versi.txt").inputStream.bufferedReader().use { it.readText() }
         val nomor = Pembaruan.nomor(isi) ?: error("versi.txt tidak terbaca")
         // catatan.txt untuk aplikasi lama (id.aon.game): isinya sama, didahului pemberitahuan pindah aplikasi.
-        // Rilis lama tidak punya catatan, jadi kegagalannya diabaikan.
-        nomor to runCatching {
-            buka("perubahan.txt").inputStream.bufferedReader().use { it.readText() }.trim()
-        }.getOrNull()
+        // Rilis lama tidak punya catatan (atau belum punya yang berbahasa Inggris), jadi kegagalannya diabaikan.
+        nomor to listOf(dwi("perubahan.txt", "perubahan_en.txt"), "perubahan.txt").firstNotNullOfOrNull { nama ->
+            runCatching { buka(nama).inputStream.bufferedReader().use { it.readText() }.trim() }.getOrNull()
+        }
     }) { (rilis, baru) ->
         if (Pembaruan.adaBaru(terpasang, rilis)) {
             tulis(
-                "Tersedia build $rilis.\nSetelah terunduh di browser, buka berkasnya untuk memasang." +
+                dwi("Tersedia build $rilis.\nSetelah terunduh di browser, buka berkasnya untuk memasang.", "Build $rilis is available.\nOnce your browser has downloaded it, open the file to install it.") +
                     (baru?.let { "\n\n$it" } ?: ""),
             )
-            tombol("Unduh di browser") { unduh() }
+            tombol(dwi("Unduh di browser", "Download in browser")) { unduh() }
         } else {
-            tulis("Sudah versi terbaru.")
-            tombol("Periksa lagi") { periksa() }
+            tulis(dwi("Sudah versi terbaru.", "You have the latest version."))
+            tombol(dwi("Periksa lagi", "Check again")) { periksa() }
         }
     }
 

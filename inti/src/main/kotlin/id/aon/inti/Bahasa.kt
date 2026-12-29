@@ -25,6 +25,15 @@ enum class Bahasa(val kode: String, val nama: String) {
 /** Teks untuk pemain menurut [Bahasa.kini]. Setiap teks baru ditulis dalam kedua bahasa; `BahasaTest` menagihnya. */
 fun dwi(indonesia: String, inggris: String) = if (Bahasa.kini == Bahasa.INGGRIS) inggris else indonesia
 
+/** Untuk kalimat Inggris saja: `1 villager`, `3 villagers`. */
+fun jamak(n: Int, satu: String) = if (n == 1) "1 $satu" else "$n ${jamakInggris(satu)}"
+
+private fun jamakInggris(satu: String) = when {
+    satu.endsWith("man") -> satu.dropLast(2) + "en"
+    satu.endsWith("y") -> satu.dropLast(1) + "ies"
+    else -> satu + "s"
+}
+
 /**
  * Teks tetap dalam dua bahasa, untuk enum dan daftar yang hanya dibuat sekali. Tulis `"Kayu" en "Wood"`,
  * lalu `val nama by nama` di kelasnya supaya yang membaca `nama` mendapat bahasa yang sedang dipakai.
