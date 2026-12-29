@@ -57,7 +57,7 @@ Rancangan:
 - [ ] Digabung ke `main` atas persetujuan pemilik
 - [ ] Dicoba di HP
 
-## Sedang dikerjakan: mode bangun dan objek terpilih lebih jelas (permintaan pemilik 2026-12-29 22:23)
+## Menunggu persetujuan digabung: mode bangun dan objek terpilih lebih jelas (permintaan pemilik 2026-12-29 22:23)
 **Cabang:** `claude/project-thread-u2j1or`, dari `main`. Perilaku warga menganggur, indikator pekerja, dan pengaturannya dari pesan yang sama dikerjakan di cabang lain yang juga mengubah `TampilanWilayah.kt`, jadi gambar dan hitungan baru di sini ditaruh di berkas sendiri.
 
 Rancangan:
@@ -66,11 +66,11 @@ Rancangan:
 - Garis tepi mengikuti bentuk gambarnya: emas untuk milik sendiri dan alam, merah untuk musuh, biru untuk sekutu. Yang terpilih terus bergaris tepi; yang hanya diketuk (pohon, tambang, lawan, hewan) beberapa detik.
 - Hanya tampilan: simpanan, room, dan server tidak berubah.
 
-- [ ] Hijau dan merah di seluruh area bangun, uji
-- [ ] Tombol ceklis dan silang di samping bangunan, uji
-- [ ] Garis tepi pada yang dipilih dan diketuk, uji
-- [ ] Panduan, petunjuk, README, dan situs dua bahasa; catatan rilis
-- [ ] Dipotret lewat Robolectric, tegak dan mendatar
+- [x] Hijau dan merah di seluruh area bangun, uji
+- [x] Tombol ceklis dan silang di samping bangunan, uji
+- [x] Garis tepi pada yang dipilih dan diketuk, uji
+- [x] Panduan, petunjuk, README, dan situs dua bahasa; catatan rilis
+- [x] Dipotret lewat Robolectric, tegak dan mendatar
 - [ ] APK dirakit di PR
 - [ ] Digabung ke `main`
 - [ ] Dicoba di HP
@@ -1083,6 +1083,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): Mode bangun dan objek terpilih lebih jelas. `Permainan.lahanBangun` menggantikan `petakSah` dan menandai seluruh tanah kota; dengan `Pandangan` hanya petak di layar yang dihitung (sekitar 1 milidetik di komputer untuk 1.681 petak), jadi thread lumbung di luar zona bisa memakainya untuk seluruh peta. Orang yang sedang berjalan tidak dihitung supaya tandanya tidak berkedip, dan orang lawan yang tidak tampak tidak dibocorkan; ceklisnya tetap memakai `bisaBangun`, dan alasannya kini menyebut bila yang menghalangi hanya orang. Warnanya digambar di tanah, di bawah bangunan dan pohon (sempat dicoba di atasnya: seluruh kota tampak kemerahan), sebagai persegi yang digabung, bukan bitmap satu piksel per petak, karena bitmap itu tergambar kabur di batas petaknya. Letak ceklis dan silang di `TombolRancangan`; di garis pagar yang lebar keduanya turun ke bawah garis supaya ujungnya tetap bisa ditarik. Tombol Lepaskan dan Urung milik tuah candi tetap di bawah karena bukan bangunan. Garis tepi (`GarisTepi`, `Siluet`) dibuat sekali per gambar dan perbesaran, dengan jatah 4 milidetik tiap bingkai. 560 uji `inti` lulus; game aslinya dipotret lewat Robolectric, tegak dan mendatar, siang dan malam, dekat dan jauh. Belum dicoba di HP, termasuk kelancarannya.
 - **2026-12-29** (Claude Opus 5.6): Usulan sepuluh unit baru dalam tiga paket ditulis di `RANCANGAN.md`; menunggu pilihan pemilik. Kode tidak berubah. Kuda, tameng, dan bedil diadu di salinan kode, satu pertarungan tiap pasangan; tujuh lainnya belum dicoba karena memerlukan aturan baru.
 - **2026-12-29** (Claude Opus 5.6): PR #31 (tampilan saat HP diputar) digabung atas pilihan pemilik dan terbit sebagai build 323. Diperiksa: `Kedatuan.apk`, salinannya, dan arsip `build-323` sama persis, sertifikat kuncinya sama dengan build 316, `versi.txt` berisi 323, dan `perubahan.txt` serta `perubahan_en.txt` memuat barisnya. Langkah berikutnya: pemilik mencobanya di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Tampilan tetap pas saat HP diputar selagi terbuka. Sebabnya: `MainActivity` tidak dibuat ulang saat diputar, sedangkan lebar jendela `Panel` dihitung dalam piksel dari ukuran layar saat dibuka, dan kabar perputaran ke jendela dialog tidak dijamin Android (dugaan, tidak bisa dipastikan tanpa HP). Sekarang jendelanya selebar layar dan kotaknya diukur di `onMeasure` dari ruang yang ada; `MainActivity.onConfigurationChanged` memanggil `Panel.diputar`. Tinggi jendelanya sengaja `WRAP_CONTENT` (yang setinggi layar meminta semua ruangnya lewat bingkainya), karena jendela yang `MATCH_PARENT` dua arah dianggap layar penuh oleh Android dan bisa memunculkan lagi bilah sistem. Statistik membagi kartunya ke satu atau dua kolom menurut ruang itu. `LayarBersiap` dan `LayarEditor` memeriksa arah layar saat tampil lagi, sebab layar yang sedang tertutup (misalnya room selagi pemilik memilih peta) tidak dikabari. Editor peta tetap memperlihatkan seluruh peta. Panel baru cukup memakai `Panel.tampil`; jangan menghitung ukuran dari `displayMetrics` saat dibuka. Diperiksa di Robolectric dengan letak jendela Android 15: 26 tampilan, dua arah, dua ukuran layar, dengan dan tanpa kabar ke dialognya. Kode lama, di ukuran HP pemilik: Statistik, isian nama, editor peta, dan room yang tertutup selagi diputar selalu berbeda; Cara bermain dan obrolan berbeda bila dialognya tidak dikabari. Di layar 360 dp: 6 dari 9 panel, atau semuanya bila tidak dikabari. Kode baru sama semua, dan di ukuran HP pemilik panel yang baru dibuka tidak berubah sepiksel pun dari build 316. Alatnya di berkas proyek, `alat/robolectric/uji34`. Belum dicoba di HP.
