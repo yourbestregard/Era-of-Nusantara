@@ -16,6 +16,7 @@ import android.widget.TextView
 import id.aon.inti.DaftarKerajaan
 import id.aon.inti.PetaBuatan
 import id.aon.inti.Ubin
+import id.aon.inti.dwi
 
 /** Gambar peta buatan dari atas, satu piksel tiap petak: untuk daftar peta, layar persiapan, dan editor. */
 object LukisanPeta {
@@ -70,7 +71,7 @@ class PetaTitik(konteks: Context, private val tinggiMaks: Int = 360, private val
                 t.x + 0.5f, t.y + 0.5f, k.kode?.let { k.nama ?: DaftarKerajaan.nama(it) } ?: "", k.kode?.let { RupaKerajaan.dari(it).warna } ?: BEBAS, k.peran, i + 1,
             )
         }
-        contentDescription = "Peta ${p.judul} dengan ${p.titik.size} titik muncul"
+        contentDescription = dwi("Peta ${p.judul} dengan ${p.titik.size} titik muncul", "Map ${p.sebutan} with ${p.titik.size} starting points")
         invalidate()
     }
 

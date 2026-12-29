@@ -15,13 +15,14 @@ import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
+import id.aon.inti.dwi
 import id.aon.inti.jaringan.Obrolan
 import id.aon.inti.jaringan.Ucapan
 
 /** Jendela obrolan room, sama sebelum dan selama bermain. Permainannya tetap berjalan di belakangnya. */
 class PanelObrolan(private val layar: Activity, private val bersama: Bersama, private val ditutup: () -> Unit) {
-    private val panel = Panel(layar, "Obrolan")
-    private val isian: EditText = panel.isian("Tulis pesan", "", Obrolan.PANJANG, EditorInfo.IME_ACTION_SEND) { kirim(it.text.toString()) }
+    private val panel = Panel(layar, dwi("Obrolan", "Chat"))
+    private val isian: EditText = panel.isian(dwi("Tulis pesan", "Write a message"), "", Obrolan.PANJANG, EditorInfo.IME_ACTION_SEND) { kirim(it.text.toString()) }
 
     fun tampilkan() {
         panel.kaki.orientation = LinearLayout.VERTICAL
@@ -35,8 +36,8 @@ class PanelObrolan(private val layar: Activity, private val bersama: Bersama, pr
         panel.kaki.addView(geser, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         val tulis = LinearLayout(layar).apply { gravity = Gravity.CENTER_VERTICAL }
         tulis.addView(isian, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        panel.kecil(tulis, "Kirim", 72, utama = true) { kirim(isian.text.toString()) }
-        panel.kecil(tulis, "Tutup", 72) { panel.tutup() }
+        panel.kecil(tulis, dwi("Kirim", "Send"), 72, utama = true) { kirim(isian.text.toString()) }
+        panel.kecil(tulis, dwi("Tutup", "Close"), 72) { panel.tutup() }
         panel.kaki.addView(tulis, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = panel.px(8) })
         panel.dialog.setOnDismissListener {
             bersama.obrolanDibaca()
@@ -59,16 +60,16 @@ class PanelObrolan(private val layar: Activity, private val bersama: Bersama, pr
 
     private fun kirim(isi: String) {
         if (isi.isBlank()) return
-        if (!bersama.tersambung) { panel.judul.text = "Obrolan (terputus)"; return }
+        if (!bersama.tersambung) { panel.judul.text = dwi("Obrolan (terputus)", "Chat (disconnected)"); return }
         bersama.server?.ucapkan(isi)
         isian.setText("")
     }
 
     /** Tampilkan ucapan terbaru; semuanya dianggap sudah dibaca. */
     fun segarkan() {
-        panel.judul.text = if (bersama.tersambung) "Obrolan" else "Obrolan (terputus)"
+        panel.judul.text = if (bersama.tersambung) dwi("Obrolan", "Chat") else dwi("Obrolan (terputus)", "Chat (disconnected)")
         panel.isi.removeAllViews()
-        if (bersama.obrolan.isi.isEmpty()) panel.isi.addView(panel.teks("Belum ada pesan.", 13f, Gaya.REDUP).apply {
+        if (bersama.obrolan.isi.isEmpty()) panel.isi.addView(panel.teks(dwi("Belum ada pesan.", "No messages yet."), 13f, Gaya.REDUP).apply {
             gravity = Gravity.CENTER
             setPadding(0, panel.px(24), 0, 0)
         }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
@@ -86,7 +87,7 @@ class PanelObrolan(private val layar: Activity, private val bersama: Bersama, pr
     private fun tambah(u: Ucapan, berturut: Boolean) {
         val px = panel::px
         if (u.kabar) {
-            panel.isi.addView(panel.teks(u.isi, 12f, Gaya.REDUP).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = px(8) })
+            panel.isi.addView(panel.teks(u.tampil, 12f, Gaya.REDUP).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = px(8) })
             return
         }
         val saya = u.dari == bersama.ruang?.saya
@@ -98,7 +99,7 @@ class PanelObrolan(private val layar: Activity, private val bersama: Bersama, pr
         if (!berturut) {
             val kepala = LinearLayout(layar).apply { gravity = Gravity.CENTER_VERTICAL }
             if (u.kerajaan.isNotEmpty()) kepala.addView(panel.bulatan(RupaKerajaan.dari(u.kerajaan).warna), LinearLayout.LayoutParams(px(10), px(10)).apply { marginEnd = px(6) })
-            kepala.addView(panel.teks((if (saya) "Kamu" else u.nama) + if (u.penonton) " · penonton" else "", 12f, Gaya.AKSEN, tebal = true))
+            kepala.addView(panel.teks((if (saya) dwi("Kamu", "You") else u.nama) + if (u.penonton) dwi(" · penonton", " · spectator") else "", 12f, Gaya.AKSEN, tebal = true))
             balon.addView(kepala)
         }
         balon.addView(panel.teks(u.isi, 14.5f))

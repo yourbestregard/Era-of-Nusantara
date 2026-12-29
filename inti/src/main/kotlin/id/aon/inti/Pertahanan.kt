@@ -83,11 +83,11 @@ internal class Pertahanan(private val p: Permainan) {
     }
 
     fun alasan(s: Pihak, r: RencanaPagar): String? = when {
-        r.ruas.isEmpty() -> r.sebabTerpotong ?: "Tidak bisa dibangun di sini"
-        s.zaman < r.jenis.zaman -> "Perlu Zaman ${r.jenis.zaman.nama}"
+        r.ruas.isEmpty() -> r.sebabTerpotong ?: dwi("Tidak bisa dibangun di sini", "Cannot be built here")
+        s.zaman < r.jenis.zaman -> dwi("Perlu Zaman ${r.jenis.zaman.nama}", "Needs the ${r.jenis.zaman.nama} Age")
         p.gratis(s) -> null
-        p.punya(s, Sumber.KAYU) < r.kayu -> "Kayu kurang (perlu ${r.kayu})"
-        p.punya(s, Sumber.BATU) < r.batu -> "Batu kurang (perlu ${r.batu})"
+        p.punya(s, Sumber.KAYU) < r.kayu -> dwi("Kayu kurang (perlu ${r.kayu})", "Not enough wood (need ${r.kayu})")
+        p.punya(s, Sumber.BATU) < r.batu -> dwi("Batu kurang (perlu ${r.batu})", "Not enough stone (need ${r.batu})")
         else -> null
     }
 

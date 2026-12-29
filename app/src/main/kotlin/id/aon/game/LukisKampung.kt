@@ -7,6 +7,7 @@ import id.aon.inti.JenisBangunan
 import id.aon.inti.KameraIso
 import id.aon.inti.Kampung
 import id.aon.inti.Permainan
+import id.aon.inti.dwi
 import id.aon.inti.kampung
 import id.aon.inti.terlihat
 import kotlin.math.abs
@@ -117,9 +118,9 @@ internal class LukisKampung(
             c.drawCircle(kiri, y - 4.5f * dp, 4 * dp, lukis.cat)
             teks(k.letak.nama, x, y, if (k.pemegang == permainan.sudut) Color.rgb(255, 230, 120) else Color.WHITE)
             y -= 24 * dp
-            if (k.bentrok) teks("Diperebutkan", x, y + 6 * dp, Color.rgb(255, 150, 120))
+            if (k.bentrok) teks(dwi("Diperebutkan", "Contested"), x, y + 6 * dp, Color.rgb(255, 150, 120))
             else if (k.perebut >= 0) bilah(x, y, k.kemajuan, rupa[k.perebut].warna)
-            else k.sisaUtusan(permainan.sudut)?.let { teks("Utusan ${it.toInt() + 1} dtk", x, y + 6 * dp, Gaya.TEKS) }
+            else k.sisaUtusan(permainan.sudut)?.let { teks(dwi("Utusan ${it.toInt() + 1} dtk", "Envoy ${it.toInt() + 1} s"), x, y + 6 * dp, Gaya.TEKS) }
         }
     }
 

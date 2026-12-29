@@ -18,6 +18,7 @@ import id.aon.inti.kampung
 import id.aon.inti.pemilikTampak
 import id.aon.inti.tampak
 import id.aon.inti.tanpaKabut
+import id.aon.inti.dwi
 
 /**
  * Peta kecil daerah di sekitar kamera, searah dengan tampilan utama: medan, sumber daya, bangunan,
@@ -222,7 +223,7 @@ class Minimap(private val permainan: Permainan, private val rupa: List<RupaKeraj
         lukis.tulisan.textSize = 13 * dp
         lukis.tulisan.typeface = Huruf.TEBAL
         lukis.tulisan.color = Gaya.TEKS
-        c.drawText("Peta", tombolPeta.centerX(), tombolPeta.centerY() + 4.5f * dp, lukis.tulisan)
+        c.drawText(dwi("Peta", "Map"), tombolPeta.centerX(), tombolPeta.centerY() + 4.5f * dp, lukis.tulisan)
         lukis.tulisan.typeface = Huruf.ISI
     }
 

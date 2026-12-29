@@ -6,6 +6,7 @@ import android.os.Looper
 import android.util.LruCache
 import id.aon.inti.GudangPeta
 import id.aon.inti.PetaBuatan
+import id.aon.inti.dwi
 import id.aon.inti.jaringan.LayananPeta
 import java.io.File
 import java.util.concurrent.Executors
@@ -35,7 +36,7 @@ class KoleksiPeta(konteks: Context) {
             val hasil = kerja(layanan)
             utas.post { jadi(hasil) }
         } catch (e: LayananPeta.Gagal) {
-            utas.post { gagal(e.message ?: "Gagal") }
+            utas.post { gagal(e.message ?: dwi("Gagal", "Failed")) }
         }
     }
 

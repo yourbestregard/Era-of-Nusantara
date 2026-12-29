@@ -10,7 +10,10 @@ import android.graphics.RectF
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowInsets
+import id.aon.inti.Dwi
 import id.aon.inti.Tentang
+import id.aon.inti.dwi
+import id.aon.inti.en
 
 /**
  * Layar awal: naskah lontar berisi nama game, peta Nusantara, dan jung yang digores, lalu tombolnya.
@@ -36,7 +39,14 @@ class LayarAwal(
     private val tombolLanjut = RectF()
     private val tombolBaru = RectF()
     /** Sebaris di bawah kedua tombol besar. */
-    private val tombolKecil = listOf(Triple(RectF(), "Cara bermain", panduan), Triple(RectF(), "Peta buatan", daftarPeta), Triple(RectF(), "Pengaturan", pengaturan))
+    private val tombolKecil = listOf(
+        Kecil("Cara bermain" en "How to play", aksi = panduan),
+        Kecil("Peta buatan" en "Custom maps", aksi = daftarPeta),
+        // Pilihan bahasa ada di dalamnya, jadi disebut dalam bahasa yang satunya.
+        Kecil("Pengaturan" en "Settings", "Language" en "Bahasa", pengaturan),
+    )
+
+    private class Kecil(val judul: Dwi, val bawah: Dwi? = null, val aksi: () -> Unit) { val kotak = RectF() }
     private var atasAman = 0f
 
     /** Keterangan permainan yang bisa dilanjutkan; null bila tidak ada. */
@@ -59,7 +69,7 @@ class LayarAwal(
         if (e.actionMasked != MotionEvent.ACTION_UP) return true
         if (lanjutan != null && tombolLanjut.contains(e.x, e.y)) lanjutkan()
         else if (tombolBaru.contains(e.x, e.y)) baru()
-        else tombolKecil.firstOrNull { it.first.contains(e.x, e.y) }?.third?.invoke()
+        else tombolKecil.firstOrNull { it.kotak.contains(e.x, e.y) }?.aksi?.invoke()
         return true
     }
 
@@ -124,7 +134,7 @@ class LayarAwal(
             akhir--
             val baris = duaBaris(keterangan, 16f, lebar)
             val y = tengah(akhir) - (baris.size - 1) * 10 * dp
-            hud.tulis(c, "Permainan terakhir", x, y - 6 * dp, 13f, Gaya.REDUP, lebar = lebar)
+            hud.tulis(c, dwi("Permainan terakhir", "Last game"), x, y - 6 * dp, 13f, Gaya.REDUP, lebar = lebar)
             for ((i, t) in baris.withIndex()) hud.tulis(c, t, x, y + (13 + 19 * i) * dp, 16f, Gaya.TEKS, lebar = lebar)
         }
         if (akhir - berikut >= 2) {
@@ -147,22 +157,24 @@ class LayarAwal(
         val satu = (kanan - kiri - CELAH * dp * (tombolKecil.size - 1)) / tombolKecil.size
         var y = bawah - tinggiKecil()
         for ((i, t) in tombolKecil.withIndex()) {
-            val (r, judul) = t
+            val r = t.kotak
             r.set(kiri + i * (satu + CELAH * dp), y, kiri + i * (satu + CELAH * dp) + satu, bawah)
             // Panduan ditonjolkan selama belum pernah bermain.
             Gaya.panel(c, lukis.cat, r, dp, if (i == 0 && lanjutan == null) Gaya.TOMBOL else Gaya.PANEL)
-            hud.tulis(c, judul, r.centerX(), r.centerY() + 5.5f * dp, 16f, Gaya.TEKS, lebar = r.width() - 12 * dp, tebal = true)
+            val naik = if (t.bawah == null) 0f else 7 * dp
+            hud.tulis(c, t.judul.teks, r.centerX(), r.centerY() + 5.5f * dp - naik, 16f, Gaya.TEKS, lebar = r.width() - 12 * dp, tebal = true)
+            t.bawah?.let { hud.tulis(c, it.teks, r.centerX(), r.centerY() + 15 * dp, 12f, Gaya.REDUP, lebar = r.width() - 12 * dp) }
         }
         y -= CELAH * dp
         tombolBaru.set(kiri, y - tinggi, kanan, y)
-        besar(c, tombolBaru, if (lanjutan == null) "Main" else "Permainan baru", null, Gaya.UTAMA)
+        besar(c, tombolBaru, if (lanjutan == null) dwi("Main", "Play") else dwi("Permainan baru", "New game"), null, Gaya.UTAMA)
         val lama = lanjutan ?: run {
             tombolLanjut.setEmpty()
             return tombolBaru.top
         }
         y = tombolBaru.top - CELAH * dp
         tombolLanjut.set(kiri, y - tinggi, kanan, y)
-        besar(c, tombolLanjut, "Lanjutkan permainan", lama.takeIf { keterangan }, Gaya.PANEL)
+        besar(c, tombolLanjut, dwi("Lanjutkan permainan", "Continue game"), lama.takeIf { keterangan }, Gaya.PANEL)
         return tombolLanjut.top
     }
 
@@ -182,7 +194,7 @@ class LayarAwal(
     }
 
     private companion object {
-        const val SEMBOYAN = "Dua puluh satu kerajaan, satu Nusantara"
+        val SEMBOYAN get() = dwi("Dua puluh satu kerajaan, satu Nusantara", "Twenty-one kingdoms, one Nusantara")
         /** Celah antarbilah dan antartombol, dalam dp. */
         const val CELAH = 7
     }

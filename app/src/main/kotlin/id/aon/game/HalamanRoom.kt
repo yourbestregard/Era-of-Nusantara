@@ -20,6 +20,7 @@ import id.aon.inti.Kesulitan
 import id.aon.inti.Persiapan
 import id.aon.inti.PetaBuatan
 import id.aon.inti.Tim
+import id.aon.inti.dwi
 import id.aon.inti.jaringan.AturanRoom
 import id.aon.inti.jaringan.IsiRuang
 import id.aon.inti.jaringan.Izin
@@ -79,7 +80,7 @@ class HalamanRoom(
     init {
         // Bentuknya sama dengan titik di peta: berlubang, penuh, dan kelabu.
         tanda.text = SpannableStringBuilder().apply {
-            for ((bentuk, warna, arti) in listOf(Triple("◉", TITIK_IKUT, "boleh dipilih"), Triple("●", TITIK_IKUT, "dimainkan"), Triple("●", TITIK_KOSONG, "tidak ikut"))) {
+            for ((bentuk, warna, arti) in listOf(Triple("◉", TITIK_IKUT, dwi("boleh dipilih", "open")), Triple("●", TITIK_IKUT, dwi("dimainkan", "played")), Triple("●", TITIK_KOSONG, dwi("tidak ikut", "not playing")))) {
                 append(if (isEmpty()) "" else "     ")
                 val awal = length
                 append(bentuk, ForegroundColorSpan(warna), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
@@ -91,12 +92,12 @@ class HalamanRoom(
     }
 
     private fun bawahJudul() = when {
-        !bersama.tersambung -> "Terputus, menyambung lagi…"
-        r.akuTuan -> "Kamu pemilik room ini"
-        else -> "Pemilik: ${r.orang.firstOrNull { it.id == r.tuan }?.nama ?: ""}"
+        !bersama.tersambung -> dwi("Terputus, menyambung lagi…", "Disconnected, reconnecting…")
+        r.akuTuan -> dwi("Kamu pemilik room ini", "You are the host of this room")
+        else -> dwi("Pemilik: ${r.orang.firstOrNull { it.id == r.tuan }?.nama ?: ""}", "Host: ${r.orang.firstOrNull { it.id == r.tuan }?.nama ?: ""}")
     }
 
-    override fun kepala() = kepala("‹ Keluar", r.nama, bawahJudul()) { keluar() }
+    override fun kepala() = kepala(dwi("‹ Keluar", "‹ Leave"), r.nama, bawahJudul()) { keluar() }
     override fun satuKolom() = emptyList<View>() to listOf<View>(bingkai, rincian, orang, cepat, daftar, aturan)
     override fun duaKolom() = listOf<View>(bingkai, rincian, cepat, aturan) to listOf<View>(orang, daftar)
 
@@ -144,11 +145,11 @@ class HalamanRoom(
         tempat.removeAllViews()
         // Server lama hanya mengenal Nusantara, jadi tidak ada yang bisa dipilih.
         if (r.kenalPeta) tempat.addView(kartuPeta(
-            isi, p?.judul ?: "Nusantara",
+            isi, p?.sebutan ?: "Nusantara",
             when {
                 p == null || isi != null -> keteranganPeta(isi)
-                gagalUnduh -> "Gagal mengunduh petanya. Ketuk di sini untuk mencoba lagi."
-                else -> "Oleh ${p.pembuat} · sedang diunduh…"
+                gagalUnduh -> dwi("Gagal mengunduh petanya. Ketuk di sini untuk mencoba lagi.", "The map could not be downloaded. Tap here to try again.")
+                else -> dwi("Oleh ${p.pembuat} · sedang diunduh…", "By ${p.pembuat} · downloading…")
             },
             gantiPeta.takeIf { r.akuTuan },
         ).apply { if (gagalUnduh) setOnClickListener { diunduh = ""; segarkan() } })
@@ -172,11 +173,11 @@ class HalamanRoom(
         val lihat = kursi(dilihat)
         return when {
             aku.penonton && !r.akuTuan -> ""
-            r.akuTuan && lihat?.bot == true -> "Ketuk titik untuk menaruh bot ${DaftarKerajaan.nama(dilihat)}"
-            ku == null && !aku.penonton -> "Pilih kerajaanmu, lalu ketuk titik munculnya di peta"
+            r.akuTuan && lihat?.bot == true -> dwi("Ketuk titik untuk menaruh bot ${DaftarKerajaan.nama(dilihat)}", "Tap a point to place the ${DaftarKerajaan.nama(dilihat)} bot")
+            ku == null && !aku.penonton -> dwi("Pilih kerajaanmu, lalu ketuk titik munculnya di peta", "Choose your kingdom, then tap its starting point on the map")
             ku == null -> ""
-            ku.titik < 0 -> "Ketuk titik di peta tempat ${DaftarKerajaan.nama(ku.kerajaan)} muncul"
-            else -> "Kamu muncul di titik ${ku.titik + 1}. Ketuk titik kosong untuk pindah."
+            ku.titik < 0 -> dwi("Ketuk titik di peta tempat ${DaftarKerajaan.nama(ku.kerajaan)} muncul", "Tap a point on the map where ${DaftarKerajaan.nama(ku.kerajaan)} starts")
+            else -> dwi("Kamu muncul di titik ${ku.titik + 1}. Ketuk titik kosong untuk pindah.", "You start at point ${ku.titik + 1}. Tap an empty point to move.")
         }
     }
 
@@ -187,7 +188,7 @@ class HalamanRoom(
             r.akuTuan && lihat?.bot == true && di?.orang ?: 0 == 0 -> server?.pilihTitik(n, dilihat)
             di != null && di.orang != r.saya && !(di.bot && r.kursiku != null) -> lihat(di.kerajaan)
             r.kursiku != null -> server?.pilihTitik(n)
-            else -> kabar("Pilih kerajaanmu dulu")
+            else -> kabar(dwi("Pilih kerajaanmu dulu", "Choose your kingdom first"))
         }
     }
 
@@ -205,9 +206,9 @@ class HalamanRoom(
 
     private fun tampilkanBerjalan() {
         removeAllViews()
-        pasangKepala(kepala("‹ Keluar", r.nama, "Permainan sedang berjalan") { keluar() })
+        pasangKepala(kepala(dwi("‹ Keluar", "‹ Leave"), r.nama, dwi("Permainan sedang berjalan", "The game is in progress")) { keluar() })
         addView(
-            alat.teks(if (bersama.memuat) "Menyiapkan peta…" else "Menunggu permainan selesai di HP pemain lain…", 16f, Gaya.TERANG).apply { gravity = Gravity.CENTER },
+            alat.teks(if (bersama.memuat) dwi("Menyiapkan peta…", "Preparing the map…") else dwi("Menunggu permainan selesai di HP pemain lain…", "Waiting for the game to finish on the other players' phones…"), 16f, Gaya.TERANG).apply { gravity = Gravity.CENTER },
             LayoutParams(MATCH_PARENT, 0, 1f),
         )
     }
@@ -270,18 +271,18 @@ class HalamanRoom(
         val izin = AturanRoom.izin(r.kursi, dilihat)
         val pemakai = k?.let { r.orangDi(it) }
         val keadaan = when {
-            pemakai?.id == r.saya -> "Kerajaan ini kamu mainkan."
-            pemakai != null -> "Dimainkan ${pemakai.nama}."
-            izin == Izin.BOT -> "Dimainkan bot, tingkat ${AturanRoom.tingkat(k!!.tingkat).nama}."
-            izin == Izin.TERBUKA -> "Boleh dipilih pemain, belum ada yang mengambil."
-            else -> "Tidak ikut bermain."
+            pemakai?.id == r.saya -> dwi("Kerajaan ini kamu mainkan.", "You are playing this kingdom.")
+            pemakai != null -> dwi("Dimainkan ${pemakai.nama}.", "Played by ${pemakai.nama}.")
+            izin == Izin.BOT -> dwi("Dimainkan bot, tingkat ${AturanRoom.tingkat(k!!.tingkat).nama}.", "Played by a bot, ${AturanRoom.tingkat(k!!.tingkat).nama} difficulty.")
+            izin == Izin.TERBUKA -> dwi("Boleh dipilih pemain, belum ada yang mengambil.", "Open to players, nobody has taken it yet.")
+            else -> dwi("Tidak ikut bermain.", "Not playing.")
         }
         val barisKeadaan = LinearLayout(layar).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(0, px(8), 0, 0) }
         barisKeadaan.addView(alat.teks(keadaan, 13f, Gaya.AKSEN, tebal = true), LayoutParams(0, WRAP_CONTENT, 1f))
         if (k != null) tandaTim(barisKeadaan, dilihat, 84)
         kotak.addView(barisKeadaan)
         if (pemakai != null) return
-        if (!aku.penonton && (r.akuTuan || izin == Izin.TERBUKA)) alat.tombol("Mainkan kerajaan ini", utama = true, wadah = kotak) { mainkan(dilihat) }
+        if (!aku.penonton && (r.akuTuan || izin == Izin.TERBUKA)) alat.tombol(dwi("Mainkan kerajaan ini", "Play this kingdom"), utama = true, wadah = kotak) { mainkan(dilihat) }
         if (!r.akuTuan) return
         val semua = Izin.values()
         alat.deret(kotak, semua.map { it.nama }, nyala = izin.ordinal) { if (semua[it] != izin) atur(dilihat, semua[it]) }
@@ -296,24 +297,24 @@ class HalamanRoom(
         orang.removeAllViews()
         val kepala = LinearLayout(layar).apply { gravity = Gravity.BOTTOM }
         val judul = wadah()
-        alat.bagian("Pemain (${r.pemain.size} dari ${r.slot} slot)", judul)
+        alat.bagian(dwi("Pemain (${r.pemain.size} dari ${r.slot} slot)", "Players (${r.pemain.size} of ${r.slot} slots)"), judul)
         kepala.addView(judul, LayoutParams(0, WRAP_CONTENT, 1f))
         if (r.akuTuan) {
-            kepala.addView(alat.teks("Slot", 12f, Gaya.REDUP).apply { setPadding(0, 0, 0, px(8)) })
-            alat.kecil(kepala, "−", 40, nyala = r.slot > maxOf(1, r.pemain.size)) { server?.aturSlot(r.slot - 1) }.contentDescription = "Kurangi slot pemain"
-            alat.kecil(kepala, "+", 40, nyala = r.slot < DaftarKerajaan.MAKS_PESERTA) { server?.aturSlot(r.slot + 1) }.contentDescription = "Tambah slot pemain"
+            kepala.addView(alat.teks(dwi("Slot", "Slots"), 12f, Gaya.REDUP).apply { setPadding(0, 0, 0, px(8)) })
+            alat.kecil(kepala, "−", 40, nyala = r.slot > maxOf(1, r.pemain.size)) { server?.aturSlot(r.slot - 1) }.contentDescription = dwi("Kurangi slot pemain", "Remove a player slot")
+            alat.kecil(kepala, "+", 40, nyala = r.slot < DaftarKerajaan.MAKS_PESERTA) { server?.aturSlot(r.slot + 1) }.contentDescription = dwi("Tambah slot pemain", "Add a player slot")
         }
         orang.addView(kepala, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = px(8) })
         for (o in r.pemain) kartuPemain(o)
         for (i in 0 until minOf(r.slotKosong, SLOT_TAMPAK)) kartuSlot(if (i == SLOT_TAMPAK - 1) r.slotKosong - i else 1, pertama = i == 0)
 
-        alat.bagian("Penonton (${r.penonton.size})", orang)
+        alat.bagian(dwi("Penonton (${r.penonton.size})", "Spectators (${r.penonton.size})"), orang)
         for (o in r.penonton) {
-            val b = barisOrang(o, "Menonton" + if (o.id == r.tuan) " · pemilik room" else "")
+            val b = barisOrang(o, dwi("Menonton", "Watching") + if (o.id == r.tuan) dwi(" · pemilik room", " · host") else "")
             if (o.id != r.saya) tombolKeluarkan(b, o)
         }
-        if (!aku.penonton) alat.tombol("Pindah menjadi penonton", wadah = orang) { server?.gantiPeran(penonton = true) }
-        else if (r.slotKosong == 0) orang.addView(alat.teks("Slot pemain sudah penuh, jadi kamu menonton dulu.", 12f, Gaya.REDUP).apply { setPadding(0, px(6), 0, 0) })
+        if (!aku.penonton) alat.tombol(dwi("Pindah menjadi penonton", "Become a spectator"), wadah = orang) { server?.gantiPeran(penonton = true) }
+        else if (r.slotKosong == 0) orang.addView(alat.teks(dwi("Slot pemain sudah penuh, jadi kamu menonton dulu.", "All player slots are taken, so you are watching for now."), 12f, Gaya.REDUP).apply { setPadding(0, px(6), 0, 0) })
     }
 
     /** Lencana, nama, dan keterangan; sisanya ditambahkan pemanggil di kanan. */
@@ -326,7 +327,7 @@ class HalamanRoom(
         }
         b.addView(alat.lencanaHuruf(o.nama, kode?.let { RupaKerajaan.dari(it).warna }), LayoutParams(px(36), px(36)).apply { marginEnd = px(10) })
         val nama = wadah()
-        nama.addView(alat.teks(o.nama + if (o.id == r.saya) " (kamu)" else "", 15f, tebal = true))
+        nama.addView(alat.teks(o.nama + if (o.id == r.saya) dwi(" (kamu)", " (you)") else "", 15f, tebal = true))
         nama.addView(alat.teks(bawah, 12f, Gaya.REDUP))
         b.addView(nama, LayoutParams(0, WRAP_CONTENT, 1f))
         orang.addView(b, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = px(6) })
@@ -335,12 +336,12 @@ class HalamanRoom(
 
     private fun kartuPemain(o: Orang) {
         val kode = r.kursiDari(o)?.kerajaan
-        val b = barisOrang(o, listOfNotNull("Pemilik room".takeIf { o.id == r.tuan }, kode?.let(DaftarKerajaan::nama) ?: "Belum memilih kerajaan").joinToString(" · "))
+        val b = barisOrang(o, listOfNotNull(dwi("Pemilik room", "Host").takeIf { o.id == r.tuan }, kode?.let(DaftarKerajaan::nama) ?: dwi("Belum memilih kerajaan", "No kingdom chosen yet")).joinToString(" · "))
         b.addView(when {
-            !o.hadir -> alat.cap("Terputus", TERPUTUS)
-            o.id == r.tuan -> alat.cap("Pemilik", PEMILIK)
-            o.siap -> alat.cap("Siap", Perabot.SIAP)
-            else -> alat.cap(if (kode == null) "Memilih" else "Belum siap", BELUM)
+            !o.hadir -> alat.cap(dwi("Terputus", "Disconnected"), TERPUTUS)
+            o.id == r.tuan -> alat.cap(dwi("Pemilik", "Host"), PEMILIK)
+            o.siap -> alat.cap(dwi("Siap", "Ready"), Perabot.SIAP)
+            else -> alat.cap(if (kode == null) dwi("Memilih", "Choosing") else dwi("Belum siap", "Not ready"), BELUM)
         })
         if (o.id != r.saya) tombolKeluarkan(b, o)
     }
@@ -348,12 +349,12 @@ class HalamanRoom(
     private fun tombolKeluarkan(b: LinearLayout, o: Orang) {
         if (!r.akuTuan) return
         alat.kecil(b, "✕", 36) {
-            val panel = Panel(layar, "Keluarkan ${o.nama}?")
-            panel.isi.addView(panel.teks("${o.nama} tidak bisa masuk lagi ke room ini."))
-            panel.tombol("Keluarkan", utama = true) { server?.keluarkan(o.id); panel.tutup() }
-            panel.tombol("Batal") { panel.tutup() }
+            val panel = Panel(layar, dwi("Keluarkan ${o.nama}?", "Remove ${o.nama}?"))
+            panel.isi.addView(panel.teks(dwi("${o.nama} tidak bisa masuk lagi ke room ini.", "${o.nama} will not be able to join this room again.")))
+            panel.tombol(dwi("Keluarkan", "Remove"), utama = true) { server?.keluarkan(o.id); panel.tutup() }
+            panel.tombol(dwi("Batal", "Cancel")) { panel.tutup() }
             panel.tampil()
-        }.contentDescription = "Keluarkan ${o.nama}"
+        }.contentDescription = dwi("Keluarkan ${o.nama}", "Remove ${o.nama}")
     }
 
     /** Slot pemain yang masih kosong; penonton bisa mengisinya. */
@@ -364,9 +365,9 @@ class HalamanRoom(
             minimumHeight = px(46)
             setPadding(px(14), px(4), px(10), px(4))
         }
-        b.addView(alat.teks(if (banyak > 1) "$banyak slot kosong" else "Slot kosong", 14f, Gaya.REDUP), LayoutParams(0, WRAP_CONTENT, 1f))
-        if (aku.penonton && pertama) alat.kecil(b, "Isi slot ini", 104, utama = true) { server?.gantiPeran(penonton = false) }
-        else b.addView(alat.teks("Menunggu pemain", 12f, Gaya.REDUP))
+        b.addView(alat.teks(if (banyak > 1) dwi("$banyak slot kosong", "$banyak empty slots") else dwi("Slot kosong", "Empty slot"), 14f, Gaya.REDUP), LayoutParams(0, WRAP_CONTENT, 1f))
+        if (aku.penonton && pertama) alat.kecil(b, dwi("Isi slot ini", "Take this slot"), 104, utama = true) { server?.gantiPeran(penonton = false) }
+        else b.addView(alat.teks(dwi("Menunggu pemain", "Waiting for a player"), 12f, Gaya.REDUP))
         orang.addView(b, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = px(6) })
     }
 
@@ -375,20 +376,20 @@ class HalamanRoom(
     private fun isiCepat() {
         cepat.removeAllViews()
         if (!r.akuTuan) return
-        alat.bagian("Kerajaan yang boleh dipilih pemain", cepat)
+        alat.bagian(dwi("Kerajaan yang boleh dipilih pemain", "Kingdoms players may choose"), cepat)
         val acuan = r.kursiku?.kerajaan ?: dilihat
         val titik = r.peta?.titik
-        if (titik != null) alat.deret(cepat, listOf("Semua kerajaan", "Tutup yang kosong"), ukuran = 12f) {
+        if (titik != null) alat.deret(cepat, listOf(dwi("Semua kerajaan", "All kingdoms"), dwi("Tutup yang kosong", "Close empty ones")), ukuran = 12f) {
             server?.ubah(AturanRoom.bukaHanya(r.kursi, if (it == 0) DaftarKerajaan.semua.map { p -> p.kode }.toSet() else emptySet()))
-        } else alat.deret(cepat, listOf("Sepulau", "Semua kerajaan", "Tutup yang kosong"), ukuran = 12f) {
+        } else alat.deret(cepat, listOf(dwi("Sepulau", "Same island"), dwi("Semua kerajaan", "All kingdoms"), dwi("Tutup yang kosong", "Close empty ones")), ukuran = 12f) {
             server?.ubah(AturanRoom.bukaHanya(r.kursi, when (it) {
                 0 -> Persiapan.sepulau(acuan).toSet() + acuan
                 1 -> DaftarKerajaan.semua.map { p -> p.kode }.toSet()
                 else -> emptySet()
             }))
         }
-        alat.bagian("Bot", cepat)
-        alat.deret(cepat, listOf(if (titik == null) "Isi sisanya dengan bot" else "Isi titik sisanya dengan bot", "Tanpa bot"), ukuran = 12f) {
+        alat.bagian(dwi("Bot", "Bots"), cepat)
+        alat.deret(cepat, listOf(if (titik == null) dwi("Isi sisanya dengan bot", "Fill the rest with bots") else dwi("Isi titik sisanya dengan bot", "Fill remaining points with bots"), dwi("Tanpa bot", "No bots")), ukuran = 12f) {
             server?.ubah(when {
                 it == 1 -> AturanRoom.tanpaBot(r.kursi)
                 titik == null -> AturanRoom.sisanyaBot(r.kursi, r.slot, acuan, tingkat)
@@ -405,8 +406,8 @@ class HalamanRoom(
             }
         }
         if (adaTim && r.kursi.size > 1) {
-            alat.bagian("Tim", cepat)
-            alat.deret(cepat, listOf("Semua netral", "Dua tim", "Pemain lawan bot"), ukuran = 12f) {
+            alat.bagian(dwi("Tim", "Teams"), cepat)
+            alat.deret(cepat, listOf(dwi("Semua netral", "All neutral"), dwi("Dua tim", "Two teams"), dwi("Pemain lawan bot", "Players vs bots")), ukuran = 12f) {
                 aturTim(when (it) {
                     0 -> AturanRoom.semuaNetral()
                     1 -> AturanRoom.duaTim(r.kursi)
@@ -415,13 +416,13 @@ class HalamanRoom(
             }
             cepat.addView(alat.teks(RupaTim.ARTI, 12f, Gaya.REDUP).apply { setPadding(0, px(5), 0, 0) })
         }
-        cepat.addView(alat.teks(if (titik == null) "Ketuk satu kerajaan di peta untuk mengaturnya sendiri." else "Ketuk satu kerajaan di deret atas untuk mengaturnya sendiri.", 12f, Gaya.REDUP).apply { setPadding(0, px(6), 0, 0) })
+        cepat.addView(alat.teks(if (titik == null) dwi("Ketuk satu kerajaan di peta untuk mengaturnya sendiri.", "Tap a kingdom on the map to set it individually.") else dwi("Ketuk satu kerajaan di deret atas untuk mengaturnya sendiri.", "Tap a kingdom in the row above to set it individually."), 12f, Gaya.REDUP).apply { setPadding(0, px(6), 0, 0) })
     }
 
     private fun isiDaftar() {
         daftar.removeAllViews()
-        alat.bagian("Kerajaan di room ini (${r.kursi.size})", daftar)
-        if (r.kursi.isEmpty()) daftar.addView(alat.teks("Belum ada kerajaan yang dibuka pemilik room.", 13f, Gaya.REDUP))
+        alat.bagian(dwi("Kerajaan di room ini (${r.kursi.size})", "Kingdoms in this room (${r.kursi.size})"), daftar)
+        if (r.kursi.isEmpty()) daftar.addView(alat.teks(dwi("Belum ada kerajaan yang dibuka pemilik room.", "The host has not opened any kingdoms yet."), 13f, Gaya.REDUP))
         for (k in r.kursi.sortedBy { if (it.orang != 0) 0 else if (it.bot) 2 else 1 }) barisKerajaan(k)
     }
 
@@ -433,9 +434,9 @@ class HalamanRoom(
         nama.addView(alat.teks(p.nama, 15f, if (k.orang == r.saya) Gaya.AKSEN else Gaya.TEKS, tebal = p.kode == dilihat))
         nama.addView(alat.teks(when {
             r.peta == null -> p.pulau
-            k.titik >= 0 -> "Titik ${k.titik + 1}"
-            k.bot -> "Titik otomatis"
-            k.orang != 0 -> "Belum memilih titik"
+            k.titik >= 0 -> dwi("Titik ${k.titik + 1}", "Point ${k.titik + 1}")
+            k.bot -> dwi("Titik otomatis", "Automatic point")
+            k.orang != 0 -> dwi("Belum memilih titik", "No point chosen")
             else -> p.pulau
         }, 11.5f, Gaya.REDUP))
         b.addView(nama, LayoutParams(0, WRAP_CONTENT, 1f))
@@ -443,7 +444,7 @@ class HalamanRoom(
         val t = AturanRoom.tingkat(k.tingkat)
         tandaTim(b, p.kode)
         when {
-            pemakai != null -> b.addView(alat.teks(if (pemakai.id == r.saya) "Kamu" else pemakai.nama, 13f, Gaya.AKSEN, tebal = true).apply {
+            pemakai != null -> b.addView(alat.teks(if (pemakai.id == r.saya) dwi("Kamu", "You") else pemakai.nama, 13f, Gaya.AKSEN, tebal = true).apply {
                 maxLines = 1
                 maxWidth = px(if (r.akuTuan) 158 else 130)
                 ellipsize = TextUtils.TruncateAt.END
@@ -451,12 +452,12 @@ class HalamanRoom(
                 // Selebar kedua tombol di baris lain, supaya timnya berbaris lurus.
                 if (r.akuTuan) { width = px(112 + 40 + 6); gravity = Gravity.CENTER }
             })
-            k.bot && r.akuTuan -> alat.kecil(b, "Bot: ${t.nama}", 112) { atur(p.kode, Izin.BOT, Kesulitan.values()[(t.ordinal + 1) % Kesulitan.values().size]) }
-            k.bot -> b.addView(alat.teks("Bot, ${t.nama}", 13f, Gaya.REDUP).apply { setPadding(px(10), 0, 0, 0) })
-            aku.penonton -> b.addView(alat.teks("Boleh dipilih", 12f, Gaya.REDUP).apply { setPadding(px(10), 0, 0, 0) })
-            else -> alat.kecil(b, "Mainkan", if (r.akuTuan) 112 else 84, utama = r.kursiku == null) { mainkan(p.kode) }
+            k.bot && r.akuTuan -> alat.kecil(b, dwi("Bot: ${t.nama}", "Bot: ${t.nama}"), 112) { atur(p.kode, Izin.BOT, Kesulitan.values()[(t.ordinal + 1) % Kesulitan.values().size]) }
+            k.bot -> b.addView(alat.teks(dwi("Bot, ${t.nama}", "Bot, ${t.nama}"), 13f, Gaya.REDUP).apply { setPadding(px(10), 0, 0, 0) })
+            aku.penonton -> b.addView(alat.teks(dwi("Boleh dipilih", "Open"), 12f, Gaya.REDUP).apply { setPadding(px(10), 0, 0, 0) })
+            else -> alat.kecil(b, dwi("Mainkan", "Play"), if (r.akuTuan) 112 else 84, utama = r.kursiku == null) { mainkan(p.kode) }
         }
-        if (r.akuTuan && pemakai == null) alat.kecil(b, "✕", 40) { atur(p.kode, Izin.TUTUP) }.contentDescription = "Keluarkan ${p.nama}"
+        if (r.akuTuan && pemakai == null) alat.kecil(b, "✕", 40) { atur(p.kode, Izin.TUTUP) }.contentDescription = dwi("Keluarkan ${p.nama}", "Remove ${p.nama}")
         b.minimumHeight = px(44)
         daftar.addView(b, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = px(2) })
     }
@@ -466,7 +467,7 @@ class HalamanRoom(
         aturan.removeAllViews()
         val berlaku = r.aturan
         alat.aturan(aturan, berlaku ?: Aturan(), if (r.akuTuan && berlaku != null) { p, nyala -> server?.aturPilihan(p, nyala) } else null)
-        if (r.akuTuan && berlaku == null) aturan.addView(alat.teks("Server ini belum bisa menyimpan pilihan, jadi berlaku bawaannya.", 12f, Gaya.REDUP).apply { setPadding(0, px(6), 0, 0) })
+        if (r.akuTuan && berlaku == null) aturan.addView(alat.teks(dwi("Server ini belum bisa menyimpan pilihan, jadi berlaku bawaannya.", "This server cannot store game options yet, so the defaults apply."), 12f, Gaya.REDUP).apply { setPadding(0, px(6), 0, 0) })
     }
 
     // ---- Obrolan dan tombol mulai ----
@@ -476,11 +477,11 @@ class HalamanRoom(
         val alasan = r.alasanTidakBisaMulai()
         val kurangKerajaan = r.kursi.count { !it.bot } < r.pemain.size && r.akuTuan
         val catatan = listOfNotNull(
-            "Kerajaan yang boleh dipilih lebih sedikit daripada pemainnya.".takeIf { kurangKerajaan },
+            dwi("Kerajaan yang boleh dipilih lebih sedikit daripada pemainnya.", "There are fewer open kingdoms than players.").takeIf { kurangKerajaan },
             r.peringatan(buatan),
             alasan?.let { "$it." }.takeIf { r.akuTuan || aku.siap },
             r.belumMemilih?.let { "$it." }.takeIf { !r.akuTuan && !aku.penonton && !aku.siap },
-            "Kamu menonton. Permainannya tampil begitu dimulai.".takeIf { aku.penonton && !r.akuTuan },
+            dwi("Kamu menonton. Permainannya tampil begitu dimulai.", "You are watching. The game appears as soon as it starts.").takeIf { aku.penonton && !r.akuTuan },
         )
         if (catatan.isNotEmpty()) kaki.addView(alat.teks(catatan.joinToString(" "), 12f, Gaya.TERANG).apply {
             gravity = Gravity.CENTER
@@ -493,9 +494,9 @@ class HalamanRoom(
         b.addView(barisObrolan, ukuran())
         segarkanObrolan()
         val tombol = when {
-            r.akuTuan -> alat.tombol("Mulai bermain", utama = true, wadah = b) { server?.mulaiMain() }.apply { aktif(alasan == null) }
+            r.akuTuan -> alat.tombol(dwi("Mulai bermain", "Start playing"), utama = true, wadah = b) { server?.mulaiMain() }.apply { aktif(alasan == null) }
             aku.penonton -> null
-            else -> alat.tombol(if (aku.siap) "Batal siap" else "Siap", utama = !aku.siap, wadah = b) { server?.siap(!aku.siap) }.apply { aktif(aku.siap || r.belumMemilih == null) }
+            else -> alat.tombol(if (aku.siap) dwi("Batal siap", "Not ready") else dwi("Siap", "Ready"), utama = !aku.siap, wadah = b) { server?.siap(!aku.siap) }.apply { aktif(aku.siap || r.belumMemilih == null) }
         }
         tombol?.layoutParams = ukuran(kiri = 8)
         tombol?.textSize = 16f
@@ -510,18 +511,18 @@ class HalamanRoom(
             gravity = Gravity.CENTER_VERTICAL
             background = alat.latar(Gaya.PANEL)
             setPadding(px(12), 0, px(10), 0)
-            contentDescription = "Buka obrolan"
+            contentDescription = dwi("Buka obrolan", "Open chat")
             setOnClickListener { obrolan() }
         }
         barisObrolan.addView(IkonObrolan(layar), LayoutParams(px(24), px(24)).apply { marginEnd = px(8) })
         val u = bersama.obrolan.isi.lastOrNull()
-        val tulisan = if (u == null) "Obrolan: sapa pemain lain di sini" else if (u.kabar) u.isi else "${if (u.dari == r.saya) "Kamu" else u.nama}: ${u.isi}"
+        val tulisan = if (u == null) dwi("Obrolan: sapa pemain lain di sini", "Chat: say hello to the other players here") else if (u.kabar) u.tampil else dwi("${if (u.dari == r.saya) "Kamu" else u.nama}: ${u.isi}", "${if (u.dari == r.saya) "You" else u.nama}: ${u.isi}")
         barisObrolan.addView(alat.teks(tulisan, 13.5f, if (u == null || u.kabar) Gaya.REDUP else Gaya.TEKS).apply {
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
         }, LayoutParams(0, WRAP_CONTENT, 1f))
         val belum = bersama.belumDibaca
-        if (belum > 0) barisObrolan.addView(alat.cap("$belum baru", Gaya.UTAMA))
+        if (belum > 0) barisObrolan.addView(alat.cap(dwi("$belum baru", "$belum new"), Gaya.UTAMA))
     }
 
     private companion object {

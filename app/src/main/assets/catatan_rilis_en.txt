@@ -1,0 +1,7 @@
+WHAT'S NEW
+
+29 December 2026
+- New: English. All text in the game is now available in Indonesian and English, and you can switch at any time in Settings. The characters' voices stay in Indonesian. Friends in the same room can each use a different language.
+- Cheats in Settings have been renewed, for single player only. New: instant building, instant training, instant ages and forging, a population limit of 200, the whole map revealed, invincibility, sacred power always ready, and a button that heals all troops and repairs all buildings. The password has changed, and the "Add unit" button is gone.
+- Music has been removed from the game, along with its options in Settings. All other sounds remain. Event signals that used to be played on musical instruments now use the wooden alarm drum, cheering villagers, wind, and water; the dry season is marked by chirping cicadas.
+- The Map button now needs only a single tap. The map stays open until you press Close, or tap a place or a kingdom's name to look there. Before, you had to hold the button.

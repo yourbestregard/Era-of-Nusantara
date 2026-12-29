@@ -14,6 +14,7 @@ import id.aon.inti.Persiapan
 import id.aon.inti.PetaBuatan
 import id.aon.inti.StandarPeta
 import id.aon.inti.Susunan
+import id.aon.inti.dwi
 
 /**
  * Layar sebelum bermain: main sendiri atau bersama, petanya, kerajaan sendiri, kerajaan yang dimainkan
@@ -59,7 +60,7 @@ class LayarPersiapan(
         segarkan()
     }
 
-    override fun kepala() = kepala("‹ Kembali", "Permainan baru", "") { kembali() }
+    override fun kepala() = kepala(dwi("‹ Kembali", "‹ Back"), dwi("Permainan baru", "New game"), "") { kembali() }
     override fun satuKolom() = listOf<View>(mode) to listOf<View>(bingkai, rincian, cepat, daftar, aturan)
     override fun duaKolom() =
         if (pilihan.peta == null) listOf<View>(mode, bingkai, cepat, aturan) to listOf<View>(rincian, daftar)
@@ -110,11 +111,11 @@ class LayarPersiapan(
         }
         val nama = DaftarKerajaan.nama(dilihat)
         petunjuk.text = when {
-            !sudah -> "Ketuk titik di peta tempat ${DaftarKerajaan.nama(pilihan.saya)} muncul"
-            dilihat == pilihan.saya -> "${nama} muncul di titik ${pilihan.titik.getValue(dilihat) + 1}. Ketuk titik lain untuk pindah."
-            dilihat in pilihan.lawan -> "Ketuk titik untuk memindahkan $nama"
-            pilihan.lawan.size < pilihan.lawanMaks -> "Ketuk titik untuk menaruh $nama sebagai lawan"
-            else -> "Semua titik sudah terisi. Keluarkan satu lawan untuk menaruh $nama."
+            !sudah -> dwi("Ketuk titik di peta tempat ${DaftarKerajaan.nama(pilihan.saya)} muncul", "Tap a point on the map where ${DaftarKerajaan.nama(pilihan.saya)} starts")
+            dilihat == pilihan.saya -> dwi("${nama} muncul di titik ${pilihan.titik.getValue(dilihat) + 1}. Ketuk titik lain untuk pindah.", "$nama starts at point ${pilihan.titik.getValue(dilihat) + 1}. Tap another point to move it.")
+            dilihat in pilihan.lawan -> dwi("Ketuk titik untuk memindahkan $nama", "Tap a point to move $nama")
+            pilihan.lawan.size < pilihan.lawanMaks -> dwi("Ketuk titik untuk menaruh $nama sebagai lawan", "Tap a point to place $nama as an opponent")
+            else -> dwi("Semua titik sudah terisi. Keluarkan satu lawan untuk menaruh $nama.", "All points are taken. Remove an opponent to place $nama.")
         }
     }
 
@@ -147,14 +148,14 @@ class LayarPersiapan(
         val kotak = kartuKerajaan(dilihat)
         rincian.addView(kotak)
         val lawan = p.kode in pilihan.lawan
-        val dimana = if (pilihan.peta == null) "di peta" else "di deret atas"
+        val dimana = if (pilihan.peta == null) dwi("di peta", "on the map") else dwi("di deret atas", "in the row above")
         if (p.kode == pilihan.saya || lawan) kotak.addView(barisTim(p.kode))
         if (p.kode == pilihan.saya) {
-            kotak.addView(alat.teks("Kerajaan ini kamu mainkan. Ketuk kerajaan lain $dimana untuk memilihnya.", 12.5f, Gaya.AKSEN).apply {
+            kotak.addView(alat.teks(dwi("Kerajaan ini kamu mainkan. Ketuk kerajaan lain $dimana untuk memilihnya.", "You are playing this kingdom. Tap another kingdom $dimana to choose it."), 12.5f, Gaya.AKSEN).apply {
                 setPadding(0, px(8), 0, 0)
             })
-        } else if (!lawan && pilihan.lawan.size >= pilihan.lawanMaks) alat.tombol("Mainkan kerajaan ini", utama = true, wadah = kotak) { ubah { pilihan.mainkan(p.kode) } }
-        else alat.deret(kotak, listOf("Mainkan kerajaan ini", if (lawan) "Keluarkan" else "Ikutkan sebagai bot"), nyala = 0) {
+        } else if (!lawan && pilihan.lawan.size >= pilihan.lawanMaks) alat.tombol(dwi("Mainkan kerajaan ini", "Play this kingdom"), utama = true, wadah = kotak) { ubah { pilihan.mainkan(p.kode) } }
+        else alat.deret(kotak, listOf(dwi("Mainkan kerajaan ini", "Play this kingdom"), if (lawan) dwi("Keluarkan", "Remove") else dwi("Ikutkan sebagai bot", "Add as bot")), nyala = 0) {
             ubah { if (it == 0) pilihan.mainkan(p.kode) else if (lawan) pilihan.buangLawan(p.kode) else pilihan.tambahLawan(p.kode) }
         }
     }
@@ -165,9 +166,9 @@ class LayarPersiapan(
         gravity = Gravity.CENTER_VERTICAL
         setPadding(0, px(4), 0, 0)
         val hubungan = when {
-            kode == pilihan.saya -> "Timmu"
-            kode in pilihan.musuh -> "Bermusuhan denganmu"
-            else -> "Setim denganmu"
+            kode == pilihan.saya -> dwi("Timmu", "Your team")
+            kode in pilihan.musuh -> dwi("Bermusuhan denganmu", "Your enemy")
+            else -> dwi("Setim denganmu", "On your team")
         }
         addView(alat.teks(hubungan, 13.5f, Gaya.AKSEN, tebal = true), LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         RupaTim.tombol(alat, this, DaftarKerajaan.nama(kode), pilihan.tim(kode), 84) { pilihTim(kode) }
@@ -175,9 +176,9 @@ class LayarPersiapan(
 
     private fun isiCepat() {
         cepat.removeAllViews()
-        alat.bagian("Pilih kerajaan sekaligus", cepat)
-        if (pilihan.peta != null) alat.deret(cepat, listOf("Penuhi semua titik", "Tanpa lawan")) { ubah { if (it == 0) pilihan.penuhiTitik() else pilihan.tanpaLawan() } }
-        else alat.deret(cepat, listOf("Sepulau", "Semua kerajaan", "Tanpa lawan")) {
+        alat.bagian(dwi("Pilih kerajaan sekaligus", "Choose several kingdoms at once"), cepat)
+        if (pilihan.peta != null) alat.deret(cepat, listOf(dwi("Penuhi semua titik", "Fill all points"), dwi("Tanpa lawan", "No opponents"))) { ubah { if (it == 0) pilihan.penuhiTitik() else pilihan.tanpaLawan() } }
+        else alat.deret(cepat, listOf(dwi("Sepulau", "Same island"), dwi("Semua kerajaan", "All kingdoms"), dwi("Tanpa lawan", "No opponents"))) {
             ubah {
                 when (it) {
                     0 -> pilihan.semuaSepulau()
@@ -187,16 +188,16 @@ class LayarPersiapan(
             }
         }
         if (pilihan.lawan.isEmpty()) return
-        alat.bagian("Tingkat semua bot", cepat)
+        alat.bagian(dwi("Tingkat semua bot", "Difficulty of all bots"), cepat)
         val tingkat = Kesulitan.values()
         val sama = pilihan.lawan.values.toSet().singleOrNull()
         alat.deret(cepat, tingkat.map { it.nama }, nyala = tingkat.indexOf(sama), ukuran = 12f) { ubah { pilihan.aturSemuaTingkat(tingkat[it]) } }
         cepat.addView(alat.teks(
-            if (sama == null) "Tingkat tiap bot berbeda, lihat di daftar."
-            else "Serangan pertama paling cepat setelah ${(sama.seranganPertama / 60).toInt()} menit.", 12f, Gaya.REDUP,
+            if (sama == null) dwi("Tingkat tiap bot berbeda, lihat di daftar.", "The bots have different difficulties, see the list.")
+            else dwi("Serangan pertama paling cepat setelah ${(sama.seranganPertama / 60).toInt()} menit.", "The first attack comes after ${(sama.seranganPertama / 60).toInt()} minutes at the earliest."), 12f, Gaya.REDUP,
         ).apply { setPadding(0, px(5), 0, 0) })
-        alat.bagian("Tim", cepat)
-        alat.deret(cepat, listOf("Semua netral", "Dua tim", "Semua melawanku"), ukuran = 12f) {
+        alat.bagian(dwi("Tim", "Teams"), cepat)
+        alat.deret(cepat, listOf(dwi("Semua netral", "All neutral"), dwi("Dua tim", "Two teams"), dwi("Semua melawanku", "All against me")), ukuran = 12f) {
             ubah {
                 when (it) {
                     0 -> pilihan.semuaNetral()
@@ -205,30 +206,30 @@ class LayarPersiapan(
                 }
             }
         }
-        cepat.addView(alat.teks("${RupaTim.ARTI} Ketuk tim di daftar untuk mengganti satu kerajaan.", 12f, Gaya.REDUP).apply { setPadding(0, px(5), 0, 0) })
+        cepat.addView(alat.teks(dwi("${RupaTim.ARTI} Ketuk tim di daftar untuk mengganti satu kerajaan.", "${RupaTim.ARTI} Tap a team in the list to change one kingdom."), 12f, Gaya.REDUP).apply { setPadding(0, px(5), 0, 0) })
     }
 
     /** Siapa saja yang bermain. Ketuk namanya untuk melihat, ketuk tingkatnya untuk mengganti. */
     private fun isiDaftar() {
         daftar.removeAllViews()
-        alat.bagian("Yang bermain (${pilihan.lawan.size + 1}${pilihan.peta?.let { " dari ${it.titik.size} titik" } ?: ""})", daftar)
-        baris(pilihan.saya, "Kamu", utama = true, null)
+        alat.bagian(dwi("Yang bermain (${pilihan.lawan.size + 1}${pilihan.peta?.let { " dari ${it.titik.size} titik" } ?: ""})", "Playing (${pilihan.lawan.size + 1}${pilihan.peta?.let { " of ${it.titik.size} points" } ?: ""})"), daftar)
+        baris(pilihan.saya, dwi("Kamu", "You"), utama = true, null)
         val tingkat = Kesulitan.values()
         for ((kode, t) in pilihan.lawan) baris(kode, t.nama, utama = false) {
             pilihan.aturTingkat(kode, tingkat[(t.ordinal + 1) % tingkat.size])
         }
         daftar.addView(alat.teks(
             if (pilihan.lawan.isEmpty()) Panduan.SARAN_PEMULA
-            else "Yang lain dimainkan komputer (bot). Ketuk tim atau tingkatnya untuk mengganti. ${Panduan.SARAN_PEMULA}", 12f, Gaya.REDUP,
+            else dwi("Yang lain dimainkan komputer (bot). Ketuk tim atau tingkatnya untuk mengganti. ${Panduan.SARAN_PEMULA}", "The others are played by the computer (bots). Tap a team or difficulty to change it. ${Panduan.SARAN_PEMULA}"), 12f, Gaya.REDUP,
         ).apply { setPadding(0, px(8), 0, 0) })
     }
 
     /** Tempat munculnya di peta buatan, sama dengan yang tampak di peta. */
     private fun keteranganTitik(kode: String): String {
-        pilihan.titik[kode]?.let { return "Titik ${it + 1}" }
-        if (kode == pilihan.saya) return "Belum memilih titik"
-        if (pilihan.saya !in pilihan.titik) return "Titik otomatis"
-        return pilihan.susunan().letak[kode]?.let { "Titik ${it + 1}, otomatis" } ?: "Titik otomatis"
+        pilihan.titik[kode]?.let { return dwi("Titik ${it + 1}", "Point ${it + 1}") }
+        if (kode == pilihan.saya) return dwi("Belum memilih titik", "No point chosen")
+        if (pilihan.saya !in pilihan.titik) return dwi("Titik otomatis", "Automatic point")
+        return pilihan.susunan().letak[kode]?.let { dwi("Titik ${it + 1}, otomatis", "Point ${it + 1}, automatic") } ?: dwi("Titik otomatis", "Automatic point")
     }
 
     private fun baris(kode: String, keterangan: String, utama: Boolean, ganti: (() -> Unit)?) {
@@ -252,7 +253,7 @@ class LayarPersiapan(
         }
         if (ganti != null) {
             kecil(alat.tombol(keterangan, wadah = b) { ubah(ganti) }, 88)
-            kecil(alat.tombol("✕", wadah = b) { ubah { pilihan.buangLawan(kode) } }.apply { contentDescription = "Keluarkan ${p.nama}" }, 40)
+            kecil(alat.tombol("✕", wadah = b) { ubah { pilihan.buangLawan(kode) } }.apply { contentDescription = dwi("Keluarkan ${p.nama}", "Remove ${p.nama}") }, 40)
         } else b.addView(
             alat.teks(keterangan, 13f, Gaya.AKSEN, tebal = true).apply { gravity = Gravity.CENTER },
             // Selebar tombol tingkat dan silang di baris lain, supaya tombol timnya sejajar.
@@ -264,7 +265,7 @@ class LayarPersiapan(
     private fun isiKaki() {
         kaki.removeAllViews()
         val alasan = pilihan.alasanTidakBisaMulai()
-        val catatan = listOfNotNull(alasan?.let { "$it." } ?: pilihan.peringatan(), "Permainan yang tersimpan akan diganti.".takeIf { adaLama })
+        val catatan = listOfNotNull(alasan?.let { "$it." } ?: pilihan.peringatan(), dwi("Permainan yang tersimpan akan diganti.", "Your saved game will be replaced.").takeIf { adaLama })
         if (catatan.isNotEmpty()) kaki.addView(alat.teks(catatan.joinToString(" "), 12f, Gaya.TERANG).apply {
             gravity = Gravity.CENTER
             setPadding(px(22), px(6), px(22), 0)
@@ -272,11 +273,11 @@ class LayarPersiapan(
         val n = pilihan.musuh.size
         val sekutu = pilihan.lawan.size - n
         val susunan = when {
-            n == 0 -> " tanpa lawan"
-            sekutu == 0 -> " melawan $n kerajaan"
-            else -> " dan $sekutu sekutu melawan $n"
+            n == 0 -> dwi(" tanpa lawan", " without opponents")
+            sekutu == 0 -> dwi(" melawan $n kerajaan", " against $n ${if (n == 1) "kingdom" else "kingdoms"}")
+            else -> dwi(" dan $sekutu sekutu melawan $n", " and $sekutu ${if (sekutu == 1) "ally" else "allies"} against $n")
         }
-        alat.tombol("Mulai: ${DaftarKerajaan.nama(pilihan.saya)}$susunan", utama = true, wadah = kaki) {
+        alat.tombol(dwi("Mulai: ${DaftarKerajaan.nama(pilihan.saya)}$susunan", "Start: ${DaftarKerajaan.nama(pilihan.saya)}$susunan"), utama = true, wadah = kaki) {
             mulai(pilihan.susunan())
         }.apply {
             textSize = 16f

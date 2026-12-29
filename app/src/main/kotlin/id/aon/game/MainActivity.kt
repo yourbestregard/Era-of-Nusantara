@@ -16,6 +16,7 @@ import id.aon.inti.Susunan
 import id.aon.inti.PetaBuatan
 import id.aon.inti.Rancangan
 import id.aon.inti.Tim
+import id.aon.inti.dwi
 import id.aon.inti.jaringan.AturanRoom
 import id.aon.inti.jaringan.DuniaPermainan
 import id.aon.inti.jaringan.RingkasPeta
@@ -55,10 +56,9 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         pakaiRefreshTertinggi()
         Gaya.siapkan(assets)
+        PilihanBahasa(this).pakai()
         suara = Suara(this)
-        awal = LayarAwal(this, { lanjutkan() }, { siapkan() }, { bukaPanduan() }, { bukaPeta { bukaAwal() } }) {
-            Pengaturan(this, suara, diAwal = true, { muatWilayah()?.permainan }).tampilkan()
-        }
+        awal = LayarAwal(this, { lanjutkan() }, { siapkan() }, { bukaPanduan() }, { bukaPeta { bukaAwal() } }) { pengaturanAwal() }
         if (savedInstanceState?.getBoolean("diWilayah") == true && muatWilayah() != null) lanjutkan() else bukaAwal()
     }
 
@@ -133,29 +133,44 @@ class MainActivity : Activity() {
     private fun bukaMenu() {
         val layar = wilayah ?: return
         layar.dijeda = true
-        val panel = Panel(this, "Permainan dijeda")
+        val panel = Panel(this, dwi("Permainan dijeda", "Game paused"))
         fun pilihan(judul: String, utama: Boolean = false, aksi: () -> Unit) =
             panel.tombol(judul, utama) {
                 panel.tutup()
                 aksi()
             }
-        pilihan("Lanjutkan", utama = true) { layar.dijeda = false }
-        pilihan("Simpan permainan") {
-            layar.beriTahu(if (simpanGame()) "Permainan disimpan" else "Gagal menyimpan")
+        pilihan(dwi("Lanjutkan", "Continue"), utama = true) { layar.dijeda = false }
+        pilihan(dwi("Simpan permainan", "Save game")) {
+            layar.beriTahu(if (simpanGame()) dwi("Permainan disimpan", "Game saved") else dwi("Gagal menyimpan", "Could not save"))
             layar.dijeda = false
         }
-        pilihan("Cara bermain") { bukaPanduan { bukaMenu() } }
-        pilihan("Pengaturan") {
-            Pengaturan(this, suara, diAwal = false, { layar.permainan }, ditutup = { bukaMenu() }).tampilkan()
-        }
-        pilihan("Permainan baru") { siapkan() }
-        pilihan("Simpan dan keluar") {
+        pilihan(dwi("Cara bermain", "How to play")) { bukaPanduan { bukaMenu() } }
+        pilihan(dwi("Pengaturan", "Settings")) { pengaturanPermainan(layar) }
+        pilihan(dwi("Permainan baru", "New game")) { siapkan() }
+        pilihan(dwi("Simpan dan keluar", "Save and quit")) {
             simpanGame()
             bukaAwal()
         }
         panel.dialog.setOnCancelListener { layar.dijeda = false }
         panel.tampil()
     }
+
+    private fun pengaturanAwal(): Unit = Pengaturan(this, suara, diAwal = true, { muatWilayah()?.permainan }, bahasaBerganti = {
+        wilayah?.gantiBahasa()
+        awal.lanjutan = judulLanjutan()
+        pengaturanAwal()
+    }).tampilkan()
+
+    private fun pengaturanPermainan(layar: TampilanWilayah): Unit = Pengaturan(
+        this, suara, diAwal = false, { layar.permainan }, ditutup = { bukaMenu() },
+        bahasaBerganti = { layar.gantiBahasa(); pengaturanPermainan(layar) },
+    ).tampilkan()
+
+    /** Tanpa cheat: di satu HP saja akan membuat permainannya berbeda dari yang lain. */
+    private fun pengaturanBersama(): Unit = Pengaturan(
+        this, suara, diAwal = false, { null }, ditutup = { menuBersama() },
+        bahasaBerganti = { wilayahBersama?.gantiBahasa(); layarRoom?.gantiBahasa(); pengaturanBersama() }, bolehCheat = false,
+    ).tampilkan()
 
     /** Panduan bergambar kerajaan yang sedang dimainkan. */
     private fun bukaPanduan(ditutup: () -> Unit = {}) =
@@ -234,7 +249,7 @@ class MainActivity : Activity() {
                 // Room ditutup server, mis. karena server dinyalakan ulang.
                 if (tampak == Tampak.BERSAMA && b.ruang == null && wilayahBersama?.permainan?.hasil == null) {
                     bukaRoom()
-                    layarRoom?.kabar("Permainannya sudah tidak ada di server")
+                    layarRoom?.kabar(dwi("Permainannya sudah tidak ada di server", "That game is no longer on the server"))
                 } else if (tampak == Tampak.PETA) {
                     // Room ditutup atau berpindah pemilik selagi memilih peta.
                     if (b.ruang?.akuTuan != true) bukaRoom()
@@ -310,25 +325,23 @@ class MainActivity : Activity() {
 
     /** Menu saat bermain bersama; permainannya tetap berjalan. */
     private fun menuBersama() {
-        val panel = Panel(this, "Permainan tetap berjalan")
+        val panel = Panel(this, dwi("Permainan tetap berjalan", "The game keeps running"))
         fun pilihan(judul: String, utama: Boolean = false, aksi: () -> Unit) = panel.tombol(judul, utama) { panel.tutup(); aksi() }
-        pilihan("Kembali bermain", utama = true) {}
-        pilihan("Obrolan") { bukaObrolan() }
-        pilihan("Cara bermain") { bukaPanduan { menuBersama() } }
-        pilihan("Pengaturan") {
-            Pengaturan(this, suara, diAwal = false, { null }, ditutup = { menuBersama() }, bolehCheat = false).tampilkan()
-        }
-        pilihan("Keluar dari permainan") { tanyaKeluarBersama() }
+        pilihan(dwi("Kembali bermain", "Back to the game"), utama = true) {}
+        pilihan(dwi("Obrolan", "Chat")) { bukaObrolan() }
+        pilihan(dwi("Cara bermain", "How to play")) { bukaPanduan { menuBersama() } }
+        pilihan(dwi("Pengaturan", "Settings")) { pengaturanBersama() }
+        pilihan(dwi("Keluar dari permainan", "Leave the game")) { tanyaKeluarBersama() }
         panel.tampil()
     }
 
     private fun tanyaKeluarBersama() {
         val p = wilayahBersama?.permainan ?: return
         if (p.penonton || p.kalah(p.sudut) || p.hasil != null) return selesaiBersama()
-        val panel = Panel(this, "Keluar dari permainan?")
-        panel.isi.addView(panel.teks("Kerajaan ${p.kerajaan.nama} akan diteruskan komputer, dan kamu tidak bisa memainkannya lagi."))
-        panel.tombol("Keluar", utama = true) { panel.tutup(); selesaiBersama() }
-        panel.tombol("Tetap bermain") { panel.tutup() }
+        val panel = Panel(this, dwi("Keluar dari permainan?", "Leave the game?"))
+        panel.isi.addView(panel.teks(dwi("Kerajaan ${p.kerajaan.nama} akan diteruskan komputer, dan kamu tidak bisa memainkannya lagi.", "The computer will take over ${p.kerajaan.nama}, and you will not be able to play it again.")))
+        panel.tombol(dwi("Keluar", "Leave"), utama = true) { panel.tutup(); selesaiBersama() }
+        panel.tombol(dwi("Tetap bermain", "Keep playing")) { panel.tutup() }
         panel.tampil()
     }
 
@@ -354,13 +367,13 @@ class MainActivity : Activity() {
         val saya = s.peserta[s.saya.coerceAtLeast(0)]
         val sekutu = s.peserta.count { it !== saya && it.tim != Tim.NETRAL && it.tim == saya.tim }
         val lawan = s.peserta.filter { it !== saya && (it.tim == Tim.NETRAL || it.tim != saya.tim) }
-        val siapa = (if (sekutu > 0) "bersama $sekutu sekutu " else "") + when (lawan.size) {
-            0 -> "tanpa lawan"
-            1 -> "melawan ${DaftarKerajaan.nama(lawan[0].kerajaan)}" + if (lawan[0].kendali == Kendali.KOMPUTER) " (${lawan[0].kesulitan.nama})" else ""
-            else -> "melawan ${lawan.size} kerajaan"
+        val siapa = (if (sekutu > 0) dwi("bersama $sekutu sekutu ", "with $sekutu ${if (sekutu == 1) "ally" else "allies"} ") else "") + when (lawan.size) {
+            0 -> dwi("tanpa lawan", "without opponents")
+            1 -> dwi("melawan ${DaftarKerajaan.nama(lawan[0].kerajaan)}", "against ${DaftarKerajaan.nama(lawan[0].kerajaan)}") + if (lawan[0].kendali == Kendali.KOMPUTER) " (${lawan[0].kesulitan.nama})" else ""
+            else -> dwi("melawan ${lawan.size} kerajaan", "against ${lawan.size} kingdoms")
         }
-        val dimana = s.petaBuatan?.let { " di ${it.judul}" } ?: ""
-        return "${DaftarKerajaan.nama(saya.kerajaan)} $siapa$dimana, ${(detik / 60).toInt()} menit"
+        val dimana = s.petaBuatan?.let { dwi(" di ${it.judul}", " on ${it.sebutan}") } ?: ""
+        return dwi("${DaftarKerajaan.nama(saya.kerajaan)} $siapa$dimana, ${(detik / 60).toInt()} menit", "${DaftarKerajaan.nama(saya.kerajaan)} $siapa$dimana, ${(detik / 60).toInt()} min")
     }
 
     private fun bukaAwal() {

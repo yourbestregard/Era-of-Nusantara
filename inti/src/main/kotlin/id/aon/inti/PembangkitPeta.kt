@@ -3,16 +3,19 @@ package id.aon.inti
 import kotlin.math.abs
 
 /** Bentuk tanah yang bisa dibuatkan game, terinspirasi gaya peta acak Age of Empires II. */
-enum class GayaPeta(val nama: String, val arti: String) {
-    PADANG("Padang terbuka", "Tanah lapang dengan hutan yang berpencar. Lawan bisa datang dari mana saja."),
-    RIMBA("Rimba rapat", "Hutan menutup hampir semuanya. Pasukan cepat hanya di jalan sempit di sela-selanya; menerobos hutan bisa, tetapi lebih pelan."),
-    BENTENG("Lembah berbenteng", "Tiap kota dikelilingi dinding gunung dengan beberapa celah sempit yang mudah dijaga."),
-    REBUTAN("Rebutan emas", "Hampir semua emas ada di bukit tengah peta."),
-    TEMBOK("Tembok gunung", "Barisan gunung memisahkan semua kerajaan, dengan beberapa celah di antaranya."),
-    SUNGAI("Silang sungai", "Sungai lebar memisahkan semua kerajaan dan bertemu di tengah."),
-    RAWA("Rawa dangkal", "Kubangan dangkal di mana-mana. Pasukan bisa menyeberanginya, tetapi jauh lebih pelan daripada memutar."),
-    TELUK("Laut tengah", "Satu laut di tengah, semua kota di pesisirnya. Armada dan pasukan darat sama pentingnya."),
-    PULAU("Gugus pulau", "Tiap kerajaan di pulaunya sendiri. Semua serangan lewat laut."),
+enum class GayaPeta(nama: Dwi, arti: Dwi) {
+    PADANG("Padang terbuka" en "Open plains", "Tanah lapang dengan hutan yang berpencar. Lawan bisa datang dari mana saja." en "Open ground with scattered woods. Enemies can come from anywhere."),
+    RIMBA("Rimba rapat" en "Dense jungle", "Hutan menutup hampir semuanya. Pasukan cepat hanya di jalan sempit di sela-selanya; menerobos hutan bisa, tetapi lebih pelan." en "Forest covers almost everything. Troops are fast only on the narrow paths between; pushing through the trees works, but slower."),
+    BENTENG("Lembah berbenteng" en "Walled valleys", "Tiap kota dikelilingi dinding gunung dengan beberapa celah sempit yang mudah dijaga." en "Every city is ringed by mountain walls with a few narrow gaps that are easy to guard."),
+    REBUTAN("Rebutan emas" en "Gold rush", "Hampir semua emas ada di bukit tengah peta." en "Nearly all the gold lies in the hills at the center of the map."),
+    TEMBOK("Tembok gunung" en "Mountain wall", "Barisan gunung memisahkan semua kerajaan, dengan beberapa celah di antaranya." en "A mountain range separates all kingdoms, with a few gaps in between."),
+    SUNGAI("Silang sungai" en "River crossing", "Sungai lebar memisahkan semua kerajaan dan bertemu di tengah." en "Wide rivers separate all kingdoms and meet in the middle."),
+    RAWA("Rawa dangkal" en "Shallow marsh", "Kubangan dangkal di mana-mana. Pasukan bisa menyeberanginya, tetapi jauh lebih pelan daripada memutar." en "Shallow pools everywhere. Troops can wade through, but far slower than going around."),
+    TELUK("Laut tengah" en "Inner sea", "Satu laut di tengah, semua kota di pesisirnya. Armada dan pasukan darat sama pentingnya." en "One sea in the middle with every city on its shore. Fleets and land armies matter equally."),
+    PULAU("Gugus pulau" en "Archipelago", "Tiap kerajaan di pulaunya sendiri. Semua serangan lewat laut." en "Every kingdom has its own island. All attacks go by sea.");
+
+    val nama by nama
+    val arti by arti
 }
 
 /** Membuat [Rancangan] yang langsung memenuhi [StandarPeta]; benih yang sama selalu menghasilkan peta yang sama. */
@@ -181,7 +184,7 @@ class PembangkitPeta private constructor(private val gaya: GayaPeta, private val
 
     companion object {
         /** Ukuran yang ditawarkan editor. */
-        val UKURAN = linkedMapOf("Kecil" to 96, "Sedang" to 128, "Besar" to 160, "Luas" to 200)
+        val UKURAN = linkedMapOf("Kecil" en "Small" to 96, "Sedang" en "Medium" to 128, "Besar" en "Large" to 160, "Luas" en "Vast" to 200)
 
         /** Jarak kota dari tepi peta. */
         private fun tepi(gaya: GayaPeta, sisi: Int) = when {
@@ -211,20 +214,22 @@ class PembangkitPeta private constructor(private val gaya: GayaPeta, private val
 
 /** Peta bawaan game selain Nusantara, bisa dimainkan tanpa internet. */
 object PetaBawaan {
-    class Resep(val kode: String, val judul: String, val gaya: GayaPeta, val sisi: Int, val titik: Int, val benih: Int)
+    class Resep(val kode: String, internal val sebutan: Dwi, val gaya: GayaPeta, val sisi: Int, val titik: Int, val benih: Int) {
+        val judul get() = sebutan.teks
+    }
 
     const val PEMBUAT = "Claude"
 
     val RESEP = listOf(
-        Resep("sabana", "Sabana Sumba", GayaPeta.PADANG, 128, 4, 11),
-        Resep("rimba", "Rimba Larangan", GayaPeta.RIMBA, 160, 6, 5),
-        Resep("lembah", "Lembah Berbenteng", GayaPeta.BENTENG, 160, 4, 3),
-        Resep("bukit", "Bukit Emas", GayaPeta.REBUTAN, 128, 4, 8),
-        Resep("duel", "Duel Tembok Gunung", GayaPeta.TEMBOK, 96, 2, 21),
-        Resep("simpang", "Simpang Sungai", GayaPeta.SUNGAI, 128, 4, 2),
-        Resep("rawa", "Rawa Seribu Kubangan", GayaPeta.RAWA, 160, 6, 14),
-        Resep("teluk", "Laut Tengah", GayaPeta.TELUK, 160, 6, 9),
-        Resep("gugus", "Gugus Pulau", GayaPeta.PULAU, 200, 6, 4),
+        Resep("sabana", "Sabana Sumba" en "Sumba Savanna", GayaPeta.PADANG, 128, 4, 11),
+        Resep("rimba", "Rimba Larangan" en "Forbidden Jungle", GayaPeta.RIMBA, 160, 6, 5),
+        Resep("lembah", "Lembah Berbenteng" en "Walled Valley", GayaPeta.BENTENG, 160, 4, 3),
+        Resep("bukit", "Bukit Emas" en "Golden Hill", GayaPeta.REBUTAN, 128, 4, 8),
+        Resep("duel", "Duel Tembok Gunung" en "Mountain Wall Duel", GayaPeta.TEMBOK, 96, 2, 21),
+        Resep("simpang", "Simpang Sungai" en "River Junction", GayaPeta.SUNGAI, 128, 4, 2),
+        Resep("rawa", "Rawa Seribu Kubangan" en "Marsh of a Thousand Pools", GayaPeta.RAWA, 160, 6, 14),
+        Resep("teluk", "Laut Tengah" en "Inner Sea", GayaPeta.TELUK, 160, 6, 9),
+        Resep("gugus", "Gugus Pulau" en "Archipelago", GayaPeta.PULAU, 200, 6, 4),
     )
 
     private val jadi = HashMap<String, PetaBuatan>()
@@ -233,8 +238,17 @@ object PetaBawaan {
     @Synchronized
     fun dari(kode: String): PetaBuatan? {
         val r = RESEP.firstOrNull { PetaBuatan.BAWAAN + it.kode == kode } ?: return null
-        return jadi.getOrPut(kode) { PembangkitPeta.buat(r.gaya, r.sisi, r.titik, r.benih).jadi(kode, r.judul, PEMBUAT) }
+        return jadi.getOrPut(kode) { PembangkitPeta.buat(r.gaya, r.sisi, r.titik, r.benih).jadi(kode, r.sebutan.indonesia, PEMBUAT) }
     }
+
+    /**
+     * Judul peta untuk ditampilkan. Di simpanan dan di room, peta bawaan selalu membawa judul Indonesianya,
+     * jadi pemain berbahasa lain di room yang sama tetap membaca judul dalam bahasanya sendiri.
+     */
+    fun judul(kode: String, asli: String) = RESEP.firstOrNull { PetaBuatan.BAWAAN + it.kode == kode }?.judul ?: asli
+
+    /** Seperti di atas, bila hanya judul Indonesianya yang diketahui. */
+    fun judul(asli: String) = RESEP.firstOrNull { it.sebutan.indonesia == asli }?.judul ?: asli
 
     val semua: List<PetaBuatan> get() = RESEP.map { dari(PetaBuatan.BAWAAN + it.kode)!! }
 }

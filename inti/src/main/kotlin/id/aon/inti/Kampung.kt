@@ -5,11 +5,13 @@ import kotlin.math.floor
 import kotlin.math.roundToInt
 
 /** Kemudahan yang diberikan kampung tertentu kepada kerajaan yang dirangkulnya, selain sumber daya. */
-enum class Berkah(val keterangan: String) {
-    GAJAH("pasukan gajah dan pendobrak ${persenLebihMurah(Kampung.HARGA_GAJAH)}% lebih murah"),
-    OBAT("pasukan yang terluka pulih ${((Kampung.LAJU_PULIH - 1f) * 100).roundToInt()}% lebih cepat"),
-    BESI("menempa di bengkel ${persenLebihMurah(Kampung.HARGA_TEMPA)}% lebih murah dan lebih cepat"),
-    KAPAL("semua kapal ${persenLebihMurah(Kampung.HARGA_KAPAL)}% lebih murah"),
+enum class Berkah(keterangan: Dwi) {
+    GAJAH("pasukan gajah dan pendobrak ${persenLebihMurah(Kampung.HARGA_GAJAH)}% lebih murah" en "war elephants and rams cost ${persenLebihMurah(Kampung.HARGA_GAJAH)}% less"),
+    OBAT("pasukan yang terluka pulih ${((Kampung.LAJU_PULIH - 1f) * 100).roundToInt()}% lebih cepat" en "wounded troops recover ${((Kampung.LAJU_PULIH - 1f) * 100).roundToInt()}% faster"),
+    BESI("menempa di bengkel ${persenLebihMurah(Kampung.HARGA_TEMPA)}% lebih murah dan lebih cepat" en "forging at the smithy is ${persenLebihMurah(Kampung.HARGA_TEMPA)}% cheaper and faster"),
+    KAPAL("semua kapal ${persenLebihMurah(Kampung.HARGA_KAPAL)}% lebih murah" en "all ships cost ${persenLebihMurah(Kampung.HARGA_KAPAL)}% less");
+
+    val keterangan by keterangan
 }
 
 private fun persenLebihMurah(pengali: Float) = ((1f - pengali) * 100).roundToInt()
@@ -19,15 +21,17 @@ private fun persenLebihMurah(pengali: Float) = ((1f - pengali) * 100).roundToInt
  * tiap menit, atau satu [berkah]. [barang] = yang membuat kampung itu dikenal.
  */
 data class LetakKampung(
-    val kode: String, val nama: String, val x: Int, val y: Int, val barang: String,
+    val kode: String, val nama: String, val x: Int, val y: Int, private val barangnya: Dwi,
     val sumber: Sumber? = null, val semenit: Int = 0, val berkah: Berkah? = null,
     /** Kerajaan terdekat: rumah kampung mengikuti rupa daerahnya. */
     val rupa: String = "",
 ) {
+    val barang get() = barangnya.teks
+
     /** Balai di tengah dan rumah-rumah di sekelilingnya. */
     val benda: List<Benda> get() = TAPAK.map { it.copy(x = x + it.x, y = y + it.y) }
 
-    val hasil get() = if (sumber != null) "$semenit ${sumber.nama.lowercase()} tiap menit" else berkah!!.keterangan
+    val hasil get() = if (sumber != null) dwi("$semenit ${sumber.nama.lowercase()} tiap menit", "$semenit ${sumber.nama.lowercase()} per minute") else berkah!!.keterangan
 
     /** Tanah kampung: tidak bisa dibangun kerajaan mana pun. */
     fun berisi(tx: Int, ty: Int) = abs(tx - x) <= JARI_TANAH && abs(ty - y) <= JARI_TANAH
@@ -205,13 +209,13 @@ fun Permainan.alasanTidakBisaUpeti(k: Kampung, nomor: Int = sudut): String? {
     val s = pihak[nomor]
     val harga = hargaUpeti(nomor)
     return when {
-        k.pemegang == nomor -> "Sudah bersahabat"
-        k.pemegang >= 0 && !bermusuhan(k.pemegang, nomor) -> "Sahabat sekutumu, ${kerajaanDari(k.pemegang).nama}"
-        k.pemegang >= 0 -> "Memihak ${kerajaanDari(k.pemegang).nama}: rebut dengan pasukan"
-        k.utusan[nomor] >= 0f -> "Utusan sedang di jalan"
-        !lewatDarat(s, k) && k.pelabuhan < 0 -> "Kampung ini tidak bisa didatangi dari kotamu"
-        !lewatDarat(s, k) && s.gedung.none { it.jenis.pesisir && it.selesai && !it.runtuh } -> "Di seberang laut: perlu dermaga"
-        punya(s, Sumber.EMAS) < harga -> "Emas kurang (perlu $harga)"
+        k.pemegang == nomor -> dwi("Sudah bersahabat", "Already your friend")
+        k.pemegang >= 0 && !bermusuhan(k.pemegang, nomor) -> dwi("Sahabat sekutumu, ${kerajaanDari(k.pemegang).nama}", "A friend of your ally, ${kerajaanDari(k.pemegang).nama}")
+        k.pemegang >= 0 -> dwi("Memihak ${kerajaanDari(k.pemegang).nama}: rebut dengan pasukan", "Sides with ${kerajaanDari(k.pemegang).nama}: take it with troops")
+        k.utusan[nomor] >= 0f -> dwi("Utusan sedang di jalan", "An envoy is on the way")
+        !lewatDarat(s, k) && k.pelabuhan < 0 -> dwi("Kampung ini tidak bisa didatangi dari kotamu", "This village cannot be reached from your city")
+        !lewatDarat(s, k) && s.gedung.none { it.jenis.pesisir && it.selesai && !it.runtuh } -> dwi("Di seberang laut: perlu dermaga", "Across the sea: needs a dock")
+        punya(s, Sumber.EMAS) < harga -> dwi("Emas kurang (perlu $harga)", "Not enough gold (need $harga)")
         else -> null
     }
 }
@@ -242,10 +246,10 @@ fun Permainan.alasanTanpaNiaga(jenis: JenisUnit, nomor: Int = sudut): String? {
     val s = pihak[nomor]
     val sahabat = kampung.filter { it.pemegang == nomor }
     return when {
-        kampung.isEmpty() -> "Tidak ada kampung di peta ini"
-        sahabat.isEmpty() -> "Belum ada kampung yang bersahabat"
-        jenis.laut && sahabat.none { it.pelabuhan >= 0 } -> "Kampung sahabatmu jauh dari laut"
-        !jenis.laut && sahabat.none { lewatDarat(s, it) } -> "Kampung sahabatmu di seberang laut: pakai kapal dagang"
+        kampung.isEmpty() -> dwi("Tidak ada kampung di peta ini", "There are no villages on this map")
+        sahabat.isEmpty() -> dwi("Belum ada kampung yang bersahabat", "No friendly villages yet")
+        jenis.laut && sahabat.none { it.pelabuhan >= 0 } -> dwi("Kampung sahabatmu jauh dari laut", "Your friendly villages are far from the sea")
+        !jenis.laut && sahabat.none { lewatDarat(s, it) } -> dwi("Kampung sahabatmu di seberang laut: pakai kapal dagang", "Your friendly villages are across the sea: use a trade ship")
         else -> null
     }
 }

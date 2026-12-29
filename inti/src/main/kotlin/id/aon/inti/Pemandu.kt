@@ -14,70 +14,73 @@ sealed interface Contoh {
  * Langkah pertama pemain baru, berurutan. Dipakai kartu petunjuk di dalam permainan dan bab
  * "Langkah awal" di [Panduan]. Kalimatnya singkat: harus muat di kartu selebar HP.
  */
-enum class Langkah(val judul: String, private val isi: String, val contoh: Contoh) {
+enum class Langkah(judul: Dwi, isi: Dwi, val contoh: Contoh) {
     PILIH(
-        "Pilih seorang warga",
-        "Ketuk seorang warga di dekat {pusat}. Tanda kuning di atas kepalanya berarti ia siap diperintah.",
+        "Pilih seorang warga" en "Select a villager",
+        "Ketuk seorang warga di dekat {pusat}. Tanda kuning di atas kepalanya berarti ia siap diperintah." en "Tap a villager near the {pusat}. The yellow mark overhead means the villager is ready for orders.",
         Contoh.Orang(JenisUnit.WARGA),
     ),
     MAKANAN(
-        "Kumpulkan makanan",
-        "Selagi warga terpilih, ketuk semak berbuah. Ia memetik lalu mengantarnya sendiri ke {pusat}.",
+        "Kumpulkan makanan" en "Gather food",
+        "Selagi warga terpilih, ketuk semak berbuah. Ia memetik lalu mengantarnya sendiri ke {pusat}." en "With the villager selected, tap a bush with berries. The villager picks them and carries them to the {pusat} alone.",
         Contoh.Hasil(Sumber.MAKANAN),
     ),
     KAYU(
-        "Tebang pohon",
-        "Pilih warga lain, lalu ketuk pohon. Hampir semua bangunan memerlukan kayu.",
+        "Tebang pohon" en "Chop trees",
+        "Pilih warga lain, lalu ketuk pohon. Hampir semua bangunan memerlukan kayu." en "Select another villager, then tap a tree. Almost every building needs wood.",
         Contoh.Hasil(Sumber.KAYU),
     ),
     LATIH(
-        "Latih warga baru",
-        "Ketuk {pusat}, lalu gambar Warga di bawah (${Latihan.WARGA.makanan} makanan). Makin banyak warga, makin cepat kotamu tumbuh.",
+        "Latih warga baru" en "Train new villagers",
+        "Ketuk {pusat}, lalu gambar Warga di bawah (${Latihan.WARGA.makanan} makanan). Makin banyak warga, makin cepat kotamu tumbuh." en "Tap the {pusat}, then the Villager picture below (${Latihan.WARGA.makanan} food). The more villagers, the faster your city grows.",
         Contoh.Gedung(JenisBangunan.CANDI),
     ),
     RUMAH(
-        "Dirikan rumah",
-        "Pilih warga, ketuk gambar Rumah (${JenisBangunan.RUMAH.kayu} kayu), lalu Letakkan. Tiap rumah menampung ${Permainan.PER_RUMAH} orang lagi.",
+        "Dirikan rumah" en "Build a house",
+        "Pilih warga, ketuk gambar Rumah (${JenisBangunan.RUMAH.kayu} kayu), lalu Letakkan. Tiap rumah menampung ${Permainan.PER_RUMAH} orang lagi." en "Select a villager, tap the House picture (${JenisBangunan.RUMAH.kayu} wood), then Place. Each house holds ${Permainan.PER_RUMAH} more people.",
         Contoh.Gedung(JenisBangunan.RUMAH),
     ),
     LADANG(
-        "Buat kebun",
-        "Semak lama tumbuhnya. Pilih warga dan dirikan Kebun (${JenisBangunan.KEBUN.kayu} kayu) supaya makanan terus ada.",
+        "Buat kebun" en "Plant a garden",
+        "Semak lama tumbuhnya. Pilih warga dan dirikan Kebun (${JenisBangunan.KEBUN.kayu} kayu) supaya makanan terus ada." en "Bushes grow back slowly. Select a villager and build a Garden (${JenisBangunan.KEBUN.kayu} wood) so food keeps coming.",
         Contoh.Gedung(JenisBangunan.KEBUN),
     ),
     TAMBANG(
-        "Tambang batu dan emas",
-        "Kirim warga ke batu dan ke emas. Batu untuk mendirikan barak, emas untuk melatih pasukan.",
+        "Tambang batu dan emas" en "Mine stone and gold",
+        "Kirim warga ke batu dan ke emas. Batu untuk mendirikan barak, emas untuk melatih pasukan." en "Send villagers to stone and to gold. You need stone for a barracks and gold to train troops.",
         Contoh.Hasil(Sumber.EMAS),
     ),
     BARAK(
-        "Dirikan barak",
-        "Pilih warga, lalu dirikan Barak (${JenisBangunan.BARAK.kayu} kayu, ${JenisBangunan.BARAK.batu} batu). Di sinilah pasukan dilatih.",
+        "Dirikan barak" en "Build a barracks",
+        "Pilih warga, lalu dirikan Barak (${JenisBangunan.BARAK.kayu} kayu, ${JenisBangunan.BARAK.batu} batu). Di sinilah pasukan dilatih." en "Select a villager, then build a Barracks (${JenisBangunan.BARAK.kayu} wood, ${JenisBangunan.BARAK.batu} stone). This is where troops are trained.",
         Contoh.Gedung(JenisBangunan.BARAK),
     ),
     PASUKAN(
-        "Latih prajurit",
-        "Ketuk barak, lalu Prajurit (${Latihan.PRAJURIT.makanan} makanan, ${Latihan.PRAJURIT.emas} emas). Siapkan beberapa untuk menjaga {pusat}.",
+        "Latih prajurit" en "Train spearmen",
+        "Ketuk barak, lalu Prajurit (${Latihan.PRAJURIT.makanan} makanan, ${Latihan.PRAJURIT.emas} emas). Siapkan beberapa untuk menjaga {pusat}." en "Tap the barracks, then Spearman (${Latihan.PRAJURIT.makanan} food, ${Latihan.PRAJURIT.emas} gold). Keep a few to guard the {pusat}.",
         Contoh.Orang(JenisUnit.PRAJURIT),
     ),
     ZAMAN(
-        "Naik zaman",
-        "Ketuk {pusat}, lalu Zaman ${Zaman.KEDATUAN.nama} (${Zaman.KEDATUAN.makanan} makanan, ${Zaman.KEDATUAN.emas} emas). Pasukan dan bangunan baru terbuka.",
+        "Naik zaman" en "Advance an age",
+        "Ketuk {pusat}, lalu Zaman ${Zaman.KEDATUAN.nama} (${Zaman.KEDATUAN.makanan} makanan, ${Zaman.KEDATUAN.emas} emas). Pasukan dan bangunan baru terbuka." en "Tap the {pusat}, then ${Zaman.KEDATUAN.nama} Age (${Zaman.KEDATUAN.makanan} food, ${Zaman.KEDATUAN.emas} gold). New troops and buildings unlock.",
         Contoh.Gedung(JenisBangunan.ISTANA),
     ),
     KAPAL(
-        "Siapkan kapal",
-        "Lawanmu di seberang laut. Pilih warga, dirikan Dermaga (${JenisBangunan.DERMAGA.kayu} kayu) di air tepi pantai, lalu latih Jung.",
+        "Siapkan kapal" en "Prepare ships",
+        "Lawanmu di seberang laut. Pilih warga, dirikan Dermaga (${JenisBangunan.DERMAGA.kayu} kayu) di air tepi pantai, lalu latih Jung." en "Your enemy is across the sea. Select a villager, build a Dock (${JenisBangunan.DERMAGA.kayu} wood) in the water by the shore, then train a Jong.",
         Contoh.Orang(JenisUnit.JUNG),
     ),
     SERBU(
-        "Robohkan pusat kota lawan",
-        "Kumpulkan pasukan, lalu ketuk bangunan pusat kota lawan. Itulah cara menang. Jaga {pusat}: bila roboh, kamu kalah.",
+        "Robohkan pusat kota lawan" en "Destroy the enemy's city center",
+        "Kumpulkan pasukan, lalu ketuk bangunan pusat kota lawan. Itulah cara menang. Jaga {pusat}: bila roboh, kamu kalah." en "Gather your troops, then tap the enemy's city center. That is how you win. Guard the {pusat}: if it falls, you lose.",
         Contoh.Gedung(JenisBangunan.CANDI),
     );
 
+    val judul by judul
+    private val isi by isi
+
     /** Kalimatnya, dengan nama bangunan pusat kerajaan yang dimainkan. */
-    fun petunjuk(pusat: String = "candi") = isi.replace("{pusat}", pusat)
+    fun petunjuk(pusat: String = dwi("candi", "temple")) = isi.replace("{pusat}", pusat)
 
     /** Menyerang hanya bila ada lawan; kapal hanya bila tidak ada lawan yang bisa didatangi lewat darat. */
     internal fun berlaku(p: Permainan) = when (this) {

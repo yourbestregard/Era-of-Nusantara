@@ -8,6 +8,7 @@ import android.graphics.Path
 import android.graphics.RectF
 import id.aon.inti.Gelar
 import id.aon.inti.Permainan
+import id.aon.inti.dwi
 import id.aon.inti.lamaMain
 import id.aon.inti.menang
 import id.aon.inti.tim
@@ -61,7 +62,7 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
         if (!isi.penonton) {
             val gelar = Gelar.dari(permainan, isi.tekanan)
             y += 26 * dp
-            hud.tulis(c, "Gelarmu: ${gelar.nama}", x, y, 17f, Gaya.AKSEN, lebar = ruang, tebal = true)
+            hud.tulis(c, dwi("Gelarmu: ${gelar.nama}", "Your title: ${gelar.nama}"), x, y, 17f, Gaya.AKSEN, lebar = ruang, tebal = true)
             y += 15 * dp
             hud.tulis(c, gelar.sebab, x, y, 11f, Gaya.TEKS, lebar = ruang)
         }
@@ -100,7 +101,7 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
         if (r.height() < 60 * dp) return
         val catatan = urutan.associateWith { permainan.catatan(it).kekuatan }
         val berwarna = listOf(isi.tekanan) + urutan.filter { it != isi.tekanan }.sortedByDescending { catatan.getValue(it).maxOrNull() ?: 0 }.take(BERWARNA - 1)
-        hud.tulis(c, "Kekuatan dari waktu ke waktu", r.left, r.top + 11 * dp, 12f, Gaya.TEKS, Paint.Align.LEFT, tebal = true)
+        hud.tulis(c, dwi("Kekuatan dari waktu ke waktu", "Strength over time"), r.left, r.top + 11 * dp, 12f, Gaya.TEKS, Paint.Align.LEFT, tebal = true)
         // Warna yang mirip dengan garis sebelumnya digambar putus-putus.
         val putus = berwarna.filterIndexed { i, n -> berwarna.take(i).any { mirip(warna(it), warna(n)) } }.toSet()
         val bawah = keterangan(c, r, isi, berwarna, putus, urutan.size > berwarna.size)
@@ -125,7 +126,7 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
         val menit = langkah(maxOf(1f, lama / 60f / 4.5f))
         for (m in 0..(lama / 60f).toInt() step menit) {
             val rata = if (m == 0) Paint.Align.LEFT else if (x(m * 60f) > x1 - 16 * dp) Paint.Align.RIGHT else Paint.Align.CENTER
-            hud.tulis(c, if (m == 0) "0 menit" else "$m", x(m * 60f), y0 + 13 * dp, 9.5f, Gaya.REDUP, rata)
+            hud.tulis(c, if (m == 0) dwi("0 menit", "0 min") else "$m", x(m * 60f), y0 + 13 * dp, 9.5f, Gaya.REDUP, rata)
         }
 
         cat.style = Paint.Style.STROKE
@@ -191,8 +192,8 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
 
     /** Nama garis di bawah grafik; mengembalikan tepi atasnya. */
     private fun keterangan(c: Canvas, r: RectF, isi: Isi, berwarna: List<Int>, putus: Set<Int>, adaLain: Boolean): Float {
-        val nama = berwarna.map { warna(it) to permainan.kerajaanDari(it).nama + if (it == isi.tekanan && !isi.penonton) " (kamu)" else "" } +
-            (if (adaLain) listOf(LAIN to "kerajaan lain") else emptyList()) + (0 to "× runtuh")
+        val nama = berwarna.map { warna(it) to permainan.kerajaanDari(it).nama + if (it == isi.tekanan && !isi.penonton) dwi(" (kamu)", " (you)") else "" } +
+            (if (adaLain) listOf(LAIN to dwi("kerajaan lain", "other kingdoms")) else emptyList()) + (0 to dwi("× runtuh", "× fell"))
         lukis.tulisan.textSize = 11 * dp
         val letak = ArrayList<Pair<Float, Int>>()
         var x = 0f
@@ -225,7 +226,7 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
         val satu = (r.width() - lebarNama) / kolom
         fun kanan(i: Int) = r.left + lebarNama + (i + 1) * satu - 6 * dp
         for ((i, k) in KOLOM.withIndex()) hud.tulis(c, k, kanan(i), r.top + 12 * dp, 10f, Gaya.REDUP, Paint.Align.RIGHT, lebar = satu - 4 * dp)
-        hud.tulis(c, "Kerajaan", r.left + 6 * dp, r.top + 12 * dp, 10f, Gaya.REDUP, Paint.Align.LEFT)
+        hud.tulis(c, dwi("Kerajaan", "Kingdom"), r.left + 6 * dp, r.top + 12 * dp, 10f, Gaya.REDUP, Paint.Align.LEFT)
         val atas = r.top + TINGGI_KEPALA * dp
         val tinggi = TINGGI_BARIS * dp
         gulirMaks = maxOf(0f, urutan.size * tinggi - (r.bottom - atas))
@@ -248,10 +249,10 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
             val tanda = hud.tandaTim(c, permainan.tim(n), r.left + 20 * dp + ruang, y + 12.5f * dp)
             hud.tulis(c, isi.nama(n), r.left + 20 * dp, y + 16 * dp, 12.5f, Gaya.TEKS, Paint.Align.LEFT, ruang - if (tanda > 0f) tanda + 4 * dp else 0f, tebal = true)
             val akhir = when {
-                permainan.menang(n) -> "menang"
-                catatan.runtuh < 0f -> "masih berdiri"
-                permainan.datuGugur(n) -> "datu gugur ${lamaMain(catatan.runtuh)}"
-                else -> "runtuh ${lamaMain(catatan.runtuh)}"
+                permainan.menang(n) -> dwi("menang", "won")
+                catatan.runtuh < 0f -> dwi("masih berdiri", "standing")
+                permainan.datuGugur(n) -> dwi("datu gugur ${lamaMain(catatan.runtuh)}", "datu fell ${lamaMain(catatan.runtuh)}")
+                else -> dwi("runtuh ${lamaMain(catatan.runtuh)}", "fell ${lamaMain(catatan.runtuh)}")
             }
             hud.tulis(c, "${Gelar.dari(permainan, n).nama} · $akhir", r.left + 20 * dp, y + 29 * dp, 9.5f, Gaya.REDUP, Paint.Align.LEFT, ruang)
             val angka = intArrayOf(catatan.jumlahTerkumpul, catatan.mengalahkan, catatan.gugur, catatan.merobohkan, catatan.kampung)
@@ -279,7 +280,7 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
         private const val BERWARNA = 4
         private val GARIS = Color.rgb(186, 152, 96)
         private val LAIN = Color.rgb(168, 140, 98)
-        private val KOLOM = listOf("Hasil", "Kalahkan", "Gugur", "Robohkan", "Kampung")
+        private val KOLOM get() = listOf(dwi("Hasil", "Result"), dwi("Kalahkan", "Defeated"), dwi("Gugur", "Lost"), dwi("Robohkan", "Razed"), dwi("Kampung", "Villages"))
 
         /** 12.345 */
         fun ribuan(n: Int) = if (n < 1000) "$n" else "${n / 1000}.${(n % 1000).toString().padStart(3, '0')}"

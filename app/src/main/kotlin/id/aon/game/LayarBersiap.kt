@@ -24,6 +24,7 @@ import id.aon.inti.JenisUnit
 import id.aon.inti.Nusantara
 import id.aon.inti.PetaBuatan
 import id.aon.inti.Tuah
+import id.aon.inti.dwi
 
 /**
  * Kerangka semua layar sebelum bermain, sendiri maupun bersama: kepala dengan tombol kembali, isi yang
@@ -95,7 +96,7 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
     /** Pilihan "Main sendiri" atau "Main bersama", sama di kedua layarnya. */
     protected fun deretMode(bersama: Boolean, pindah: () -> Unit) = wadah().also { w ->
         val kini = if (bersama) 1 else 0
-        alat.deret(w, listOf("Main sendiri", "Main bersama"), nyala = kini, ukuran = 14f) { if (it != kini) pindah() }
+        alat.deret(w, listOf(dwi("Main sendiri", "Single player"), dwi("Main bersama", "Multiplayer")), nyala = kini, ukuran = 14f) { if (it != kini) pindah() }
         w.setPadding(0, 0, 0, px(6))
     }
 
@@ -158,7 +159,7 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
         kotak.addView(atas)
         for (j in JenisUnit.semuaKhas(kode)) kotak.addView(satuanKhas(kode, j))
         Tuah.dari(kode)?.let { kotak.addView(tuahCandi(it)) }
-        kotak.addView(alat.teks("${p.sejarah} Bangunan pusatnya: ${p.pusat}.", 12.5f).apply {
+        kotak.addView(alat.teks(dwi("${p.sejarah} Bangunan pusatnya: ${p.pusat}.", "${p.sejarah} Its central building: ${p.pusat}."), 12.5f).apply {
             setPadding(0, px(8), 0, 0)
             setLineSpacing(0f, 1.1f)
         })
@@ -177,7 +178,7 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
     // ---- Peta ----
 
     /** Peta tempat bermain beserta tombol menggantinya; [ganti] null = hanya bisa dilihat. [p] null = Nusantara. */
-    protected fun kartuPeta(p: PetaBuatan?, judul: String = p?.judul ?: "Nusantara", keterangan: String = keteranganPeta(p), ganti: (() -> Unit)?) = LinearLayout(layar).apply {
+    protected fun kartuPeta(p: PetaBuatan?, judul: String = p?.sebutan ?: "Nusantara", keterangan: String = keteranganPeta(p), ganti: (() -> Unit)?) = LinearLayout(layar).apply {
         gravity = Gravity.CENTER_VERTICAL
         background = alat.kartu()
         setPadding(px(10), px(8), px(10), px(8))
@@ -185,26 +186,26 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
         if (p == null && judul == "Nusantara") LapisTanah.diLatar { PetaNusantara.lukisan.let { b -> post { kecil.setImageBitmap(b) } } }
         addView(kecil, LayoutParams(px(if (p == null) 72 else 48), px(48)).apply { marginEnd = px(10) })
         val tulisan = wadah()
-        tulisan.addView(alat.teks("Peta: $judul", 15f, tebal = true))
+        tulisan.addView(alat.teks(dwi("Peta: $judul", "Map: $judul"), 15f, tebal = true))
         tulisan.addView(alat.teks(keterangan, 12f, Gaya.REDUP))
         addView(tulisan, LayoutParams(0, WRAP_CONTENT, 1f))
-        if (ganti != null) alat.kecil(this, "Ganti peta", 96) { ganti() }
+        if (ganti != null) alat.kecil(this, dwi("Ganti peta", "Change map"), 96) { ganti() }
         layoutParams = LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = px(6) }
     }
 
     protected fun keteranganPeta(p: PetaBuatan?) =
-        if (p == null) "Seluruh kepulauan, tiap kerajaan di tempat aslinya" else "Oleh ${p.pembuat} · ${p.titik.size} titik muncul · ${ukuranPeta(p.lebar, p.tinggi)}"
+        if (p == null) dwi("Seluruh kepulauan, tiap kerajaan di tempat aslinya", "The whole archipelago, every kingdom in its real place") else dwi("Oleh ${p.pembuat} · ${p.titik.size} titik muncul · ${ukuranPeta(p.lebar, p.tinggi)}", "By ${p.pembuat} · ${p.titik.size} starting points · ${ukuranPeta(p.lebar, p.tinggi)}")
 
     /** Gambar, nama, dan kemampuan satuan khas kerajaan [kode]. */
     private fun satuanKhas(kode: String, j: JenisUnit) = barisKhas(
         KHAS.getOrPut(j) { Cuplikan(layar.assets, kode).ambil(Contoh.Orang(j)) },
-        "Satuan khas: ${j.nama}", "${j.khas!!.asal} Kemampuannya: ${j.khas!!.teks}.",
+        dwi("Satuan khas: ${j.nama}", "Unique unit: ${j.nama}"), dwi("${j.khas!!.asal} Kemampuannya: ${j.khas!!.teks}.", "${j.khas!!.asal} Its ability: ${j.khas!!.teks}."),
     )
 
     /** Lambang, kisah, dan pengaruh tuah kerajaan ini. */
     private fun tuahCandi(t: Tuah) = barisKhas(
         LAMBANG.getOrPut(t.kode) { layar.assets.open("gambar/tuah_${t.kode}.webp").use { BitmapFactory.decodeStream(it) } },
-        "Tuah candi: ${t.nama}", "${t.kisah} Terbuka di Zaman ${Tuah.ZAMAN.nama}: ${t.jenis.arti}.",
+        dwi("Tuah candi: ${t.nama}", "Sacred power: ${t.nama}"), dwi("${t.kisah} Terbuka di Zaman ${Tuah.ZAMAN.nama}: ${t.jenis.arti}.", "${t.kisah} Unlocks in the ${Tuah.ZAMAN.nama} Age: ${t.jenis.arti}."),
     )
 
     private fun barisKhas(gambar: Bitmap?, judul: String, isi: String) = LinearLayout(layar).apply {

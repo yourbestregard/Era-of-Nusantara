@@ -1,16 +1,21 @@
 package id.aon.inti.jaringan
 
 import id.aon.inti.DaftarKerajaan
+import id.aon.inti.Dwi
+import id.aon.inti.en
 import id.aon.inti.Kesulitan
 import id.aon.inti.Persiapan
 import id.aon.inti.Peta
 import id.aon.inti.Tim
 
 /** Yang ditentukan pemilik room untuk satu kerajaan. [kode] dipakai dalam pesan ke server. */
-enum class Izin(val kode: String, val nama: String) {
-    TERBUKA("terbuka", "Boleh dipilih"),
-    BOT("bot", "Bot"),
-    TUTUP("tutup", "Tidak ikut"),
+enum class Izin(val kode: String, nama: Dwi) {
+    TERBUKA("terbuka", "Boleh dipilih" en "Open"),
+    BOT("bot", "Bot" en "Bot"),
+    TUTUP("tutup", "Tidak ikut" en "Not playing"),
+    ;
+
+    val nama by nama
 }
 
 /** Satu perubahan dari pemilik room; kerajaan yang tidak disebut tetap seperti semula. */

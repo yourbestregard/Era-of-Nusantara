@@ -23,12 +23,17 @@ import id.aon.inti.StandarPeta
 import id.aon.inti.Sumber
 import id.aon.inti.Ubin
 import kotlin.math.hypot
+import id.aon.inti.Dwi
+import id.aon.inti.en
 
 /** Yang dikerjakan satu jari di kanvas editor. [ubin] null = bukan kuas. */
-enum class AlatEditor(val nama: String, val ubin: Ubin? = null) {
-    GESER("Geser"), TANAH("Tanah", Ubin.TANAH), HUTAN("Hutan", Ubin.HUTAN), GUNUNG("Gunung", Ubin.GUNUNG),
-    SUNGAI("Sungai", Ubin.SUNGAI), LAUT("Laut", Ubin.LAUT), SEMAK("Semak", Ubin.SEMAK), EMAS("Emas", Ubin.EMAS),
-    BATU("Batu", Ubin.BATU), IKAN("Ikan", Ubin.IKAN), TITIK("Titik muncul"), KAMPUNG("Kampung"),
+enum class AlatEditor(nama: Dwi, val ubin: Ubin? = null) {
+    GESER("Geser" en "Move"), TANAH("Tanah" en "Land", Ubin.TANAH), HUTAN("Hutan" en "Forest", Ubin.HUTAN), GUNUNG("Gunung" en "Mountain", Ubin.GUNUNG),
+    SUNGAI("Sungai" en "River", Ubin.SUNGAI), LAUT("Laut" en "Sea", Ubin.LAUT), SEMAK("Semak" en "Bushes", Ubin.SEMAK), EMAS("Emas" en "Gold", Ubin.EMAS),
+    BATU("Batu" en "Stone", Ubin.BATU), IKAN("Ikan" en "Fish", Ubin.IKAN), TITIK("Titik muncul" en "Starting point"), KAMPUNG("Kampung" en "Village"),
+    ;
+
+    val nama by nama
 }
 
 /**

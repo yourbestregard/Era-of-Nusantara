@@ -1,8 +1,11 @@
 package id.aon.inti.jaringan
 
+import id.aon.inti.Dwi
 import id.aon.inti.PetaBuatan
 import id.aon.inti.StandarPeta
 import java.io.IOException
+import id.aon.inti.dwi
+import id.aon.inti.en
 
 /**
  * Peta komunitas di server: dilihat, diunduh, dikirim, dan dihapus tanpa campur tangan siapa pun. Tiap
@@ -19,7 +22,12 @@ class LayananPeta(
     /** [message] sudah berupa kalimat untuk pemain. */
     class Gagal(pesan: String) : Exception(pesan)
 
-    enum class Urut(val kode: String, val nama: String) { BARU("baru", "Terbaru"), RAMAI("ramai", "Paling sering dimainkan") }
+    enum class Urut(val kode: String, nama: Dwi) {
+        BARU("baru", "Terbaru" en "Newest"),
+        RAMAI("ramai", "Paling sering dimainkan" en "Most played");
+
+        val nama by nama
+    }
 
     /** Sebagian daftar peta; [jumlah] = banyaknya semua yang cocok. */
     class Halaman(val isi: List<RingkasPeta>, val jumlah: Int)
@@ -33,7 +41,7 @@ class LayananPeta(
         val p = tanya("peta_ambil", "peta_isi", "kode" to kode)
         // Isinya buatan orang lain: diperiksa lagi walau server sudah memeriksanya.
         return PetaBuatan.dari(kode, p.teks("judul"), p.teks("pembuat"), p.teks("isi"))?.takeIf(StandarPeta::lulus)
-            ?: throw Gagal("Peta ini tidak cocok dengan versi game ini. Perbarui game kamu")
+            ?: throw Gagal(dwi("Peta ini tidak cocok dengan versi game ini. Perbarui game kamu", "This map does not fit this version of the game. Please update your game"))
     }
 
     /** Unduh beberapa peta lewat satu sambungan, mis. untuk gambar kecil di daftarnya. Yang bermasalah dilewati. */
@@ -46,7 +54,7 @@ class LayananPeta(
 
     /** Kirim [peta]; [ganti] = kode peta milik sendiri yang digantikannya. Mengembalikan peta dengan kode dari server. */
     fun kirim(peta: PetaBuatan, ganti: String?): PetaBuatan {
-        if (peta.isi.length > PetaBuatan.KIRIMAN_MAKS) throw Gagal("Petanya terlalu rumit untuk dikirim. Kurangi petak yang berselang-seling")
+        if (peta.isi.length > PetaBuatan.KIRIMAN_MAKS) throw Gagal(dwi("Petanya terlalu rumit untuk dikirim. Kurangi petak yang berselang-seling", "The map is too complex to send. Reduce the tiles that keep alternating"))
         val p = tanya("peta_kirim", "peta_terkirim", "kunci" to kunci, "judul" to peta.judul, "pembuat" to peta.pembuat, "isi" to peta.isi, "ganti" to ganti)
         return peta.dengan(p.teks("kode"), p.teks("judul"), p.teks("pembuat"))
     }
@@ -62,7 +70,7 @@ class LayananPeta(
             when (p.teks("t")) {
                 jawaban -> return p
                 // Server yang belum mengenal peta menyuruh berkenalan dulu.
-                "galat" -> throw Gagal(p.teks("pesan").takeIf { it != "Belum berkenalan" } ?: "Server belum diperbarui untuk peta komunitas")
+                "galat" -> throw Gagal(p.teks("pesan").takeIf { it != "Belum berkenalan" }?.let(PesanServer::terjemah) ?: dwi("Server belum diperbarui untuk peta komunitas", "The server has not been updated for community maps"))
             }
         }
     }
@@ -72,9 +80,9 @@ class LayananPeta(
             val s = buka(alamat)
             try { return aksi(s) } finally { s.tutup() }
         } catch (e: IOException) {
-            throw Gagal("Server tidak bisa dihubungi. Periksa sambungan internetmu")
+            throw Gagal(dwi("Server tidak bisa dihubungi. Periksa sambungan internetmu", "The server cannot be reached. Check your internet connection"))
         } catch (e: Json.Rusak) {
-            throw Gagal("Jawaban server tidak dimengerti")
+            throw Gagal(dwi("Jawaban server tidak dimengerti", "The server's answer was not understood"))
         }
     }
 }

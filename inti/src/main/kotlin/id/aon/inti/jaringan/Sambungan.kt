@@ -8,6 +8,7 @@ import java.util.zip.Deflater
 import java.util.zip.DeflaterOutputStream
 import java.util.zip.InflaterInputStream
 import id.aon.inti.Pilihan
+import id.aon.inti.dwi
 
 /** Yang dibutuhkan permainan bersama dari sambungannya. */
 interface Pengirim {
@@ -112,7 +113,7 @@ class Sambungan(
         var batas = SoketWeb.DIAM_MAKS
         while (!berhenti) {
             terima(Pesan.Sambungan(Keadaan.MENYAMBUNG))
-            var sebab = "Sambungan terputus"
+            var sebab = dwi("Sambungan terputus", "Connection lost")
             try {
                 val s = buka(alamat)
                 antre.clear()
@@ -128,9 +129,9 @@ class Sambungan(
                     if (olah(isi)) { berhenti = true; break }
                 }
             } catch (e: IOException) {
-                if (saluran == null) sebab = "Server tidak bisa dihubungi"
+                if (saluran == null) sebab = dwi("Server tidak bisa dihubungi", "The server cannot be reached")
             } catch (e: RuntimeException) {
-                sebab = "Jawaban server tidak dimengerti"
+                sebab = dwi("Jawaban server tidak dimengerti", "The server's answer was not understood")
             }
             saluran?.tutup()
             saluran = null

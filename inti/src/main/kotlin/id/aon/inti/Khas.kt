@@ -7,8 +7,8 @@ package id.aon.inti
  */
 class Khas internal constructor(
     val kerajaan: String,
-    val teks: String,
-    val asal: String,
+    teks: Dwi,
+    asal: Dwi,
     /** Menunggang kuda: tidak masuk menara. */
     val berkuda: Boolean = false,
     /** Emas tiap lawan bersenjata yang dikalahkannya. */
@@ -66,6 +66,9 @@ class Khas internal constructor(
     /** Berenang secepat berjalan. */
     internal val perenang: Boolean = false,
 ) {
+    val teks by teks
+    val asal by asal
+
     companion object {
         /** Sejauh ini pengaruh [lindungi], [semangat], dan [gentar], dalam petak. */
         const val JARI_PENGARUH = 3f
