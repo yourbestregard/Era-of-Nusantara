@@ -2,7 +2,7 @@
 
 Terakhir diperbarui: 2026-12-29
 
-## Dikerjakan: tahap 28, editor peta dan peta komunitas (permintaan pemilik 2026-12-28 18:14)
+## Di `main` (PR #19, build 288), menunggu dicoba di HP: tahap 28, editor peta dan peta komunitas (permintaan pemilik 2026-12-28 18:14)
 **Cabang:** `claude/project-thread-wp5avb`, PR #19, dari `main` sesudah PR #15 dan **sudah berisi cabang PR #17 dan PR #18**. Urutan menggabungkan: PR #17, PR #18, lalu PR #19, supaya ketiganya terbit bersama. Berjalan bersamaan dengan tahap 27 (unit baru), tim dan diplomasi, dan usulan tampilan. Menyentuh `Peta`, `Susunan`, `Persiapan`, `Simpanan`, `jaringan/`, `server/`, layar sebelum bermain, dan layar room. `Keadaan.VERSI` tidak dinaikkan: petanya ditulis di kepala simpanan.
 
 Rancangan:
@@ -20,11 +20,12 @@ Rancangan:
 - [x] 28g Disatukan dengan tahap 27 dan 29: tim dan titik muncul dipilih bersama, diingat, dan disimpan; 516 uji lulus
 - [x] APK gabungan dirakit di PR #19 (85 MB), bersama tahap 27 dan 29
 - [x] Disatukan sekali lagi sesudah unit tabib (27e) selesai di PR #18; 526 uji lulus
-- [ ] APK dengan unit tabib dirakit di PR #19
+- [x] APK dengan unit tabib dirakit di PR #19 (86 MB)
+- [x] Digabung atas izin pemilik (2026-12-29 12:22), bersama tahap 27 dan 29; terbit sekali sebagai build 288
 - [ ] Modul server baru dipasang di Altare (`nusantara-server-versi2-peta.zip`)
 - [ ] Dicoba di HP
 
-## Dikerjakan: tahap 29, tim, perdamaian, dan statistik (permintaan pemilik 2026-12-28 18:14)
+## Di `main` (PR #17, build 288), menunggu dicoba di HP: tahap 29, tim, perdamaian, dan statistik (permintaan pemilik 2026-12-28 18:14)
 **Cabang:** `claude/project-thread-morqr2`, dari `main` sesudah PR #15. Berjalan bersamaan dengan unit baru (tahap 27), peta komunitas, dan usulan tampilan; yang bersinggungan: layar sebelum bermain dan layar room, `Susunan`/`Persiapan`, `Keadaan` (versi simpanan), `Perintah`, `Komputer`.
 
 Rancangan:
@@ -836,6 +837,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 
 ## Catatan kerja (terbaru di atas)
 - **2026-12-29** (Claude Opus 5.6): Gaya Lontar disatukan dengan tahap 27, 28, dan 29. Tombol dan cap kini lewat `Perabot.warnai` dan `isiCap`, jadi warna tulisannya selalu mengikuti warna latarnya. Bilah atas dan palet editor berada di atas bilah daun; "Terima damai" hijau di kartu maupun di layar statistik. Baris panjang di kartu bangunan, pesan, dan keterangan permainan tersimpan disambung ke baris berikutnya, tidak lagi dikecilkan sampai sulit dibaca. Nama panjang di tombol bergambar ("Pengawal Batanghari", "Zaman Kemaharajaan") ditulis dua baris. Peta buatan di layar persiapan tidak lagi terpotong saat mendatar. Tabib (tahap 27e) ikut disatukan; panduan, kartu balai tabib, dan lingkarannya di medan sudah terbaca tanpa diubah. 526 uji `inti/` lulus; semua layar dipotret tegak dan mendatar di komputer. Belum dicoba di HP.
+- **2026-12-29** (Claude Opus 5.6): PR #17, #18, dan #19 digabung ke `main` atas izin pemilik dan terbit sekali sebagai build 288; dua penggabungan pertama ditandai `[skip ci]` supaya rilis `uji` tidak sempat berisi sebagian saja. Sesudah PR #17 masuk, GitHub menganggap PR #18 dan #19 bentrok karena riwayatnya bersilang, padahal git di sini menggabungkannya bersih; menggabungkan `main` ke cabangnya membereskannya. Isi `main` sama dengan yang diuji di PR #19 (526 uji), selain satu baris catatan. Modul server peta belum terpasang di Altare. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Unit tabib (PR #18) disatukan ke cabang editor peta; hanya catatan yang bentrok. Komputer tingkat Sulit memainkan lagi kesembilan peta dengan tabib: tujuh selesai dalam 13 sampai 38 menit permainan, Simpang Sungai dan Gugus Pulau belum selesai di menit ke-50 walau sudah ada kerajaan yang runtuh. Layar persiapan, simpan dan lanjutkan, serta room dua pemain diperiksa lagi lewat Robolectric, portrait dan landscape, tanpa selisih. 526 uji `inti/` lulus. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Tahap 27e, tabib. Aturannya di `Pengobatan.kt`: kekebalan ditanyakan `Sihir.kebal`, lama didampingi disimpan di `Warga.bebas` (masih simpanan versi 15), dan lepasnya memakai `Kejadian` yang sudah ada (`SIHIR_LEPAS` dengan `jumlah = 1`), jadi tidak ada `Perintah` atau bunyi baru. Selama didampingi, orang yang dikendalikan dan kerajaannya sendiri tidak bisa saling melawan (`gencatan`), termasuk menara. Bila pasukan dan tabib terpilih bersama lalu orang yang disihir diketuk, hanya tabib yang berangkat. Tombol Pasukan mengikutkan tabib, dan saat menyerang ia berhenti 4,5 petak di belakang sasaran. Komputer Sulit ke atas baru melatihnya sesudah mengenal dukun lawan (`JuruSandi.waspada`). Pertarungan percobaan (168 kali): tabib menghapus keuntungan dukun dengan biaya kira-kira sama dan sedikit merugikan bila lawan tidak punya dukun; angkanya di `RANCANGAN.md`. Tujuh perang antarkomputer berakhir seperti sebelumnya, satu di antaranya tetap belum selesai sesudah dua jam. Belum dicoba di HP.
 - **2026-12-28** (Claude Opus 5.6): Tahap 30, gaya Lontar. Semua warna, huruf, dan panel diambil dari `Gaya`; urat daunnya ubin 8 KB yang diulang. Layar awal menjadi naskah lontar diam (`LayarAwal`); peta kota yang bisa digeser di sana dihapus karena isinya sama dengan peta di layar persiapan, begitu juga `Kamera` yang hanya dipakai olehnya. Saat mendatar dua bilah atas menyatu dan deret tombol bangunan berhenti sebelum tombol regu. Merah kini hanya untuk satu pilihan utama. Tepi hutan di dataran memakai bayangan (`tepi_teduh_*`), jadi garis lurus di sambungannya hilang; bayangan 21 bangunan pusat yang terpotong lurus juga diperbaiki. Dipotret lewat Robolectric tegak dan mendatar: layar awal, pengaturan, panduan, persiapan, room, obrolan, permainan siang dan malam, kartu bangunan, memindahkan, datu, tuah, peta besar, dan layar akhir. Beban gambar di komputer (400×890 dp, median 9 putaran): satu bingkai 37,8 ms sebelum dan 39,3 ms sesudah, perekaman perintah gambarnya 1,0 dan 1,1 ms; **belum diukur di HP**. 431 uji `inti/` lulus (dua uji `Kamera` ikut dihapus). Situs memakai warna, huruf, dan urat daun yang sama; diperiksa di lebar 1280 dan 390 piksel tanpa gambar rusak atau geser ke samping.
