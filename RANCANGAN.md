@@ -204,6 +204,27 @@ Diilhami mata-mata, anjing, dan Yuri di Red Alert 2, dengan nama dan aturan send
   4. *Pamalayu* (1275): sebagai Melayu, menghadapi atau merangkul utusan Singhasari.
 - **Mahligai Agung** (keajaiban dunia AoE II): bangunan raksasa; bertahan 10 menit setelah berdiri berarti menang.
 
+## Usulan unit baru (dipilih pemilik 2026-12-29: semuanya, berurutan)
+Paket 1, 2, lalu 3; pemilik mencoba tiap paket di HP sebelum paket berikutnya. Paket 1 didahulukan karena menutup celah terbesar: tidak ada satuan darat yang menembak lebih jauh daripada menara (pemanah 5 petak, menara 6 atau 8), dan kuda hanya dimiliki Bima dan Umalulu.
+
+| Paket | Satuan | Kelas dan serangan | Gunanya | Penangkalnya |
+|---|---|---|---|---|
+| 1 | **Penunggang kuda** | berkuda, jarak dekat | menyerbu ladang, pedagang, pemanah, dan cetbang, lalu pergi | prajurit, pagar |
+| 1 | **Pembawa tameng** | infanteri berat, pelindung | orang di belakangnya menerima 40% lebih sedikit luka dari panah dan menara | pendekar, gajah |
+| 1 | **Juru api** | perusak, api | bangunan terbakar beberapa saat; lebih ganas di kemarau, cepat padam di musim hujan | semua pasukan; bata tidak terbakar, warga memadamkan |
+| 1 | **Cetbang darat** | mesin kepung, ledakan jarak jauh | menembak 9 petak; dipasang 3 detik dulu, tidak bisa menembak yang dekat | kuda, pendekar, sergapan malam |
+| 2 | **Juru bedil** | jarak jauh, menembus | lambat tetapi keras, tidak tertahan perisai atau tameng; lebih lama mengisi di musim hujan | pendekar, kuda, pemanah |
+| 2 | **Juru ranjau** | pendukung, jebakan | ranjau bambu yang tidak tampak lawan; terutama untuk kuda dan gajah | anjing penjaga; jumlahnya terbatas |
+| 2 | **Pedati perbekalan** | logistik, tidak bersenjata | lumbung berjalan, dan pasukan di dekatnya pulih jauh dari kota | kuda, juru api |
+| 2 | **Pembawa panji** | pendukung, penyemangat | pasukan di dekatnya 15% lebih cepat dan tidak bisa dilemahkan; melambat bila panjinya jatuh | pemanah, juru bedil |
+| 3 | **Rakit api** | kapal sekali pakai, ledakan api | ditabrakkan ke kapal atau dermaga, membakar sekitarnya | lancaran |
+| 3 | **Perahu penyergap** | kapal ringan, menaiki kapal | merebut kapal dagang, jung kosong, dan kapal perang yang luka parah | lancaran, jung yang berisi pasukan |
+
+- **Angka yang dicoba** (salinan kode, satu pertarungan tiap pasangan, modal sekitar 1.500, Kemaharajaan): kuda nyawa 66+18, serangan 8+2, jeda 0,92, laju 1,58, seharga 130; tameng 95+28, 5+1, 1,5, 0,8, seharga 105; bedil 40+11, 22+5, 3,4, 0,86, jangkauan 5, seharga 115. Pengali: prajurit ke kuda 1,75; kuda ke pemanah, bedil, dukun, dan tabib 1,5; pemanah ke tameng 0,4; pendekar ke tameng 1,5; bedil ke prajurit dan gajah 1,25. Kuda menang atas pemanah (sisa 32%) dan kalah dari prajurit (76%); 4 tameng dan 13 pemanah menang atas 18 pemanah (63%) dan kalah dari prajurit (57%); 9 prajurit dan 7 bedil menang atas 6 gajah (28%) dan kalah dari pendekar (48%). Tujuh lainnya belum dicoba.
+- Angka satuan lama tidak diubah. Bima dan Umalulu melatih kudanya langsung di barak dan lebih kuat; kerajaan lain perlu bangunan baru, **Kandang Kuda**. Cetbang darat baru ada di Kemaharajaan supaya pendobrak Negara Dipa tetap yang pertama. Barak sudah bertombol tujuh, jadi sebagian besar satuan baru dilatih di bengkel, pasar, dan dermaga.
+- Kemampuan dan angkanya rekaan. Dasar namanya: gajah, kuda, dan sekitar empat ratus pedati di Nagarakretagama pupuh 18; cetbang beroda di Istana Panembahan Matan; *bedil tombak* di Jawa (1413); ranjau bambu yang dicatat Marsden di Sumatera; *tunggul* pasukan Jayakatwang di Prasasti Kudadu (1294); rakit api Palembang di masa Sultan Mahmud Badaruddin II; Orang Laut yang menjaga jalur kapal Sriwijaya. Juru api sepenuhnya rekaan.
+- Cadangan: juru kubu (kubu sementara di dekat kota lawan), gajah bertandu, pawang, pemanjat pagar.
+
 ## Ditunda atas permintaan pemilik (2026-12-28)
 - **Pusaka** (relik AoE II): tiga pusaka di reruntuhan candi. Dibawa ke candi sendiri, menghasilkan emas; memegang ketiganya selama 5 menit berarti menang.
 - ★ **Sumpah setia** (pengganti biksu yang mengubah kubu): dari Prasasti Telaga Batu, tempat air sumpah dialirkan di atas batu lalu diminum. Prajurit lawan yang hampir gugur di dekat biksu bisa menyerah dan bersumpah setia, bukan berpindah kubu begitu saja.

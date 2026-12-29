@@ -2,6 +2,43 @@
 
 Terakhir diperbarui: 2026-12-29
 
+## Sedang dikerjakan: lumbung di luar zona bangun (permintaan pemilik 2026-12-29 22:37)
+**Cabang:** `claude/project-thread-q1u79b`, dari `main`. Penggabungan ladang dan peternakan dari pesan yang sama dikerjakan di thread lain. Penanda hijau dan merah untuk seluruh area bangun ada di cabang `claude/project-thread-u2j1or`; yang untuk lumbung diselaraskan dengannya.
+
+Aturan yang disetujui pemilik (22:38):
+- Di tanah kota sendiri tidak berubah. Di luarnya, lumbung boleh berdiri di tanah yang sudah pernah dilihat (bila kabut perang menyala), paling dekat 8 petak dari batas tanah kerajaan lain yang belum kalah. Kampung merdeka tidak dihitung.
+- Lumbung tidak lagi menambah tanah kota, di mana pun letaknya, supaya tidak bisa dijadikan pijakan untuk barak atau menara di dekat lawan.
+- Bot membangunnya di dekat sumber daya yang jauh dari tempat setorannya.
+
+- [ ] Aturan letak dan alasannya untuk pemain, uji
+- [ ] Yang menghitung seluruh kota (jalan, pegawai, pagar, penjagaan bot) tidak ikut terseret ke lumbung yang jauh, uji
+- [ ] Bot memakai lumbung luar, uji
+- [ ] Batas kawasan dan penanda hijau dan merah untuk lumbung
+- [ ] Panduan, keterangan bangunan, dan catatan rilis dua bahasa
+- [ ] Dipotret lewat Robolectric, tegak dan mendatar
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+## Dikerjakan: satu bangunan Ladang menggantikan kebun, sawah, dan tiga kandang (permintaan pemilik 2026-12-29 22:37)
+**Cabang:** `claude/project-thread-b22wgq`, dari `main`. Lumbung di luar tanah kota dari pesan yang sama dikerjakan di thread lain; perilaku warga menganggur di `claude/project-thread-8da2br`.
+
+Rancangan:
+- Satu jenis bangunan, 3 x 3 petak dan berpagar: petak tanaman, dan kandang kecil di sisi pintunya. Tanaman dan hewannya berganti tiap zaman (ayam, domba, kerbau), jadi terlihat berkembang.
+- Laju panen dan isinya naik sendiri begitu kerajaannya naik zaman, tanpa membangun ulang.
+- Kelebihan Mataram, Bali, Umalulu, Kutai, dan Ternate serta bonus sungai meluap berlaku untuk Ladang, dengan angka yang dihitung ulang.
+- Simpanan lama tetap terbuka: kelima bangunan lama dibaca sebagai Ladang. Server tidak berubah.
+
+- [ ] Logika di `inti/`: bangunan, hasil tiap zaman, hewan, musim, bot
+- [ ] Kelebihan kerajaan diseimbangkan lagi
+- [ ] Simpanan lama dibuka sebagai Ladang, uji
+- [ ] Gambar Ladang tiga zaman dan tampilannya
+- [ ] Menu bangun, "Cara bermain", petunjuk, README, dan situs dua bahasa; catatan rilis
+- [ ] Dipotret lewat Robolectric, tegak dan mendatar
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
 ## Dikerjakan: warga menganggur, jumlah pengumpul, dan pilihannya di Pengaturan (permintaan pemilik 2026-12-29 22:23)
 **Cabang:** `claude/project-thread-8da2br`, dari `main`. Mode bangun, garis tepi objek terpilih, dan ide unit baru dikerjakan di thread lain.
 
@@ -36,6 +73,24 @@ Rancangan:
 - [ ] Dipotret lewat Robolectric, tegak dan mendatar
 - [ ] APK dirakit di PR
 - [ ] Digabung ke `main`
+- [ ] Dicoba di HP
+
+## Sedang dikerjakan: unit baru Paket 1 (permintaan pemilik 2026-12-29 22:23, dipilih 22:44)
+**Cabang:** `claude/project-thread-orsz11`, dari `main`. Pemilik memilih ketiga paket di `RANCANGAN.md` ("Usulan unit baru") secara berurutan; Paket 2 dan 3 menunggu Paket 1 dicoba di HP. Cabang `claude/project-thread-8da2br` (warga menganggur) dan `claude/project-thread-u2j1or` (mode bangun) juga mengubah `TampilanWilayah.kt` dan `Permainan.kt`, jadi `main` disatukan lagi sebelum digabung.
+
+- [x] Sepuluh usulan dalam tiga paket; kuda, tameng, dan bedil dicoba dalam simulasi di salinan kode
+- [ ] Penunggang kuda dan Kandang Kuda, uji
+- [ ] Pembawa tameng, uji
+- [ ] Juru api: bangunan terbakar, padam, dan pengaruh musim, uji
+- [ ] Cetbang darat: dipasang, jarak terdekat, ledakan, uji
+- [ ] Keseimbangan lewat simulasi
+- [ ] Komputer memakai dan menghadapi keempatnya
+- [ ] Simpanan dan room
+- [ ] Gambar tanpa wajah, bunyi tanpa musik
+- [ ] Tampilan, panduan, README dan situs dua bahasa, catatan rilis
+- [ ] Dipotret lewat Robolectric, tegak dan mendatar
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
 - [ ] Dicoba di HP
 
 ## Selesai, menunggu dicoba di HP: tampilan tetap pas saat HP diputar (permintaan pemilik 2026-12-29 20:28)
@@ -1028,6 +1083,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): Usulan sepuluh unit baru dalam tiga paket ditulis di `RANCANGAN.md`; menunggu pilihan pemilik. Kode tidak berubah. Kuda, tameng, dan bedil diadu di salinan kode, satu pertarungan tiap pasangan; tujuh lainnya belum dicoba karena memerlukan aturan baru.
 - **2026-12-29** (Claude Opus 5.6): PR #31 (tampilan saat HP diputar) digabung atas pilihan pemilik dan terbit sebagai build 323. Diperiksa: `Kedatuan.apk`, salinannya, dan arsip `build-323` sama persis, sertifikat kuncinya sama dengan build 316, `versi.txt` berisi 323, dan `perubahan.txt` serta `perubahan_en.txt` memuat barisnya. Langkah berikutnya: pemilik mencobanya di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Tampilan tetap pas saat HP diputar selagi terbuka. Sebabnya: `MainActivity` tidak dibuat ulang saat diputar, sedangkan lebar jendela `Panel` dihitung dalam piksel dari ukuran layar saat dibuka, dan kabar perputaran ke jendela dialog tidak dijamin Android (dugaan, tidak bisa dipastikan tanpa HP). Sekarang jendelanya selebar layar dan kotaknya diukur di `onMeasure` dari ruang yang ada; `MainActivity.onConfigurationChanged` memanggil `Panel.diputar`. Tinggi jendelanya sengaja `WRAP_CONTENT` (yang setinggi layar meminta semua ruangnya lewat bingkainya), karena jendela yang `MATCH_PARENT` dua arah dianggap layar penuh oleh Android dan bisa memunculkan lagi bilah sistem. Statistik membagi kartunya ke satu atau dua kolom menurut ruang itu. `LayarBersiap` dan `LayarEditor` memeriksa arah layar saat tampil lagi, sebab layar yang sedang tertutup (misalnya room selagi pemilik memilih peta) tidak dikabari. Editor peta tetap memperlihatkan seluruh peta. Panel baru cukup memakai `Panel.tampil`; jangan menghitung ukuran dari `displayMetrics` saat dibuka. Diperiksa di Robolectric dengan letak jendela Android 15: 26 tampilan, dua arah, dua ukuran layar, dengan dan tanpa kabar ke dialognya. Kode lama, di ukuran HP pemilik: Statistik, isian nama, editor peta, dan room yang tertutup selagi diputar selalu berbeda; Cara bermain dan obrolan berbeda bila dialognya tidak dikabari. Di layar 360 dp: 6 dari 9 panel, atau semuanya bila tidak dikabari. Kode baru sama semua, dan di ukuran HP pemilik panel yang baru dibuka tidak berubah sepiksel pun dari build 316. Alatnya di berkas proyek, `alat/robolectric/uji34`. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): PR #29 dan #30 (halaman "Dukung Kedatuan" dan keterangan Mastercard) digabung atas permintaan pemilik; kedua halaman di situs sama persis dengan di `main`, dan tombol Sponsor sudah dilihat pemilik di GitHub. PR #29 ikut merakit build 320 yang isi gamenya sama dengan build 316: `Kedatuan.apk`, salinannya, dan arsip `build-320` sama persis, dan `versi.txt` berisi 320. PR #30 tidak merakit APK.
