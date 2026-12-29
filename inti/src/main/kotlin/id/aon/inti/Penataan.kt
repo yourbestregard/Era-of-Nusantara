@@ -24,11 +24,11 @@ fun Permainan.alasanTidakBisaPindah(b: Bangunan): String? {
     val s = pihak[b.pihak]
     val (kayu, batu) = biayaPindah(b.jenis, b.pihak)
     return when {
-        b.jenis == JenisBangunan.CANDI || b.jenis.longgar -> "${nama(b)} tidak bisa dipindahkan"
-        b.runtuh -> "Sudah runtuh"
-        !b.selesai -> "Belum selesai dibangun"
-        punya(s, Sumber.KAYU) < kayu -> "Kayu kurang (perlu $kayu)"
-        punya(s, Sumber.BATU) < batu -> "Batu kurang (perlu $batu)"
+        b.jenis == JenisBangunan.CANDI || b.jenis.longgar -> dwi("${nama(b)} tidak bisa dipindahkan", "${nama(b)} cannot be moved")
+        b.runtuh -> dwi("Sudah runtuh", "Already destroyed")
+        !b.selesai -> dwi("Belum selesai dibangun", "Not finished yet")
+        punya(s, Sumber.KAYU) < kayu -> dwi("Kayu kurang (perlu $kayu)", "Not enough wood (need $kayu)")
+        punya(s, Sumber.BATU) < batu -> dwi("Batu kurang (perlu $batu)", "Not enough stone (need $batu)")
         else -> null
     }
 }

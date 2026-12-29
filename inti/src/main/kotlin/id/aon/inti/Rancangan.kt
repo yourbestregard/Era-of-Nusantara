@@ -3,8 +3,10 @@ package id.aon.inti
 import kotlin.math.abs
 
 /** Goresan yang ikut dilukis di sisi lain, supaya semua pemain mendapat tanah yang sama. */
-enum class Cermin(val nama: String) {
-    TIDAK("Tanpa cermin"), PUTAR("Dua sisi"), EMPAT("Empat sisi"), KIRI_KANAN("Kiri kanan"), ATAS_BAWAH("Atas bawah");
+enum class Cermin(nama: Dwi) {
+    TIDAK("Tanpa cermin" en "No mirror"), PUTAR("Dua sisi" en "Two sides"), EMPAT("Empat sisi" en "Four sides"), KIRI_KANAN("Kiri kanan" en "Left and right"), ATAS_BAWAH("Atas bawah" en "Top and bottom");
+
+    val nama by nama
 }
 
 /**
@@ -167,10 +169,10 @@ class Rancangan(val lebar: Int, val tinggi: Int, dasar: Ubin = Ubin.TANAH) {
         val tepi = StandarPeta.TEPI
         val semua = titik + baru
         when {
-            semua.size > StandarPeta.TITIK_MAKS -> "Paling banyak ${StandarPeta.TITIK_MAKS} titik muncul"
-            baru.any { it.x !in tepi until lebar - tepi || it.y !in tepi until tinggi - tepi } -> "Terlalu dekat dengan tepi peta"
-            baru.any { b -> semua.any { it !== b && jauh(it.x, it.y, b.x, b.y) < StandarPeta.JARAK_TITIK } } -> "Terlalu dekat dengan titik muncul lain"
-            baru.any { b -> kampung.any { jauh(it.x, it.y, b.x, b.y) < StandarPeta.JAUH_KOTA } } -> "Terlalu dekat dengan kampung merdeka"
+            semua.size > StandarPeta.TITIK_MAKS -> dwi("Paling banyak ${StandarPeta.TITIK_MAKS} titik muncul", "At most ${StandarPeta.TITIK_MAKS} starting points")
+            baru.any { it.x !in tepi until lebar - tepi || it.y !in tepi until tinggi - tepi } -> dwi("Terlalu dekat dengan tepi peta", "Too close to the edge of the map")
+            baru.any { b -> semua.any { it !== b && jauh(it.x, it.y, b.x, b.y) < StandarPeta.JARAK_TITIK } } -> dwi("Terlalu dekat dengan titik muncul lain", "Too close to another starting point")
+            baru.any { b -> kampung.any { jauh(it.x, it.y, b.x, b.y) < StandarPeta.JAUH_KOTA } } -> dwi("Terlalu dekat dengan kampung merdeka", "Too close to a free village")
             else -> {
                 titik = semua
                 baru.forEach { ratakan(it.x, it.y, StandarPeta.JARI_KERING) }
@@ -187,9 +189,9 @@ class Rancangan(val lebar: Int, val tinggi: Int, dasar: Ubin = Ubin.TANAH) {
         val baru = ArrayList<TitikKampung>()
         for ((a, b) in kembar(x, y)) {
             val alasan = when {
-                a !in r until lebar - r || b !in r until tinggi - r -> "Terlalu dekat dengan tepi peta"
-                kampung.size + baru.size >= StandarPeta.KAMPUNG_MAKS -> "Paling banyak ${StandarPeta.KAMPUNG_MAKS} kampung"
-                !StandarPeta.kampungSah(titik, kampung + baru, a, b) -> "Terlalu dekat dengan titik muncul atau kampung lain"
+                a !in r until lebar - r || b !in r until tinggi - r -> dwi("Terlalu dekat dengan tepi peta", "Too close to the edge of the map")
+                kampung.size + baru.size >= StandarPeta.KAMPUNG_MAKS -> dwi("Paling banyak ${StandarPeta.KAMPUNG_MAKS} kampung", "At most ${StandarPeta.KAMPUNG_MAKS} villages")
+                !StandarPeta.kampungSah(titik, kampung + baru, a, b) -> dwi("Terlalu dekat dengan titik muncul atau kampung lain", "Too close to a starting point or another village")
                 else -> null
             }
             if (alasan != null) return@langkah alasan

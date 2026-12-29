@@ -13,7 +13,7 @@ package id.aon.inti
  * menembaknya dari jauh. Bila angkanya diubah, periksa lagi `PasukanTest.tiapSatuanPunyaPenangkal`.
  */
 enum class JenisUnit(
-    val nama: String,
+    nama: Dwi,
     val nyawa: Int, val nyawaZaman: Int,
     val daya: Int, val dayaZaman: Int,
     val jeda: Float,
@@ -26,140 +26,142 @@ enum class JenisUnit(
     val khas: Khas? = null,
 ) {
     /** Memukul dengan alat kerjanya: pelan dan lemah. */
-    WARGA("warga", 25, 5, 2, 1, jeda = 1.4f, laju = 1f),
+    WARGA("warga" en "villager", 25, 5, 2, 1, jeda = 1.4f, laju = 1f),
     /** Bertombak dan berperisai: tangguh, menahan panah, menghentikan gajah. */
-    PRAJURIT("prajurit", 60, 20, 9, 3, jeda = 1.1f, laju = 0.95f),
+    PRAJURIT("prajurit" en "spearman", 60, 20, 9, 3, jeda = 1.1f, laju = 0.95f),
     /** Melukai dari jauh, tetapi lama membidik dan mudah terkejar. */
-    PEMANAH("pemanah", 40, 12, 9, 2, jeda = 1.7f, laju = 0.9f, jangkau = 5f),
+    PEMANAH("pemanah" en "archer", 40, 12, 9, 2, jeda = 1.7f, laju = 0.9f, jangkau = 5f),
     /** Berpedang tanpa perisai: tercepat, tebasannya ringan tetapi beruntun, rapuh terhadap panah. */
-    PENDEKAR("pendekar", 50, 18, 6, 2, jeda = 0.7f, laju = 1.3f),
+    PENDEKAR("pendekar" en "swordsman", 50, 18, 6, 2, jeda = 0.7f, laju = 1.3f),
     /** Paling lamban; sekali menghantam, semua yang di sekitar sasarannya ikut terluka. */
-    GAJAH("gajah perang", 210, 55, 23, 6, jeda = 2.2f, laju = 0.75f, tempat = 2),
+    GAJAH("gajah perang" en "war elephant", 210, 55, 23, 6, jeda = 2.2f, laju = 0.75f, tempat = 2),
     /** Menjaring ikan di laut dan mengantarnya ke dermaga. */
-    PERAHU("perahu nelayan", 45, 10, 0, 0, jeda = 1f, laju = 1.05f, laut = true),
+    PERAHU("perahu nelayan" en "fishing boat", 45, 10, 0, 0, jeda = 1f, laju = 1.05f, laut = true),
     /** Kapal angkut besar bertiang ganda; tidak bersenjata. */
-    JUNG("jung", 180, 50, 0, 0, jeda = 1f, laju = 1.15f, tempat = 2, laut = true, muat = 12),
+    JUNG("jung" en "jong", 180, 50, 0, 0, jeda = 1f, laju = 1.15f, tempat = 2, laut = true, muat = 12),
     /** Kapal dayung bercadik yang ramping, berisi pemanah: pemburu di laut. */
-    LANCARAN("lancaran", 130, 35, 12, 3, jeda = 1.5f, laju = 1.5f, jangkau = 5.5f, tempat = 2, laut = true),
+    LANCARAN("lancaran" en "lancaran", 130, 35, 12, 3, jeda = 1.5f, laju = 1.5f, jangkau = 5.5f, tempat = 2, laut = true),
     /** Jung bercetbang: pelurunya jauh dan melukai yang di sekitar sasarannya, tetapi lamban. */
-    JUNG_PERANG("jung perang", 270, 70, 38, 9, jeda = 3.4f, laju = 0.85f, jangkau = 8f, tempat = 3, laut = true),
+    JUNG_PERANG("jung perang" en "war jong", 270, 70, 38, 9, jeda = 3.4f, laju = 0.85f, jangkau = 8f, tempat = 3, laut = true),
 
     // ---------- satuan khas, satu tiap kerajaan ----------
     PENGAWAL_BANDAR(
-        "pengawal bandar", 66, 21, 10, 3, jeda = 1.08f, laju = 0.97f, golongan = PRAJURIT,
-        khas = Khas("pasai", "tiap lawan bersenjata yang dikalahkannya memberi 12 emas", "Penjaga bandar lada, dibayar dengan dirham emas.", upeti = 12),
+        "pengawal bandar" en "harbor guard", 66, 21, 10, 3, jeda = 1.08f, laju = 0.97f, golongan = PRAJURIT,
+        khas = Khas("pasai", "tiap lawan bersenjata yang dikalahkannya memberi 12 emas" en "every armed enemy it defeats pays 12 gold", "Penjaga bandar lada, dibayar dengan dirham emas." en "Guards of the pepper port, paid in gold dirhams.", upeti = 12),
     ),
     PENGAWAL_BATANGHARI(
-        "pengawal Batanghari", 76, 24, 9, 3, jeda = 1.12f, laju = 0.92f, golongan = PRAJURIT,
-        khas = Khas("melayu", "di dekat bangunan sendiri menahan 35% kerusakan", "Berperisai lebar, menjaga kota-kota di tepi Batanghari.", tahanKota = 0.65f),
+        "pengawal Batanghari" en "Batanghari guard", 76, 24, 9, 3, jeda = 1.12f, laju = 0.92f, golongan = PRAJURIT,
+        khas = Khas("melayu", "di dekat bangunan sendiri menahan 35% kerusakan" en "takes 35% less damage near its own buildings", "Berperisai lebar, menjaga kota-kota di tepi Batanghari." en "Broad-shielded defenders of the towns along the Batanghari.", tahanKota = 0.65f),
     ),
     PUHAWANG(
-        "puhawang", 56, 17, 11, 2, jeda = 1.55f, laju = 0.93f, jangkau = 3.6f, golongan = PEMANAH,
-        khas = Khas("sriwijaya", "berenang secepat berjalan, dan lembingnya menembus lambung kapal", "Orang kapal. Puhawang, sang nakhoda, disebut di Prasasti Telaga Batu.", tembusLambung = true, perenang = true),
+        "puhawang" en "puhawang", 56, 17, 11, 2, jeda = 1.55f, laju = 0.93f, jangkau = 3.6f, golongan = PEMANAH,
+        khas = Khas("sriwijaya", "berenang secepat berjalan, dan lembingnya menembus lambung kapal" en "swims as fast as it walks, and its javelins pierce ship hulls", "Orang kapal. Puhawang, sang nakhoda, disebut di Prasasti Telaga Batu." en "Seafarers. The puhawang, or ship's master, is named in the Telaga Batu inscription.", tembusLambung = true, perenang = true),
     ),
     PRAJURIT_KUJANG(
-        "prajurit kujang", 54, 18, 7, 2, jeda = 0.74f, laju = 1.36f, golongan = PENDEKAR,
-        khas = Khas("pajajaran", "tebasannya dua kali lebih kuat pada lawan yang belum terluka", "Penyergap dari hutan Priangan yang bersenjata kujang.", utuh = 2f),
+        "prajurit kujang" en "kujang warrior", 54, 18, 7, 2, jeda = 0.74f, laju = 1.36f, golongan = PENDEKAR,
+        khas = Khas("pajajaran", "tebasannya dua kali lebih kuat pada lawan yang belum terluka" en "its slash is twice as strong against an unwounded enemy", "Penyergap dari hutan Priangan yang bersenjata kujang." en "Ambushers from the forests of Priangan, armed with the kujang.", utuh = 2f),
     ),
     PENGGADA(
-        "penggada", 72, 22, 11, 3, jeda = 1.4f, laju = 0.94f, golongan = PRAJURIT,
-        khas = Khas("mataram", "ayunan gadanya ikut mengenai lawan di sebelah sasarannya", "Pembawa gada, seperti arca Dwarapala yang menjaga candi.", ayun = 0.4f),
+        "penggada" en "mace bearer", 72, 22, 11, 3, jeda = 1.4f, laju = 0.94f, golongan = PRAJURIT,
+        khas = Khas("mataram", "ayunan gadanya ikut mengenai lawan di sebelah sasarannya" en "its mace swing also hits enemies beside the target", "Pembawa gada, seperti arca Dwarapala yang menjaga candi." en "Mace carriers, like the Dwarapala statues that guard the temples.", ayun = 0.4f),
     ),
     BHAYANGKARA(
-        "Bhayangkara", 72, 22, 10, 3, jeda = 1.12f, laju = 0.99f, golongan = PRAJURIT,
-        khas = Khas("majapahit", "kawan di dekatnya menerima kerusakan 15% lebih sedikit", "Pasukan pengawal raja yang pernah dipimpin Gajah Mada.", lindungi = 0.85f),
+        "Bhayangkara" en "Bhayangkara", 72, 22, 10, 3, jeda = 1.12f, laju = 0.99f, golongan = PRAJURIT,
+        khas = Khas("majapahit", "kawan di dekatnya menerima kerusakan 15% lebih sedikit" en "nearby friends take 15% less damage", "Pasukan pengawal raja yang pernah dipimpin Gajah Mada." en "The royal guard once led by Gajah Mada.", lindungi = 0.85f),
     ),
     DULANG_MANGAP(
-        "Dulang Mangap", 55, 18, 7, 2, jeda = 0.8f, laju = 1.27f, golongan = PENDEKAR,
-        khas = Khas("bali", "makin terluka, serangannya makin kuat, sampai 50%", "Pasukan pengawal Dalem Waturenggong di Gelgel.", amuk = 0.5f),
+        "Dulang Mangap" en "Dulang Mangap", 55, 18, 7, 2, jeda = 0.8f, laju = 1.27f, golongan = PENDEKAR,
+        khas = Khas("bali", "makin terluka, serangannya makin kuat, sampai 50%" en "the more wounded it is, the harder it hits, up to 50%", "Pasukan pengawal Dalem Waturenggong di Gelgel." en "The guard of Dalem Waturenggong in Gelgel.", amuk = 0.5f),
     ),
     PEPADU(
-        "pepadu", 58, 19, 6, 2, jeda = 0.76f, laju = 1.22f, golongan = PENDEKAR,
-        khas = Khas("selaparang", "menangkis setiap pukulan ketiga dari lawan di depannya", "Petarung Sasak dengan rotan dan perisai kulit, seperti di peresean.", tangkis = 3),
+        "pepadu" en "pepadu", 58, 19, 6, 2, jeda = 0.76f, laju = 1.22f, golongan = PENDEKAR,
+        khas = Khas("selaparang", "menangkis setiap pukulan ketiga dari lawan di depannya" en "parries every third blow from an enemy in front of it", "Petarung Sasak dengan rotan dan perisai kulit, seperti di peresean." en "Sasak fighters with rattan canes and hide shields, as in the peresean duel.", tangkis = 3),
     ),
     PENUNGGANG_JARA(
-        "penunggang jara", 74, 22, 10, 2, jeda = 0.95f, laju = 1.7f, golongan = PENDEKAR,
-        khas = Khas("bima", "sesudah berlari 4 petak, terjangan pertamanya dua kali lebih kuat", "Pasukan berkuda. Jara berarti kuda dalam bahasa Bima.", berkuda = true, terjang = 2f),
+        "penunggang jara" en "jara rider", 74, 22, 10, 2, jeda = 0.95f, laju = 1.7f, golongan = PENDEKAR,
+        khas = Khas("bima", "sesudah berlari 4 petak, terjangan pertamanya dua kali lebih kuat" en "after running 4 tiles, its first charge is twice as strong", "Pasukan berkuda. Jara berarti kuda dalam bahasa Bima." en "Cavalry. Jara means horse in the language of Bima.", berkuda = true, terjang = 2f),
     ),
     PENUNGGANG_LEMBING(
-        "penunggang lembing", 52, 16, 10, 2, jeda = 1.6f, laju = 1.45f, jangkau = 3.5f, golongan = PEMANAH,
-        khas = Khas("umalulu", "melempar lembing dari atas kuda, paling lincah di antara penyerang jarak jauh", "Pulau Sumba terkenal akan kudanya, dan adu lembing berkuda masih dilakukan di barat pulau itu.", berkuda = true),
+        "penunggang lembing" en "javelin rider", 52, 16, 10, 2, jeda = 1.6f, laju = 1.45f, jangkau = 3.5f, golongan = PEMANAH,
+        khas = Khas("umalulu", "melempar lembing dari atas kuda, paling lincah di antara penyerang jarak jauh" en "throws javelins from horseback, the nimblest of all ranged fighters", "Pulau Sumba terkenal akan kudanya, dan adu lembing berkuda masih dilakukan di barat pulau itu." en "Sumba is famous for its horses, and mounted javelin contests are still held in the west of the island.", berkuda = true),
     ),
     PELEDANG(
-        "peledang", 142, 38, 18, 4, jeda = 1.85f, laju = 1.55f, jangkau = 3.8f, tempat = 2, laut = true, golongan = LANCARAN,
-        khas = Khas("larantuka", "tempulingnya bertali: yang kena melambat separuh", "Perahu pemburu paus orang Lamaholot, berlayar anyaman daun pandan.", menahan = true),
+        "peledang" en "peledang", 142, 38, 18, 4, jeda = 1.85f, laju = 1.55f, jangkau = 3.8f, tempat = 2, laut = true, golongan = LANCARAN,
+        khas = Khas("larantuka", "tempulingnya bertali: yang kena melambat separuh" en "its harpoon is roped: whoever is hit moves at half speed", "Perahu pemburu paus orang Lamaholot, berlayar anyaman daun pandan." en "The whaling boat of the Lamaholot people, with a sail of woven pandanus leaves.", menahan = true),
     ),
     MEO(
-        "meo", 56, 19, 7, 2, jeda = 0.78f, laju = 1.29f, golongan = PENDEKAR,
-        khas = Khas("wehali", "lawan di dekatnya menyerang 15% lebih lemah", "Gelar bagi pendekar perang yang disegani di Timor.", gentar = 0.85f),
+        "meo" en "meo", 56, 19, 7, 2, jeda = 0.78f, laju = 1.29f, golongan = PENDEKAR,
+        khas = Khas("wehali", "lawan di dekatnya menyerang 15% lebih lemah" en "nearby enemies attack 15% weaker", "Gelar bagi pendekar perang yang disegani di Timor." en "A title for the respected war champions of Timor.", gentar = 0.85f),
     ),
     PENYUMPIT(
-        "penyumpit", 42, 13, 6, 2, jeda = 1.65f, laju = 0.94f, jangkau = 5.5f, golongan = PEMANAH,
-        khas = Khas("tanjungpura", "damaknya beracun: yang kena terus terluka selama 5 detik", "Pemburu bersumpit dari hutan Kalimantan.", racun = 3, gempur = 0.1f),
+        "penyumpit" en "blowpipe hunter", 42, 13, 6, 2, jeda = 1.65f, laju = 0.94f, jangkau = 5.5f, golongan = PEMANAH,
+        khas = Khas("tanjungpura", "damaknya beracun: yang kena terus terluka selama 5 detik" en "its darts are poisoned: whoever is hit keeps losing health for 5 seconds", "Pemburu bersumpit dari hutan Kalimantan." en "Blowpipe hunters from the forests of Kalimantan.", racun = 3, gempur = 0.1f),
     ),
     PENDOBRAK(
-        "pendobrak ulin", 130, 35, 11, 3, jeda = 2.5f, laju = 0.7f, tempat = 2, golongan = GAJAH,
-        khas = Khas("dipa", "cepat merobohkan bangunan dan tahan panah, tetapi lemah melawan orang", "Regu pembawa balok ulin, kayu besi dari Kalimantan.", keOrang = 0.4f, tahanPanah = 0.5f, gempur = 2.2f),
+        "pendobrak ulin" en "ironwood ram", 130, 35, 11, 3, jeda = 2.5f, laju = 0.7f, tempat = 2, golongan = GAJAH,
+        khas = Khas("dipa", "cepat merobohkan bangunan dan tahan panah, tetapi lemah melawan orang" en "quickly breaks buildings and resists arrows, but weak against people", "Regu pembawa balok ulin, kayu besi dari Kalimantan." en "A crew carrying a beam of ulin, the ironwood of Kalimantan.", keOrang = 0.4f, tahanPanah = 0.5f, gempur = 2.2f),
     ),
     PRAJURIT_MANDAU(
-        "prajurit mandau", 64, 21, 10, 3, jeda = 1.05f, laju = 1.01f, golongan = PRAJURIT,
-        khas = Khas("kutai", "mengalahkan lawan bersenjata memulihkan seperempat nyawanya", "Bersenjata mandau dan perisai kayu berukir dari Kalimantan.", pulihMenang = 0.25f),
+        "prajurit mandau" en "mandau warrior", 64, 21, 10, 3, jeda = 1.05f, laju = 1.01f, golongan = PRAJURIT,
+        khas = Khas("kutai", "mengalahkan lawan bersenjata memulihkan seperempat nyawanya" en "defeating an armed enemy restores a quarter of its health", "Bersenjata mandau dan perisai kayu berukir dari Kalimantan." en "Armed with the mandau and a carved wooden shield from Kalimantan.", pulihMenang = 0.25f),
     ),
     TUBARANI(
-        "tubarani", 64, 20, 7, 2, jeda = 0.77f, laju = 1.2f, golongan = PENDEKAR,
-        khas = Khas("gowa", "baju rantainya menahan 45% luka dari panah dan menara", "Orang berani dalam bahasa Makassar; mereka bersumpah setia di hadapan raja.", tahanPanah = 0.55f),
+        "tubarani" en "tubarani", 64, 20, 7, 2, jeda = 0.77f, laju = 1.2f, golongan = PENDEKAR,
+        khas = Khas("gowa", "baju rantainya menahan 45% luka dari panah dan menara" en "its chain mail stops 45% of the damage from arrows and towers", "Orang berani dalam bahasa Makassar; mereka bersumpah setia di hadapan raja." en "It means brave ones in Makassarese; they swore loyalty before their king.", tahanPanah = 0.55f),
     ),
     PANRE_BESSI(
-        "panre bessi", 64, 21, 10, 3, jeda = 1.16f, laju = 0.96f, golongan = PRAJURIT,
-        khas = Khas("luwu", "kawan di dekatnya menyerang 12% lebih kuat", "Pandai besi Luwu yang ikut berperang dan mengasah bilah kawannya.", semangat = 1.12f),
+        "panre bessi" en "panre bessi", 64, 21, 10, 3, jeda = 1.16f, laju = 0.96f, golongan = PRAJURIT,
+        khas = Khas("luwu", "kawan di dekatnya menyerang 12% lebih kuat" en "nearby friends attack 12% stronger", "Pandai besi Luwu yang ikut berperang dan mengasah bilah kawannya." en "Blacksmiths of Luwu who march to war and sharpen their comrades' blades.", semangat = 1.12f),
     ),
     KORA_KORA(
-        "kora-kora", 160, 42, 12, 3, jeda = 1.55f, laju = 1.4f, jangkau = 5.5f, tempat = 2, laut = true, muat = 6, golongan = LANCARAN,
-        khas = Khas("ternate", "kapal perang cepat yang juga mengangkut 6 orang", "Kapal dayung bercadik kesultanan di Maluku; yang terbesar didayung lebih dari seratus orang."),
+        "kora-kora" en "kora-kora", 160, 42, 12, 3, jeda = 1.55f, laju = 1.4f, jangkau = 5.5f, tempat = 2, laut = true, muat = 6, golongan = LANCARAN,
+        khas = Khas("ternate", "kapal perang cepat yang juga mengangkut 6 orang" en "a fast warship that also carries 6 people", "Kapal dayung bercadik kesultanan di Maluku; yang terbesar didayung lebih dari seratus orang." en "The outrigger war galley of the Maluku sultanates; the largest had more than a hundred rowers."),
     ),
     KAPITA(
-        "kapita", 56, 18, 7, 2, jeda = 0.86f, laju = 1.31f, golongan = PENDEKAR,
-        khas = Khas("jailolo", "selama terus bertarung serangannya makin cepat, sampai 50%", "Pemimpin perang berparang dan bersalawaku, seperti di tari cakalele.", giat = 0.5f),
+        "kapita" en "kapita", 56, 18, 7, 2, jeda = 0.86f, laju = 1.31f, golongan = PENDEKAR,
+        khas = Khas("jailolo", "selama terus bertarung serangannya makin cepat, sampai 50%" en "the longer it keeps fighting, the faster it strikes, up to 50%", "Pemimpin perang berparang dan bersalawaku, seperti di tari cakalele." en "A war leader with a cleaver and a salawaku shield, as in the cakalele dance.", giat = 0.5f),
     ),
     PEMBURU_ALIFURU(
-        "pemburu Alifuru", 53, 18, 7, 2, jeda = 0.77f, laju = 1.33f, golongan = PENDEKAR,
-        khas = Khas("sahulau", "di dalam hutan menahan 40% kerusakan dan pulih sendiri", "Orang pedalaman Seram yang mengenal hutannya.", tahanHutan = 0.6f),
+        "pemburu Alifuru" en "Alifuru hunter", 53, 18, 7, 2, jeda = 0.77f, laju = 1.33f, golongan = PENDEKAR,
+        khas = Khas("sahulau", "di dalam hutan menahan 40% kerusakan dan pulih sendiri" en "in the forest it takes 40% less damage and recovers by itself", "Orang pedalaman Seram yang mengenal hutannya." en "People of inland Seram who know their forest.", tahanHutan = 0.6f),
     ),
     PEMBURU_KASUARI(
-        "pemburu kasuari", 42, 13, 9, 2, jeda = 1.72f, laju = 0.945f, jangkau = 5f, golongan = PEMANAH,
-        khas = Khas("onin", "panahnya 60% lebih kuat pada lawan yang nyawanya tinggal separuh", "Pemburu dari hutan Semenanjung Onin.", sekarat = 1.6f),
+        "pemburu kasuari" en "cassowary hunter", 42, 13, 9, 2, jeda = 1.72f, laju = 0.945f, jangkau = 5f, golongan = PEMANAH,
+        khas = Khas("onin", "panahnya 60% lebih kuat pada lawan yang nyawanya tinggal separuh" en "its arrows are 60% stronger against enemies at half health or less", "Pemburu dari hutan Semenanjung Onin." en "Hunters from the forests of the Onin Peninsula.", sekarat = 1.6f),
     ),
 
     // ---------- pedagang ----------
     /** Memikul barang dari kampung sahabat dan pulang membawa emas; tidak bersenjata. */
-    PEDAGANG("pedagang", 35, 8, 0, 0, jeda = 1f, laju = 1.04f),
+    PEDAGANG("pedagang" en "trader", 35, 8, 0, 0, jeda = 1f, laju = 1.04f),
     /** Kapal dagang ke kampung di tepi laut; muatannya lebih banyak, tetapi tidak bersenjata. */
-    KAPAL_DAGANG("kapal dagang", 120, 35, 0, 0, jeda = 1f, laju = 1.12f, tempat = 2, laut = true),
+    KAPAL_DAGANG("kapal dagang" en "trade ship", 120, 35, 0, 0, jeda = 1f, laju = 1.12f, tempat = 2, laut = true),
     /** Satuan khas kedua Gowa: mengungguli kapal dagang biasa dan bisa menjaga dirinya sendiri. */
     PADEWAKANG(
-        "padewakang", 170, 45, 10, 3, jeda = 2.4f, laju = 1.2f, jangkau = 5f, tempat = 2, laut = true, golongan = KAPAL_DAGANG,
-        khas = Khas("gowa", "membawa 50% lebih banyak emas, dan meriamnya menembak sambil berlayar", "Kapal layar orang Makassar dan Bugis, pendahulu pinisi, yang berdagang sampai ke pantai utara Australia.", muatan = 1.5f),
+        "padewakang" en "padewakang", 170, 45, 10, 3, jeda = 2.4f, laju = 1.2f, jangkau = 5f, tempat = 2, laut = true, golongan = KAPAL_DAGANG,
+        khas = Khas("gowa", "membawa 50% lebih banyak emas, dan meriamnya menembak sambil berlayar" en "carries 50% more gold, and its cannon fires while sailing", "Kapal layar orang Makassar dan Bugis, pendahulu pinisi, yang berdagang sampai ke pantai utara Australia." en "A sailing ship of the Makassarese and Bugis, forerunner of the pinisi, that traded as far as the north coast of Australia.", muatan = 1.5f),
     ),
 
     // ---------- hewan liar ----------
     /** Diburu warga untuk dagingnya; lari bila terluka. */
-    RUSA("rusa", 14, 0, 0, 0, jeda = 1f, laju = 1f),
+    RUSA("rusa" en "deer", 14, 0, 0, 0, jeda = 1f, laju = 1f),
     /** Keluar dari hutan di malam hari, mengincar yang tidak bersenjata dan jauh dari api. */
-    HARIMAU("harimau", 90, 20, 11, 2, jeda = 1.3f, laju = 1f),
+    HARIMAU("harimau" en "tiger", 90, 20, 11, 2, jeda = 1.3f, laju = 1f),
 
     // ---------- pilihan Lindungi Datu ----------
     /** Penguasa kerajaan, seorang saja. Tangguh, tetapi kerajaannya runtuh bila ia gugur; lihat [Datu]. */
-    DATU("datu", 320, 80, 15, 4, jeda = 1.2f, laju = 1.1f),
+    DATU("datu" en "datu", 320, 80, 15, 4, jeda = 1.2f, laju = 1.1f),
 
     // ---------- satuan khusus ----------
     /** Menyamar sebagai prajurit lawan lalu menyusup ke bangunannya; sekali pakai, tidak bersenjata. Lihat [Sandi]. */
-    TELIK_SANDI("telik sandi", 30, 8, 0, 0, jeda = 1.9f, laju = 1.08f),
+    TELIK_SANDI("telik sandi" en "spy", 30, 8, 0, 0, jeda = 1.9f, laju = 1.08f),
     /** Mengendus telik sandi dan yang mengendap-endap; cepat, tetapi gigitannya ringan. Lihat [Sandi]. */
-    ANJING("anjing penjaga", 20, 6, 4, 1, jeda = 0.8f, laju = 1.6f),
+    ANJING("anjing penjaga" en "guard dog", 20, 6, 4, 1, jeda = 0.8f, laju = 1.6f),
     /** Mengendalikan satu orang lawan selama ia hidup; [jeda] = lama mantranya. Lihat [Sihir]. */
-    DUKUN("dukun", 44, 12, 0, 0, jeda = 3.6f, laju = 0.85f, jangkau = 4.5f),
+    DUKUN("dukun" en "shaman", 44, 12, 0, 0, jeda = 3.6f, laju = 0.85f, jangkau = 4.5f),
     /** Melindungi yang di dekatnya dari dukun, merawat yang terluka, dan membebaskan yang dikendalikan; tidak bersenjata. Lihat [Pengobatan]. */
-    TABIB("tabib", 40, 11, 0, 0, jeda = 2.05f, laju = 0.88f);
+    TABIB("tabib" en "healer", 40, 11, 0, 0, jeda = 2.05f, laju = 0.88f);
+
+    val nama by nama
 
     /** Satuan biasa yang paling mirip dengannya; satuan biasa bergolongan dirinya sendiri. */
     val golongan: JenisUnit = golongan ?: this
@@ -221,24 +223,24 @@ enum class JenisUnit(
 
     /** Satu baris untuk pemain: untuk apa satuan ini. */
     val keunggulan get() = when (this) {
-        WARGA -> "bekerja dan membangun"
-        PRAJURIT -> "tangguh, unggul atas pemanah dan gajah"
-        PEMANAH -> "memanah dari jauh, unggul atas pendekar"
-        PENDEKAR -> "tercepat, unggul atas prajurit"
-        GAJAH -> "lamban, menghantam kerumunan dan bangunan"
-        PERAHU -> "menangkap ikan untuk makanan"
-        JUNG -> "mengangkut $muat orang menyeberang laut (gajah dihitung dua)"
-        LANCARAN -> "kapal perang cepat, unggul atas kapal lain"
-        JUNG_PERANG -> "lamban, cetbangnya merobohkan bangunan dekat pantai"
-        PEDAGANG -> "berdagang ke kampung sahabat dan pulang membawa emas"
-        KAPAL_DAGANG -> "berdagang ke kampung sahabat di tepi laut"
-        RUSA -> "sekali berburu ${Rimba.DAGING} makanan"
-        HARIMAU -> "keluar malam hari, takut api dan pasukan"
-        TELIK_SANDI -> "menyamar lalu menyusup ke bangunan lawan; sekali pakai"
-        ANJING -> "mengendus telik sandi dan penyergap; menjaga satu tempat"
-        DUKUN -> "mengendalikan satu orang lawan selama ia sendiri hidup"
-        TABIB -> "melindungi dari mantra dukun, merawat yang terluka; tidak bersenjata"
-        DATU -> "pasukan sejauh ${Datu.JARI.toInt()} petak darinya menyerang lebih kuat; bila ia gugur, kerajaannya runtuh"
+        WARGA -> dwi("bekerja dan membangun", "works and builds")
+        PRAJURIT -> dwi("tangguh, unggul atas pemanah dan gajah", "sturdy, beats archers and elephants")
+        PEMANAH -> dwi("memanah dari jauh, unggul atas pendekar", "shoots from afar, beats swordsmen")
+        PENDEKAR -> dwi("tercepat, unggul atas prajurit", "the fastest, beats spearmen")
+        GAJAH -> dwi("lamban, menghantam kerumunan dan bangunan", "slow, smashes crowds and buildings")
+        PERAHU -> dwi("menangkap ikan untuk makanan", "catches fish for food")
+        JUNG -> dwi("mengangkut $muat orang menyeberang laut (gajah dihitung dua)", "carries $muat people across the sea (an elephant counts as two)")
+        LANCARAN -> dwi("kapal perang cepat, unggul atas kapal lain", "a fast warship, beats other ships")
+        JUNG_PERANG -> dwi("lamban, cetbangnya merobohkan bangunan dekat pantai", "slow, its cetbang cannon destroys buildings near the coast")
+        PEDAGANG -> dwi("berdagang ke kampung sahabat dan pulang membawa emas", "trades with friendly villages and brings gold home")
+        KAPAL_DAGANG -> dwi("berdagang ke kampung sahabat di tepi laut", "trades with friendly villages by the sea")
+        RUSA -> dwi("sekali berburu ${Rimba.DAGING} makanan", "one hunt gives ${Rimba.DAGING} food")
+        HARIMAU -> dwi("keluar malam hari, takut api dan pasukan", "comes out at night, fears fire and troops")
+        TELIK_SANDI -> dwi("menyamar lalu menyusup ke bangunan lawan; sekali pakai", "disguises itself and slips into an enemy building; single use")
+        ANJING -> dwi("mengendus telik sandi dan penyergap; menjaga satu tempat", "sniffs out spies and ambushers; guards one place")
+        DUKUN -> dwi("mengendalikan satu orang lawan selama ia sendiri hidup", "controls one enemy for as long as the shaman lives")
+        TABIB -> dwi("melindungi dari mantra dukun, merawat yang terluka; tidak bersenjata", "protects against shaman spells and tends the wounded; unarmed")
+        DATU -> dwi("pasukan sejauh ${Datu.JARI.toInt()} petak darinya menyerang lebih kuat; bila ia gugur, kerajaannya runtuh", "troops within ${Datu.JARI.toInt()} tiles attack harder; if the datu falls, the kingdom falls")
         else -> khas!!.teks
     }
 
@@ -332,10 +334,13 @@ enum class Latihan(
 }
 
 /** Yang ditempa di bengkel, masing-masing dua tingkat; biayanya dikalikan tingkatnya. Urutannya ikut tersimpan. */
-enum class Ilmu(val nama: String, val makanan: Int, val kayu: Int, val emas: Int, val batu: Int, val manfaat: String) {
-    BILAH("Bilah", 100, 0, 80, 0, "serangan pasukan +15%"),
-    PERISAI("Perisai", 0, 100, 80, 0, "pasukan menahan 12% kerusakan"),
-    PERKAKAS("Perkakas", 0, 120, 0, 40, "warga bekerja 10% lebih cepat");
+enum class Ilmu(nama: Dwi, val makanan: Int, val kayu: Int, val emas: Int, val batu: Int, manfaat: Dwi) {
+    BILAH("Bilah" en "Blades", 100, 0, 80, 0, "serangan pasukan +15%" en "troops attack +15%"),
+    PERISAI("Perisai" en "Shields", 0, 100, 80, 0, "pasukan menahan 12% kerusakan" en "troops take 12% less damage"),
+    PERKAKAS("Perkakas" en "Tools", 0, 120, 0, 40, "warga bekerja 10% lebih cepat" en "villagers work 10% faster");
+
+    val nama by nama
+    val manfaat by manfaat
 
     /** Zaman yang diperlukan untuk [tingkat] 1 atau 2. */
     fun zaman(tingkat: Int) = Zaman.values()[tingkat]

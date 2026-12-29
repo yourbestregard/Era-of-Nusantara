@@ -1,9 +1,12 @@
 package id.aon.inti
 
 /** Musim berganti tiap [HARI] hari permainan, dimulai dari kemarau. */
-enum class Musim(val nama: String, val pengaruh: String) {
-    KEMARAU("Kemarau", "sungai surut dan bisa direnangi"),
-    HUJAN("Hujan", "sawah dipanen lebih cepat, tetapi sungai meluap: lewatlah jembatan");
+enum class Musim(nama: Dwi, pengaruh: Dwi) {
+    KEMARAU("Kemarau" en "Dry season", "sungai surut dan bisa direnangi" en "rivers run low and can be swum across"),
+    HUJAN("Hujan" en "Rainy season", "sawah dipanen lebih cepat, tetapi sungai meluap: lewatlah jembatan" en "rice fields are harvested faster, but rivers flood: use the bridges");
+
+    val nama by nama
+    val pengaruh by pengaruh
 
     companion object {
         const val HARI = 2

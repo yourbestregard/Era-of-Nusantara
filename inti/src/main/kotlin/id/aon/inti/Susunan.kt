@@ -15,11 +15,14 @@ data class Peserta(
  * Yang bisa dinyalakan atau dimatikan sebelum mulai. [kode] dipakai di ingatan HP dan di pesan ke server,
  * [arti] tampil di bawah saklarnya, [bawaan] = keadaannya bila tidak diatur siapa pun.
  */
-enum class Pilihan(val kode: String, val nama: String, val arti: String, val bawaan: Boolean) {
-    KABUT("kabut", "Kabut perang", "Tanah yang belum didatangi gelap, dan lawan hanya tampak di dekat orang atau bangunanmu.", true),
-    DATU("datu", "Lindungi Datu", "Rajamu ikut turun ke medan dan menyemangati pasukan di dekatnya. Bila ia gugur, kamu kalah.", false),
-    TUAH("tuah", "Tuah", "Sejak Zaman Kemaharajaan tiap kerajaan mengisi kekuatan pamungkasnya, sekitar enam menit sekali.", true),
-    GANTI_TIM("ganti_tim", "Boleh berganti tim", "Selama bermain, kerajaan bisa mengajukan damai (perlu persetujuan) atau menyatakan bermusuhan. Bila mati, timnya tetap sampai selesai.", false),
+enum class Pilihan(val kode: String, nama: Dwi, arti: Dwi, val bawaan: Boolean) {
+    KABUT("kabut", "Kabut perang" en "Fog of war", "Tanah yang belum didatangi gelap, dan lawan hanya tampak di dekat orang atau bangunanmu." en "Unexplored land is dark, and enemies are visible only near your people or buildings.", true),
+    DATU("datu", "Lindungi Datu" en "Protect the Datu", "Rajamu ikut turun ke medan dan menyemangati pasukan di dekatnya. Bila ia gugur, kamu kalah." en "Your ruler takes the field and inspires nearby troops. If the ruler falls, you lose.", false),
+    TUAH("tuah", "Tuah" en "Sacred powers", "Sejak Zaman Kemaharajaan tiap kerajaan mengisi kekuatan pamungkasnya, sekitar enam menit sekali." en "From the Kemaharajaan Age, every kingdom charges its ultimate power, about once every six minutes.", true),
+    GANTI_TIM("ganti_tim", "Boleh berganti tim" en "Allow changing teams", "Selama bermain, kerajaan bisa mengajukan damai (perlu persetujuan) atau menyatakan bermusuhan. Bila mati, timnya tetap sampai selesai." en "During play, kingdoms can offer peace (which must be accepted) or declare war. When off, teams stay the same to the end.", false);
+
+    val nama by nama
+    val arti by arti
 }
 
 /** Pilihan yang berlaku selama satu permainan, sama untuk semua pemainnya. */

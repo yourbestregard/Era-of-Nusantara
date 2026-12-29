@@ -391,7 +391,7 @@ Sebelum mengubah kode atau melanjutkan pengembangan, **wajib membaca**:
 
 Seiring banyaknya ide baru, pengembangannya berjalan pesat dan perlahan menempuh arah yang berbeda. Agar keduanya mudah dibedakan dan bebas berkembang dengan ciri masing-masing, game ini kini memakai nama sendiri.
 
-**Kedatuan** dikembangkan secara terpisah oleh Az-Har. Untuk versi aslinya, silakan kunjungi repositori bhinneka45.
+**Kedatuan** dikembangkan secara terpisah oleh Az-Har Muhamad Nayif (yourbestregard). Untuk versi aslinya, silakan kunjungi repositori bhinneka45.
 
 ---
 

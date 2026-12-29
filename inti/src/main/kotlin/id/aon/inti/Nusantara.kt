@@ -17,7 +17,7 @@ object Nusantara {
 
     /** Kampung merdeka; [barang] dan hasilnya diterangkan di [LetakKampung]. */
     private class Dusun(
-        val kode: String, val nama: String, val bujur: Float, val lintang: Float, val barang: String, val rupa: String,
+        val kode: String, val nama: String, val bujur: Float, val lintang: Float, val barang: Dwi, val rupa: String,
         val sumber: Sumber? = null, val semenit: Int = 0, val berkah: Berkah? = null,
         /** Jari-jari tambahan tanah bagi pulau yang terlalu sempit untuk sebuah kampung. */
         val pulau: Float = 0f,
@@ -72,15 +72,15 @@ object Nusantara {
             listOf(p(95.7f,4.9f, 96.8f,3.6f, 98.4f,2.2f, 100.2f,0.2f, 101.1f,-1.9f, 102.6f,-3.6f, 104.0f,-4.7f, 104.8f,-5.4f)),
             danau = p(98.85f,2.65f, 4.5f,6.5f), // Toba
             kampung = listOf(
-                Dusun("haru", "Haru", 98.9f, 3.55f, "kemenyan", "pasai", Sumber.EMAS, 20),
-                Dusun("barus", "Barus", 98.45f, 2f, "kapur barus", "pasai", Sumber.EMAS, 32),
-                Dusun("tanahdatar", "Tanah Datar", 100.55f, -0.5f, "emas urai", "melayu", Sumber.EMAS, 24),
-                Dusun("muaratakus", "Muara Takus", 101.6f, 0.05f, "bata candi", "melayu", Sumber.BATU, 28),
-                Dusun("muarojambi", "Muaro Jambi", 104.05f, -1.65f, "ramuan para biksu", "melayu", berkah = Berkah.OBAT),
-                Dusun("bengkulu", "Bengkulu", 102f, -3.6f, "padi ladang", "sriwijaya", Sumber.MAKANAN, 45),
-                Dusun("pasemah", "Pasemah", 103.1f, -4.15f, "pawang gajah", "sriwijaya", berkah = Berkah.GAJAH),
-                Dusun("lampung", "Lampung", 105f, -5.75f, "damar", "sriwijaya", Sumber.EMAS, 20, pulau = 7f),
-                Dusun("bangka", "Bangka", 106.3f, -2.2f, "timah", "sriwijaya", Sumber.EMAS, 22, pulau = 6.5f),
+                Dusun("haru", "Haru", 98.9f, 3.55f, "kemenyan" en "benzoin", "pasai", Sumber.EMAS, 20),
+                Dusun("barus", "Barus", 98.45f, 2f, "kapur barus" en "camphor", "pasai", Sumber.EMAS, 32),
+                Dusun("tanahdatar", "Tanah Datar", 100.55f, -0.5f, "emas urai" en "gold dust", "melayu", Sumber.EMAS, 24),
+                Dusun("muaratakus", "Muara Takus", 101.6f, 0.05f, "bata candi" en "temple bricks", "melayu", Sumber.BATU, 28),
+                Dusun("muarojambi", "Muaro Jambi", 104.05f, -1.65f, "ramuan para biksu" en "monks' remedies", "melayu", berkah = Berkah.OBAT),
+                Dusun("bengkulu", "Bengkulu", 102f, -3.6f, "padi ladang" en "upland rice", "sriwijaya", Sumber.MAKANAN, 45),
+                Dusun("pasemah", "Pasemah", 103.1f, -4.15f, "pawang gajah" en "elephant tamers", "sriwijaya", berkah = Berkah.GAJAH),
+                Dusun("lampung", "Lampung", 105f, -5.75f, "damar" en "dammar resin", "sriwijaya", Sumber.EMAS, 20, pulau = 7f),
+                Dusun("bangka", "Bangka", 106.3f, -2.2f, "timah" en "tin", "sriwijaya", Sumber.EMAS, 22, pulau = 6.5f),
             ),
         ),
         // Semenanjung Malaya, Bintan, dan Lingga.
@@ -91,8 +91,8 @@ object Nusantara {
             barisan = listOf(p(101.3f,5.9f, 101.6f,4.7f, 102.1f,3.5f)),
             kecil = p(104.65f,0.75f, 3.8f,3.9f, 104.70f,-0.15f, 3.0f,2.4f),
             kampung = listOf(
-                Dusun("kedah", "Kedah", 100.95f, 5.3f, "tungku besi", "pasai", berkah = Berkah.BESI),
-                Dusun("tumasik", "Tumasik", 103.65f, 1.95f, "bandar singgah", "melayu", Sumber.EMAS, 26),
+                Dusun("kedah", "Kedah", 100.95f, 5.3f, "tungku besi" en "iron furnaces", "pasai", berkah = Berkah.BESI),
+                Dusun("tumasik", "Tumasik", 103.65f, 1.95f, "bandar singgah" en "a stopover port", "melayu", Sumber.EMAS, 26),
             ),
         ),
         // Jawa dan Madura.
@@ -112,12 +112,12 @@ object Nusantara {
             gunungApi = p(107.35f,-7.05f,3.2f, 108.5f,-7.2f,2.8f, 109.2f,-7.4f,2.8f, 110.55f,-7.55f,2.6f, 111.2f,-7.9f,3f,
                 112.1f,-8.05f,2.6f, 113.1f,-8.1f,3.4f, 114.0f,-8.15f,2.8f),
             kampung = listOf(
-                Dusun("banten", "Banten", 105.4f, -6.75f, "lada", "pajajaran", Sumber.EMAS, 22, pulau = 6.5f),
-                Dusun("cirebon", "Cirebon", 108.55f, -6.85f, "terasi dan ikan asin", "pajajaran", Sumber.MAKANAN, 45),
-                Dusun("jepara", "Jepara", 110.85f, -6.6f, "galangan kapal", "mataram", berkah = Berkah.KAPAL),
-                Dusun("pacitan", "Pacitan", 111.1f, -8.2f, "batu dan kapak batu", "majapahit", Sumber.BATU, 28),
-                Dusun("madura", "Madura", 113.5f, -7.05f, "garam", "majapahit", Sumber.EMAS, 20, pulau = 6.5f),
-                Dusun("blambangan", "Blambangan", 114.1f, -8.4f, "padi", "majapahit", Sumber.MAKANAN, 45),
+                Dusun("banten", "Banten", 105.4f, -6.75f, "lada" en "pepper", "pajajaran", Sumber.EMAS, 22, pulau = 6.5f),
+                Dusun("cirebon", "Cirebon", 108.55f, -6.85f, "terasi dan ikan asin" en "shrimp paste and salted fish", "pajajaran", Sumber.MAKANAN, 45),
+                Dusun("jepara", "Jepara", 110.85f, -6.6f, "galangan kapal" en "shipyards", "mataram", berkah = Berkah.KAPAL),
+                Dusun("pacitan", "Pacitan", 111.1f, -8.2f, "batu dan kapak batu" en "stone and stone axes", "majapahit", Sumber.BATU, 28),
+                Dusun("madura", "Madura", 113.5f, -7.05f, "garam" en "salt", "majapahit", Sumber.EMAS, 20, pulau = 6.5f),
+                Dusun("blambangan", "Blambangan", 114.1f, -8.4f, "padi" en "rice", "majapahit", Sumber.MAKANAN, 45),
             ),
         ),
         // Kalimantan, Belitung, Natuna, dan Pulau Laut.
@@ -139,12 +139,12 @@ object Nusantara {
             gunungApi = p(116.5f,6.0f,3.4f), // Kinabalu
             kecil = p(107.95f,-2.90f, 5.3f,4.4f, 107.90f,3.90f, 4.5f,4.4f, 117.10f,-3.60f, 3.0f,5.8f),
             kampung = listOf(
-                Dusun("sambas", "Sambas", 109.75f, 1.15f, "emas urai", "tanjungpura", Sumber.EMAS, 26),
-                Dusun("mentaya", "Mentaya", 112.85f, -2.4f, "rotan", "tanjungpura", Sumber.KAYU, 45),
-                Dusun("tewah", "Tewah", 113.7f, -1f, "kayu ulin", "dipa", Sumber.KAYU, 50),
-                Dusun("berau", "Berau", 117.35f, 2.3f, "sarang walet", "kutai", Sumber.EMAS, 26),
-                Dusun("brunei", "Brunei", 114.7f, 4.5f, "kamper", "kutai", Sumber.EMAS, 28),
-                Dusun("belitung", "Belitung", 107.95f, -2.9f, "besi", "sriwijaya", berkah = Berkah.BESI, pulau = 6.5f),
+                Dusun("sambas", "Sambas", 109.75f, 1.15f, "emas urai" en "gold dust", "tanjungpura", Sumber.EMAS, 26),
+                Dusun("mentaya", "Mentaya", 112.85f, -2.4f, "rotan" en "rattan", "tanjungpura", Sumber.KAYU, 45),
+                Dusun("tewah", "Tewah", 113.7f, -1f, "kayu ulin" en "ironwood", "dipa", Sumber.KAYU, 50),
+                Dusun("berau", "Berau", 117.35f, 2.3f, "sarang walet" en "edible bird nests", "kutai", Sumber.EMAS, 26),
+                Dusun("brunei", "Brunei", 114.7f, 4.5f, "kamper" en "camphor", "kutai", Sumber.EMAS, 28),
+                Dusun("belitung", "Belitung", 107.95f, -2.9f, "besi" en "iron", "sriwijaya", berkah = Berkah.BESI, pulau = 6.5f),
             ),
         ),
         // Bali dan Nusa Penida.
@@ -158,7 +158,7 @@ object Nusantara {
             danau = p(115.36f,-8.21f, 2.2f,2.6f), // Batur
             kecil = p(115.65f,-8.78f, 2.9f,3.4f),
             kampung = listOf(
-                Dusun("jembrana", "Jembrana", 114.55f, -8.3f, "kerbau", "bali", Sumber.MAKANAN, 42, pulau = 6.3f),
+                Dusun("jembrana", "Jembrana", 114.55f, -8.3f, "kerbau" en "buffalo", "bali", Sumber.MAKANAN, 42, pulau = 6.3f),
             ),
         ),
         // Lombok.
@@ -167,7 +167,7 @@ object Nusantara {
             listOf(Kota("selaparang", 116.4f, -8.64f)),
             gunungApi = p(116.4f,-8.4f,3.8f), // Rinjani
             kampung = listOf(
-                Dusun("bayan", "Bayan", 116.2f, -8.2f, "padi bulu", "selaparang", Sumber.MAKANAN, 42, pulau = 6.5f),
+                Dusun("bayan", "Bayan", 116.2f, -8.2f, "padi bulu" en "red rice", "selaparang", Sumber.MAKANAN, 42, pulau = 6.5f),
             ),
         ),
         // Sumbawa dan Komodo.
@@ -180,8 +180,8 @@ object Nusantara {
             gunungApi = p(117.92f,-8.3f,3.2f, 117.2f,-8.7f,2.6f), // Tambora
             kecil = p(119.5f,-8.61f, 3f,5f),
             kampung = listOf(
-                Dusun("seran", "Seran", 117.15f, -8.62f, "kayu sepang", "bima", Sumber.EMAS, 24),
-                Dusun("dompu", "Dompu", 117.95f, -8.7f, "madu hutan", "bima", Sumber.MAKANAN, 42),
+                Dusun("seran", "Seran", 117.15f, -8.62f, "kayu sepang" en "sappanwood", "bima", Sumber.EMAS, 24),
+                Dusun("dompu", "Dompu", 117.95f, -8.7f, "madu hutan" en "wild honey", "bima", Sumber.MAKANAN, 42),
             ),
         ),
         // Flores, Solor, Lembata, dan Alor.
@@ -194,9 +194,9 @@ object Nusantara {
             gunungApi = p(121.7f,-8.7f,2.8f, 120.5f,-8.6f,3f, 122.85f,-8.4f,2f),
             kecil = p(123.62f,-8.38f, 7.4f,9.0f, 124.60f,-8.26f, 10.8f,7.2f),
             kampung = listOf(
-                Dusun("manggarai", "Manggarai", 120.35f, -8.45f, "kayu manis", "larantuka", Sumber.EMAS, 22),
-                Dusun("ende", "Ende", 121.25f, -8.65f, "tenun dan kelapa", "larantuka", Sumber.MAKANAN, 40),
-                Dusun("lamalera", "Lamalera", 123.62f, -8.38f, "perahu pemburu paus", "larantuka", berkah = Berkah.KAPAL),
+                Dusun("manggarai", "Manggarai", 120.35f, -8.45f, "kayu manis" en "cinnamon", "larantuka", Sumber.EMAS, 22),
+                Dusun("ende", "Ende", 121.25f, -8.65f, "tenun dan kelapa" en "weaving and coconuts", "larantuka", Sumber.MAKANAN, 40),
+                Dusun("lamalera", "Lamalera", 123.62f, -8.38f, "perahu pemburu paus" en "whaling boats", "larantuka", berkah = Berkah.KAPAL),
             ),
         ),
         // Sumba dan Sabu.
@@ -208,7 +208,7 @@ object Nusantara {
             gunungApi = p(119.7f,-9.7f,2.4f),
             kecil = p(121.85f,-10.50f, 4.4f,4.1f),
             kampung = listOf(
-                Dusun("kodi", "Kodi", 119.25f, -9.6f, "kayu cendana", "umalulu", Sumber.EMAS, 24),
+                Dusun("kodi", "Kodi", 119.25f, -9.6f, "kayu cendana" en "sandalwood", "umalulu", Sumber.EMAS, 24),
             ),
         ),
         // Timor, Rote, dan Wetar.
@@ -220,8 +220,8 @@ object Nusantara {
             gunungApi = p(125.7f,-8.9f,3f, 124.2f,-9.7f,2.6f),
             kecil = p(123.00f,-10.53f, 5.7f,5.0f, 126.40f,-7.62f, 9.2f,3.9f),
             kampung = listOf(
-                Dusun("amanuban", "Amanuban", 123.95f, -9.75f, "kayu cendana", "wehali", Sumber.EMAS, 28),
-                Dusun("lautem", "Lautem", 126.65f, -8.6f, "lilin lebah", "wehali", Sumber.EMAS, 22),
+                Dusun("amanuban", "Amanuban", 123.95f, -9.75f, "kayu cendana" en "sandalwood", "wehali", Sumber.EMAS, 28),
+                Dusun("lautem", "Lautem", 126.65f, -8.6f, "lilin lebah" en "beeswax", "wehali", Sumber.EMAS, 22),
             ),
         ),
         // Sulawesi, Buton, Selayar, Banggai, dan Sangihe.
@@ -239,12 +239,12 @@ object Nusantara {
             danau = p(121.55f,-2.6f, 4f,3.4f), // Towuti
             kecil = p(123.60f,-5.05f, 5.4f,9.9f, 120.15f,-6.50f, 2.7f,5.4f, 123.75f,-1.95f, 6.3f,4.5f, 125.55f,2.75f, 2.7f,4.5f),
             kampung = listOf(
-                Dusun("toraja", "Toraja", 119.4f, -3f, "kerbau belang", "luwu", Sumber.MAKANAN, 45),
-                Dusun("kaili", "Kaili", 119.75f, -0.6f, "kelapa", "luwu", Sumber.MAKANAN, 42),
-                Dusun("gorontalo", "Gorontalo", 122.7f, 0.75f, "emas urai", "luwu", Sumber.EMAS, 24),
-                Dusun("minahasa", "Minahasa", 124.5f, 1.2f, "beras", "ternate", Sumber.MAKANAN, 45),
-                Dusun("banggai", "Banggai", 122.9f, -0.95f, "besi", "luwu", berkah = Berkah.BESI),
-                Dusun("buton", "Buton", 123.6f, -5.05f, "pelaut dan pandai kapal", "gowa", berkah = Berkah.KAPAL),
+                Dusun("toraja", "Toraja", 119.4f, -3f, "kerbau belang" en "spotted buffalo", "luwu", Sumber.MAKANAN, 45),
+                Dusun("kaili", "Kaili", 119.75f, -0.6f, "kelapa" en "coconuts", "luwu", Sumber.MAKANAN, 42),
+                Dusun("gorontalo", "Gorontalo", 122.7f, 0.75f, "emas urai" en "gold dust", "luwu", Sumber.EMAS, 24),
+                Dusun("minahasa", "Minahasa", 124.5f, 1.2f, "beras" en "rice", "ternate", Sumber.MAKANAN, 45),
+                Dusun("banggai", "Banggai", 122.9f, -0.95f, "besi" en "iron", "luwu", berkah = Berkah.BESI),
+                Dusun("buton", "Buton", 123.6f, -5.05f, "pelaut dan pandai kapal" en "sailors and shipwrights", "gowa", berkah = Berkah.KAPAL),
             ),
         ),
         // Ternate dan pulau-pulau kecil di selatannya: jauh lebih besar dari aslinya.
@@ -256,7 +256,7 @@ object Nusantara {
             gunungApi = p(127.275f,0.865f,3.4f, 127.395f,0.62f,2f), // Gamalama dan Kiematubu
             kecil = p(127.39f,0.62f, 8.1f,9.0f, 127.32f,0.49f, 4.5f,5.4f),
             kampung = listOf(
-                Dusun("tidore", "Tidore", 127.39f, 0.6f, "cengkih", "ternate", Sumber.EMAS, 28),
+                Dusun("tidore", "Tidore", 127.39f, 0.6f, "cengkih" en "cloves", "ternate", Sumber.EMAS, 28),
             ),
         ),
         // Halmahera, Bacan, Obi, dan Morotai.
@@ -269,9 +269,9 @@ object Nusantara {
             gunungApi = p(127.8f,1.65f,3f, 128.55f,1.15f,2.4f, 128.1f,0.1f,2f),
             kecil = p(127.58f,-0.68f, 7.8f,8.0f, 127.80f,-1.50f, 13.4f,5.8f, 128.50f,2.30f, 6.7f,8.7f),
             kampung = listOf(
-                Dusun("tobelo", "Tobelo", 128f, 1.75f, "sagu", "jailolo", Sumber.MAKANAN, 42),
-                Dusun("weda", "Weda", 128.1f, -0.45f, "damar", "jailolo", Sumber.KAYU, 45),
-                Dusun("bacan", "Bacan", 127.58f, -0.68f, "cengkih", "jailolo", Sumber.EMAS, 26),
+                Dusun("tobelo", "Tobelo", 128f, 1.75f, "sagu" en "sago", "jailolo", Sumber.MAKANAN, 42),
+                Dusun("weda", "Weda", 128.1f, -0.45f, "damar" en "dammar resin", "jailolo", Sumber.KAYU, 45),
+                Dusun("bacan", "Bacan", 127.58f, -0.68f, "cengkih" en "cloves", "jailolo", Sumber.EMAS, 26),
             ),
         ),
         // Buru, Seram, Ambon, dan Banda.
@@ -285,9 +285,9 @@ object Nusantara {
             gunungApi = p(126.6f,-3.4f,3f),
             kecil = p(128.20f,-3.92f, 5.6f,5.0f, 129.82f,-4.50f, 3.5f,4.0f),
             kampung = listOf(
-                Dusun("buru", "Buru", 126.6f, -3.5f, "minyak kayu putih", "sahulau", berkah = Berkah.OBAT),
-                Dusun("ambon", "Ambon", 128.2f, -3.92f, "cengkih", "sahulau", Sumber.EMAS, 26, pulau = 6.5f),
-                Dusun("banda", "Banda", 129.82f, -4.5f, "pala", "sahulau", Sumber.EMAS, 36, pulau = 7.6f),
+                Dusun("buru", "Buru", 126.6f, -3.5f, "minyak kayu putih" en "cajuput oil", "sahulau", berkah = Berkah.OBAT),
+                Dusun("ambon", "Ambon", 128.2f, -3.92f, "cengkih" en "cloves", "sahulau", Sumber.EMAS, 26, pulau = 6.5f),
+                Dusun("banda", "Banda", 129.82f, -4.5f, "pala" en "nutmeg", "sahulau", Sumber.EMAS, 36, pulau = 7.6f),
             ),
         ),
         // Papua, Waigeo, Misool, Biak, Yapen, Kei, Aru, dan Tanimbar.
@@ -307,12 +307,12 @@ object Nusantara {
             kecil = p(131.27f,0.07f, 4.5f,3.4f, 130.50f,-1.95f, 4.1f,3.0f, 135.95f,-0.92f, 4.8f,3.4f, 135.90f,-1.80f, 6.9f,2.4f,
                 132.80f,-5.70f, 2.8f,4.6f, 134.50f,-6.25f, 4.1f,9.9f, 131.35f,-7.55f, 4.8f,8.4f),
             kampung = listOf(
-                Dusun("dore", "Dore", 133.9f, -1.6f, "bulu cenderawasih", "onin", Sumber.EMAS, 28),
-                Dusun("asmat", "Asmat", 138.75f, -5.6f, "kayu ukir", "onin", Sumber.KAYU, 45),
-                Dusun("baliem", "Baliem", 138.9f, -3.6f, "ubi", "onin", Sumber.MAKANAN, 45),
-                Dusun("sentani", "Sentani", 140.4f, -3f, "kapak batu", "onin", Sumber.BATU, 28),
-                Dusun("marind", "Marind", 140.2f, -7.6f, "sagu", "onin", Sumber.MAKANAN, 42),
-                Dusun("aru", "Kepulauan Aru", 134.5f, -6.25f, "mutiara", "onin", Sumber.EMAS, 30, pulau = 6.5f),
+                Dusun("dore", "Dore", 133.9f, -1.6f, "bulu cenderawasih" en "bird-of-paradise feathers", "onin", Sumber.EMAS, 28),
+                Dusun("asmat", "Asmat", 138.75f, -5.6f, "kayu ukir" en "carved wood", "onin", Sumber.KAYU, 45),
+                Dusun("baliem", "Baliem", 138.9f, -3.6f, "ubi" en "sweet potatoes", "onin", Sumber.MAKANAN, 45),
+                Dusun("sentani", "Sentani", 140.4f, -3f, "kapak batu" en "stone axes", "onin", Sumber.BATU, 28),
+                Dusun("marind", "Marind", 140.2f, -7.6f, "sagu" en "sago", "onin", Sumber.MAKANAN, 42),
+                Dusun("aru", "Kepulauan Aru", 134.5f, -6.25f, "mutiara" en "pearls", "onin", Sumber.EMAS, 30, pulau = 6.5f),
             ),
         ),
     )

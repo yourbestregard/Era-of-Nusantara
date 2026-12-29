@@ -23,19 +23,19 @@ fun Permainan.hargaJual(jenis: Sumber, nomor: Int = sudut) = (Dagang.JUAL * piha
 fun Permainan.hargaBeli(jenis: Sumber, nomor: Int = sudut) = (Dagang.BELI * pihak[nomor].harga[jenis.ordinal]).roundToInt()
 
 private fun Permainan.alasanTutup(jenis: Sumber, nomor: Int): String? = when {
-    jenis == Sumber.EMAS -> "Emas tidak diperdagangkan"
-    !adaPasar(nomor) -> "Belum ada pasar"
-    malam -> "Pasar tutup di malam hari"
+    jenis == Sumber.EMAS -> dwi("Emas tidak diperdagangkan", "Gold itself is not traded")
+    !adaPasar(nomor) -> dwi("Belum ada pasar", "No market yet")
+    malam -> dwi("Pasar tutup di malam hari", "The market is closed at night")
     else -> null
 }
 
 /** null bila satu paket [jenis] bisa dijual; selain itu alasannya. */
 fun Permainan.alasanTidakBisaJual(jenis: Sumber, nomor: Int = sudut): String? = alasanTutup(jenis, nomor)
-    ?: if (punya(pihak[nomor], jenis) < Dagang.PAKET) "${jenis.nama} kurang (perlu ${Dagang.PAKET})" else null
+    ?: if (punya(pihak[nomor], jenis) < Dagang.PAKET) dwi("${jenis.nama} kurang (perlu ${Dagang.PAKET})", "Not enough ${jenis.nama.lowercase()} (need ${Dagang.PAKET})") else null
 
 /** null bila satu paket [jenis] bisa dibeli; selain itu alasannya. */
 fun Permainan.alasanTidakBisaBeli(jenis: Sumber, nomor: Int = sudut): String? = alasanTutup(jenis, nomor)
-    ?: hargaBeli(jenis, nomor).let { if (punya(pihak[nomor], Sumber.EMAS) < it) "Emas kurang (perlu $it)" else null }
+    ?: hargaBeli(jenis, nomor).let { if (punya(pihak[nomor], Sumber.EMAS) < it) dwi("Emas kurang (perlu $it)", "Not enough gold (need $it)") else null }
 
 internal fun Permainan.jual(s: Pihak, jenis: Sumber): Boolean {
     if (alasanTidakBisaJual(jenis, s.nomor) != null) return false

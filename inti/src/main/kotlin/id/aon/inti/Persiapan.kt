@@ -138,17 +138,17 @@ class Persiapan(
     }
 
     /** null bila permainan bisa dimulai; selain itu alasannya. */
-    fun alasanTidakBisaMulai() = if (peta != null && saya !in isiTitik) "Ketuk titik di peta untuk memilih tempat munculmu" else null
+    fun alasanTidakBisaMulai() = if (peta != null && saya !in isiTitik) dwi("Ketuk titik di peta untuk memilih tempat munculmu", "Tap a point on the map to choose where you start") else null
 
     /** Yang perlu diketahui pemain sebelum mulai, atau null. */
     fun peringatan(): String? {
-        val pulau = if (peta != null) "daratanmu" else DaftarKerajaan.dari(saya)!!.pulau
+        val pulau = if (peta != null) dwi("daratanmu", "your landmass") else DaftarKerajaan.dari(saya)!!.pulau
         return when {
-            isiLawan.isEmpty() -> "Tanpa lawan (Sandbox): bebas membangun, tidak ada yang menyerang."
-            musuh.isEmpty() -> "Semuanya setim denganmu, jadi tidak ada yang bisa diserang. Pilih tim lain untuk lawanmu."
-            terjangkau.isEmpty() -> "Tidak ada lawan di $pulau. Semua serangan harus menyeberang laut dengan jung dari dermaga."
+            isiLawan.isEmpty() -> dwi("Tanpa lawan (Sandbox): bebas membangun, tidak ada yang menyerang.", "No opponents (Sandbox): build freely, nobody attacks.")
+            musuh.isEmpty() -> dwi("Semuanya setim denganmu, jadi tidak ada yang bisa diserang. Pilih tim lain untuk lawanmu.", "Everyone is on your team, so there is nobody to attack. Choose another team for your opponents.")
+            terjangkau.isEmpty() -> dwi("Tidak ada lawan di $pulau. Semua serangan harus menyeberang laut dengan jung dari dermaga.", "No opponents on $pulau. Every attack must cross the sea by jong from a dock.")
             terjangkau.size < musuh.size ->
-                "${musuh.size - terjangkau.size} lawan ada di pulau lain. Untuk mendatanginya perlu dermaga dan jung."
+                dwi("${musuh.size - terjangkau.size} lawan ada di pulau lain. Untuk mendatanginya perlu dermaga dan jung.", "${musuh.size - terjangkau.size} opponents are on other islands. Reaching them takes a dock and jongs.")
             else -> null
         }
     }

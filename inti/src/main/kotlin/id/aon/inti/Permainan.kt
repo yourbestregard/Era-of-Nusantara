@@ -9,27 +9,31 @@ import kotlin.math.roundToInt
  * Bangunan yang bisa berdiri di permainan. [setengah] 1 = menutup 3 x 3 petak. [nyawa] = saat Wanua;
  * tiap zaman bertambah menurut [Zaman.kokoh].
  */
-enum class JenisBangunan(val nama: String, val kayu: Int, val batu: Int, val lamaBangun: Float, val nyawa: Int) {
-    CANDI("Candi", 0, 0, 0f, 3500),
-    RUMAH("Rumah", 30, 0, 20f, 400),
-    LUMBUNG("Lumbung", 60, 0, 25f, 400),
-    BARAK("Barak", 100, 50, 40f, 750),
-    KEBUN("Kebun", 40, 0, 15f, 180),
-    SAWAH("Sawah", 70, 0, 25f, 220),
-    PETERNAKAN("Kandang Kerbau", 100, 20, 30f, 350),
+enum class JenisBangunan(nama: Dwi, val kayu: Int, val batu: Int, val lamaBangun: Float, val nyawa: Int) {
+    CANDI("Candi" en "Temple", 0, 0, 0f, 3500),
+    RUMAH("Rumah" en "House", 30, 0, 20f, 400),
+    LUMBUNG("Lumbung" en "Storehouse", 60, 0, 25f, 400),
+    BARAK("Barak" en "Barracks", 100, 50, 40f, 750),
+    KEBUN("Kebun" en "Garden", 40, 0, 15f, 180),
+    SAWAH("Sawah" en "Rice field", 70, 0, 25f, 220),
+    PETERNAKAN("Kandang Kerbau" en "Buffalo pen", 100, 20, 30f, 350),
     // Ditambahkan di akhir: simpanan lama memakai nomor urut.
-    KANDANG_AYAM("Kandang Ayam", 50, 0, 20f, 250),
-    KANDANG_DOMBA("Kandang Domba", 80, 10, 25f, 300),
-    ISTANA("Istana", 200, 100, 60f, 1800),
-    BENGKEL("Bengkel", 120, 40, 35f, 650),
-    MENARA("Menara jaga", 80, 20, 25f, 300),
-    PAGAR("Pagar kayu", 4, 0, 2.5f, 200),
-    GERBANG_KAYU("Gerbang kayu", 20, 0, 6f, 260),
-    BENTENG("Benteng bata", 0, 5, 5f, 500),
-    GERBANG_BATA("Gerbang bata", 10, 15, 9f, 600),
-    BALAI_TABIB("Balai tabib", 100, 30, 35f, 550),
-    DERMAGA("Dermaga", 120, 0, 30f, 550),
-    PASAR("Pasar", 80, 20, 30f, 400);
+    KANDANG_AYAM("Kandang Ayam" en "Chicken coop", 50, 0, 20f, 250),
+    KANDANG_DOMBA("Kandang Domba" en "Sheep pen", 80, 10, 25f, 300),
+    ISTANA("Istana" en "Palace", 200, 100, 60f, 1800),
+    BENGKEL("Bengkel" en "Smithy", 120, 40, 35f, 650),
+    MENARA("Menara jaga" en "Watchtower", 80, 20, 25f, 300),
+    PAGAR("Pagar kayu" en "Palisade", 4, 0, 2.5f, 200),
+    GERBANG_KAYU("Gerbang kayu" en "Wooden gate", 20, 0, 6f, 260),
+    BENTENG("Benteng bata" en "Brick wall", 0, 5, 5f, 500),
+    GERBANG_BATA("Gerbang bata" en "Brick gate", 10, 15, 9f, 600),
+    BALAI_TABIB("Balai tabib" en "Healer's hall", 100, 30, 35f, 550),
+    DERMAGA("Dermaga" en "Dock", 120, 0, 30f, 550),
+    PASAR("Pasar" en "Market", 80, 20, 30f, 400);
+
+    val nama by nama
+    /** Untuk tombol yang sempit: kandang disebut menurut hewannya. */
+    val pendek get() = if (ternak == null) nama else dwi(nama.removePrefix("Kandang "), nama.removeSuffix(" pen").removeSuffix(" coop"))
 
     /** Ruas pagar atau benteng, termasuk gerbangnya: ditarik dari titik ke titik. */
     val dinding get() = this == PAGAR || this == BENTENG || gerbang
@@ -72,47 +76,47 @@ enum class JenisBangunan(val nama: String, val kayu: Int, val batu: Int, val lam
     /** Baris keterangan untuk pemain: biaya, lama mendirikan, dan hasilnya. */
     val keterangan: List<String>
         get() {
-            val biaya = if (this == CANDI) "Ibu kota: sudah ada sejak awal"
-            else "Biaya: " + listOfNotNull("$kayu kayu".takeIf { kayu > 0 }, "$batu batu".takeIf { batu > 0 }).joinToString(", ") +
-                if (this == PAGAR || this == BENTENG) " tiap petak" else " · dibangun ${lamaBangun.toInt()} detik"
+            val biaya = if (this == CANDI) dwi("Ibu kota: sudah ada sejak awal", "Capital: there from the start")
+            else dwi("Biaya: ", "Cost: ") + listOfNotNull(dwi("$kayu kayu", "$kayu wood").takeIf { kayu > 0 }, dwi("$batu batu", "$batu stone").takeIf { batu > 0 }).joinToString(", ") +
+                if (this == PAGAR || this == BENTENG) dwi(" tiap petak", " per tile") else dwi(" · dibangun ${lamaBangun.toInt()} detik", " · built in ${lamaBangun.toInt()} seconds")
             val guna = when (this) {
                 CANDI -> listOf(
-                    "Melatih warga (${Latihan.WARGA.makanan} makanan) dan meneliti zaman",
-                    "Tempat mengantar hasil; menampung ${Permainan.KAPASITAS_AWAL} penduduk",
-                    "Tanah kota: ${Permainan.JARI_KAWASAN.toInt()} petak dari sini, dan ${Permainan.JARI_LUAS.toInt()} petak di sekitar tiap bangunan lain",
+                    dwi("Melatih warga (${Latihan.WARGA.makanan} makanan) dan meneliti zaman", "Trains villagers (${Latihan.WARGA.makanan} food) and advances ages"),
+                    dwi("Tempat mengantar hasil; menampung ${Permainan.KAPASITAS_AWAL} penduduk", "Goods are dropped off here; houses ${Permainan.KAPASITAS_AWAL} people"),
+                    dwi("Tanah kota: ${Permainan.JARI_KAWASAN.toInt()} petak dari sini, dan ${Permainan.JARI_LUAS.toInt()} petak di sekitar tiap bangunan lain", "City land: ${Permainan.JARI_KAWASAN.toInt()} tiles from here, and ${Permainan.JARI_LUAS.toInt()} tiles around every other building"),
                 )
-                RUMAH -> listOf("Menambah ${Permainan.PER_RUMAH} penduduk")
+                RUMAH -> listOf(dwi("Menambah ${Permainan.PER_RUMAH} penduduk", "Houses ${Permainan.PER_RUMAH} more people"))
                 ISTANA -> listOf(
-                    "Wibawa raja: kerja lebih cepat dan penduduk bertambah, naik tiap zaman",
-                    "Pegawai (2/4/6): pajak, obor, patroli, perbaikan, jalan, dan jembatan",
+                    dwi("Wibawa raja: kerja lebih cepat dan penduduk bertambah, naik tiap zaman", "Royal prestige: faster work and more population, growing every age"),
+                    dwi("Pegawai (2/4/6): pajak, obor, patroli, perbaikan, jalan, dan jembatan", "Officials (2/4/6): taxes, torches, patrols, repairs, roads, and bridges"),
                     Zaman.values().joinToString(" · ") { "${it.nama} +${(it.bonusIstana * 100).roundToInt()}% +${it.pendudukIstana}" },
                 )
-                LUMBUNG -> listOf("Tempat warga mengantar kayu, makanan, emas, batu")
-                BARAK -> listOf("Melatih pasukan; satuan baru terbuka saat naik zaman") +
+                LUMBUNG -> listOf(dwi("Tempat warga mengantar kayu, makanan, emas, batu", "Where villagers drop off wood, food, gold, and stone"))
+                BARAK -> listOf(dwi("Melatih pasukan; satuan baru terbuka saat naik zaman", "Trains troops; new units unlock with each age")) +
                     satuan
-                DERMAGA -> listOf("Di air, di tepi pantai kota. Tempat mengantar ikan dan memperbaiki kapal") +
+                DERMAGA -> listOf(dwi("Di air, di tepi pantai kota. Tempat mengantar ikan dan memperbaiki kapal", "In the water, along the city's shore. Fish are dropped off and ships repaired here")) +
                     satuan
-                BENGKEL -> listOf("Pandai besi: menempa untuk seluruh kerajaan, dua tingkat") +
-                    Ilmu.values().map { "${it.nama}: ${it.manfaat} tiap tingkat" }
+                BENGKEL -> listOf(dwi("Pandai besi: menempa untuk seluruh kerajaan, dua tingkat", "Blacksmith: forges for the whole kingdom, two levels")) +
+                    Ilmu.values().map { dwi("${it.nama}: ${it.manfaat} tiap tingkat", "${it.nama}: ${it.manfaat} per level") }
                 MENARA -> listOf(
-                    "Memanah lawan yang mendekat; makin kuat tiap zaman",
-                    "Muat $tampung orang: panahnya bertambah dan lebih jauh",
+                    dwi("Memanah lawan yang mendekat; makin kuat tiap zaman", "Shoots approaching enemies; stronger every age"),
+                    dwi("Muat $tampung orang: panahnya bertambah dan lebih jauh", "Holds $tampung people: more arrows and longer range"),
                 )
-                PAGAR -> listOf("Menahan lawan; gajah cepat merobohkannya", "Di atas jalan jadi gerbang; ketuk satu petak untuk gerbang lain")
-                BENTENG -> listOf("Jauh lebih kuat daripada pagar kayu", "Tarik di atas pagar kayu untuk menggantinya")
-                GERBANG_KAYU, GERBANG_BATA -> listOf("Terbuka sendiri untuk orang sendiri, tertutup bagi lawan")
+                PAGAR -> listOf(dwi("Menahan lawan; gajah cepat merobohkannya", "Holds enemies back; elephants break it quickly"), dwi("Di atas jalan jadi gerbang; ketuk satu petak untuk gerbang lain", "Becomes a gate where it crosses a road; tap a tile to add another gate"))
+                BENTENG -> listOf(dwi("Jauh lebih kuat daripada pagar kayu", "Far stronger than a palisade"), dwi("Tarik di atas pagar kayu untuk menggantinya", "Drag it over a palisade to replace it"))
+                GERBANG_KAYU, GERBANG_BATA -> listOf(dwi("Terbuka sendiri untuk orang sendiri, tertutup bagi lawan", "Opens by itself for your own people, closed to enemies"))
                 BALAI_TABIB -> listOf(
-                    "Menyembuhkan orang sendiri di sekitarnya, dua kali lebih cepat daripada candi",
-                    "Orang sendiri sejauh ${Permainan.JARI_TABIB.toInt()} petak darinya kebal dari mantra dukun",
+                    dwi("Menyembuhkan orang sendiri di sekitarnya, dua kali lebih cepat daripada candi", "Heals your people nearby, twice as fast as the temple"),
+                    dwi("Orang sendiri sejauh ${Permainan.JARI_TABIB.toInt()} petak darinya kebal dari mantra dukun", "Your people within ${Permainan.JARI_TABIB.toInt()} tiles are immune to shaman spells"),
                 ) + satuan
                 PASAR -> listOf(
-                    "Menukar kayu, makanan, dan batu dengan emas, tiap ${Dagang.PAKET} satuan",
-                    "Harga wajar: jual ${Dagang.JUAL} emas, beli ${Dagang.BELI} emas; berubah mengikuti jual beli",
-                    "Jual beli hanya di siang hari",
+                    dwi("Menukar kayu, makanan, dan batu dengan emas, tiap ${Dagang.PAKET} satuan", "Trades wood, food, and stone for gold, ${Dagang.PAKET} units at a time"),
+                    dwi("Harga wajar: jual ${Dagang.JUAL} emas, beli ${Dagang.BELI} emas; berubah mengikuti jual beli", "Fair price: sell for ${Dagang.JUAL} gold, buy for ${Dagang.BELI} gold; it shifts as you trade"),
+                    dwi("Jual beli hanya di siang hari", "Trading is open only by day"),
                 ) + satuan
                 else -> listOf(
-                    "Hasil: $isi makanan per isi (panen ${"$panen".removeSuffix(".0")}x)",
-                    "Habis: diisi ulang warga, gratis, ${lamaIsiUlang.toInt()} detik",
+                    dwi("Hasil: $isi makanan per isi (panen ${"$panen".removeSuffix(".0")}x)", "Yield: $isi food per crop (${"$panen".removeSuffix(".0")}x harvest speed)"),
+                    dwi("Habis: diisi ulang warga, gratis, ${lamaIsiUlang.toInt()} detik", "When empty: refilled by villagers, free, ${lamaIsiUlang.toInt()} seconds"),
                 )
             }
             return listOf(biaya) + guna
@@ -875,11 +879,11 @@ class Permainan(
     fun alasanTidakBisaNaik(): String? = alasanTidakBisaNaik(saya)
 
     private fun alasanTidakBisaNaik(s: Pihak): String? {
-        val z = zamanBerikut(s) ?: return "Sudah zaman tertinggi"
+        val z = zamanBerikut(s) ?: return dwi("Sudah zaman tertinggi", "Already in the final age")
         return when {
-            s.naik >= 0f -> "Sedang menuju Zaman ${z.nama}"
-            punya(s, Sumber.MAKANAN) < z.makanan -> "Makanan kurang (perlu ${z.makanan})"
-            punya(s, Sumber.EMAS) < z.emas -> "Emas kurang (perlu ${z.emas})"
+            s.naik >= 0f -> dwi("Sedang menuju Zaman ${z.nama}", "Already advancing to the ${z.nama} Age")
+            punya(s, Sumber.MAKANAN) < z.makanan -> dwi("Makanan kurang (perlu ${z.makanan})", "Not enough food (need ${z.makanan})")
+            punya(s, Sumber.EMAS) < z.emas -> dwi("Emas kurang (perlu ${z.emas})", "Not enough gold (need ${z.emas})")
             else -> null
         }
     }
@@ -1061,9 +1065,9 @@ class Permainan(
     fun alasanLetak(jenis: JenisBangunan, x: Int, y: Int, kecuali: Bangunan? = null): String? =
         tanah.alasan(saya, jenis, x, y, kecuali) ?: when {
             bisaBangun(jenis, x, y, kecuali = kecuali) -> null
-            kecuali != null && x == kecuali.x && y == kecuali.y -> "Itu tempatnya yang sekarang"
-            jenis.pesisir -> "Dermaga harus di air, menempel ke pantai"
-            else -> "Tidak bisa dibangun di sini"
+            kecuali != null && x == kecuali.x && y == kecuali.y -> dwi("Itu tempatnya yang sekarang", "That is where it stands now")
+            jenis.pesisir -> dwi("Dermaga harus di air, menempel ke pantai", "A dock must be in the water, touching the shore")
+            else -> dwi("Tidak bisa dibangun di sini", "Cannot be built here")
         }
 
     /**
@@ -1120,17 +1124,17 @@ class Permainan(
     }
 
     private fun alasanBiaya(s: Pihak, jenis: JenisBangunan): String? = when {
-        s.zaman < jenis.zaman -> "Perlu Zaman ${jenis.zaman.nama}"
-        jenis == JenisBangunan.ISTANA && s.gedung.any { it.jenis == jenis && !it.runtuh } -> "Istana hanya boleh satu"
+        s.zaman < jenis.zaman -> dwi("Perlu Zaman ${jenis.zaman.nama}", "Needs the ${jenis.zaman.nama} Age")
+        jenis == JenisBangunan.ISTANA && s.gedung.any { it.jenis == jenis && !it.runtuh } -> dwi("Istana hanya boleh satu", "Only one palace is allowed")
         gratis(s) -> null
-        punya(s, Sumber.KAYU) < jenis.kayu -> "Kayu kurang (perlu ${jenis.kayu})"
-        punya(s, Sumber.BATU) < jenis.batu -> "Batu kurang (perlu ${jenis.batu})"
+        punya(s, Sumber.KAYU) < jenis.kayu -> dwi("Kayu kurang (perlu ${jenis.kayu})", "Not enough wood (need ${jenis.kayu})")
+        punya(s, Sumber.BATU) < jenis.batu -> dwi("Batu kurang (perlu ${jenis.batu})", "Not enough stone (need ${jenis.batu})")
         else -> null
     }
 
     /** null bila [jenis] bisa dibayar dan ada warga terpilih; selain itu alasannya. */
     fun alasanTidakBisaBangun(jenis: JenisBangunan): String? =
-        if (saya.unit.none { it.terpilih && !it.prajurit }) "Pilih warga dulu" else alasanBiaya(saya, jenis)
+        if (saya.unit.none { it.terpilih && !it.prajurit }) dwi("Pilih warga dulu", "Select a villager first") else alasanBiaya(saya, jenis)
 
     /** Letakkan fondasi dan kirim warga terpilih membangunnya. */
     fun bangun(jenis: JenisBangunan, x: Int, y: Int): Bangunan? =
@@ -1167,7 +1171,7 @@ class Permainan(
     fun rencanaPagar(jenis: JenisBangunan, x0: Int, y0: Int, x1: Int, y1: Int) = pertahanan.rencana(saya, jenis, x0, y0, x1, y1)
 
     fun alasanTidakBisaPagar(r: RencanaPagar): String? =
-        if (saya.unit.none { it.terpilih && !it.prajurit }) "Pilih warga dulu" else pertahanan.alasan(saya, r)
+        if (saya.unit.none { it.terpilih && !it.prajurit }) dwi("Pilih warga dulu", "Select a villager first") else pertahanan.alasan(saya, r)
 
     fun bangunPagar(r: RencanaPagar): Boolean =
         alasanTidakBisaPagar(r) == null && pertahanan.bangun(saya, r, saya.unit.filter { it.terpilih })
@@ -1178,15 +1182,15 @@ class Permainan(
 
     /** null bila ruas pagar [b] bisa dijadikan gerbang; selain itu alasannya. */
     fun alasanTidakBisaGerbang(b: Bangunan): String? =
-        if (b.pihak != sudut) "Bukan ruas pagar" else alasanTidakBisaGerbang(saya, b)
+        if (b.pihak != sudut) dwi("Bukan ruas pagar", "Not a wall segment") else alasanTidakBisaGerbang(saya, b)
 
     private fun alasanTidakBisaGerbang(s: Pihak, b: Bangunan): String? {
         val g = b.jenis.versiGerbang
         return when {
-            b.pihak != s.nomor || b.runtuh || !b.selesai || !b.jenis.dinding || b.jenis.gerbang -> "Bukan ruas pagar"
+            b.pihak != s.nomor || b.runtuh || !b.selesai || !b.jenis.dinding || b.jenis.gerbang -> dwi("Bukan ruas pagar", "Not a wall segment")
             gratis(s) -> null
-            punya(s, Sumber.KAYU) < g.kayu - b.jenis.kayu -> "Kayu kurang (perlu ${g.kayu - b.jenis.kayu})"
-            punya(s, Sumber.BATU) < g.batu - b.jenis.batu -> "Batu kurang (perlu ${g.batu - b.jenis.batu})"
+            punya(s, Sumber.KAYU) < g.kayu - b.jenis.kayu -> dwi("Kayu kurang (perlu ${g.kayu - b.jenis.kayu})", "Not enough wood (need ${g.kayu - b.jenis.kayu})")
+            punya(s, Sumber.BATU) < g.batu - b.jenis.batu -> dwi("Batu kurang (perlu ${g.batu - b.jenis.batu})", "Not enough stone (need ${g.batu - b.jenis.batu})")
             else -> null
         }
     }
@@ -1759,15 +1763,15 @@ class Permainan(
     /** null bila [b] bisa melatih satu lagi [l]; selain itu alasannya. */
     fun alasanTidakBisaLatih(b: Bangunan, l: Latihan? = b.latihan.firstOrNull()): String? {
         val s = pihak[b.pihak]
-        if (l == null || l.tempat != b.jenis || !l.milik(s.kerajaan.kode)) return "Tidak bisa melatih di sini"
+        if (l == null || l.tempat != b.jenis || !l.milik(s.kerajaan.kode)) return dwi("Tidak bisa melatih di sini", "Cannot train that here")
         return when {
-            !b.selesai -> "Belum selesai dibangun"
-            b.antrean >= ANTREAN_MAKS -> "Antrean penuh"
-            b.runtuh -> "Sudah runtuh"
-            s.zaman < l.zaman -> "Perlu Zaman ${l.zaman.nama}"
-            l.batas > 0 && dimiliki(s, l) >= l.batas -> "Paling banyak ${l.batas} ${l.nama}"
-            s.terisi + l.unit.tempat > s.kapasitas -> "Penduduk penuh, bangun rumah"
-            else -> biayaLatih(l, s.nomor).firstOrNull { (jenis, n) -> punya(s, jenis) < n }?.let { (jenis, n) -> "${jenis.nama} kurang (perlu $n)" }
+            !b.selesai -> dwi("Belum selesai dibangun", "Not finished yet")
+            b.antrean >= ANTREAN_MAKS -> dwi("Antrean penuh", "The queue is full")
+            b.runtuh -> dwi("Sudah runtuh", "Already destroyed")
+            s.zaman < l.zaman -> dwi("Perlu Zaman ${l.zaman.nama}", "Needs the ${l.zaman.nama} Age")
+            l.batas > 0 && dimiliki(s, l) >= l.batas -> dwi("Paling banyak ${l.batas} ${l.nama}", "At most ${l.batas} of this unit: ${l.nama}")
+            s.terisi + l.unit.tempat > s.kapasitas -> dwi("Penduduk penuh, bangun rumah", "Population is full, build a house")
+            else -> biayaLatih(l, s.nomor).firstOrNull { (jenis, n) -> punya(s, jenis) < n }?.let { (jenis, n) -> dwi("${jenis.nama} kurang (perlu $n)", "Not enough ${jenis.nama.lowercase()} (need $n)") }
         }
     }
 
@@ -3764,11 +3768,11 @@ class Permainan(
         val sedang = s.tempa
         val kurang = if (t > Ilmu.TINGKAT_MAKS) null else biayaTempa(i, s.nomor).firstOrNull { (jenis, n) -> punya(s, jenis) < n }
         return when {
-            t > Ilmu.TINGKAT_MAKS -> "Sudah tingkat tertinggi"
-            !s.berbengkel -> "Perlu bengkel"
-            sedang != null -> "Sedang menempa ${sedang.nama.lowercase()}"
-            s.zaman < i.zaman(t) -> "Perlu Zaman ${i.zaman(t).nama}"
-            kurang != null -> "${kurang.first.nama} kurang (perlu ${kurang.second})"
+            t > Ilmu.TINGKAT_MAKS -> dwi("Sudah tingkat tertinggi", "Already at the highest level")
+            !s.berbengkel -> dwi("Perlu bengkel", "Needs a smithy")
+            sedang != null -> dwi("Sedang menempa ${sedang.nama.lowercase()}", "Already forging ${sedang.nama.lowercase()}")
+            s.zaman < i.zaman(t) -> dwi("Perlu Zaman ${i.zaman(t).nama}", "Needs the ${i.zaman(t).nama} Age")
+            kurang != null -> dwi("${kurang.first.nama} kurang (perlu ${kurang.second})", "Not enough ${kurang.first.nama.lowercase()} (need ${kurang.second})")
             else -> null
         }
     }

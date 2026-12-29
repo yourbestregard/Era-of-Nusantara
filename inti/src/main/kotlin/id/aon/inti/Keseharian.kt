@@ -3,15 +3,17 @@ package id.aon.inti
 /* Percakapan di kota, dan kabar tentang warga yang berhenti bekerja. */
 
 /** Sebab seorang warga berhenti bekerja, untuk dikabarkan kepada pemain. */
-enum class AlasanDiam(val teks: String) {
-    BELUM_DIBERI("belum diberi tugas"),
-    SUDAH_SAMPAI("sudah sampai dan menunggu perintah"),
-    SUMBER_HABIS("sumber di sekitarnya habis atau tidak terjangkau"),
-    SELESAI_BANGUN("bangunannya sudah selesai"),
-    SELESAI_BERSIH("selesai membersihkan"),
-    BANGUNAN_ROBOH("tempat kerjanya roboh"),
-    TIDAK_TERJANGKAU("tidak bisa mencapai tempat kerjanya"),
-    TIDAK_ADA_SETORAN("tidak ada tempat menaruh hasil yang bisa dicapai"),
+enum class AlasanDiam(teks: Dwi) {
+    BELUM_DIBERI("belum diberi tugas" en "no task given yet"),
+    SUDAH_SAMPAI("sudah sampai dan menunggu perintah" en "arrived and waiting for orders"),
+    SUMBER_HABIS("sumber di sekitarnya habis atau tidak terjangkau" en "nothing left to gather nearby, or out of reach"),
+    SELESAI_BANGUN("bangunannya sudah selesai" en "the building is finished"),
+    SELESAI_BERSIH("selesai membersihkan" en "finished clearing"),
+    BANGUNAN_ROBOH("tempat kerjanya roboh" en "the workplace was destroyed"),
+    TIDAK_TERJANGKAU("tidak bisa mencapai tempat kerjanya" en "cannot reach the workplace"),
+    TIDAK_ADA_SETORAN("tidak ada tempat menaruh hasil yang bisa dicapai" en "no reachable place to drop off goods");
+
+    val teks by teks
 }
 
 /** Mencatat sebab warga pemain yang baru saja cukup lama menganggur; malam hari memang waktunya beristirahat. */

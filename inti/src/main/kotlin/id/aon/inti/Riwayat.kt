@@ -111,8 +111,8 @@ class Gelar internal constructor(val nama: String, val sebab: String) {
             // Yang menang bersamanya bukan lawan yang diungguli.
             val menang = p.menang(nomor)
             val lawan = p.pihak.size - 1 - if (menang) p.pihak.count { it !== s && p.menang(it.nomor) } else 0
-            if (menang && lawan >= DaftarKerajaan.semua.size - 1) return Gelar("Cakrawartin", "menguasai seluruh Nusantara")
-            if (menang && lawan >= 4) return Gelar("Pemersatu Nusantara", "mengungguli $lawan kerajaan")
+            if (menang && lawan >= DaftarKerajaan.semua.size - 1) return Gelar(dwi("Cakrawartin", "Chakravartin"), dwi("menguasai seluruh Nusantara", "ruled the whole of Nusantara"))
+            if (menang && lawan >= 4) return Gelar(dwi("Pemersatu Nusantara", "Unifier of Nusantara"), dwi("mengungguli $lawan kerajaan", "outlasted $lawan kingdoms"))
             fun nilai(patokan: Int, isi: (Catatan) -> Int): Float {
                 val n = isi(s.catatan)
                 val terbaik = lawan > 0 && p.pihak.all { it === s || isi(it.catatan) < n }
@@ -120,25 +120,25 @@ class Gelar internal constructor(val nama: String, val sebab: String) {
             }
             val c = s.catatan
             val calon = listOf(
-                nilai(30) { it.mengalahkan } to Gelar("Senapati Agung", "mengalahkan ${c.mengalahkan} lawan"),
-                nilai(12) { it.merobohkan } to Gelar("Penakluk Kota", "merobohkan ${c.merobohkan} bangunan lawan"),
-                nilai(600) { it.niaga } to Gelar("Saudagar Agung", "membawa pulang ${c.niaga} emas dari perdagangan dan cukai"),
-                nilai(5) { it.kampung } to Gelar("Pengayom Kampung", "${c.kampung} kali dipercaya kampung merdeka"),
-                nilai(30) { it.membangun } to Gelar("Pembangun Negeri", "mendirikan ${c.membangun} bangunan"),
-                nilai(6000) { it.terkumpul[Sumber.MAKANAN.ordinal] } to Gelar("Pengisi Lumbung", "mengumpulkan ${c.terkumpul[Sumber.MAKANAN.ordinal]} makanan"),
-                nilai(4) { it.harimau } to Gelar("Penakluk Harimau", "mengalahkan ${c.harimau} harimau"),
-                nilai(400) { it.curian } to Gelar("Mata-mata Ulung", "mencuri ${c.curian} emas dari lumbung lawan"),
-                nilai(20) { it.sergapan } to Gelar("Bayangan Malam", "${c.sergapan} kali menyergap dari kegelapan"),
+                nilai(30) { it.mengalahkan } to Gelar(dwi("Senapati Agung", "Great Senapati"), dwi("mengalahkan ${c.mengalahkan} lawan", "defeated ${c.mengalahkan} enemies")),
+                nilai(12) { it.merobohkan } to Gelar(dwi("Penakluk Kota", "Conqueror of Cities"), dwi("merobohkan ${c.merobohkan} bangunan lawan", "destroyed ${c.merobohkan} enemy buildings")),
+                nilai(600) { it.niaga } to Gelar(dwi("Saudagar Agung", "Great Merchant"), dwi("membawa pulang ${c.niaga} emas dari perdagangan dan cukai", "brought home ${c.niaga} gold from trade and tolls")),
+                nilai(5) { it.kampung } to Gelar(dwi("Pengayom Kampung", "Protector of Villages"), dwi("${c.kampung} kali dipercaya kampung merdeka", "trusted by free villages ${c.kampung} times")),
+                nilai(30) { it.membangun } to Gelar(dwi("Pembangun Negeri", "Builder of the Realm"), dwi("mendirikan ${c.membangun} bangunan", "raised ${c.membangun} buildings")),
+                nilai(6000) { it.terkumpul[Sumber.MAKANAN.ordinal] } to Gelar(dwi("Pengisi Lumbung", "Filler of Granaries"), dwi("mengumpulkan ${c.terkumpul[Sumber.MAKANAN.ordinal]} makanan", "gathered ${c.terkumpul[Sumber.MAKANAN.ordinal]} food")),
+                nilai(4) { it.harimau } to Gelar(dwi("Penakluk Harimau", "Tiger Tamer"), dwi("mengalahkan ${c.harimau} harimau", "defeated ${c.harimau} tigers")),
+                nilai(400) { it.curian } to Gelar(dwi("Mata-mata Ulung", "Master Spy"), dwi("mencuri ${c.curian} emas dari lumbung lawan", "stole ${c.curian} gold from enemy storehouses")),
+                nilai(20) { it.sergapan } to Gelar(dwi("Bayangan Malam", "Shadow of the Night"), dwi("${c.sergapan} kali menyergap dari kegelapan", "ambushed from the dark ${c.sergapan} times")),
             )
             val (n, gelar) = calon.maxByOrNull { it.first }!!
             if (n >= 1f) return gelar
             return Gelar(
                 when (s.zaman) {
-                    Zaman.WANUA -> "Tetua Wanua"
-                    Zaman.KEDATUAN -> "Datu Muda"
-                    Zaman.KEMAHARAJAAN -> "Maharaja"
+                    Zaman.WANUA -> dwi("Tetua Wanua", "Wanua Elder")
+                    Zaman.KEDATUAN -> dwi("Datu Muda", "Young Datu")
+                    Zaman.KEMAHARAJAAN -> dwi("Maharaja", "Maharaja")
                 },
-                "memimpin sampai Zaman ${s.zaman.nama}",
+                dwi("memimpin sampai Zaman ${s.zaman.nama}", "ruled until the ${s.zaman.nama} Age"),
             )
         }
     }

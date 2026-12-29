@@ -45,33 +45,33 @@ object StandarPeta {
         val t = p.titik
         fun tiapTitik(nama: String, beres: String, sah: (Titik) -> Boolean, keterangan: (Titik) -> String) {
             val kurang = t.indices.filter { !sah(t[it]) }
-            hasil.add(Syarat(nama, kurang.isEmpty(), if (kurang.isEmpty()) beres else kurang.joinToString("; ") { "titik ${it + 1} ${keterangan(t[it])}" }, kurang))
+            hasil.add(Syarat(nama, kurang.isEmpty(), if (kurang.isEmpty()) beres else kurang.joinToString("; ") { dwi("titik ${it + 1} ${keterangan(t[it])}", "point ${it + 1} ${keterangan(t[it])}") }, kurang))
         }
         hasil.add(Syarat(
-            "Titik muncul", t.size in TITIK_MIN..TITIK_MAKS,
-            if (t.size < TITIK_MIN) "Baru ${t.size}, paling sedikit $TITIK_MIN" else "${t.size} titik, untuk ${t.size} kerajaan",
+            dwi("Titik muncul", "Starting points"), t.size in TITIK_MIN..TITIK_MAKS,
+            if (t.size < TITIK_MIN) dwi("Baru ${t.size}, paling sedikit $TITIK_MIN", "Only ${t.size}, at least $TITIK_MIN needed") else dwi("${t.size} titik, untuk ${t.size} kerajaan", "${t.size} points, for ${t.size} kingdoms"),
         ))
         if (t.isEmpty()) return hasil
         val rapat = t.indices.filter { i -> t.indices.any { j -> i != j && jarak(t[i].x, t[i].y, t[j].x, t[j].y) < JARAK_TITIK } }
         hasil.add(Syarat(
-            "Jarak antar titik", rapat.isEmpty(),
-            if (rapat.isEmpty()) "Cukup berjauhan" else "Titik ${rapat.joinToString(", ") { "${it + 1}" }} terlalu dekat, paling dekat $JARAK_TITIK petak", rapat,
+            dwi("Jarak antar titik", "Distance between points"), rapat.isEmpty(),
+            if (rapat.isEmpty()) dwi("Cukup berjauhan", "Far enough apart") else dwi("Titik ${rapat.joinToString(", ") { "${it + 1}" }} terlalu dekat, paling dekat $JARAK_TITIK petak", "Points ${rapat.joinToString(", ") { "${it + 1}" }} are too close, at least $JARAK_TITIK tiles needed"), rapat,
         ))
-        tiapTitik("Tanah di titik muncul", "Kering dan tidak di tepi peta", { kering(p, it) }, { if (dalam(p, it)) "tergenang air" else "terlalu dekat tepi peta" })
-        tiapTitik("Lahan membangun", "Cukup luas", { lahan(p, it) >= LAHAN }, { "sempit: ${lahan(p, it)} dari $LAHAN petak" })
+        tiapTitik(dwi("Tanah di titik muncul", "Ground at the starting points"), dwi("Kering dan tidak di tepi peta", "Dry and away from the map edge"), { kering(p, it) }, { if (dalam(p, it)) dwi("tergenang air", "is under water") else dwi("terlalu dekat tepi peta", "is too close to the map edge") })
+        tiapTitik(dwi("Lahan membangun", "Room to build"), dwi("Cukup luas", "Spacious enough"), { lahan(p, it) >= LAHAN }, { dwi("sempit: ${lahan(p, it)} dari $LAHAN petak", "is cramped: ${lahan(p, it)} of $LAHAN tiles") })
         for ((s, n) in BAHAN) tiapTitik(
-            if (s == Sumber.KAYU) "Pohon" else if (s == Sumber.MAKANAN) "Semak makanan" else s.nama, "Cukup di semua titik",
-            { bahan(p, it, s) >= n }, { "baru ${bahan(p, it, s)} dari $n petak" },
+            if (s == Sumber.KAYU) dwi("Pohon", "Trees") else if (s == Sumber.MAKANAN) dwi("Semak makanan", "Berry bushes") else s.nama, dwi("Cukup di semua titik", "Enough at every point"),
+            { bahan(p, it, s) >= n }, { dwi("baru ${bahan(p, it, s)} dari $n petak", "has only ${bahan(p, it, s)} of $n tiles") },
         )
         val terpisah = terpisah(p)
         hasil.add(Syarat(
-            "Saling terjangkau", terpisah.isEmpty(),
-            if (terpisah.isEmpty()) "Semua titik bisa didatangi lewat darat atau laut"
-            else "Titik ${terpisah.joinToString(", ") { "${it + 1}" }} tidak bisa didatangi dari titik 1. Buka jalan darat, atau laut yang sama di dekat keduanya", terpisah,
+            dwi("Saling terjangkau", "Reachable from each other"), terpisah.isEmpty(),
+            if (terpisah.isEmpty()) dwi("Semua titik bisa didatangi lewat darat atau laut", "Every point can be reached by land or sea")
+            else dwi("Titik ${terpisah.joinToString(", ") { "${it + 1}" }} tidak bisa didatangi dari titik 1. Buka jalan darat, atau laut yang sama di dekat keduanya", "Points ${terpisah.joinToString(", ") { "${it + 1}" }} cannot be reached from point 1. Open a land route, or the same sea near both of them"), terpisah,
         ))
         if (p.kampung.isNotEmpty()) {
             val salah = p.kampung.count { d -> !kampungSah(p.titik, p.kampung.filter { it !== d }, d.x, d.y) }
-            hasil.add(Syarat("Kampung merdeka", salah == 0, if (salah == 0) "${p.kampung.size} kampung" else "$salah kampung terlalu dekat dengan titik muncul atau kampung lain"))
+            hasil.add(Syarat(dwi("Kampung merdeka", "Free villages"), salah == 0, if (salah == 0) dwi("${p.kampung.size} kampung", "${p.kampung.size} villages") else dwi("$salah kampung terlalu dekat dengan titik muncul atau kampung lain", "$salah villages are too close to a starting point or another village")))
         }
         return hasil
     }

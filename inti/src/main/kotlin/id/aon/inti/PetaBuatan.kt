@@ -8,18 +8,19 @@ import java.util.zip.DeflaterOutputStream
 import java.util.zip.Inflater
 
 /** Isi satu petak peta buatan: medannya dan yang ada di atasnya. [huruf] dipakai di berkas dan di server, jadi tidak boleh diubah. */
-enum class Ubin(val huruf: Char, val nama: String, val medan: Medan, val endapan: Sumber? = null) {
-    TANAH('D', "Tanah lapang", Medan.DATARAN),
-    HUTAN('H', "Hutan", Medan.HUTAN),
-    GUNUNG('G', "Gunung", Medan.GUNUNG),
-    SUNGAI('S', "Sungai", Medan.SUNGAI),
-    LAUT('L', "Laut", Medan.LAUT),
-    PANTAI('P', "Pantai", Medan.PANTAI),
-    SEMAK('M', "Semak makanan", Medan.DATARAN, Sumber.MAKANAN),
-    EMAS('E', "Emas", Medan.DATARAN, Sumber.EMAS),
-    BATU('B', "Batu", Medan.DATARAN, Sumber.BATU),
-    IKAN('I', "Ikan", Medan.LAUT, Sumber.MAKANAN);
+enum class Ubin(val huruf: Char, nama: Dwi, val medan: Medan, val endapan: Sumber? = null) {
+    TANAH('D', "Tanah lapang" en "Open ground", Medan.DATARAN),
+    HUTAN('H', "Hutan" en "Forest", Medan.HUTAN),
+    GUNUNG('G', "Gunung" en "Mountain", Medan.GUNUNG),
+    SUNGAI('S', "Sungai" en "River", Medan.SUNGAI),
+    LAUT('L', "Laut" en "Sea", Medan.LAUT),
+    PANTAI('P', "Pantai" en "Beach", Medan.PANTAI),
+    SEMAK('M', "Semak makanan" en "Berry bush", Medan.DATARAN, Sumber.MAKANAN),
+    EMAS('E', "Emas" en "Gold", Medan.DATARAN, Sumber.EMAS),
+    BATU('B', "Batu" en "Stone", Medan.DATARAN, Sumber.BATU),
+    IKAN('I', "Ikan" en "Fish", Medan.LAUT, Sumber.MAKANAN);
 
+    val nama by nama
     val air get() = medan == Medan.LAUT || medan == Medan.SUNGAI
 
     companion object {
@@ -90,7 +91,7 @@ class PetaBuatan internal constructor(
         val medan = Array(petak.size) { ubin(it).medan }
         val endapan = HashMap<Int, Sumber>()
         for (p in petak.indices) ubin(p).endapan?.let { endapan[p] = it }
-        val semua = titik.mapIndexed { i, t -> Kerajaan("Titik ${i + 1}", t.x.toFloat(), t.y.toFloat(), "titik$i") }
+        val semua = titik.mapIndexed { i, t -> Kerajaan(dwi("Titik ${i + 1}", "Point ${i + 1}"), t.x.toFloat(), t.y.toFloat(), "titik$i") }
         for (k in semua) {
             TataKota.lapangkan(medan, lebar, k, 3)
             val r = StandarPeta.JARI_KERING
@@ -110,6 +111,9 @@ class PetaBuatan internal constructor(
         }
         return Peta(lebar, tinggi, medan, kerajaan, benda, endapan, alun, desa)
     }
+
+    /** Judul untuk ditampilkan, lihat [PetaBawaan.judul]. */
+    val sebutan get() = PetaBawaan.judul(kode, judul)
 
     private val wilayah by lazy { StandarPeta.wilayah(this) }
 
