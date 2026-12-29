@@ -52,5 +52,28 @@ class TentangTest {
         }
         sama("README.md", "README.en.md", "^#+ ", "^\\| ", "^- ", "^\\d\\. ", "^> ", "<img ")
         sama("situs/index.html", "situs/en.html", "<section ", "<article ", "<li>", "<tr>", "<h[1-4]", "class=\"control-row\"", "<p>", "<img ")
+        sama("situs/dukung.html", "situs/support.html", "<section ", "<li>", "<h[1-4]", "<dt ", "<p[ >]", "<strong>", "<img ")
+    }
+
+    /** Rekening yang salah berarti uang orang terkirim ke tempat lain: kedua halaman harus menulis bank, kode, nomor, dan nama yang sama. */
+    @Test
+    fun rekeningSamaDiKeduaHalaman() {
+        fun rekening(nama: String) = baca(nama)?.let { isi -> Regex("""<dd [^>]*>([^<]*)</dd>""").findAll(isi).map { it.groupValues[1] }.toList() }
+        val asli = rekening("situs/dukung.html") ?: return
+        assertEquals(4, asli.size)
+        assertEquals(asli, rekening("situs/support.html"))
+        for (nama in listOf("situs/dukung.html", "situs/support.html")) for (isi in listOf(asli[0], asli[1], asli[3]))
+            assertTrue("<strong>$isi</strong>" in baca(nama)!!, "$nama: langkahnya tidak menyebut $isi")
+    }
+
+    /** Tombol Sponsor di GitHub dan tautan di situs serta README menuju halaman yang memang ada. */
+    @Test
+    fun tombolSponsorMenujuHalamanDukungan() {
+        val isi = baca(".github/FUNDING.yml") ?: return
+        val alamat = "https://yourbestregard.github.io/Kedatuan/"
+        val halaman = Regex("""custom: \["$alamat([^"]*)"]""").find(isi)!!.groupValues[1]
+        assertTrue(baca("situs/$halaman") != null, "tidak ada situs/$halaman")
+        for ((nama, tujuan) in listOf("README.md" to "${alamat}dukung.html", "README.en.md" to "${alamat}support.html", "situs/index.html" to "\"dukung.html\"", "situs/en.html" to "\"support.html\""))
+            assertTrue(tujuan in baca(nama)!!, "$nama tidak menautkan $tujuan")
     }
 }

@@ -2,16 +2,16 @@
 
 Terakhir diperbarui: 2026-12-29
 
-## Dikerjakan: halaman "Dukung Kedatuan" dan tombol Sponsor (permintaan pemilik 2026-12-29 20:20)
+## Menunggu digabung: halaman "Dukung Kedatuan" dan tombol Sponsor (permintaan pemilik 2026-12-29 20:20)
 **Cabang:** `claude/project-thread-gbzlzb`. Hanya situs, README, dan `.github/FUNDING.yml`; game tidak berubah.
 
 Rancangan: `FUNDING.yml` hanya menerima akun layanan donasi atau tautan, jadi isinya tautan ke halaman di situs. Rekeningnya hanya ditulis di halaman itu, tidak di catatan ini. Nomor kartu Mastercard atau Visa tidak pernah ditulis di mana pun.
 
-- [ ] `situs/dukung.html` dan `situs/support.html`: rekening, tombol salin, cara mengirim, dan peringatan penipuan
-- [ ] `.github/FUNDING.yml` mengarah ke halaman itu
-- [ ] Tautan dari kaki situs dan README, dalam kedua bahasa
-- [ ] Uji: kedua halaman sama isinya, rekeningnya sama, dan tautan `FUNDING.yml` menuju berkas yang ada
-- [ ] Diperiksa di ukuran HP dan komputer
+- [x] `situs/dukung.html` dan `situs/support.html`: rekening, tombol salin, cara mengirim, dan peringatan penipuan
+- [x] `.github/FUNDING.yml` mengarah ke halaman itu
+- [x] Tautan dari kaki situs dan README, dalam kedua bahasa
+- [x] Uji: kedua halaman sama isinya, rekeningnya sama, dan tautan `FUNDING.yml` menuju berkas yang ada
+- [x] Diperiksa di ukuran HP dan komputer
 - [ ] Digabung ke `main`
 - [ ] Tombol Sponsor tampak di GitHub (mungkin perlu dinyalakan pemilik di Settings, Features, Sponsorships)
 
@@ -976,6 +976,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - Simpan game hanya satu tempat (otomatis). Simpanan dibuang bila bentuk datanya berubah di versi baru (`VERSI_SIMPAN`).
 
 ## Catatan kerja (terbaru di atas)
+- **2026-12-29** (Claude Opus 5.6): Halaman "Dukung Kedatuan" di situs (`dukung.html` dan `support.html`), dituju tombol Sponsor lewat `.github/FUNDING.yml` dan ditautkan dari kaki situs serta README. Kode bank 028 dicocokkan dengan [artikel OCBC](https://www.ocbc.id/en/article/2026/07/27/kode-bank-ocbc); nomor dan nama disalin persis dari pesan pemilik. Diperiksa di Chromium pada lebar 320, 412, 915, dan 1366 piksel: tidak ada yang keluar layar, tombol salin menyalin nomor yang benar, dan semua tautan dalam situs hidup. Dua uji baru di `TentangTest`. Game tidak berubah, tetapi menggabungkannya tetap merakit build baru karena ujinya ada di `inti/`. Langkah berikutnya: digabung atas pilihan pemilik, lalu tombol Sponsor diperiksa di GitHub; bila belum tampak, pemilik menyalakannya di Settings, Features, Sponsorships.
 - **2026-12-29** (Claude Opus 5.6): Repositori dilepas dari jaringan fork oleh pemilik. Dokumentasi GitHub menyebut PR, komentar, dan bintang akan hilang, tetapi ternyata semuanya utuh dan ID repositorinya tetap. Dibandingkan dengan cadangan yang dibuat beberapa menit sebelumnya: ref git, isi PR, dan sidik jari semua berkas rilis sama. Build 317 dan Pages 23 dijalankan dengan tangan untuk memastikan Actions, kunci rilis, dan situs tetap jalan; build 317 tidak diterbitkan, jadi rilis terakhir tetap 316. Tidak ada yang perlu dipasang lagi. Cadangannya tetap di berkas proyek, `cadangan-kedatuan/`.
 - **2026-12-29** (Claude Opus 5.6): PR #27 (tombol layar "Cara bermain") digabung atas pilihan pemilik dan terbit sebagai build 316. Diperiksa: `Kedatuan.apk`, salinannya, dan arsip `build-316` sama persis, sertifikat kuncinya sama dengan build 314, `versi.txt` berisi 316, dan `perubahan.txt` serta `perubahan_en.txt` memuat barisnya. Langkah berikutnya: pemilik mencobanya di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Tombol layar "Cara bermain" tidak lagi terpotong saat tegak. Jendela panel yang setinggi layar kini `MATCH_PARENT` dengan jarak 12 dp di atas dan bawah, bukan `heightPixels - 24 dp`, jadi sistem sendiri yang mengurangi lubang kamera dan bilah tombol. Robolectric tidak mengenal lubang kamera, maka letak jendelanya dihitung dengan `WindowLayout` milik Android 15: kode lama menghasilkan tombol terpotong di tempat yang sama dengan tangkapan layar pemilik (atas tombol di piksel 2641, di tangkapan layar sekitar 2651), kode baru memuat semuanya. Alatnya di berkas proyek, `alat/robolectric/uji33/`. `inti/` tidak berubah. Langkah berikutnya: digabung atas persetujuan pemilik, lalu dicoba di HP. Belum dicoba di HP.
