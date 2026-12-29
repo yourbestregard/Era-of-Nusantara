@@ -40,7 +40,7 @@ Rancangan:
 - [x] APK dirakit di PR #17 (84 MB), 454 uji lulus. Pemilik memilih menunggu unit baru (tahap 27) dan editor peta (tahap 28), lalu ketiganya terbit bersama (2026-12-28 19:00)
 - [ ] Dicoba di HP
 
-## Dikerjakan: tahap 27, telik sandi, anjing penjaga, dukun, dan tabib (permintaan pemilik 2026-12-28 18:14)
+## Selesai, menunggu dicoba di HP: tahap 27, telik sandi, anjing penjaga, dukun, dan tabib (permintaan pemilik 2026-12-28 18:14)
 **Cabang:** `claude/project-thread-livhfg`, PR #18, dari `main` sesudah PR #15 dan **sudah berisi cabang tim dan perdamaian (PR #17)**. Urutan menggabungkan: PR #17, PR #18, lalu editor peta (tahap 28), supaya ketiganya terbit bersama. Simpanan versi 15.
 
 - [x] 27a `inti/`: aturan telik sandi (menyamar, menyusup), anjing penjaga (mencium, menerkam, paling banyak 5), dukun (merapal, mengendalikan satu orang), penangkalnya, simpanan, uji
@@ -53,7 +53,7 @@ Rancangan:
   - berdiri beberapa detik di dekat orang sendiri yang dikendalikan dukun membebaskannya
   - bot melatih dan memakainya; angkanya diseimbangkan lewat simulasi supaya dukun tetap berguna
   - gambar, tampilan, panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape; 508 uji lulus
-- [ ] APK dirakit lagi di PR #18, bersama tahap 29. Menunggu editor peta (tahap 28), lalu semuanya terbit bersama
+- [x] Digabung ke `main` lewat PR #18 (2026-12-29 12:25), bersama tahap 28 dan 29; terbit sebagai build 288
 - [ ] Dicoba di HP
 
 ## Tahap 30: gaya Lontar (dipilih pemilik 2026-12-28 18:45)
@@ -70,7 +70,7 @@ Rancangan:
 - [x] APK dirakit di PR 16
 - [x] Kode PR #17, #18 (sampai `e3717745`), dan #19 sudah disatukan ke cabang ini, dan semua layar barunya memakai gaya Lontar: pilihan peta dan titik muncul, tim, statistik dan damai, room, editor peta, serta tanda telik sandi, anjing penjaga, dan dukun. `Gaya.EMAS`, `Gaya.DASAR`, dan `sudut` pada `Gaya.panel` dan `Perabot.latar` sengaja tidak ada lagi, supaya layar yang belum disesuaikan gagal dirakit dan tidak terbit dengan tulisan yang tidak terbaca
 - [x] Unit Tabib (tahap 27e, PR #18 `827ea6e9`) disatukan dan disesuaikan
-- [ ] Digabung ke `main` paling akhir, sesudah PR #17, #18, dan #19 (pilihan pemilik 2026-12-29 05:31)
+- [x] Digabung ke `main` lewat PR 16 (2026-12-29), paling akhir sesudah PR #17, #18, dan #19 sesuai pilihan pemilik (05:31)
 - [ ] Dicoba di HP
 
 ## Usulan gaya tampilan dan nama baru (permintaan pemilik 2026-12-28 18:14)
@@ -87,7 +87,7 @@ Kanvas contohnya: https://claude.ai/artifact/WhE5rZxeadyypxjuSyjFB6 (pribadi, mi
 - [x] Pilihan nama dan gaya dicatat, lalu disusun rencana pengerjaannya. Batas kinerjanya: warna dunia dibakar ke sprite dan lapisan tanah, panel memakai ubin kecil; tanpa kabur (blur), gradien tiap bingkai, atau lapisan tembus pandang selayar penuh. Belum diukur di HP
 - [x] Ganti nama menjadi Kedatuan di game (`strings.xml`, layar awal), README, situs, server, judul rilis, dan panduan AI
   - Tidak diganti: `applicationId` `id.aon.game`, paket `id.aon.*`, dan berkas simpanan (supaya pembaruan memasang di atas versi lama dan permainan tersimpan tetap ada); "Zaman Kedatuan" di dalam game
-  - [x] Berkas APK menjadi `Kedatuan.apk` (diizinkan pemilik 2026-12-28 18:52); rilis `uji` juga memuat salinan bernama lama supaya tombol pembaruan di build 264 ke bawah tetap jalan
+  - [x] Berkas APK menjadi `Kedatuan.apk` (diizinkan pemilik 2026-12-28 18:52); rilis `uji` juga memuat salinan bernama lama supaya tombol pembaruan di build 288 ke bawah tetap jalan
   - [ ] Alamat repositori diganti (diizinkan pemilik 2026-12-28 18:52), **sesudah tahap 27, 28, dan 29 digabung** supaya cabang yang sedang dikerjakan tidak kehilangan akses. Urutannya: pemilik mengganti nama di Settings GitHub, lalu tautan di `Pengaturan.kt`, README, `situs/`, dan `AGENTS.md` diganti. GitHub mengalihkan tautan lama ke yang baru, kecuali alamat situs (`github.io`)
 - [x] Teks asal-usul ini dipasang di README, situs, dan bagian Tentang di Pengaturan layar awal (`Tentang.kt`; disetujui pemilik 2026-12-28 18:24):
 

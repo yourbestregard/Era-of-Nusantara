@@ -67,7 +67,7 @@ Jangan menulis "sudah dicoba di HP" kecuali pemilik proyek yang melaporkannya.
 
 ## Rilis Beta dan Stabil
 
-- **Beta:** `releases/download/uji/Kedatuan.apk` (unduhan langsung; salinannya `AgeOfNusantara.apk` untuk tombol pembaruan di build 264 ke bawah), dibuat ulang otomatis tiap build. `uji` dan arsip `build-N` selalu **pre-release**; jangan diubah.
+- **Beta:** `releases/download/uji/Kedatuan.apk` (unduhan langsung; salinannya `AgeOfNusantara.apk` untuk tombol pembaruan di build 288 ke bawah), dibuat ulang otomatis tiap build. `uji` dan arsip `build-N` selalu **pre-release**; jangan diubah.
 - **Stabil:** `releases/download/stabil/Kedatuan.apk` (nama berkas harus persis itu). Tombol di website aktif sendiri begitu rilis itu ada, tanpa mengubah kode.
 - Menerbitkan rilis stabil (hanya atas permintaan pemilik): pilih build yang sudah dicoba, lalu buat rilis bertag tepat `stabil`, **bukan** pre-release, berisi APK-nya. Sesi Claude di web tidak diizinkan membuat atau mengubah rilis, jadi dilakukan pemilik di halaman Releases atau lewat alat yang berizin:
   `gh release create stabil Kedatuan.apk --target <commit> --title "Kedatuan (stabil)" --latest`

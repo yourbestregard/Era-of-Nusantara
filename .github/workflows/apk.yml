@@ -93,7 +93,7 @@ jobs:
           # catatan.txt (ditampilkan di game) hanya berisi perubahan build ini.
           grep '^- ' catatan_lengkap.txt | grep -Fxv -f lama/catatan_lengkap.txt > catatan.txt ||
             echo "- Perbaikan kecil di balik layar." > catatan.txt
-          # Versi sebelum berganti nama (build 264 ke bawah) mencari pembaruannya dengan nama berkas lama.
+          # Versi sebelum berganti nama (build 288 ke bawah) mencari pembaruannya dengan nama berkas lama.
           cp Kedatuan.apk AgeOfNusantara.apk
           gh release create uji Kedatuan.apk AgeOfNusantara.apk versi.txt catatan.txt catatan_lengkap.txt --prerelease --target "$GITHUB_SHA" \
             --title "Kedatuan (versi uji)" --notes "Build otomatis dari commit $GITHUB_SHA"
