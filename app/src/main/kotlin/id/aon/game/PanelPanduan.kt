@@ -14,6 +14,7 @@ import android.widget.LinearLayout
 import id.aon.inti.Bab
 import id.aon.inti.Butir
 import id.aon.inti.Panduan
+import id.aon.inti.dwi
 
 /**
  * Layar "Cara bermain": daftar bab, lalu isi bab dengan tombol sebelumnya dan berikutnya.
@@ -49,7 +50,7 @@ class PanelPanduan(private val layar: Activity, kerajaan: String, private val di
 
     private fun daftarIsi() {
         ganti(-1, JUDUL)
-        panel.isi.addView(panel.centang("Tampilkan petunjuk saat bermain", petunjuk.nyala) { petunjuk.nyala = it })
+        panel.isi.addView(panel.centang(dwi("Tampilkan petunjuk saat bermain", "Show hints while playing"), petunjuk.nyala) { petunjuk.nyala = it })
         Panduan.bab.forEachIndexed { i, b ->
             panel.tombol("", utama = i == 0) { buka(i) }.apply {
                 gravity = Gravity.START or Gravity.CENTER_VERTICAL
@@ -61,7 +62,7 @@ class PanelPanduan(private val layar: Activity, kerajaan: String, private val di
                 }
             }
         }
-        kaki("Tutup" to {
+        kaki(dwi("Tutup", "Close") to {
             panel.tutup()
             ditutup()
         })
@@ -72,9 +73,9 @@ class PanelPanduan(private val layar: Activity, kerajaan: String, private val di
         ganti(i, b.judul)
         b.butir.forEach(::tambah)
         kaki(
-            "‹ Sebelumnya" to { if (i > 0) buka(i - 1) else daftarIsi() },
-            "Daftar isi" to { daftarIsi() },
-            if (i < Panduan.bab.lastIndex) "Berikutnya ›" to { buka(i + 1) } else "Selesai" to { daftarIsi() },
+            dwi("‹ Sebelumnya", "‹ Previous") to { if (i > 0) buka(i - 1) else daftarIsi() },
+            dwi("Daftar isi", "Contents") to { daftarIsi() },
+            if (i < Panduan.bab.lastIndex) dwi("Berikutnya ›", "Next ›") to { buka(i + 1) } else dwi("Selesai", "Done") to { daftarIsi() },
         )
     }
 
@@ -119,6 +120,6 @@ class PanelPanduan(private val layar: Activity, kerajaan: String, private val di
     }
 
     private companion object {
-        const val JUDUL = "Cara bermain"
+        val JUDUL get() = dwi("Cara bermain", "How to play")
     }
 }

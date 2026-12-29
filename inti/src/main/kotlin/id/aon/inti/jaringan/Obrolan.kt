@@ -1,11 +1,15 @@
 package id.aon.inti.jaringan
 
+import id.aon.inti.dwi
+
 /**
  * Satu ucapan di room. [no] naik terus selama room ada; [dari] = [Orang.id], atau 0 untuk kabar dari
  * room sendiri (mis. siapa yang masuk). [kerajaan] kosong bila pengirimnya belum memilih atau menonton.
  */
 data class Ucapan(val no: Int, val dari: Int, val nama: String, val penonton: Boolean, val kerajaan: String, val isi: String) {
     val kabar get() = dari == 0
+    /** [isi] untuk ditampilkan: kabar dari room diterjemahkan, ucapan orang tidak. */
+    val tampil get() = if (kabar) PesanServer.terjemah(isi) else isi
 }
 
 /** Obrolan room yang sedang diikuti, dan berapa yang belum dibaca. Tidak pernah memengaruhi permainan. */
@@ -49,6 +53,9 @@ class Obrolan {
         /** Berapa milidetik [isi] tampil di atas permainan: makin panjang makin lama, supaya sempat dibaca. */
         fun lamaTampil(isi: String) = 8000L + 50L * isi.length
         /** Sekali ketuk, sebab mengetik di tengah permainan memakan waktu. */
-        val CEPAT = listOf("Halo!", "Siap!", "Tunggu sebentar", "Serang bersama!", "Tolong bantu!", "Bagus!", "Terima kasih")
+        val CEPAT get() = listOf(
+            dwi("Halo!", "Hello!"), dwi("Siap!", "Ready!"), dwi("Tunggu sebentar", "Wait a moment"), dwi("Serang bersama!", "Attack together!"),
+            dwi("Tolong bantu!", "Help me!"), dwi("Bagus!", "Well done!"), dwi("Terima kasih", "Thank you"),
+        )
     }
 }

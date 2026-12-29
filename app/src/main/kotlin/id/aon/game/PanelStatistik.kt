@@ -17,6 +17,7 @@ import id.aon.inti.Tim
 import id.aon.inti.alasanTidakBisaDamai
 import id.aon.inti.bermusuhan
 import id.aon.inti.damaiMengakhiri
+import id.aon.inti.dwi
 import id.aon.inti.jaringan.Penyuruh
 import id.aon.inti.lamaMain
 import id.aon.inti.sisaDamai
@@ -38,7 +39,7 @@ class PanelStatistik(
     private val bolehMenyuruh: () -> Boolean,
     private val ditutup: () -> Unit,
 ) {
-    private val panel = Panel(layar, "Statistik permainan")
+    private val panel = Panel(layar, dwi("Statistik permainan", "Game statistics"))
     private val saya = permainan.sudut
     private val berganti = permainan.susunan.aturan.gantiTim
     private val detak = Handler(Looper.getMainLooper())
@@ -48,8 +49,8 @@ class PanelStatistik(
         val ukuran = layar.resources.displayMetrics
         val dua = ukuran.widthPixels / ukuran.density >= LEBAR_DUA_KOLOM && permainan.banyakPihak > 1
         panel.isi.addView(panel.teks(
-            if (berganti) "Damai berlaku sesudah disetujui kedua kerajaan. Bermusuhan cukup dinyatakan satu pihak, dan berlaku 30 detik kemudian."
-            else "Tim di permainan ini tetap sampai selesai. Untuk bisa berdamai atau bermusuhan, nyalakan \"Boleh berganti tim\" sebelum mulai.", 12f, Gaya.REDUP,
+            if (berganti) dwi("Damai berlaku sesudah disetujui kedua kerajaan. Bermusuhan cukup dinyatakan satu pihak, dan berlaku 30 detik kemudian.", "Peace takes effect once both kingdoms agree. War needs only one side to declare it, and starts 30 seconds later.")
+            else dwi("Tim di permainan ini tetap sampai selesai. Untuk bisa berdamai atau bermusuhan, nyalakan \"Boleh berganti tim\" sebelum mulai.", "The teams in this game stay the same until the end. To be able to make peace or war, turn on \"Allow changing teams\" before you start."), 12f, Gaya.REDUP,
         ).apply { gravity = Gravity.CENTER })
         val kolom = List(if (dua) 2 else 1) { LinearLayout(layar).apply { orientation = LinearLayout.VERTICAL } }
         val deret = LinearLayout(layar)
@@ -60,7 +61,7 @@ class PanelStatistik(
             kartu.add(k)
             kolom[i % kolom.size].addView(k.kotak, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = panel.px(8) })
         }
-        panel.tombol("Tutup", wadah = panel.kaki) { tutup() }
+        panel.tombol(dwi("Tutup", "Close"), wadah = panel.kaki) { tutup() }
         panel.kaki.setPadding(panel.px(14), 0, panel.px(14), panel.px(12))
         perbarui()
         panel.dialog.setOnDismissListener {
@@ -103,7 +104,7 @@ class PanelStatistik(
         private val hubungan = panel.teks("", 13f, tebal = true)
         private val siapa = panel.teks("", 12f, Gaya.REDUP)
         private val angka = LinearLayout(layar)
-        private val nilai = listOf("Zaman" to 1.5f, "Unit" to 1f, "Pasukan" to 1f, "Kekuatan" to 1f).map { (judul, lebar) -> sel(judul, lebar) }
+        private val nilai = listOf(dwi("Zaman", "Age") to 1.5f, dwi("Unit", "Units") to 1f, dwi("Pasukan", "Troops") to 1f, dwi("Kekuatan", "Strength") to 1f).map { (judul, lebar) -> sel(judul, lebar) }
         private val rincian = panel.teks("", 12f)
         private val sahabat = panel.teks("", 12f, Perabot.HIJAU)
         private val tombol = LinearLayout(layar)
@@ -136,7 +137,7 @@ class PanelStatistik(
         fun perbarui() {
             val s = permainan.statistik(n)
             RupaTim.tandai(panel, tandaTim, s.tim)
-            siapa.isi(if (n == saya && !permainan.penonton) "Kerajaanmu" else pemain(n).replaceFirstChar(Char::uppercase))
+            siapa.isi(if (n == saya && !permainan.penonton) dwi("Kerajaanmu", "Your kingdom") else pemain(n).replaceFirstChar(Char::uppercase))
             angka.visibility = if (s.kalah) View.GONE else View.VISIBLE
             rincian.visibility = angka.visibility
             isiHubungan(s)
@@ -145,23 +146,23 @@ class PanelStatistik(
                 nilai[1].isi("${s.penduduk}/${s.kapasitas}")
                 nilai[2].isi("${s.pasukan}")
                 nilai[3].isi(LayarAkhir.ribuan(s.kekuatan))
-                rincian.isi(listOfNotNull("Warga ${s.warga}", "Bangunan ${s.bangunan}", "Kapal ${s.kapal}".takeIf { s.kapal > 0 }, "Kampung ${s.kampung}".takeIf { s.kampung > 0 }).joinToString(" · "))
+                rincian.isi(listOfNotNull(dwi("Warga ${s.warga}", "Villagers ${s.warga}"), dwi("Bangunan ${s.bangunan}", "Buildings ${s.bangunan}"), dwi("Kapal ${s.kapal}", "Ships ${s.kapal}").takeIf { s.kapal > 0 }, dwi("Kampung ${s.kampung}", "Villages ${s.kampung}").takeIf { s.kampung > 0 }).joinToString(" · "))
             }
             val teman = if (s.kalah) emptyList() else (0 until permainan.banyakPihak).filter { it != n && (it != saya || permainan.penonton) && !permainan.kalah(it) && !permainan.bermusuhan(it, n) }
             sahabat.visibility = if (teman.isEmpty()) View.GONE else View.VISIBLE
-            sahabat.isi("Berdamai dengan ${teman.joinToString { permainan.kerajaanDari(it).nama }}")
+            sahabat.isi(dwi("Berdamai dengan ${teman.joinToString { permainan.kerajaanDari(it).nama }}", "At peace with ${teman.joinToString { permainan.kerajaanDari(it).nama }}"))
             isiTombol(s)
         }
 
         private fun isiHubungan(s: Statistik) {
             val retak = permainan.sisaDamai(n, saya)
             val (isi, warna) = when {
-                s.kalah -> "Runtuh ${lamaMain(permainan.catatan(n).runtuh)}" to Gaya.REDUP
+                s.kalah -> dwi("Runtuh ${lamaMain(permainan.catatan(n).runtuh)}", "Fell ${lamaMain(permainan.catatan(n).runtuh)}") to Gaya.REDUP
                 permainan.penonton || n == saya -> "" to Gaya.TEKS
-                permainan.bermusuhan(n, saya) -> "Bermusuhan" to Gaya.LAWAN
-                retak > 0f -> "Damai berakhir ${detik(retak)}" to Perabot.JINGGA
-                s.tim != Tim.NETRAL && s.tim == permainan.tim() -> "Setim" to Perabot.HIJAU
-                else -> "Berdamai" to Perabot.HIJAU
+                permainan.bermusuhan(n, saya) -> dwi("Bermusuhan", "At war") to Gaya.LAWAN
+                retak > 0f -> dwi("Damai berakhir ${detik(retak)}", "Peace ends in ${detik(retak)}") to Perabot.JINGGA
+                s.tim != Tim.NETRAL && s.tim == permainan.tim() -> dwi("Setim", "Same team") to Perabot.HIJAU
+                else -> dwi("Berdamai", "At peace") to Perabot.HIJAU
             }
             hubungan.isi(isi)
             hubungan.setTextColor(warna)
@@ -181,17 +182,17 @@ class PanelStatistik(
                 tombol.removeAllViews()
                 tombolDamai = null
                 when (kini) {
-                    "jawab" -> panel.deret(tombol, listOf("Terima damai", "Tolak"), nyala = 0) { if (it == 0) damai(layar, permainan, suruh, n) else suruh.jawabDamai(n, false); segera() }
+                    "jawab" -> panel.deret(tombol, listOf(dwi("Terima damai", "Accept peace"), dwi("Tolak", "Decline")), nyala = 0) { if (it == 0) damai(layar, permainan, suruh, n) else suruh.jawabDamai(n, false); segera() }
                         .let { panel.warnai(it.getChildAt(0) as Button, Perabot.SIAP) }
-                    "damai" -> tombolDamai = panel.tombol("Ajukan damai", wadah = tombol) { damai(layar, permainan, suruh, n); segera() }
-                    "musuh" -> panel.tombol("Nyatakan bermusuhan", wadah = tombol) { musuhi() }
+                    "damai" -> tombolDamai = panel.tombol(dwi("Ajukan damai", "Offer peace"), wadah = tombol) { damai(layar, permainan, suruh, n); segera() }
+                    "musuh" -> panel.tombol(dwi("Nyatakan bermusuhan", "Declare war"), wadah = tombol) { musuhi() }
                 }
                 (tombol.getChildAt(0) as? LinearLayout)?.layoutParams = LayoutParams(MATCH_PARENT, WRAP_CONTENT)
             }
-            if (kini == "jawab") ((tombol.getChildAt(0) as LinearLayout).getChildAt(0) as Button).isi("Terima damai (${detik(ditawari)})")
+            if (kini == "jawab") ((tombol.getChildAt(0) as LinearLayout).getChildAt(0) as Button).isi(dwi("Terima damai (${detik(ditawari)})", "Accept peace (${detik(ditawari)})"))
             tombolDamai?.let {
                 val alasan = permainan.alasanTidakBisaDamai(n)
-                it.isi(if (menawari > 0f) "Menunggu jawabannya… ${detik(menawari)}" else alasan ?: "Ajukan damai")
+                it.isi(if (menawari > 0f) dwi("Menunggu jawabannya… ${detik(menawari)}", "Waiting for their answer… ${detik(menawari)}") else alasan ?: dwi("Ajukan damai", "Offer peace"))
                 if (it.isEnabled != (alasan == null)) {
                     it.isEnabled = alasan == null
                     panel.warnai(it, if (alasan == null) Gaya.TOMBOL else Gaya.MATI)
@@ -200,14 +201,14 @@ class PanelStatistik(
         }
 
         private fun musuhi() {
-            val tanya = Panel(layar, "Bermusuhan dengan $nama?")
+            val tanya = Panel(layar, dwi("Bermusuhan dengan $nama?", "Go to war with $nama?"))
             val setim = permainan.tim() != Tim.NETRAL && permainan.tim() == permainan.tim(n)
             tanya.isi.addView(tanya.teks(
-                "Berlaku 30 detik sesudah dinyatakan, tanpa perlu persetujuannya. Sesudah itu gerbang dan pandangannya tertutup bagimu, dan kalian bisa saling menyerang." +
-                    (if (setim) " Kamu keluar dari ${Tim.nama(permainan.tim())}." else "") + " Kerajaan komputer yang pernah kauingkari lama tidak mau berdamai lagi.", 13.5f,
+                dwi("Berlaku 30 detik sesudah dinyatakan, tanpa perlu persetujuannya. Sesudah itu gerbang dan pandangannya tertutup bagimu, dan kalian bisa saling menyerang.", "Takes effect 30 seconds after you declare it, without their consent. After that their gates and their view are closed to you, and you can attack each other.") +
+                    (if (setim) dwi(" Kamu keluar dari ${Tim.nama(permainan.tim())}.", " You leave ${Tim.nama(permainan.tim())}.") else "") + dwi(" Kerajaan komputer yang pernah kauingkari lama tidak mau berdamai lagi.", " A computer kingdom you once betrayed will not make peace again for a long time."), 13.5f,
             ))
-            tanya.tombol("Nyatakan bermusuhan", utama = true) { tanya.tutup(); suruh.musuhi(n); segera() }
-            tanya.tombol("Tetap berdamai") { tanya.tutup() }
+            tanya.tombol(dwi("Nyatakan bermusuhan", "Declare war"), utama = true) { tanya.tutup(); suruh.musuhi(n); segera() }
+            tanya.tombol(dwi("Tetap berdamai", "Stay at peace")) { tanya.tutup() }
             tanya.tampil()
         }
 
@@ -224,16 +225,16 @@ class PanelStatistik(
         private const val SELANG = 400L
         private const val LEBAR_DUA_KOLOM = 640
 
-        private fun detik(n: Float) = "${n.toInt() + 1} dtk"
+        private fun detik(n: Float) = dwi("${n.toInt() + 1} dtk", "${n.toInt() + 1} s")
 
         /** Ajukan damai kepada kerajaan [n], atau setujui tawarannya; ditanyakan dulu bila itu mengakhiri permainan. */
         fun damai(layar: Activity, permainan: Permainan, suruh: Penyuruh, n: Int) {
             if (!permainan.damaiMengakhiri(n)) { suruh.damai(n); return }
             val nama = permainan.kerajaanDari(n).nama
-            val tanya = Panel(layar, "Berdamai dengan $nama?")
-            tanya.isi.addView(tanya.teks("Sesudah itu tidak ada lagi yang bermusuhan: permainan selesai, dan semua yang masih berdiri menang bersama.", 13.5f))
-            tanya.tombol(if (permainan.tawaranDamai(n, permainan.sudut) > 0f) "Terima damai" else "Ajukan damai", utama = true) { tanya.tutup(); suruh.damai(n) }
-            tanya.tombol("Belum") { tanya.tutup() }
+            val tanya = Panel(layar, dwi("Berdamai dengan $nama?", "Make peace with $nama?"))
+            tanya.isi.addView(tanya.teks(dwi("Sesudah itu tidak ada lagi yang bermusuhan: permainan selesai, dan semua yang masih berdiri menang bersama.", "After that nobody is at war anymore: the game ends, and everyone still standing wins together."), 13.5f))
+            tanya.tombol(if (permainan.tawaranDamai(n, permainan.sudut) > 0f) dwi("Terima damai", "Accept peace") else dwi("Ajukan damai", "Offer peace"), utama = true) { tanya.tutup(); suruh.damai(n) }
+            tanya.tombol(dwi("Belum", "Not yet")) { tanya.tutup() }
             tanya.tampil()
         }
     }

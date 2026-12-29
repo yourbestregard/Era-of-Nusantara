@@ -5,8 +5,10 @@ import kotlin.math.abs
 enum class Medan { LAUT, PANTAI, DATARAN, HUTAN, GUNUNG, SUNGAI }
 
 /** Sumber daya; [isi] = jumlah awal di satu petak, [tumbuh] = detik untuk tumbuh lagi (0 = tidak). */
-enum class Sumber(val nama: String, val isi: Int, val tumbuh: Float = 0f) {
-    KAYU("Kayu", 60, 420f), MAKANAN("Makanan", 150, 420f), EMAS("Emas", 400), BATU("Batu", 300)
+enum class Sumber(nama: Dwi, val isi: Int, val tumbuh: Float = 0f) {
+    KAYU("Kayu" en "Wood", 60, 420f), MAKANAN("Makanan" en "Food", 150, 420f), EMAS("Emas" en "Gold", 400), BATU("Batu" en "Stone", 300);
+
+    val nama by nama
 }
 
 /** Gunung berurat emas berkelompok; gunung lain berisi batu. */

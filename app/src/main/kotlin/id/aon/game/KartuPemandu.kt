@@ -12,6 +12,7 @@ import id.aon.inti.Langkah
 import id.aon.inti.Pemandu
 import id.aon.inti.Permainan
 import kotlin.math.abs
+import id.aon.inti.dwi
 
 /** Pilihan pemain tentang petunjuk langkah demi langkah, dan langkah terakhir di permainan yang tersimpan. */
 class PilihanPetunjuk(konteks: Context) {
@@ -147,7 +148,7 @@ class KartuPemandu(
         val bagus = SystemClock.uptimeMillis() < bagusSampai
         val nomor = "${pemandu.nomor + 1}/${pemandu.banyak}"
         hud.tulis(
-            c, if (bagus) "✓ Bagus! Lanjut $nomor" else "Petunjuk $nomor", kiri, kotak.top + 18 * dp, 10f,
+            c, if (bagus) dwi("✓ Bagus! Lanjut $nomor", "✓ Well done! Next $nomor") else dwi("Petunjuk $nomor", "Hint $nomor"), kiri, kotak.top + 18 * dp, 10f,
             if (bagus) HIJAU else Gaya.REDUP, Paint.Align.LEFT, kotak.right - 34 * dp - kiri, bagus,
         )
         hud.tulis(c, l.judul, kiri, kotak.top + 36 * dp, 14f, Gaya.AKSEN, Paint.Align.LEFT, kotak.right - 10 * dp - kiri, true)
@@ -206,7 +207,7 @@ class KartuPemandu(
         t.textSize = UKURAN * dp
         val hasil = ArrayList<String>()
         val petunjuk = l.petunjuk(permainan.namaBangunan(JenisBangunan.CANDI))
-        val isi = if (l == Langkah.SERBU) "$petunjuk Ketuk kartu ini untuk melihatnya." else petunjuk
+        val isi = if (l == Langkah.SERBU) dwi("$petunjuk Ketuk kartu ini untuk melihatnya.", "$petunjuk Tap this card to see it.") else petunjuk
         for (kata in isi.split(' ')) {
             val coba = if (hasil.isEmpty()) kata else "${hasil.last()} $kata"
             if (hasil.isEmpty()) hasil.add(kata)
@@ -222,7 +223,7 @@ class KartuPemandu(
     fun ketuk(x: Float, y: Float): String? {
         if (silang.contains(x, y)) {
             matikan()
-            return "Petunjuk ditutup. Buka lagi lewat menu, Cara bermain"
+            return dwi("Petunjuk ditutup. Buka lagi lewat menu, Cara bermain", "Hints closed. Open them again from the menu, How to play")
         }
         geserKe = pemandu.letak()
         return null

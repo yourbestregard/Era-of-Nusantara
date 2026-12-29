@@ -170,6 +170,7 @@ code {
   font-weight: 400;
   font-size: 1.5rem;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand img {
@@ -192,6 +193,7 @@ code {
   font-size: 0.92rem;
   font-weight: 500;
   letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 .nav-links a:hover {
@@ -202,6 +204,19 @@ code {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+/* Halaman bahasa Inggris tulisannya lebih panjang. */
+:lang(en) .nav-links {
+  gap: 20px;
+}
+
+.lang-switch {
+  padding: 8px 4px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .menu-toggle {
@@ -283,10 +298,16 @@ code {
   cursor: default;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1200px) {
   #navStableBtn {
     display: none;
   }
+}
+
+@media (min-width: 761px) and (max-width: 1080px) {
+  .nav-links { gap: 14px; }
+  :lang(en) .nav-links { gap: 9px; }
+  #navDownloadBtn { display: none; }
 }
 
 .badge-beta-btn {

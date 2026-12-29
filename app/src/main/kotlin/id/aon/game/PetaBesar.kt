@@ -7,6 +7,7 @@ import android.graphics.RectF
 import id.aon.inti.JenisUnit
 import id.aon.inti.KameraIso
 import id.aon.inti.Permainan
+import id.aon.inti.dwi
 import id.aon.inti.kampung
 import id.aon.inti.saudagar
 import id.aon.inti.tim
@@ -21,7 +22,7 @@ class PetaBesar(
 ) {
     var terbuka = false
     private val peta = PetaNusantara(dp, lukis, permainan.peta.lebar, permainan.peta.tinggi)
-    private val judul = permainan.susunan.petaBuatan?.judul ?: "Peta Nusantara"
+    private val judul get() = permainan.susunan.petaBuatan?.sebutan ?: dwi("Peta Nusantara", "Map of Nusantara")
     private val tutup = RectF()
     private val baris = List(permainan.banyakPihak) { RectF() }
 
@@ -61,13 +62,13 @@ class PetaBesar(
         hud.tulis(c, judul, 14 * dp, atas + 18 * dp, 22f, Gaya.TERANG, Paint.Align.LEFT, lebar - 110 * dp, huruf = Huruf.JUDUL)
         val sahabat = permainan.kampung.count { it.pemegang == permainan.sudut }
         if (permainan.kampung.isNotEmpty()) hud.tulis(
-            c, "◆ kampung: putih = merdeka" + if (permainan.penonton) "" else ", bersahabat denganmu $sahabat",
+            c, dwi("◆ kampung: putih = merdeka", "◆ village: white = free") + if (permainan.penonton) "" else dwi(", bersahabat denganmu $sahabat", ", friendly with you $sahabat"),
             14 * dp, atas + 34 * dp, 11.5f, Gaya.TERANG, Paint.Align.LEFT, lebar - 110 * dp,
         )
-        if (permainan.peta.selat.isNotEmpty()) hud.tulis(c, "≈ selat bercukai · titik emas = kapal saudagar", 14 * dp, atas + 49 * dp, 11.5f, Gaya.TERANG, Paint.Align.LEFT, lebar - 28 * dp)
+        if (permainan.peta.selat.isNotEmpty()) hud.tulis(c, dwi("≈ selat bercukai · titik emas = kapal saudagar", "≈ toll strait · gold dot = merchant ship"), 14 * dp, atas + 49 * dp, 11.5f, Gaya.TERANG, Paint.Align.LEFT, lebar - 28 * dp)
         tutup.set(lebar - 88 * dp, atas, lebar - 10 * dp, atas + 36 * dp)
         hud.gambarTombol(c, tutup, Gaya.UTAMA)
-        hud.tulis(c, "Tutup", tutup.centerX(), tutup.centerY() + 5 * dp, 14f, Gaya.TERANG, tebal = true)
+        hud.tulis(c, dwi("Tutup", "Close"), tutup.centerX(), tutup.centerY() + 5 * dp, 14f, Gaya.TERANG, tebal = true)
 
         val mendatar = lebar > tinggi
         val isi = atas + 58 * dp
@@ -148,7 +149,7 @@ class PetaBesar(
                 c, permainan.kerajaanDari(n).nama, r.left + 25 * dp, r.centerY() + (if (muatDua) -2 else 4) * dp, 12f,
                 if (runtuh) Gaya.REDUP else Gaya.TEKS, Paint.Align.LEFT, ruang, true,
             )
-            val ket = if (runtuh) "runtuh" else "${permainan.zaman(n).nama} · kekuatan ${permainan.kekuatan(n)}"
+            val ket = if (runtuh) dwi("runtuh", "fallen") else dwi("${permainan.zaman(n).nama} · kekuatan ${permainan.kekuatan(n)}", "${permainan.zaman(n).nama} · strength ${permainan.kekuatan(n)}")
             if (muatDua) hud.tulis(c, ket, r.left + 25 * dp, r.centerY() + 12 * dp, 10f, Gaya.REDUP, Paint.Align.LEFT, ruang)
         }
     }

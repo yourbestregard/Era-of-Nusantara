@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kedatuan — A Strategy Game of the Nusantara Kingdoms for Android</title>
+  <meta name="description" content="Kedatuan is a real-time strategy (RTS) game about 21 kingdoms of Nusantara for Android, played offline or together over the internet. Download the latest Beta from GitHub Releases and explore every feature of the game." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yourbestregard.github.io/Kedatuan/en.html" />
+  <meta property="og:title" content="Kedatuan: a strategy game of the Nusantara kingdoms for Android" />
+  <meta property="og:description" content="Build cities, lead armies, and rule the seas with one of 21 kingdoms of Nusantara. Play offline or together over the internet." />
+  <meta property="og:image" content="https://yourbestregard.github.io/Kedatuan/aset/cuplikan/pratinjau.jpg" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" hreflang="id" href="https://yourbestregard.github.io/Kedatuan/" />
+  <link rel="alternate" hreflang="en" href="https://yourbestregard.github.io/Kedatuan/en.html" />
+  <link rel="icon" type="image/png" href="aset/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Yatra+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand" aria-label="Kedatuan">
+        <img src="aset/logo.png" alt="Kedatuan logo" />
+        <span>Kedatuan</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#cuplikan">Gallery</a></li>
+          <li><a href="#fitur">Features</a></li>
+          <li><a href="#kerajaan">Kingdoms</a></li>
+          <li><a href="#bangunan">Buildings</a></li>
+          <li><a href="#zaman">Ages &amp; AI</a></li>
+          <li><a href="#kontrol">How to Play</a></li>
+          <li><a href="#unduh">Download</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="./" class="lang-switch" id="langSwitch" hreflang="id" lang="id">Indonesia</a>
+        <a href="https://github.com/yourbestregard/Kedatuan/releases/download/stabil/Kedatuan.apk" class="btn btn-stable btn-sm js-stabil is-segera" id="navStableBtn" aria-disabled="true">Stable · soon</a>
+        <a href="https://github.com/yourbestregard/Kedatuan/releases/download/uji/Kedatuan.apk" class="btn btn-primary btn-sm" id="navDownloadBtn">
+          <span>Download</span>
+          <span class="badge-beta-btn">Beta</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open the navigation menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="beranda">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="aset/hero.jpg" alt="" />
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <img src="aset/logo.png" alt="Kedatuan emblem" class="hero-logo" />
+          <h1>Kedatuan</h1>
+          <p class="hero-subtitle">
+            A real-time strategy (RTS) game for Android about the kingdoms of Nusantara, the Indonesian archipelago. Choose one of 21 kingdoms on a map of all Nusantara, build its city, manage fields, roads, and the cycle of day and night, research new ages, then lead your troops against one to twenty computer kingdoms offline, or play with other people over the internet.
+          </p>
+          <div class="hero-cta">
+            <a href="https://github.com/yourbestregard/Kedatuan/releases/download/stabil/Kedatuan.apk" class="btn btn-stable btn-lg js-stabil is-segera" id="heroStableBtn" aria-disabled="true">Stable · soon</a>
+            <a href="https://github.com/yourbestregard/Kedatuan/releases/download/uji/Kedatuan.apk" class="btn btn-primary btn-lg" id="heroDownloadBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span id="heroDownloadText">Download the Beta</span>
+              <span class="badge-beta-btn">Beta</span>
+            </a>
+            <a href="#fitur" class="btn btn-secondary btn-lg">About the Game</a>
+          </div>
+          <div class="release-meta" id="heroReleaseMeta">
+            <span>Status: <strong class="meta-beta">Beta (test)</strong></span>
+            <span>Build: <strong id="metaBuild">Latest beta</strong></span>
+            <span>Size: <strong id="metaSize">±79 MB</strong></span>
+            <span>Platform: <strong>Android 8.0+ (single player offline)</strong></span>
+            <span>Languages: <strong>Indonesian and English</strong></span>
+            <span>Updated: <strong id="metaDate">28 Dec 2026</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cuplikan -->
+    <section class="section section-alt" id="cuplikan">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Gallery</span>
+          <h2>This Is What It Looks Like</h2>
+          <p>
+            Every picture and video below was recorded inside the game, with the same buttons you see while playing.
+          </p>
+        </div>
+
+        <video class="shot-video" id="videoCuplikan" controls muted loop playsinline preload="none" width="1280" height="720" poster="aset/cuplikan/en/kota.webp" aria-label="Gameplay video: building a city, a battle, a naval battle, nighttime, and a sacred power">
+          <source src="aset/cuplikan/en/kedatuan.mp4" type="video/mp4" />
+          <a href="aset/cuplikan/en/kedatuan.mp4">Download the gameplay video</a>
+        </video>
+
+        <div class="shots-grid">
+          <figure class="shot">
+            <a href="aset/cuplikan/en/kota.webp"><img src="aset/cuplikan/en/kota.webp" alt="The city of Majapahit by the sea, with its temple, town square, dock, and market" width="1600" height="899" loading="lazy" /></a>
+            <figcaption><strong>The city of Majapahit</strong> A temple, a town square, a dock, and a market growing by the sea.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="aset/cuplikan/en/pertempuran.webp"><img src="aset/cuplikan/en/pertempuran.webp" alt="Troops and war elephants of Sriwijaya clash with Pajajaran on the grassland" width="1600" height="899" loading="lazy" /></a>
+            <figcaption><strong>Battle</strong> War elephants, spearmen, and archers of Sriwijaya hold off Pajajaran.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="aset/cuplikan/en/laut.webp"><img src="aset/cuplikan/en/laut.webp" alt="Kora-kora and war jongs of Ternate face the fleet of Gowa" width="1600" height="899" loading="lazy" /></a>
+            <figcaption><strong>Naval battle</strong> Kora-kora and war jongs of Ternate block the fleet of Gowa.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="aset/cuplikan/en/malam.webp"><img src="aset/cuplikan/en/malam.webp" alt="The city of Majapahit at night with its torches lit" width="1600" height="899" loading="lazy" /></a>
+            <figcaption><strong>Night</strong> Torches are lit, villagers go home, and tigers begin to prowl.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="aset/cuplikan/en/tuah.webp"><img src="aset/cuplikan/en/tuah.webp" alt="A herd of wild elephants charges through the enemy line" width="1600" height="899" loading="lazy" /></a>
+            <figcaption><strong>Sacred power</strong> The Rampage of the Jungle Elephants of Melayu charges through the enemy line.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="aset/cuplikan/en/peta.webp"><img src="aset/cuplikan/en/peta.webp" alt="Map of all Nusantara with 21 kingdoms and their strength" width="1600" height="899" loading="lazy" /></a>
+            <figcaption><strong>Map of Nusantara</strong> Twenty-one kingdoms at their historical locations.</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="shots-title">Comfortable in both portrait and landscape</h3>
+        <div class="shots-grid shots-tegak">
+          <figure class="shot">
+            <a href="aset/cuplikan/en/tegak_awal.webp"><img src="aset/cuplikan/en/tegak_awal.webp" alt="The Kedatuan start screen in the style of a palm-leaf manuscript" width="800" height="1732" loading="lazy" /></a>
+            <figcaption><strong>Start screen</strong> A palm-leaf manuscript with a jong and a map of Nusantara.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="aset/cuplikan/en/tegak_pilih.webp"><img src="aset/cuplikan/en/tegak_pilih.webp" alt="The kingdom selection screen with Majapahit selected" width="800" height="1732" loading="lazy" /></a>
+            <figcaption><strong>Choosing a kingdom</strong> Its strengths, unique unit, and sacred power at a glance.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="aset/cuplikan/en/tegak_kota.webp"><img src="aset/cuplikan/en/tegak_kota.webp" alt="The city of Bali played with the phone upright" width="800" height="1732" loading="lazy" /></a>
+            <figcaption><strong>The city of Bali</strong> The same game with the phone held upright.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fitur Utama -->
+    <section class="section" id="fitur">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">About the Game</span>
+          <h2>Classic Strategy with the Spirit of Nusantara</h2>
+          <p>
+            Made to bring back the feel of classic strategy games such as <em>Age of Empires II</em> in the palm of your hand: lightweight, available in Indonesian and English, and playable in portrait or landscape.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-item">
+            <div class="feature-num">01</div>
+            <h3>A Map of All Nusantara</h3>
+            <p>From Aceh to Papua across 756 × 320 tiles, with the mountains, lakes, and great rivers of each island. The small map shows your surroundings; the <em>Map</em> button opens the whole archipelago and the list of kingdoms. Reach kingdoms on other islands by jong, and remember that they can come by sea too.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-num">02</div>
+            <h3>Set Up Your Opponents</h3>
+            <p>Choose your own kingdom, which kingdoms take part (same island, all of them, or one by one), and the level of each opponent: <em>Easy</em>, <em>Medium</em>, <em>Hard</em>, or <em>Very Hard</em>. Playing without opponents is fine too. Want to face your friends? Create a room in <em>Multiplayer</em>, decide which kingdoms can be chosen and which are played by bots, and chat before and during the game.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-num">03</div>
+            <h3>Day, Night, Clock &amp; Speed</h3>
+            <p>A rooster greets the morning; at night (18:00–06:00) herders bring the livestock in, the pen gates close, and villagers carry torches before going to rest. There is an <code>HH:MM</code> clock, a play timer, and pause, 1×, 2×, and 3× buttons.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-num">04</div>
+            <h3>City Life &amp; the Palace</h3>
+            <p>Women and children go about their day around the houses, doing laundry on the grass and drawing water from thatched wooden wells or the riverbank. Children grow up into villagers every 10 minutes. Palace officials collect taxes, go on patrol, and build gravel roads and wooden bridges. Every city has a town square in its kingdom's own style that changes with each age, and a market that is busy by day.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-num">05</div>
+            <h3>Nature, Buildings &amp; Combat</h3>
+            <p>Trees and bushes grow back after 7 minutes, or villagers can clear them so that they stay gone. Buildings rise in 3 stages and can be repaired, moved, or demolished. Battles are responsive and fully animated, with loads of eggs and meat being carried home and warnings when you are attacked.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-num">06</div>
+            <h3>Sound &amp; Autosave</h3>
+            <p>The sounds of work, battle, animals, rain, and sea, with the wooden alarm drum and cheering villagers marking events. The game deliberately has no music. It saves automatically every 60 seconds; single player is fully offline (the internet is only used for multiplayer, community maps, and checking for updates in Settings).</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-num">07</div>
+            <h3>Free Villages &amp; Traders</h3>
+            <p>Fifty-two villages stand at their historical locations, from Haru to Marind. Win them over with tribute or take them with troops, and each village keeps giving you its goods. Send traders and trade ships to bring home gold; the computer competes for them too.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-num">08</div>
+            <h3>Straits, Merchants &amp; Tolls</h3>
+            <p>Jongs from China and dhows from the Persian Gulf sail back and forth through 29 straits. A dock beside a strait collects gold from every passing ship, including ships of other kingdoms. Gowa has the padewakang, a trade ship armed with cetbang cannons.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-num">09</div>
+            <h3>Fog of War &amp; Ambushes</h3>
+            <p>Land you have not visited is dark, and enemies are only visible near your own people or buildings. At night, sight gets shorter; douse your troops' torches to set an ambush. The fog can be turned off before a game.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-num">10</div>
+            <h3>Jungle, Tigers &amp; Seasons</h3>
+            <p>Villagers can hunt deer for food, while tigers stalk villagers who are still outside the city at night. In the rainy season rice is harvested faster, but the rivers overflow and bridges become worth fighting for.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-num">11</div>
+            <h3>Sacred Powers</h3>
+            <p>The ultimate power of each kingdom in the Kemaharajaan Age, such as the <em>Curse of Telaga Batu</em> of Sriwijaya, the stampeding jungle elephants of Melayu, and the storm of Ternate. It charges in 6 minutes with a countdown that every player can see, and you aim it wherever you like.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-num">12</div>
+            <h3>Protect the Datu &amp; the End Screen</h3>
+            <p>A way to play: the ruler of each kingdom takes the field and inspires the troops, but the kingdom falls if the ruler does. When the game is over you see a strength chart, what you gathered, and a title that matches how you played.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-num">13</div>
+            <h3>Spies, Shamans &amp; Healers</h3>
+            <p>Spies disguise themselves as enemy soldiers to steal gold, halt a barracks, or look into a city. Guard dogs sniff them out and bark at ambushers. A shaman controls one enemy for as long as the shaman lives, and a healer protects your troops from the spell.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-num">14</div>
+            <h3>Teams, Peace &amp; War</h3>
+            <p>Set up teams for both players and the computer; teammates share their view and win together. If you allow it, kingdoms can make peace in the middle of a game when both agree, or declare war on their own.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-num">15</div>
+            <h3>Game Statistics</h3>
+            <p>One tap shows the age, population, troops, strength, team, and relations of every kingdom, without pausing the game.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-num">16</div>
+            <h3>Map Editor &amp; Community Maps</h3>
+            <p>Paint your own map right on your phone, place the starting points, and send it. Everyone can play it immediately, alone or in a room, and any kingdom can start at any point. Nine built-in maps are ready to play, from open plains to an archipelago.</p>
+          </article>
+        </div>
+
+        <div class="stats-strip">
+          <div>
+            <div class="stat-value">756 × 320</div>
+            <div class="stat-label">Tiles, from Aceh to Papua</div>
+          </div>
+          <div>
+            <div class="stat-value">21 Kingdoms</div>
+            <div class="stat-label">Each with its own strengths</div>
+          </div>
+          <div>
+            <div class="stat-value">4 Levels</div>
+            <div class="stat-label">Set for each opponent</div>
+          </div>
+          <div>
+            <div class="stat-value">Offline + Online</div>
+            <div class="stat-label">No ads &amp; no account</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kerajaan -->
+    <section class="section section-alt" id="kerajaan">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">21 Kingdoms</span>
+          <h2>Choose Your Banner</h2>
+          <p>
+            Each kingdom sits on the island where it once stood, with its own strengths, unique unit, sacred power, buildings, and clothing colors. Your choice decides where your city is, who your neighbors are, and how you play. The pictures below are the central buildings from the game; when it falls, that kingdom is defeated.
+          </p>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter kingdoms">
+          <button class="filter-btn active" data-region="all">All (21)</button>
+          <button class="filter-btn" data-region="barat">Sumatra (3)</button>
+          <button class="filter-btn" data-region="jawa">Java (3)</button>
+          <button class="filter-btn" data-region="tenggara">Bali &amp; Nusa Tenggara (6)</button>
+          <button class="filter-btn" data-region="tengah">Kalimantan &amp; Sulawesi (5)</button>
+          <button class="filter-btn" data-region="timur">Maluku &amp; Papua (4)</button>
+        </div>
+
+        <div class="buildings-grid" id="kingdomsGrid">
+          <article class="building-card kingdom-card" data-region="barat">
+            <div class="building-art"><img src="aset/pusat_pasai.webp" alt="Balairung of Samudera Pasai" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Samudera Pasai</h3>
+                <span class="building-hp">Sumatra</span>
+              </div>
+              <div class="building-cost">13th to 16th century · Balairung</div>
+              <p>A pepper port on the north coast of Aceh and one of the oldest Islamic sultanates in Nusantara. Founded by Sultan Malik as-Saleh, it minted its own gold coin, the dirham.</p>
+              <ul class="kingdom-perks">
+                <li>Gold dirhams: palace officials collect 60% more tax</li>
+                <li>Mines gold 10% faster</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_pasai.webp" alt="Harbor guard" loading="lazy" />
+                <p><strong>Harbor guard</strong> Every armed enemy it defeats pays 12 gold.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_pasai.webp" alt="Emblem of West Wind of Samudera" loading="lazy" />
+                <p><strong>West Wind of Samudera</strong> Storm: enemy ships, people, and buildings in the area are battered by a storm.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="barat">
+            <div class="building-art"><img src="aset/pusat_melayu.webp" alt="Temple of Melayu" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Melayu</h3>
+                <span class="building-hp">Sumatra</span>
+              </div>
+              <div class="building-cost">7th to 14th century · Temple</div>
+              <p>A kingdom along the Batanghari, rich in gold from the river's upper reaches. In the 13th century its seat was Dharmasraya, where the Amoghapasa statue was sent in 1286.</p>
+              <ul class="kingdom-perks">
+                <li>Land of gold: mines gold 25% faster</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_melayu.webp" alt="Batanghari guard" loading="lazy" />
+                <p><strong>Batanghari guard</strong> Takes 35% less damage near its own buildings.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_melayu.webp" alt="Emblem of Rampage of the Jungle Elephants" loading="lazy" />
+                <p><strong>Rampage of the Jungle Elephants</strong> Stampede: a wild herd charges through enemy lines, walls, and buildings.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="barat">
+            <div class="building-art"><img src="aset/pusat_sriwijaya.webp" alt="Temple of Sriwijaya" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Sriwijaya</h3>
+                <span class="building-hp">Sumatra</span>
+              </div>
+              <div class="building-cost">7th to 13th century · Temple</div>
+              <p>Ruler of the Strait of Malacca trade route, seated in Palembang on the Musi River. The Kedukan Bukit inscription records its founder's journey in 682.</p>
+              <ul class="kingdom-perks">
+                <li>River people: swim 80% faster</li>
+                <li>Chops wood 15% faster</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_sriwijaya.webp" alt="Puhawang" loading="lazy" />
+                <p><strong>Puhawang</strong> Swims as fast as it walks, and its javelins pierce ship hulls.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_sriwijaya.webp" alt="Emblem of Curse of Telaga Batu" loading="lazy" />
+                <p><strong>Curse of Telaga Batu</strong> Curse: enemies in the area attack 40% weaker and walk slower.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="jawa">
+            <div class="building-art"><img src="aset/pusat_pajajaran.webp" alt="Keraton of Pajajaran" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Pajajaran</h3>
+                <span class="building-hp">Java</span>
+              </div>
+              <div class="building-cost">15th to 16th century · Keraton</div>
+              <p>A Sundanese kingdom seated in Pakuan, today's Bogor. Sri Baduga Maharaja is remembered in the Batutulis inscription, and its pepper was shipped from Sunda Kelapa.</p>
+              <ul class="kingdom-perks">
+                <li>Mountain people: not slowed by forest</li>
+                <li>Archers attack 12% stronger</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_pajajaran.webp" alt="Kujang warrior" loading="lazy" />
+                <p><strong>Kujang warrior</strong> Its slash is twice as strong against an unwounded enemy.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_pajajaran.webp" alt="Emblem of Kabuyutan of Pakuan" loading="lazy" />
+                <p><strong>Kabuyutan of Pakuan</strong> Shield: people and buildings in the area take only 40% of the damage.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="jawa">
+            <div class="building-art"><img src="aset/pusat_mataram.webp" alt="Temple of Mataram Kuno" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Mataram Kuno</h3>
+                <span class="building-hp">Java</span>
+              </div>
+              <div class="building-cost">8th to 11th century · Temple</div>
+              <p>Also called Medang. Borobudur and Prambanan rose here, on the fertile plains at the foot of Merapi.</p>
+              <ul class="kingdom-perks">
+                <li>Temple builders: raise buildings 30% faster</li>
+                <li>Harvests rice fields 10% faster</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_mataram.webp" alt="Mace bearer" loading="lazy" />
+                <p><strong>Mace bearer</strong> Its mace swing also hits enemies beside the target.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_mataram.webp" alt="Emblem of Guardians of a Thousand Temples" loading="lazy" />
+                <p><strong>Guardians of a Thousand Temples</strong> Shield: people and buildings in the area take only 40% of the damage.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="jawa">
+            <div class="building-art"><img src="aset/pusat_majapahit.webp" alt="Temple of Majapahit" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Majapahit</h3>
+                <span class="building-hp">Java</span>
+              </div>
+              <div class="building-cost">1293 to around 1527 · Temple</div>
+              <p>A great kingdom seated in Trowulan. Founded by Raden Wijaya, it reached its height under Hayam Wuruk and the chief minister Gajah Mada.</p>
+              <ul class="kingdom-perks">
+                <li>Spearmen have 12% more health</li>
+                <li>Barracks train 15% faster</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_majapahit.webp" alt="Bhayangkara" loading="lazy" />
+                <p><strong>Bhayangkara</strong> Nearby friends take 15% less damage.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_majapahit.webp" alt="Emblem of Palapa Oath" loading="lazy" />
+                <p><strong>Palapa Oath</strong> Healing: people and ships in the area regain almost three quarters of their health.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="tenggara">
+            <div class="building-art"><img src="aset/pusat_bali.webp" alt="Puri of Bali" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Bali</h3>
+                <span class="building-hp">Bali</span>
+              </div>
+              <div class="building-cost">10th to 19th century · Puri</div>
+              <p>A kingdom in southern Bali, from the Warmadewa dynasty to Gelgel. Its rice fields share water through the subak, already named in 11th-century inscriptions.</p>
+              <ul class="kingdom-perks">
+                <li>Subak: harvests rice fields 30% faster</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_bali.webp" alt="Dulang Mangap" loading="lazy" />
+                <p><strong>Dulang Mangap</strong> The more wounded it is, the harder it hits, up to 50%.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_bali.webp" alt="Emblem of Tirta Empul" loading="lazy" />
+                <p><strong>Tirta Empul</strong> Healing: people and ships in the area regain almost three quarters of their health.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="tenggara">
+            <div class="building-art"><img src="aset/pusat_selaparang.webp" alt="Balairung of Selaparang" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Selaparang</h3>
+                <span class="building-hp">Lombok</span>
+              </div>
+              <div class="building-cost">Around the 14th to 17th century · Balairung</div>
+              <p>A Sasak kingdom in eastern Lombok. Lombok Mirah and Sasak are already named in the Nagarakretagama (1365).</p>
+              <ul class="kingdom-perks">
+                <li>Rice barns: room for 5 more people from the start</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_selaparang.webp" alt="Pepadu" loading="lazy" />
+                <p><strong>Pepadu</strong> Parries every third blow from an enemy in front of it.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_selaparang.webp" alt="Emblem of Shield of Rinjani" loading="lazy" />
+                <p><strong>Shield of Rinjani</strong> Shield: people and buildings in the area take only 40% of the damage.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="tenggara">
+            <div class="building-art"><img src="aset/pusat_bima.webp" alt="Asi Palace of Bima" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Bima</h3>
+                <span class="building-hp">Sumbawa</span>
+              </div>
+              <div class="building-cost">Around the 14th to 20th century · Asi Palace</div>
+              <p>A Mbojo kingdom in eastern Sumbawa and a stopover for spice ships. It became a sultanate in the 17th century and is famous for its horses.</p>
+              <ul class="kingdom-perks">
+                <li>Horse legs: all troops walk 12% faster</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_bima.webp" alt="Jara rider" loading="lazy" />
+                <p><strong>Jara rider</strong> After running 4 tiles, its first charge is twice as strong.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_bima.webp" alt="Emblem of Hooves of Mbojo" loading="lazy" />
+                <p><strong>Hooves of Mbojo</strong> Stampede: a wild herd charges through enemy lines, walls, and buildings.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="tenggara">
+            <div class="building-art"><img src="aset/pusat_umalulu.webp" alt="Tower House of Umalulu" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Umalulu</h3>
+                <span class="building-hp">Sumba</span>
+              </div>
+              <div class="building-cost">Traditional kingdom of East Sumba · Tower House</div>
+              <p>One of the traditional kingdoms of East Sumba, led by maramba nobles. Its houses have tower roofs, and horses and buffalo are its marks of honor.</p>
+              <ul class="kingdom-perks">
+                <li>Pastures: all pens and coops yield 25% faster</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_umalulu.webp" alt="Javelin rider" loading="lazy" />
+                <p><strong>Javelin rider</strong> Throws javelins from horseback, the nimblest of all ranged fighters.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_umalulu.webp" alt="Emblem of Run of the Sandalwood Horses" loading="lazy" />
+                <p><strong>Run of the Sandalwood Horses</strong> Stampede: a wild herd charges through enemy lines, walls, and buildings.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="tenggara">
+            <div class="building-art"><img src="aset/pusat_larantuka.webp" alt="Royal Hall of Larantuka" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Larantuka</h3>
+                <span class="building-hp">Flores</span>
+              </div>
+              <div class="building-cost">Around the 14th to 20th century · Royal Hall</div>
+              <p>A Lamaholot kingdom at the eastern tip of Flores, on a strait used by ships in search of sandalwood.</p>
+              <ul class="kingdom-perks">
+                <li>Lamaholot hunters: archers have 15% more health and are 8% faster</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_larantuka.webp" alt="Peledang" loading="lazy" />
+                <p><strong>Peledang</strong> Its harpoon is roped: whoever is hit moves at half speed.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_larantuka.webp" alt="Emblem of Gonsalu Current" loading="lazy" />
+                <p><strong>Gonsalu Current</strong> Storm: enemy ships, people, and buildings in the area are battered by a storm.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="tenggara">
+            <div class="building-art"><img src="aset/pusat_wehali.webp" alt="Great House of Wehali" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Wehali</h3>
+                <span class="building-hp">Timor</span>
+              </div>
+              <div class="building-cost">Around the 14th to 20th century · Great House</div>
+              <p>A ritual center honored by the small kingdoms of Timor, led by the Maromak Oan. Timor's sandalwood drew traders from afar.</p>
+              <ul class="kingdom-perks">
+                <li>Sandalwood forest: chops wood 25% faster</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_wehali.webp" alt="Meo" loading="lazy" />
+                <p><strong>Meo</strong> Nearby enemies attack 15% weaker.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_wehali.webp" alt="Emblem of Lulik of Wehali" loading="lazy" />
+                <p><strong>Lulik of Wehali</strong> Curse: enemies in the area attack 40% weaker and walk slower.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="tengah">
+            <div class="building-art"><img src="aset/pusat_tanjungpura.webp" alt="Keraton of Tanjungpura" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Tanjungpura</h3>
+                <span class="building-hp">Kalimantan</span>
+              </div>
+              <div class="building-cost">Around the 13th to 17th century · Keraton</div>
+              <p>A kingdom in southwest Kalimantan, around Ketapang and Sukadana. The Nagarakretagama names it among the main regions of the island.</p>
+              <ul class="kingdom-perks">
+                <li>Forest produce: gathers food 20% and stone 20% faster</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_tanjungpura.webp" alt="Blowpipe hunter" loading="lazy" />
+                <p><strong>Blowpipe hunter</strong> Its darts are poisoned: whoever is hit keeps losing health for 5 seconds.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_tanjungpura.webp" alt="Emblem of Ipoh Mist" loading="lazy" />
+                <p><strong>Ipoh Mist</strong> Curse: enemies in the area attack 40% weaker and walk slower.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="tengah">
+            <div class="building-art"><img src="aset/pusat_dipa.webp" alt="Candi Agung of Negara Dipa" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Negara Dipa</h3>
+                <span class="building-hp">Kalimantan</span>
+              </div>
+              <div class="building-cost">Around the 14th century · Candi Agung</div>
+              <p>The forerunner of Banjar, seated in Amuntai. The Hikayat Banjar says Empu Jatmika built the Candi Agung temple there.</p>
+              <ul class="kingdom-perks">
+                <li>Ulin wood: all buildings are 20% stronger</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_dipa.webp" alt="Ironwood ram" loading="lazy" />
+                <p><strong>Ironwood ram</strong> Quickly breaks buildings and resists arrows, but weak against people.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_dipa.webp" alt="Emblem of Ulin Wall of Candi Agung" loading="lazy" />
+                <p><strong>Ulin Wall of Candi Agung</strong> Shield: people and buildings in the area take only 40% of the damage.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="tengah">
+            <div class="building-art"><img src="aset/pusat_kutai.webp" alt="Temple of Kutai" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Kutai</h3>
+                <span class="building-hp">Kalimantan</span>
+              </div>
+              <div class="building-cost">4th to 17th century · Temple</div>
+              <p>The oldest kingdom in Nusantara to leave written records. Seven yupa pillars at Muara Kaman praise King Mulawarman, who gave away twenty thousand cattle.</p>
+              <ul class="kingdom-perks">
+                <li>Mulawarman's gift: buffalo pens yield 25% faster</li>
+                <li>Troops recover 50% faster</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_kutai.webp" alt="Mandau warrior" loading="lazy" />
+                <p><strong>Mandau warrior</strong> Defeating an armed enemy restores a quarter of its health.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_kutai.webp" alt="Emblem of Herd of Waprakeswara" loading="lazy" />
+                <p><strong>Herd of Waprakeswara</strong> Stampede: a wild herd charges through enemy lines, walls, and buildings.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="tengah">
+            <div class="building-art"><img src="aset/pusat_gowa.webp" alt="Balla Lompoa of Gowa" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Gowa</h3>
+                <span class="building-hp">Sulawesi</span>
+              </div>
+              <div class="building-cost">14th to 20th century · Balla Lompoa</div>
+              <p>A Makassarese kingdom that became a free spice port in the 16th and 17th centuries, guarded by a line of forts such as Somba Opu.</p>
+              <ul class="kingdom-perks">
+                <li>Somba Opu: walls, forts, and towers are 25% stronger</li>
+                <li>Towers reach 1 tile farther</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_gowa.webp" alt="Tubarani" loading="lazy" />
+                <p><strong>Tubarani</strong> Its chain mail stops 45% of the damage from arrows and towers.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_gowa.webp" alt="Emblem of Fortress of Somba Opu" loading="lazy" />
+                <p><strong>Fortress of Somba Opu</strong> Shield: people and buildings in the area take only 40% of the damage.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="tengah">
+            <div class="building-art"><img src="aset/pusat_luwu.webp" alt="Langkanae of Luwu" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Luwu</h3>
+                <span class="building-hp">Sulawesi</span>
+              </div>
+              <div class="building-cost">Around the 14th to 20th century · Langkanae</div>
+              <p>The oldest Bugis kingdom and the setting of the La Galigo epic. Its patterned iron was sought as far away as Java.</p>
+              <ul class="kingdom-perks">
+                <li>Pamor of Luwu: forging at the smithy is 35% cheaper and faster</li>
+                <li>Spearmen attack 8% stronger</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_luwu.webp" alt="Panre bessi" loading="lazy" />
+                <p><strong>Panre bessi</strong> Nearby friends attack 12% stronger.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_luwu.webp" alt="Emblem of Pamor of Sawerigading" loading="lazy" />
+                <p><strong>Pamor of Sawerigading</strong> Shield: people and buildings in the area take only 40% of the damage.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="timur">
+            <div class="building-art"><img src="aset/pusat_ternate.webp" alt="Kedaton of Ternate" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Ternate</h3>
+                <span class="building-hp">Maluku</span>
+              </div>
+              <div class="building-cost">13th century to the present · Kedaton</div>
+              <p>The sultanate of the clove island at the foot of Mount Gamalama. Under Sultan Baabullah its influence reached many eastern islands.</p>
+              <ul class="kingdom-perks">
+                <li>Clove gardens: every 10 food from a garden also yields 4 gold</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_ternate.webp" alt="Kora-kora" loading="lazy" />
+                <p><strong>Kora-kora</strong> A fast warship that also carries 6 people.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_ternate.webp" alt="Emblem of Storm of Gapi" loading="lazy" />
+                <p><strong>Storm of Gapi</strong> Storm: enemy ships, people, and buildings in the area are battered by a storm.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="timur">
+            <div class="building-art"><img src="aset/pusat_jailolo.webp" alt="Sasadu of Jailolo" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Jailolo</h3>
+                <span class="building-hp">Halmahera</span>
+              </div>
+              <div class="building-cost">13th to 16th century · Sasadu</div>
+              <p>One of the four kingdoms of Moloku Kie Raha, seated in western Halmahera, an island rich in sago.</p>
+              <ul class="kingdom-perks">
+                <li>Sago forest: gathers wild food 40% faster</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_jailolo.webp" alt="Kapita" loading="lazy" />
+                <p><strong>Kapita</strong> The longer it keeps fighting, the faster it strikes, up to 50%.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_jailolo.webp" alt="Emblem of Orom Sasadu" loading="lazy" />
+                <p><strong>Orom Sasadu</strong> Healing: people and ships in the area regain almost three quarters of their health.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="timur">
+            <div class="building-art"><img src="aset/pusat_sahulau.webp" alt="Baileo of Sahulau" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Sahulau</h3>
+                <span class="building-hp">Seram</span>
+              </div>
+              <div class="building-cost">Before the 17th century · Baileo</div>
+              <p>An Alifuru kingdom on Seram, around Elpaputih Bay, remembered in the oral tradition of central Maluku.</p>
+              <ul class="kingdom-perks">
+                <li>Alifuru fighters: swordsmen have 15% more health</li>
+                <li>Not slowed by forest</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_sahulau.webp" alt="Alifuru hunter" loading="lazy" />
+                <p><strong>Alifuru hunter</strong> In the forest it takes 40% less damage and recovers by itself.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_sahulau.webp" alt="Emblem of Whisper of Nunusaku" loading="lazy" />
+                <p><strong>Whisper of Nunusaku</strong> Curse: enemies in the area attack 40% weaker and walk slower.</p>
+              </div>
+            </div>
+          </article>
+          <article class="building-card kingdom-card" data-region="timur">
+            <div class="building-art"><img src="aset/pusat_onin.webp" alt="Royal Hall of Onin" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Onin</h3>
+                <span class="building-hp">Papua</span>
+              </div>
+              <div class="building-cost">Since around the 14th century · Royal Hall</div>
+              <p>A land on the Onin Peninsula, Fakfak, that traded nutmeg and masoi bark. It is thought to be the Wwanin named in the Nagarakretagama (1365).</p>
+              <ul class="kingdom-perks">
+                <li>Papuan hunters: archers attack 12% stronger</li>
+                <li>Chops wood 15% faster</li>
+              </ul>
+              <div class="kingdom-unit">
+                <img src="aset/khas_onin.webp" alt="Cassowary hunter" loading="lazy" />
+                <p><strong>Cassowary hunter</strong> Its arrows are 60% stronger against enemies at half health or less.</p>
+              </div>
+              <div class="kingdom-unit kingdom-tuah">
+                <img src="aset/tuah_onin.webp" alt="Emblem of Storm of Berau Bay" loading="lazy" />
+                <p><strong>Storm of Berau Bay</strong> Storm: enemy ships, people, and buildings in the area are battered by a storm.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="history-note">
+          A note on history: evidence of clothing and buildings from those times is very limited, and these kingdoms did not all exist at the same time. City locations follow history, while the shapes and colors of the buildings in this game are imagined, inspired by historical sources and local traditional houses.
+        </p>
+      </div>
+    </section>
+
+    <!-- Bangunan & Ladang -->
+    <section class="section" id="bangunan">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Building Encyclopedia</span>
+          <h2>Buildings, Fields &amp; Livestock</h2>
+          <p>
+            Buildings go up on city land: 20 tiles around the temple, plus 10 tiles around each finished building, so the city grows along with its buildings. Docks stand in the water along its coast. Each building takes up 3 × 3 tiles (towers and walls take one tile), is built in three stages, and can be repaired by villagers after an attack. The health listed below applies in the Wanua Age and grows by 25% with each new age. Tap a building in the game to see a card with its cost, build time, and what it gives.
+          </p>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter buildings">
+          <button class="filter-btn active" data-filter="all" id="filterAll">All (17)</button>
+          <button class="filter-btn" data-filter="umum" id="filterUmum">General &amp; Military (9)</button>
+          <button class="filter-btn" data-filter="pertahanan" id="filterPertahanan">Defenses (3)</button>
+          <button class="filter-btn" data-filter="pangan" id="filterPangan">Fields &amp; Livestock (5)</button>
+        </div>
+
+        <div class="buildings-grid" id="buildingsGrid">
+          <article class="building-card" data-category="umum">
+            <div class="building-art"><img src="aset/candi_sriwijaya.png" alt="Temple" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Temple (Capital)</h3>
+                <span class="building-hp">3,500 Health</span>
+              </div>
+              <div class="building-cost">There from the start</div>
+              <p>Trains villagers (50 food), researches ages, houses 10 people, and receives goods. Losing your temple loses the game; destroying the enemy's wins it.</p>
+            </div>
+          </article>
+
+          <article class="building-card" data-category="umum">
+            <div class="building-art"><img src="aset/istana_sriwijaya.png" alt="Palace" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Palace</h3>
+                <span class="building-hp">1,800 Health</span>
+              </div>
+              <div class="building-cost">200 wood · 100 stone · 60 seconds</div>
+              <p>Speeds up work (+5/10/15%) and raises the population limit (+3/6/9) by age. Its officials collect taxes, go on patrol, and repair buildings; its workmen build roads, bridges, and wells.</p>
+            </div>
+          </article>
+
+          <article class="building-card" data-category="umum">
+            <div class="building-art"><img src="aset/rumah_sriwijaya.png" alt="House" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>House</h3>
+                <span class="building-hp">400 Health</span>
+              </div>
+              <div class="building-cost">30 wood · 20 seconds</div>
+              <p>Houses 5 more people (up to a maximum of 50 units), so that your economy and army can grow.</p>
+            </div>
+          </article>
+
+          <article class="building-card" data-category="umum">
+            <div class="building-art"><img src="aset/lumbung.png" alt="Storehouse" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Storehouse</h3>
+                <span class="building-hp">400 Health</span>
+              </div>
+              <div class="building-cost">60 wood · 25 seconds</div>
+              <p>An extra place to drop off wood, food, gold, and stone, so that villagers near mines or fields walk shorter distances.</p>
+            </div>
+          </article>
+
+          <article class="building-card" data-category="umum">
+            <div class="building-art"><img src="aset/barak.png" alt="Barracks" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Barracks</h3>
+                <span class="building-hp">750 Health</span>
+              </div>
+              <div class="building-cost">100 wood, 50 stone · 40 seconds</div>
+              <p>Trains spearmen, then archers and swordsmen from the Kedatuan Age, and war elephants in the Kemaharajaan Age. Each unit has its own walking speed and attack rhythm and beats certain other units, and experienced ones are promoted to Hulubalang and then Senapati. From the Kedatuan Age it also trains your kingdom's unique unit.</p>
+            </div>
+          </article>
+
+          <article class="building-card" data-category="umum">
+            <div class="building-art"><img src="aset/dermaga.png" alt="Dock" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Dock</h3>
+                <span class="building-hp">550 Health</span>
+              </div>
+              <div class="building-cost">120 wood · 30 seconds</div>
+              <p>Stands in the water along the coast. Builds fishing boats and jongs that carry 12 people, then lancarans from the Kedatuan Age and war jongs with cetbang cannons in the Kemaharajaan Age. Ships anchored nearby recover on their own, and beside a strait it collects a toll from passing ships.</p>
+            </div>
+          </article>
+
+          <article class="building-card" data-category="umum">
+            <div class="building-art"><img src="aset/bengkel.png" alt="Smithy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Smithy</h3>
+                <span class="building-hp">650 Health</span>
+              </div>
+              <div class="building-cost">120 wood, 40 stone · 35 seconds · from the Kedatuan Age</div>
+              <p>Forges for the whole kingdom, two levels each: blades (attack +15%), shields (damage −12%), and tools (villager work +10%).</p>
+            </div>
+          </article>
+
+          <article class="building-card" data-category="umum">
+            <div class="building-art"><img src="aset/balai_tabib.png" alt="Healer's hall" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Healer's hall</h3>
+                <span class="building-hp">550 Health</span>
+              </div>
+              <div class="building-cost">100 wood, 30 stone · 35 seconds · from the Kedatuan Age</div>
+              <p>Heals your own people who come close, much faster than a temple or palace does.</p>
+            </div>
+          </article>
+
+          <article class="building-card" data-category="umum">
+            <div class="building-art"><img src="aset/pasar.webp" alt="Market" loading="lazy" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Market</h3>
+                <span class="building-hp">400 Health</span>
+              </div>
+              <div class="building-cost">80 wood, 20 stone · 30 seconds</div>
+              <p>Trades wood, food, and stone for gold. Prices go up and down as you trade. Trains traders who do business with friendly villages. Open by day, when people come to shop.</p>
+            </div>
+          </article>
+
+          <article class="building-card" data-category="pertahanan">
+            <div class="building-art"><img src="aset/menara.png" alt="Watchtower" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Watchtower</h3>
+                <span class="building-hp">300 Health</span>
+              </div>
+              <div class="building-cost">80 wood, 20 stone · 25 seconds</div>
+              <p>Shoots arrows at approaching enemies. Holds 4 people: each adds one arrow, and the range grows.</p>
+            </div>
+          </article>
+
+          <article class="building-card" data-category="pertahanan">
+            <div class="building-art"><img src="aset/pagar.png" alt="Palisade" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Palisade</h3>
+                <span class="building-hp">200 Health</span>
+              </div>
+              <div class="building-cost">4 wood per tile · 2.5 seconds</div>
+              <p>Drag with your finger from point to point. A tile that crosses a road becomes a gate, which opens by itself for friends and stays shut for enemies.</p>
+            </div>
+          </article>
+
+          <article class="building-card" data-category="pertahanan">
+            <div class="building-art"><img src="aset/benteng.png" alt="Brick wall" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Brick wall</h3>
+                <span class="building-hp">500 Health</span>
+              </div>
+              <div class="building-cost">5 stone per tile · 5 seconds · from the Kedatuan Age</div>
+              <p>Only war elephants bring it down quickly. Drag it over a palisade to replace it. When things get tense, sound the alarm drum so that all villagers take shelter.</p>
+            </div>
+          </article>
+
+          <article class="building-card" data-category="pangan">
+            <div class="building-art"><img src="aset/kebun.png" alt="Garden" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Garden</h3>
+                <span class="building-hp">180 Health</span>
+              </div>
+              <div class="building-cost">40 wood · 15 seconds</div>
+              <p>200 food per fill (harvest 1×). Fenced, with an entrance; villagers refill it automatically for free in 20 seconds.</p>
+            </div>
+          </article>
+
+          <article class="building-card" data-category="pangan">
+            <div class="building-art"><img src="aset/sawah.png" alt="Rice field" /></div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Rice field</h3>
+                <span class="building-hp">220 Health</span>
+              </div>
+              <div class="building-cost">70 wood · 25 seconds</div>
+              <p>350 food per fill (harvest 1.4×). Irregular paddies between low banks with rice at different stages of growth; refilled for free in 25 seconds.</p>
+            </div>
+          </article>
+
+          <article class="building-card" data-category="pangan">
+            <div class="building-art">
+              <img src="aset/kandang_kerbau.png" alt="Buffalo pen with three buffaloes" />
+            </div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Buffalo pen</h3>
+                <span class="building-hp">350 Health</span>
+              </div>
+              <div class="building-cost">100 wood, 20 stone · 30 seconds</div>
+              <p>750 food per fill (harvest 1.8×, bonus +50%). Gives meat; the buffaloes graze and are led in by a herder at night. Refilled for free in 30 seconds.</p>
+            </div>
+          </article>
+
+          <article class="building-card" data-category="pangan">
+            <div class="building-art">
+              <img src="aset/kandang_ayam.png" alt="Chicken coop with chickens and a henhouse" />
+            </div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Chicken coop</h3>
+                <span class="building-hp">250 Health</span>
+              </div>
+              <div class="building-cost">50 wood · 20 seconds</div>
+              <p>300 food per fill (harvest 1.2×, bonus +20%). Gives eggs; the rooster crows in the morning and villagers tend the gate. Refilled for free in 20 seconds.</p>
+            </div>
+          </article>
+
+          <article class="building-card" data-category="pangan">
+            <div class="building-art">
+              <img src="aset/kandang_domba.png" alt="Sheep pen with four sheep" />
+            </div>
+            <div class="building-body">
+              <div class="building-head">
+                <h3>Sheep pen</h3>
+                <span class="building-hp">300 Health</span>
+              </div>
+              <div class="building-cost">80 wood, 10 stone · 25 seconds</div>
+              <p>540 food per fill (harvest 1.5×, bonus +35%). Gives meat; the sheep graze and are led in at night. Refilled for free in 25 seconds.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zaman & AI -->
+    <section class="section section-alt" id="zaman">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">How Kingdoms Grow</span>
+          <h2>Three Ages &amp; Difficulty Levels</h2>
+          <p>
+            Advance through the ages at the temple to speed up your villagers' work and raise the health and attack of all your troops, while your computer opponents do the same.
+          </p>
+        </div>
+
+        <div class="ages-grid">
+          <article class="age-card">
+            <div class="age-step">Age I</div>
+            <h3>Wanua</h3>
+            <div class="age-cost">The age you start in</div>
+            <ul class="age-stats">
+              <li>Work speed: <strong>1.0×</strong></li>
+              <li>Villager: <strong>25 health · 2 attack</strong></li>
+              <li>Spearman: <strong>60 health · 9 attack</strong></li>
+            </ul>
+          </article>
+
+          <article class="age-card">
+            <div class="age-step">Age II</div>
+            <h3>Kedatuan</h3>
+            <div class="age-cost">300 food, 100 gold · 40 seconds</div>
+            <ul class="age-stats">
+              <li>Work speed: <strong>1.2× (+20%)</strong></li>
+              <li>Villager: <strong>30 health · 3 attack</strong></li>
+              <li>Spearman: <strong>80 health · 12 attack</strong></li>
+              <li>Unlocks: <strong>Archer, Swordsman, Spy, Smithy, Brick wall, Healer's hall, Healer</strong></li>
+            </ul>
+          </article>
+
+          <article class="age-card">
+            <div class="age-step">Age III</div>
+            <h3>Kemaharajaan</h3>
+            <div class="age-cost">600 food, 300 gold · 60 seconds</div>
+            <ul class="age-stats">
+              <li>Work speed: <strong>1.4× (+40%)</strong></li>
+              <li>Villager: <strong>35 health · 4 attack</strong></li>
+              <li>Spearman: <strong>100 health · 15 attack</strong></li>
+              <li>Unlocks: <strong>War elephant, Shaman, level 2 forging, sacred powers</strong></li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 class="table-title">Difficulty Levels of the AI Opponents</h3>
+        <p class="table-note">
+          Every level starts with the same resources and works at the same speed as the player; the only difference is how clever the computer's strategy is. With more than one opponent, each can have a different level.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Level</th>
+                <th>First Attack</th>
+                <th>First → Largest Wave</th>
+                <th>Villager Target</th>
+                <th>Thinking Pause</th>
+                <th>AI Strategy &amp; Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Easy</strong></td>
+                <td>Minute 12</td>
+                <td>3 → 6 soldiers (+2)</td>
+                <td>9 villagers</td>
+                <td>2.0 seconds</td>
+                <td>Attacks the nearest buildings first, then the temple if the war drags on.</td>
+              </tr>
+              <tr>
+                <td><strong>Medium</strong></td>
+                <td>Minute 7</td>
+                <td>5 → 12 soldiers (+2)</td>
+                <td>12 villagers</td>
+                <td>1.5 seconds</td>
+                <td>Defends its city when attacked, walls it in, builds a tower, sounds the alarm drum, keeps a guard dog, and sends spies; nearest buildings first, then the temple.</td>
+              </tr>
+              <tr>
+                <td><strong>Hard</strong></td>
+                <td>Minute 5.5</td>
+                <td>5 → 18 soldiers (+2)</td>
+                <td>18 villagers</td>
+                <td>0.5 seconds</td>
+                <td>Defends its city &amp; matches the player's troops and barracks, with two towers, a healer's hall, a shaman, and a healer; nearest buildings first, then the temple.</td>
+              </tr>
+              <tr>
+                <td><strong>Very Hard</strong></td>
+                <td>Minute 4</td>
+                <td>6 → 24 soldiers (+4)</td>
+                <td>20 villagers</td>
+                <td>0.25 seconds</td>
+                <td>Defends with three towers, matches your army, goes straight for the temple, strikes when you are off guard, &amp; retreats when outnumbered.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cara Bermain & Kontrol -->
+    <section class="section" id="kontrol">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Quick Guide</span>
+          <h2>How to Win &amp; Touch Controls</h2>
+          <p>
+            Designed to be comfortable on the touchscreen of a phone or tablet, both upright (portrait) and sideways (landscape).
+          </p>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-row">
+            <div class="control-gesture">Win</div>
+            <div class="control-desc">Destroy the central building (<strong>temple</strong>, keraton, puri, or traditional house) of every opponent. The last kingdom standing wins; you do not need to wipe out its other buildings and troops. With the <em>Protect the Datu</em> option, defeating the ruler also brings down the kingdom. Kingdoms on the same team win together.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Lose</div>
+            <div class="control-desc">Your own central building is destroyed. As long as it stands, the game goes on with no time limit. After losing, you may keep watching.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">First time playing</div>
+            <div class="control-desc">Follow the step-by-step hints in the game, or open <em>How to play</em> on the start screen or in the pause menu.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Change the language</div>
+            <div class="control-desc">Open <em>Pengaturan</em> (Settings) on the start screen, or Settings in the pause menu, and choose <em>Bahasa Indonesia</em> or <em>English</em>. The voices in the game stay in Indonesian.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Tap a unit</div>
+            <div class="control-desc">Selects one villager or soldier; the build menu appears when a villager is selected. Tap twice to select everyone of the same kind on the screen.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Tap your own building</div>
+            <div class="control-desc">Train people, trade at the market, send villagers there, or move and demolish the building.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Hold &amp; drag / Box</div>
+            <div class="control-desc">Draws a selection box to select many units at once.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Tap the ground</div>
+            <div class="control-desc">Orders the selected units to walk to that spot. Troops fight the enemies they meet on the way.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Buttons 1, 2, 3</div>
+            <div class="control-desc">Squads: hold to save the selection, tap to select it again, tap twice to look there.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Draw a wall</div>
+            <div class="control-desc">Select a villager, open <em>Defenses</em>, choose a wall, then drag one finger from point to point and press <em>Place</em>. Tap one tile of a wall to turn it into a gate.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Alarm drum button</div>
+            <div class="control-desc">All villagers, women, and children take shelter; tap again to send them back to work. The button turns red when the city is under attack.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Statistics button</div>
+            <div class="control-desc">Shows three bars, next to the play timer. Opens the state and team of every kingdom, with the <em>Offer peace</em> and <em>Declare war</em> buttons.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Sacred power emblem</div>
+            <div class="control-desc">On the right edge from the Kemaharajaan Age. When it is ready, tap the emblem, tap or drag to the place you want, then press <em>Release</em>.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Spies, shamans &amp; healers</div>
+            <div class="control-desc">Select a spy and tap an enemy building to sneak in, or select a shaman and tap an enemy to take control of them. Free your own bewitched people by selecting a healer and tapping them. You can check a suspicious soldier: select troops, then tap the soldier.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Tap a village</div>
+            <div class="control-desc">Read what it gives or send tribute. With troops selected, they go and take it; with a trader selected, the trader does business there.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Tap a tower</div>
+            <div class="control-desc">With people selected, sends them into the tower (holds 4). Tap the tower again to let them out.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Rally</div>
+            <div class="control-desc">On the card of the temple or barracks, sets where newly trained people gather.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Tap a resource / field</div>
+            <div class="control-desc">Tells villagers to chop trees, mine stone or gold, pick berries, or work a field.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Tap an enemy</div>
+            <div class="control-desc">Orders troops to attack the chosen enemy unit or building.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Two fingers</div>
+            <div class="control-desc">Move the view across the map, and pinch to zoom in or out.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Tap the minimap</div>
+            <div class="control-desc">Jump quickly to places around you; a red circle marks an attack. The <em>Map</em> button below it opens all of Nusantara and the list of kingdoms.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Tap a building</div>
+            <div class="control-desc">Shows its cost &amp; benefits, trains units, researches ages, controls the pen gate, or repairs a damaged building.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Tap a stump / bush</div>
+            <div class="control-desc">With a villager selected, offers <em>Clear</em> so that it does not grow back and the land can be built on.</div>
+          </div>
+          <div class="control-row">
+            <div class="control-gesture">Speed buttons</div>
+            <div class="control-desc">Press <code>||</code>, <code>1×</code>, <code>2×</code>, or <code>3×</code> to pause or speed up the game; the play timer is right next to it.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unduh & Catatan Rilis -->
+    <section class="section section-alt" id="unduh">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Official Downloads</span>
+          <h2>Install Kedatuan</h2>
+          <p>
+            The download button takes the APK straight from the official releases of this repository and always gives you the latest version. No third-party links, no ads, and you can check for later updates from inside the game.
+          </p>
+        </div>
+
+        <div class="download-layout">
+          <div class="download-box">
+            <div class="dl-head-row">
+              <h3 id="dlTitle">Kedatuan</h3>
+              <span class="badge-beta">Beta Version</span>
+            </div>
+            <p class="dl-sub" id="dlSubtitle">The current release is still in <strong>Beta (test)</strong> and under active development. The button below downloads the latest APK directly.</p>
+
+            <div class="beta-notice">
+              <strong>Beta</strong> is the latest test build. <strong>Stable</strong> is a release that is considered mature; its button turns on by itself once the first stable release is out.
+            </div>
+
+            <div class="dl-specs">
+              <div class="dl-spec">
+                <div class="dl-spec-label">Latest Build</div>
+                <div class="dl-spec-value" id="dlBuild">Latest beta</div>
+              </div>
+              <div class="dl-spec">
+                <div class="dl-spec-label">File Size</div>
+                <div class="dl-spec-value" id="dlSize">±79 MB (APK)</div>
+              </div>
+              <div class="dl-spec">
+                <div class="dl-spec-label">Release Date</div>
+                <div class="dl-spec-value" id="dlDate">28 Dec 2026</div>
+              </div>
+              <div class="dl-spec">
+                <div class="dl-spec-label">System Requirements</div>
+                <div class="dl-spec-value">Android 8.0+ (API 26)</div>
+              </div>
+            </div>
+
+            <div class="dl-actions">
+              <a href="https://github.com/yourbestregard/Kedatuan/releases/download/stabil/Kedatuan.apk" class="btn btn-stable btn-lg js-stabil is-segera" id="mainStableBtn" aria-disabled="true">Stable · soon</a>
+              <a href="https://github.com/yourbestregard/Kedatuan/releases/download/uji/Kedatuan.apk" class="btn btn-primary btn-lg" id="mainDownloadBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Download APK</span>
+                <span class="badge-beta-btn">Beta</span>
+              </a>
+            </div>
+
+            <ol class="install-steps">
+              <li>Press the <strong>Download APK (Beta)</strong> button above; the file <code>Kedatuan.apk</code> starts downloading right away.</li>
+              <li>Open the APK on your Android phone; allow installation from unknown sources if the system asks.</li>
+              <li>The game starts in Indonesian: tap <strong>Pengaturan</strong> (marked <em>Language</em>) on the start screen and choose <strong>English</strong>. For later updates, just open <strong>Settings → Check for updates</strong> in the game (it lists only the latest changes).</li>
+              <li>Already have build 293 or older? The new version installs as a separate app, and your saved games and custom maps do not move over. Send and tidy up your maps in the old app, delete that app, then install the new one.</li>
+            </ol>
+          </div>
+
+          <aside class="release-notes-box">
+            <div class="notes-head">
+              <h3>Latest Release Notes</h3>
+              <span class="notes-date" id="releaseNotesDate">29 Dec 2026</span>
+            </div>
+            <ul class="notes-list" id="releaseNotesList">
+              <li>English: all text in the game is now available in Indonesian and English, and you can switch at any time in Settings.</li>
+              <li>A new name and icon: Kedatuan, formerly Age of Nusantara. Your saved games are still there.</li>
+              <li>A new look inspired by palm-leaf manuscripts on every screen, with land and sea in the colors of dusk.</li>
+              <li>Spies in disguise, guard dogs that sniff them out, shamans who control enemies, and healers who set them free.</li>
+              <li>Teams for players and the computer, peace and war in the middle of a game, and a statistics button.</li>
+              <li>Sacred powers: the ultimate power of 21 kingdoms, with a countdown that every player can see.</li>
+              <li>Protect the Datu: a new way to play, along with an end screen with a chart and titles.</li>
+              <li>Fog of war, night ambushes, deer hunting, tigers, and rainy and dry seasons.</li>
+              <li>Free villages, tribute, traders, and tolls from merchant ships in the straits.</li>
+              <li>Unique units: one unit for each kingdom that no other kingdom has, with its own ability.</li>
+              <li>Ships: carry troops across with jongs, catch fish, and fight at sea with lancarans and war jongs.</li>
+              <li>A map of all Nusantara, from Aceh to Papua, with 21 kingdoms placed according to history.</li>
+              <li>A screen before the game: choose your kingdom, who your opponents are, and the level of each.</li>
+              <li>A guide on how to play and step-by-step hints for new players.</li>
+              <li>City defenses: towers, palisades, brick walls, gates, the alarm drum, and the healer's hall.</li>
+            </ul>
+
+            <div class="archive-list">
+              <h4>Latest Build Archive</h4>
+              <div class="archive-items" id="archiveItems">
+                <div class="archive-item">
+                  <span>Release <code>uji</code> (latest beta)</span>
+                  <a href="https://github.com/yourbestregard/Kedatuan/releases/tag/uji" target="_blank" rel="noopener">Open &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <!-- Asal-usul -->
+    <section class="section" id="asal">
+      <div class="container">
+        <div class="section-head origin">
+          <span class="eyebrow">A New Name</span>
+          <h2>The origin of this game</h2>
+          <p><strong>Kedatuan</strong> began as a fork of <strong>Age of Nusantara</strong> by <a href="https://github.com/bhinneka45/Era-of-Nusantara" target="_blank" rel="noopener">bhinneka45</a>. This game grew from that foundation, and we are grateful for the original work.</p>
+          <p>As new ideas kept coming, development moved quickly and gradually took a different direction. So that the two are easy to tell apart and free to grow in their own way, this game now has a name of its own.</p>
+          <p><strong>Kedatuan</strong> is developed separately by Az-Har Muhamad Nayif (yourbestregard). For the original version, please visit the bhinneka45 repository.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#beranda" class="brand">
+            <img src="aset/logo.png" alt="Kedatuan" />
+            <span>Kedatuan</span>
+          </a>
+          <p>
+            An original real-time strategy game for Android about the kingdoms of Nusantara. All sprites and the logo are made procedurally; the grass texture and audio use sources licensed under CC0 1.0.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Pages</h4>
+            <ul>
+              <li><a href="#fitur">Main Features</a></li>
+              <li><a href="#kerajaan">Kingdoms</a></li>
+              <li><a href="#bangunan">Buildings</a></li>
+              <li><a href="#zaman">Ages &amp; AI</a></li>
+              <li><a href="#unduh">Download (Beta)</a></li>
+              <li><a href="#asal">Origin</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Repository</h4>
+            <ul>
+              <li><a href="https://github.com/yourbestregard/Kedatuan" target="_blank" rel="noopener">Source Code (GitHub)</a></li>
+              <li><a href="https://github.com/yourbestregard/Kedatuan/releases" target="_blank" rel="noopener">All Releases &amp; Archive</a></li>
+              <li><a href="https://github.com/yourbestregard/Kedatuan/blob/main/PROGRES.md" target="_blank" rel="noopener">Development Progress</a></li>
+              <li><a href="https://github.com/yourbestregard/Kedatuan/blob/main/ASET.md" target="_blank" rel="noopener">Asset Credits &amp; Licenses</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Kedatuan · Repository <code>yourbestregard/Kedatuan</code></span>
+        <span>CC0 asset credits: LuminousDragonGames, Versilian Studios (VCSL), Kenney, DJ WoodZ.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

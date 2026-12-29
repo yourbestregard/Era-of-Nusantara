@@ -9,15 +9,16 @@ fun main(args: Array<String>) {
         kelas.declaredMethods.filter { it.isAnnotationPresent(kotlin.test.Test::class.java) }.map { kelas to it }
             .filter { (_, m) -> args.size < 2 || args.drop(1).any { it in "${kelas.simpleName}.${m.name}" } }
     }.toList()
-    // Tiap uji memakai objeknya sendiri, jadi aman dijalankan bersamaan.
-    val gagal = uji.parallelStream().filter { (kelas, m) ->
-        try {
-            m.invoke(kelas.getDeclaredConstructor().newInstance()); false
-        } catch (e: java.lang.reflect.InvocationTargetException) {
-            val baris = e.cause?.stackTrace?.firstOrNull { it.className.startsWith(kelas.name) }?.lineNumber
-            println("GAGAL ${kelas.simpleName}.${m.name}:$baris: ${e.cause}"); true
-        }
-    }.count()
+    fun gagal(kelas: Class<*>, m: java.lang.reflect.Method) = try {
+        m.invoke(kelas.getDeclaredConstructor().newInstance()); false
+    } catch (e: java.lang.reflect.InvocationTargetException) {
+        val baris = e.cause?.stackTrace?.firstOrNull { it.className.startsWith(kelas.name) }?.lineNumber
+        println("GAGAL ${kelas.simpleName}.${m.name}:$baris: ${e.cause}"); true
+    }
+    // Tiap uji memakai objeknya sendiri, jadi aman dijalankan bersamaan. Kecuali BahasaTest: bahasanya berlaku
+    // untuk seluruh game, jadi ia berjalan sendirian sesudah yang lain.
+    val (sendirian, bersamaan) = uji.partition { (kelas, _) -> kelas.simpleName == "BahasaTest" }
+    val gagal = bersamaan.parallelStream().filter { (kelas, m) -> gagal(kelas, m) }.count() + sendirian.count { (kelas, m) -> gagal(kelas, m) }
     val lulus = uji.size - gagal
     println("$lulus lulus, $gagal gagal")
     if (gagal > 0 || lulus == 0L) kotlin.system.exitProcess(1)

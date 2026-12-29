@@ -3,7 +3,7 @@
 Terakhir diperbarui: 2026-12-29
 
 ## Menunggu digabung: tombol layar "Cara bermain" terpotong saat tegak (permintaan pemilik 2026-12-29 19:22)
-**Cabang:** `claude/project-thread-fea60l`, dari `main`. Hanya `Panel.kt` dan deret tombol di `PanelPanduan.kt`; tidak ada teks layar baru, jadi yang perlu diterjemahkan di cabang bahasa Inggris hanya satu baris catatan rilis. Sebaiknya masuk sebelum fork dilepas, karena PR yang masih terbuka akan hilang.
+**Cabang:** `claude/project-thread-fea60l`, sudah memuat bahasa Inggris (PR #28). Hanya `Panel.kt` dan deret tombol di `PanelPanduan.kt`; tidak ada teks layar baru. Sebaiknya masuk sebelum fork dilepas, karena PR yang masih terbuka akan hilang.
 
 Penyebab: tinggi panelnya dihitung dari tinggi layar penuh, padahal saat HP tegak sistem menaruh jendelanya di bawah lubang kamera. Bagian bawahnya, tempat tombolnya, jadi keluar layar. Saat mendatar lubang kamera ada di samping, jadi tidak terasa.
 
@@ -11,6 +11,7 @@ Penyebab: tinggi panelnya dihitung dari tinggi layar penuh, padahal saat HP tega
 - [x] Ukurannya dihitung lagi bila HP diputar saat panelnya terbuka (dulu tombolnya ikut keluar layar)
 - [x] Di layar sempit (360 dp) tulisan "Sebelumnya" mengecil, tidak lagi pecah dua baris
 - [x] Diperiksa lewat Robolectric, tegak dan mendatar, di ukuran HP pemilik dan HP kecil
+- [x] Disatukan dengan bahasa Inggris: catatan rilis dua bahasa, dan tombolnya diperiksa dalam kedua bahasa
 - [x] Layar lain dengan panel yang sama diperiksa: Pengaturan dan Statistik pas saat dibuka
 - [ ] APK dirakit di PR
 - [ ] Digabung ke `main` atas persetujuan pemilik
@@ -35,21 +36,23 @@ Yang ditemukan:
 - [ ] `AGENTS.md` diperbarui (tidak lagi berupa fork)
 
 ## Sedang dikerjakan: pilihan bahasa Inggris (permintaan pemilik 2026-12-29 18:42)
-**Cabang:** `claude/project-thread-46ln1f`, berangkat dari cabang cheat baru (`claude/project-thread-s77vww`, PR #25, juga berisi PR #24) karena keduanya mengubah layar Pengaturan. Jangan digabung sebelum pemilik mengizinkan isi PR #25 ikut terbit; penggabungannya sedang ia tunda.
+**Cabang:** `claude/project-thread-46ln1f`, sudah berisi `main` dengan PR #25 dan #26. Pemilik menyetujui urutannya: bahasa Inggris terbit dulu, baru repositori dicadangkan dan dilepas dari fork (18:57).
 
 Rancangan:
 - Kedua bahasa ditulis berdampingan di kodenya: `dwi("Kayu", "Wood")`, jadi teks baru selalu diisi dua bahasa sekaligus.
 - Bahasa adalah pilihan tiap HP. Tidak ikut ke simpanan, sidik jari permainan, atau pesan room, jadi pemain berbahasa berbeda bisa main bersama dan modul server tidak berubah.
 - Suara orang tetap berbahasa Indonesia. Nama kerajaan, tempat, dan satuan khas tetap memakai nama aslinya.
 
-- [ ] Pilihan bahasa di Pengaturan, diingat HP, langsung berlaku
-- [ ] Teks `inti/`: bangunan, satuan, alasan, kerajaan, tuah, panduan, petunjuk, pesan room
-- [ ] Teks `app/`: semua layar, tombol, dan pemberitahuan
-- [ ] Uji yang menagih terjemahan untuk setiap teks baru
-- [ ] Nama pemilik di teks asal-usul: Az-Har Muhamad Nayif (yourbestregard), di game, README, dan situs (permintaan pemilik 18:48)
-- [ ] Dipotret lewat Robolectric, tegak dan mendatar
-- [ ] README dan situs tersedia dalam bahasa Inggris juga (permintaan pemilik 18:46), catatan rilis, `AGENTS.md`
+- [x] Pilihan bahasa di Pengaturan, diingat HP, langsung berlaku
+- [x] Teks `inti/`: bangunan, satuan, alasan, kerajaan, tuah, panduan, petunjuk, pesan room
+- [x] Teks `app/`: semua layar, tombol, dan pemberitahuan
+- [x] Uji yang menagih terjemahan untuk setiap teks baru
+- [x] Nama pemilik di teks asal-usul: Az-Har Muhamad Nayif (yourbestregard), di game, README, dan situs (permintaan pemilik 18:48)
+- [x] Dipotret lewat Robolectric, tegak dan mendatar
+- [x] README dan situs tersedia dalam bahasa Inggris juga (permintaan pemilik 18:46), catatan rilis, `AGENTS.md`
+- [x] Foto, video, dan animasi permainan berbahasa Inggris untuk README dan situs Inggris
 - [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas izin pemilik; `perubahan_en.txt` dan `situs/en.html` diperiksa
 - [ ] Dicoba di HP
 
 ## Di `main` (PR #26, build 308), menunggu dicoba di HP: tombol Peta sekali tekan (permintaan pemilik 2026-12-29 18:44)
@@ -959,6 +962,7 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 
 ## Catatan kerja (terbaru di atas)
 - **2026-12-29** (Claude Opus 5.6): Tombol layar "Cara bermain" tidak lagi terpotong saat tegak. Jendela panel yang setinggi layar kini `MATCH_PARENT` dengan jarak 12 dp di atas dan bawah, bukan `heightPixels - 24 dp`, jadi sistem sendiri yang mengurangi lubang kamera dan bilah tombol. Robolectric tidak mengenal lubang kamera, maka letak jendelanya dihitung dengan `WindowLayout` milik Android 15: kode lama menghasilkan tombol terpotong di tempat yang sama dengan tangkapan layar pemilik (atas tombol di piksel 2641, di tangkapan layar sekitar 2651), kode baru memuat semuanya. Alatnya di berkas proyek, `alat/robolectric/uji33/`. `inti/` tidak berubah. Langkah berikutnya: digabung atas persetujuan pemilik, lalu dicoba di HP. Belum dicoba di HP.
+- **2026-12-29** (Claude Opus 5.6): Pilihan bahasa Inggris. Sekitar 1.600 pasang teks ditulis berdampingan di kodenya (`Bahasa.kt`), jadi tidak ada berkas terjemahan yang bisa tertinggal; `BahasaTest` membaca semua sumber `inti/` dan `app/` dan gagal bila ada teks pemain yang belum berpasangan. Bahasa tidak masuk simpanan, sidik jari, atau pesan room, dan pesan server diterjemahkan di HP, jadi server di Altare tidak perlu dipasang ulang dan dua HP berbeda bahasa tetap sejalan (diuji). Di layar awal, tombol Pengaturan diberi keterangan "Language" supaya yang tidak bisa berbahasa Indonesia menemukannya. README dan situs punya halaman Inggris (`README.en.md`, `situs/en.html`), dengan foto dan video yang direkam ulang dari game berbahasa Inggris pada adegan yang sama. `apk.yml` menerbitkan `perubahan_en.txt`. Diperiksa lewat Robolectric dalam bahasa Inggris, tegak dan mendatar: layar awal, pengaturan, panduan, persiapan, permainan, statistik, layar akhir, room, dan editor peta. Langkah berikutnya: digabung atas izin pemilik, lalu dicoba di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): PR #25 (cheat baru, berisi juga PR #24: game tanpa musik) digabung atas persetujuan pemilik dan terbit sebagai build 310. Diperiksa: `Kedatuan.apk`, salinannya, dan arsip `build-310` sama persis, sertifikat kuncinya sama dengan build 308, `versi.txt` berisi 310, dan `perubahan.txt` memuat kedua barisnya. Langkah berikutnya: pemilik mencobanya di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): PR #26 (tombol Peta) digabung atas persetujuan pemilik dan terbit sebagai build 308. Diperiksa: `Kedatuan.apk`, salinannya, dan arsip `build-308` sama persis, dan `perubahan.txt` memuat barisnya. Langkah berikutnya: pemilik mencobanya di HP. Belum dicoba di HP.
 - **2026-12-29** (Claude Opus 5.6): Cheat diperbarui di cabang `claude/project-thread-s77vww`. Isinya satu enum `Cheat` di `inti/`, disimpan sebagai satu angka di tiap kerajaan (simpanan versi 16; versi lama tetap terbuka beserta dua cheat lamanya). Dengan bangun instan warga tidak disuruh datang, jadi pekerjaannya tidak terputus, kecuali untuk ladang yang langsung digarap. Cheat tetap tidak ada di room, jadi tidak lewat `Penyuruh`. `tambahPasukan` kini hanya untuk uji. 535 uji lulus; menunya dicoba lewat Robolectric di layar tegak dan mendatar. Belum dicoba di HP.

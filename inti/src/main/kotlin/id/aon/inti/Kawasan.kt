@@ -101,7 +101,7 @@ internal class TanahKota(private val pihak: List<Pihak>) {
     }
 
     companion object {
-        const val TERLALU_JAUH = "Terlalu jauh dari bangunanmu"
-        const val TANAH_LAIN = "Ini tanah kerajaan lain"
+        val TERLALU_JAUH get() = dwi("Terlalu jauh dari bangunanmu", "Too far from your buildings")
+        val TANAH_LAIN get() = dwi("Ini tanah kerajaan lain", "This land belongs to another kingdom")
     }
 }

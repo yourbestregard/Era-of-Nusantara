@@ -9,7 +9,7 @@ import kotlin.math.roundToInt
  */
 enum class Kesulitan(
     val kode: Int,
-    val nama: String,
+    nama: Dwi,
     val seranganPertama: Float,
     val gelombangPertama: Int,
     val gelombangTerbesar: Int,
@@ -50,13 +50,15 @@ enum class Kesulitan(
     val curiga: Float = 0f,
 ) {
     // Modal dan kecepatan kerja semua tingkat sama dengan pemain; bedanya hanya kecerdasan.
-    MUDAH(1, "Mudah", 720f, 3, 6, 9, 2, 1, 1, 2f, 780f, 1500f),
-    SEDANG(0, "Sedang", 420f, 5, 12, 12, 3, 1, 2, 1.5f, 480f, 900f, membela = true, menara = 1, perahu = 1, kapalPerang = 1, kampung = 2, pedagang = 2, pagar = 1.6f, anjing = 1, telik = 330f),
-    SULIT(2, "Sulit", 330f, 5, 18, 18, 4, 2, 3, 0.5f, 360f, 720f, membela = true, imbangi = true, menara = 2, perahu = 2, kapalPerang = 3, kampung = 3, pedagang = 3, pagar = 1.5f, anjing = 2, dukun = 1, tabib = 1, telik = 240f, curiga = 14f),
+    MUDAH(1, "Mudah" en "Easy", 720f, 3, 6, 9, 2, 1, 1, 2f, 780f, 1500f),
+    SEDANG(0, "Sedang" en "Medium", 420f, 5, 12, 12, 3, 1, 2, 1.5f, 480f, 900f, membela = true, menara = 1, perahu = 1, kapalPerang = 1, kampung = 2, pedagang = 2, pagar = 1.6f, anjing = 1, telik = 330f),
+    SULIT(2, "Sulit" en "Hard", 330f, 5, 18, 18, 4, 2, 3, 0.5f, 360f, 720f, membela = true, imbangi = true, menara = 2, perahu = 2, kapalPerang = 3, kampung = 3, pedagang = 3, pagar = 1.5f, anjing = 2, dukun = 1, tabib = 1, telik = 240f, curiga = 14f),
     SANGAT_SULIT(
-        3, "Sangat Sulit", 240f, 6, 24, 20, 5, 3, 4, 0.25f, 300f, 600f, tambahGelombang = 4,
+        3, "Sangat Sulit" en "Very Hard", 240f, 6, 24, 20, 5, 3, 4, 0.25f, 300f, 600f, tambahGelombang = 4,
         membela = true, imbangi = true, cerdik = true, menara = 3, perahu = 3, kapalPerang = 5, kampung = 5, pedagang = 4, pagar = 1.7f, anjing = 3, dukun = 2, tabib = 2, telik = 170f, curiga = 8f,
-    ),
+    );
+
+    val nama by nama
 }
 
 /**

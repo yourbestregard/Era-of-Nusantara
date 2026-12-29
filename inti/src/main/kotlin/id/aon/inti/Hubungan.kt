@@ -6,16 +6,18 @@ object Tim {
     /** Banyaknya tim yang bisa dipilih sebelum mulai; yang terbentuk karena damai boleh lebih. */
     const val BANYAK = 8
 
-    fun nama(tim: Int) = if (tim <= NETRAL) "Netral" else "Tim ${huruf(tim)}"
+    fun nama(tim: Int) = if (tim <= NETRAL) dwi("Netral", "Neutral") else dwi("Tim ${huruf(tim)}", "Team ${huruf(tim)}")
     fun huruf(tim: Int) = if (tim <= NETRAL) "" else ('A' + (tim - 1) % 26).toString()
 }
 
 /** Sebab sebuah kerajaan yang dijalankan komputer menolak damai; [teks] menyambung nama kerajaannya. */
-enum class Penolakan(val teks: String) {
-    TERAKHIR("tidak mau berdamai dengan lawan terakhirnya"),
-    DENDAM("belum lupa perdamaian yang pernah kauingkari"),
-    KUAT("merasa cukup kuat tanpa sekutu"),
-    BANYAK_SEKUTU("menganggap persekutuannya sudah cukup besar"),
+enum class Penolakan(teks: Dwi) {
+    TERAKHIR("tidak mau berdamai dengan lawan terakhirnya" en "will not make peace with its last enemy"),
+    DENDAM("belum lupa perdamaian yang pernah kauingkari" en "has not forgotten the peace you once broke"),
+    KUAT("merasa cukup kuat tanpa sekutu" en "feels strong enough without allies"),
+    BANYAK_SEKUTU("menganggap persekutuannya sudah cukup besar" en "thinks its alliance is already big enough");
+
+    val teks by teks
 }
 
 /**
@@ -50,19 +52,19 @@ internal class Hubungan(private val p: Permainan) {
 
     fun alasanTidakBisaDamai(a: Int, b: Int): String? = when {
         !p.susunan.aturan.gantiTim -> TETAP
-        a == b || !berdiri(a) || !berdiri(b) -> "Kerajaannya sudah runtuh"
-        damai(a, b) && retakAntara(a, b) <= 0f -> "Sudah berdamai"
-        tawaran[a * n + b] > 0f -> "Menunggu jawabannya"
+        a == b || !berdiri(a) || !berdiri(b) -> dwi("Kerajaannya sudah runtuh", "That kingdom has already fallen")
+        damai(a, b) && retakAntara(a, b) <= 0f -> dwi("Sudah berdamai", "Already at peace")
+        tawaran[a * n + b] > 0f -> dwi("Menunggu jawabannya", "Waiting for their answer")
         // Yang sudah ditawari tinggal menyetujuinya.
-        tawaran[b * n + a] <= 0f && jeda[a * n + b] > 0f -> "Bisa diajukan lagi dalam ${lamaMain(jeda[a * n + b] + 1f)}"
+        tawaran[b * n + a] <= 0f && jeda[a * n + b] > 0f -> dwi("Bisa diajukan lagi dalam ${lamaMain(jeda[a * n + b] + 1f)}", "Can be offered again in ${lamaMain(jeda[a * n + b] + 1f)}")
         else -> null
     }
 
     fun alasanTidakBisaMusuh(a: Int, b: Int): String? = when {
         !p.susunan.aturan.gantiTim -> TETAP
-        a == b || !berdiri(a) || !berdiri(b) -> "Kerajaannya sudah runtuh"
-        !damai(a, b) -> "Sudah bermusuhan"
-        retakAntara(a, b) > 0f -> "Permusuhannya sudah dinyatakan"
+        a == b || !berdiri(a) || !berdiri(b) -> dwi("Kerajaannya sudah runtuh", "That kingdom has already fallen")
+        !damai(a, b) -> dwi("Sudah bermusuhan", "Already at war")
+        retakAntara(a, b) > 0f -> dwi("Permusuhannya sudah dinyatakan", "War has already been declared")
         else -> null
     }
 
@@ -185,7 +187,7 @@ internal class Hubungan(private val p: Permainan) {
         /** Jeda sejak permusuhan dinyatakan sampai berlaku, supaya pasukan yang bertamu tidak menyerang tiba-tiba. */
         const val LAMA_RETAK = 30f
         const val JEDA_DITOLAK = 90f
-        const val TETAP = "Tim tidak bisa diubah di permainan ini"
+        val TETAP get() = dwi("Tim tidak bisa diubah di permainan ini", "Teams cannot change in this game")
     }
 }
 

@@ -3,9 +3,11 @@ package id.aon.inti.jaringan
 import id.aon.inti.Aturan
 import id.aon.inti.DaftarKerajaan
 import id.aon.inti.Persiapan
+import id.aon.inti.PetaBawaan
 import id.aon.inti.PetaBuatan
 import id.aon.inti.Susunan
 import id.aon.inti.Tim
+import id.aon.inti.dwi
 
 /** Satu baris di daftar room. */
 class RingkasRuang(
@@ -23,6 +25,9 @@ class RingkasPeta(
     val lebar: Int = 0, val tinggi: Int = 0, val dimainkan: Int = 0, val milik: Boolean = false,
 ) {
     constructor(p: PetaBuatan) : this(p.kode, p.judul, p.pembuat, p.titik.size, p.lebar, p.tinggi)
+
+    /** Judul untuk ditampilkan, lihat [PetaBawaan.judul]. */
+    val sebutan get() = PetaBawaan.judul(kode, judul)
 }
 
 /** Kerajaan yang ikut di room: dibuka untuk pemain atau dimainkan bot. [orang] = id pemain yang memilihnya, 0 bila belum ada; [titik] = titik munculnya di peta buatan, -1 bila belum dipilih. */
@@ -55,8 +60,8 @@ class IsiRuang(
     fun kursiDiTitik(n: Int) = kursi.firstOrNull { it.titik == n && (it.bot || it.orang != 0) }
     /** Yang masih harus dipilih pemain di HP ini sebelum siap, atau null. */
     val belumMemilih get() = when {
-        kursiku == null -> "Pilih kerajaanmu dulu"
-        peta != null && kursiku!!.titik < 0 -> "Ketuk titik di peta untuk memilih tempat munculmu"
+        kursiku == null -> dwi("Pilih kerajaanmu dulu", "Choose your kingdom first")
+        peta != null && kursiku!!.titik < 0 -> dwi("Ketuk titik di peta untuk memilih tempat munculmu", "Tap a point on the map to choose where you start")
         else -> null
     }
 
@@ -65,12 +70,12 @@ class IsiRuang(
         val belum = orang.filter { it.hadir && !it.penonton && it.id != tuan && !it.siap }
         val bermain = kursi.filter { orangDi(it)?.hadir == true }
         return when {
-            !akuTuan -> "Menunggu pemilik room memulai"
+            !akuTuan -> dwi("Menunggu pemilik room memulai", "Waiting for the host to start")
             aku?.penonton == false && belumMemilih != null -> belumMemilih
-            bermain.isEmpty() -> "Belum ada pemain yang memilih kerajaan"
-            bermain.size + kursi.count { it.bot } < 2 -> "Tunggu pemain lain atau tambahkan bot"
-            peta != null && bermain.size + kursi.count { it.bot } > peta.titik -> "Peta ini hanya punya ${peta.titik} titik muncul. Kurangi botnya"
-            belum.isNotEmpty() -> "Menunggu siap: ${belum.joinToString { it.nama }}"
+            bermain.isEmpty() -> dwi("Belum ada pemain yang memilih kerajaan", "No player has chosen a kingdom yet")
+            bermain.size + kursi.count { it.bot } < 2 -> dwi("Tunggu pemain lain atau tambahkan bot", "Wait for another player or add a bot")
+            peta != null && bermain.size + kursi.count { it.bot } > peta.titik -> dwi("Peta ini hanya punya ${peta.titik} titik muncul. Kurangi botnya", "This map has only ${peta.titik} starting points. Remove some bots")
+            belum.isNotEmpty() -> dwi("Menunggu siap: ${belum.joinToString { it.nama }}", "Waiting for: ${belum.joinToString { it.nama }}")
             else -> null
         }
     }
@@ -95,12 +100,14 @@ fun IsiRuang.peringatan(buatan: PetaBuatan? = null): String? {
     val sendirian = if (sedaratan == null) emptyList() else ikut.filter { k -> ikut.none { lawan(k, it) && sedaratan(k, it) } }
     return when {
         ikut.size < 2 -> null
-        ikut.none { a -> ikut.any { lawan(a, it) } } -> "Semuanya setim: tidak ada yang bisa diserang."
+        ikut.none { a -> ikut.any { lawan(a, it) } } -> dwi("Semuanya setim: tidak ada yang bisa diserang.", "Everyone is on one team: there is nobody to attack.")
         sendirian.isEmpty() -> null
-        sendirian.size == ikut.size -> "Semua lawan berada di pulau berbeda. Untuk saling menyerang perlu dermaga dan jung."
+        sendirian.size == ikut.size -> dwi("Semua lawan berada di pulau berbeda. Untuk saling menyerang perlu dermaga dan jung.", "All opponents are on different islands. Attacking each other takes docks and jongs.")
         else -> {
             val sepi = sendirian.none { k -> ikut.any { it != k && sedaratan!!(k, it) } }
-            "${sendirian.joinToString { DaftarKerajaan.nama(it) }} ${if (sepi) "sendirian" else "tanpa lawan"} di pulaunya. Untuk menyerang perlu dermaga dan jung."
+            val nama = sendirian.joinToString { DaftarKerajaan.nama(it) }
+            val sendiri = if (sepi) dwi("sendirian", "alone") else dwi("tanpa lawan", "without opponents")
+            dwi("$nama $sendiri di pulaunya. Untuk menyerang perlu dermaga dan jung.", "On their island, $sendiri: $nama. Attacking takes docks and jongs.")
         }
     }
 }
@@ -155,7 +162,7 @@ sealed class Pesan {
                 "riwayat" -> Riwayat(p.objek("isi").map(::ucapan))
                 "halo" -> if (p["ruang"] == null) Keluar else null
                 "keluar" -> Keluar
-                "galat" -> Galat(p.teks("pesan"))
+                "galat" -> Galat(PesanServer.terjemah(p.teks("pesan")))
                 "mulai" -> Mulai(
                     p.angka("s"), p.angka("benih"),
                     p.objek("peserta").map { PesertaRuang(it.teks("kerajaan"), it.ya("bot"), it.angka("tingkat"), it.teks("nama"), it.angka("titik", -1)) },

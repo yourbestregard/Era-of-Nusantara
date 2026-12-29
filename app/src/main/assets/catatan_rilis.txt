@@ -2,6 +2,7 @@ YANG BARU
 
 29 Desember 2026
 - Cara bermain: saat HP tegak, tombol Tutup, Sebelumnya, Daftar isi, dan Berikutnya kini tampak utuh di dalam panelnya, tidak lagi terpotong tepi bawah layar.
+- Baru: bahasa Inggris. Semua tulisan di game kini tersedia dalam bahasa Indonesia dan bahasa Inggris, dan bisa diganti kapan saja di Pengaturan. Suara para tokohnya tetap berbahasa Indonesia. Teman satu room boleh memakai bahasa yang berbeda.
 - Cheat di Pengaturan diperbarui, hanya untuk main sendiri. Baru: bangun instan, latih instan, zaman dan tempaan instan, batas penduduk 200, buka seluruh peta, kebal, tuah selalu siap, dan tombol untuk memulihkan semua pasukan dan bangunan. Kata sandinya berganti, dan tombol "Tambah unit" dihapus.
 - Musik dihapus dari game, beserta pilihannya di Pengaturan. Suara lain tetap ada. Tanda kejadian yang dulu dimainkan dengan alat musik kini memakai kentongan, sorak warga, angin, dan air; musim kemarau ditandai derik tonggeret.
 - Tombol Peta kini cukup ditekan sekali. Petanya tetap terbuka sampai kamu menekan Tutup, atau mengetuk tempat atau nama kerajaan untuk melihat ke sana. Sebelumnya tombol itu harus ditahan.

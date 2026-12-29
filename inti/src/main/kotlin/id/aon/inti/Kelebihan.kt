@@ -2,10 +2,10 @@ package id.aon.inti
 
 /**
  * Kelebihan khas satu kerajaan. Semua angka adalah pengali (1 = biasa) kecuali disebut lain.
- * [teks] = penjelasannya untuk pemain, satu baris tiap kelebihan.
+ * [isi] = penjelasannya untuk pemain, satu baris tiap kelebihan.
  */
 class Kelebihan internal constructor(
-    val teks: List<String>,
+    private val isi: List<Dwi>,
     /** Kecepatan mengambil dari alam: pohon, semak, dan tambang. */
     kumpul: Map<Sumber, Float> = emptyMap(),
     /** Kecepatan panen di kebun, sawah, atau kandang. */
@@ -35,6 +35,8 @@ class Kelebihan internal constructor(
     /** Emas yang ikut disetor tiap 10 makanan dari kebun. */
     internal val rempah: Int = 0,
 ) {
+    val teks get() = isi.map { it.teks }
+
     private val kumpulan = FloatArray(Sumber.values().size) { kumpul[Sumber.values()[it]] ?: 1f }
     private val panenan = FloatArray(JenisBangunan.values().size) { panen[JenisBangunan.values()[it]] ?: 1f }
     private val nyawaUnit = FloatArray(JenisUnit.values().size) { nyawa[JenisUnit.values()[it]] ?: 1f }

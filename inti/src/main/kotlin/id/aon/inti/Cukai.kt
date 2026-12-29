@@ -1,7 +1,11 @@
 package id.aon.inti
 
 /** Selat yang ramai; (x, y) = petak di tengahnya. Dermaga di dekatnya memungut cukai dari kapal yang lewat. */
-class Selat(val nama: String, val x: Int, val y: Int)
+class Selat(private val asli: String, val x: Int, val y: Int) {
+    val nama get() = dwi(asli, if (pendek == "Malacca") "Strait of Malacca" else "$pendek Strait")
+    /** Tanpa kata "Selat". */
+    val pendek get() = asli.removePrefix("Selat ").let { if (it == "Malaka") dwi(it, "Malacca") else it }
+}
 
 /**
  * Kapal saudagar asing yang bolak-balik di sepanjang [jalur] (petak-petak laut). Ia tidak memihak dan

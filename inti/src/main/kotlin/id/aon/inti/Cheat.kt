@@ -4,16 +4,19 @@ package id.aon.inti
  * Yang bisa dinyalakan lewat menu cheat di Pengaturan, hanya untuk kerajaan pemain dan hanya saat main
  * sendiri: di room, cheat di satu HP membuat permainannya berbeda dari yang lain. Urutannya dipakai simpanan.
  */
-enum class Cheat(val nama: String, val arti: String) {
-    SUMBER("Sumber daya tak terbatas", "Kayu, makanan, emas, dan batu tidak pernah berkurang"),
-    GRATIS("Bangun gratis", "Bangunan dan pagar didirikan tanpa biaya"),
-    BANGUN("Bangun instan", "Bangunan langsung berdiri begitu diletakkan"),
-    LATIH("Latih instan", "Warga dan pasukan langsung keluar begitu dilatih"),
-    RISET("Zaman dan tempaan instan", "Naik zaman dan menempa di bengkel langsung selesai"),
-    PENDUDUK("Batas penduduk ${Permainan.KAPASITAS_CHEAT}", "Terus melatih tanpa menambah rumah"),
-    PETA("Buka seluruh peta", "Tanpa kabut: semua daerah dan lawan terlihat"),
-    KEBAL("Kebal", "Orang, kapal, dan bangunanmu tidak bisa terluka atau disihir"),
-    TUAH("Tuah selalu siap", "Bisa dilepas berkali-kali, sejak Zaman ${Tuah.ZAMAN.nama}"),
+enum class Cheat(nama: Dwi, arti: Dwi) {
+    SUMBER("Sumber daya tak terbatas" en "Unlimited resources", "Kayu, makanan, emas, dan batu tidak pernah berkurang" en "Wood, food, gold, and stone never run out"),
+    GRATIS("Bangun gratis" en "Free building", "Bangunan dan pagar didirikan tanpa biaya" en "Buildings and walls cost nothing"),
+    BANGUN("Bangun instan" en "Instant building", "Bangunan langsung berdiri begitu diletakkan" en "Buildings stand as soon as they are placed"),
+    LATIH("Latih instan" en "Instant training", "Warga dan pasukan langsung keluar begitu dilatih" en "Villagers and troops appear as soon as they are trained"),
+    RISET("Zaman dan tempaan instan" en "Instant ages and forging", "Naik zaman dan menempa di bengkel langsung selesai" en "Advancing an age and forging at the smithy finish at once"),
+    PENDUDUK("Batas penduduk ${Permainan.KAPASITAS_CHEAT}" en "Population cap ${Permainan.KAPASITAS_CHEAT}", "Terus melatih tanpa menambah rumah" en "Keep training without building more houses"),
+    PETA("Buka seluruh peta" en "Reveal the whole map", "Tanpa kabut: semua daerah dan lawan terlihat" en "No fog: every region and enemy is visible"),
+    KEBAL("Kebal" en "Invulnerable", "Orang, kapal, dan bangunanmu tidak bisa terluka atau disihir" en "Your people, ships, and buildings cannot be hurt or bewitched"),
+    TUAH("Tuah selalu siap" en "Sacred power always ready", "Bisa dilepas berkali-kali, sejak Zaman ${Tuah.ZAMAN.nama}" en "Can be released again and again, from the ${Tuah.ZAMAN.nama} Age");
+
+    val nama by nama
+    val arti by arti
 }
 
 /** Yang ada gunanya di permainan ini: tanpa kabut tidak ada peta yang perlu dibuka. */
