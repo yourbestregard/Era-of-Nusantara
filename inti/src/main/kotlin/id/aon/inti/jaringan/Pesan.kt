@@ -3,6 +3,7 @@ package id.aon.inti.jaringan
 import id.aon.inti.Aturan
 import id.aon.inti.DaftarKerajaan
 import id.aon.inti.Persiapan
+import id.aon.inti.Tim
 
 /** Satu baris di daftar room. */
 class RingkasRuang(
@@ -23,6 +24,8 @@ class IsiRuang(
     val kursi: List<Kursi>, val orang: List<Orang>, val slot: Int = 0,
     /** Pilihan permainannya; null bila servernya belum mengenalnya, jadi berlaku bawaannya. */
     val aturan: Aturan? = null,
+    /** Tim tiap kerajaan; yang tidak disebut netral. */
+    val tim: Map<String, Int> = emptyMap(),
 ) {
     val pemain get() = orang.filter { !it.penonton }
     val penonton get() = orang.filter { it.penonton }
@@ -48,14 +51,20 @@ class IsiRuang(
     }
 }
 
-/** Yang perlu diketahui sebelum mulai: kerajaan yang hanya bisa mendatangi lawan lewat laut. null bila tidak ada. */
+/** Yang perlu diketahui sebelum mulai: semuanya setim, atau ada yang hanya bisa mendatangi lawan lewat laut. null bila tidak ada. */
 fun IsiRuang.peringatan(): String? {
     val ikut = kursi.filter { it.bot || it.orang != 0 }.map { it.kerajaan }
-    val sendirian = ikut.filter { k -> Persiapan.sepulau(k).none { it in ikut } }
+    fun lawan(a: String, b: String) = a != b && (tim[a] ?: Tim.NETRAL).let { it == Tim.NETRAL || it != tim[b] }
+    val sendirian = ikut.filter { k -> Persiapan.sepulau(k).none { it in ikut && lawan(k, it) } }
     return when {
-        ikut.size < 2 || sendirian.isEmpty() -> null
-        sendirian.size == ikut.size -> "Semua kerajaan berada di pulau berbeda. Untuk saling menyerang perlu dermaga dan jung."
-        else -> "${sendirian.joinToString { DaftarKerajaan.nama(it) }} sendirian di pulaunya. Untuk menyerang perlu dermaga dan jung."
+        ikut.size < 2 -> null
+        ikut.none { a -> ikut.any { lawan(a, it) } } -> "Semuanya setim: tidak ada yang bisa diserang."
+        sendirian.isEmpty() -> null
+        sendirian.size == ikut.size -> "Semua lawan berada di pulau berbeda. Untuk saling menyerang perlu dermaga dan jung."
+        else -> {
+            val sepi = sendirian.none { k -> Persiapan.sepulau(k).any { it in ikut } }
+            "${sendirian.joinToString { DaftarKerajaan.nama(it) }} ${if (sepi) "sendirian" else "tanpa lawan"} di pulaunya. Untuk menyerang perlu dermaga dan jung."
+        }
     }
 }
 
@@ -83,6 +92,7 @@ sealed class Pesan {
     class Mulai(
         val sesi: Int, val benih: Int, val peserta: List<PesertaRuang>, val saya: Int,
         val selang: Int, val langkah: Int, val selangCap: Int, val potret: Int, val aturan: Aturan = Aturan(),
+        val tim: Map<String, Int> = emptyMap(),
     ) : Pesan()
     class Potret(val n: Int, val sesi: Int, val data: ByteArray) : Pesan()
     /** Semua giliran sampai [n] yang belum diterima; yang tidak disebut di [isi] kosong. */
@@ -111,7 +121,7 @@ sealed class Pesan {
                     p.angka("s"), p.angka("benih"),
                     p.objek("peserta").map { PesertaRuang(it.teks("kerajaan"), it.ya("bot"), it.angka("tingkat"), it.teks("nama")) },
                     p.angka("saya", -1), p.angka("selang", 100), p.angka("langkah", 6), p.angka("cap", 50), p.angka("potret"),
-                    aturan(p) ?: Aturan(),
+                    aturan(p) ?: Aturan(), tim(p),
                 )
                 "susul" -> Susul(p.angka("n"), p.larik("isi").filterIsInstance<List<*>>().map {
                     giliran((it[0] as Number).toInt(), it[1] as List<*>, it[2] as List<*>)
@@ -143,9 +153,11 @@ sealed class Pesan {
             p.teks("kode"), p.teks("nama"), p.teks("status") == "bermain", p.angka("versi"), p.angka("tuan"), p.angka("saya"),
             p.objek("kursi").map { Kursi(it.teks("kerajaan"), it.ya("bot"), it.angka("tingkat"), it.angka("orang")) },
             p.objek("orang").map { Orang(it.angka("id"), it.teks("nama"), it.teks("peran") == "penonton", it.ya("siap"), it.ya("hadir")) },
-            p.angka("slot"), aturan(p),
+            p.angka("slot"), aturan(p), tim(p),
         )
 
         private fun aturan(p: Map<*, *>) = (p["aturan"] as? Map<*, *>)?.let { a -> Aturan.dari { a[it] as? Boolean } }
+
+        private fun tim(p: Map<*, *>) = (p["aturan"] as? Map<*, *>).let { a -> TimRoom.baca { (a?.get(it) as? Number)?.toInt() } }
     }
 }

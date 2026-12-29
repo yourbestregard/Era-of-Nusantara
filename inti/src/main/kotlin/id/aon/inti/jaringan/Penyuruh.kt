@@ -10,16 +10,20 @@ import id.aon.inti.Permainan
 import id.aon.inti.Sumber
 import id.aon.inti.Warga
 import id.aon.inti.alasanTidakBisaBeli
+import id.aon.inti.alasanTidakBisaDamai
 import id.aon.inti.alasanTidakBisaJual
+import id.aon.inti.alasanTidakBisaMusuh
 import id.aon.inti.alasanTidakBisaPindah
 import id.aon.inti.alasanTidakBisaTuah
 import id.aon.inti.alasanTidakBisaUpeti
+import id.aon.inti.bermusuhan
 import id.aon.inti.bisaBerdagang
 import id.aon.inti.bisaPadamkanObor
 import id.aon.inti.butuhPekerja
 import id.aon.inti.calonPekerja
 import id.aon.inti.puingDekat
 import id.aon.inti.tampak
+import id.aon.inti.tawaranDamai
 
 /**
  * Semua yang bisa disuruh pemain dari layar, untuk unit yang sedang dipilihnya. Saat bermain
@@ -45,12 +49,12 @@ class Penyuruh(private val p: Permainan, private val kirim: ((String) -> Unit)? 
 
     fun jalan(x: Int, y: Int) = suruh(Perintah.Jenis.JALAN, terpilih, x, y)
     /** Yang tidak bersenjata, atau kapal yang tidak bisa mencapai sasarannya, tidak ikut. */
-    fun serang(w: Warga) = if (w.pihak == p.sudut || w.tidur || !p.tampak(w)) 0
+    fun serang(w: Warga) = if (!p.bermusuhan(w.pihak, p.sudut) || w.tidur || !p.tampak(w)) 0
     else suruh(Perintah.Jenis.SERANG_UNIT, terpilih.filter { it.jenis.daya > 0 && (it.jenis.laut == w.jenis.laut || p.bisaMelawan(it, w)) }, w.id)
     /** Pasukan terpilih memadamkan obornya, atau menyalakannya lagi bila semuanya sudah padam. Mengembalikan banyaknya. */
     fun obor(padam: Boolean) = if (!p.bisaPadamkanObor) 0
     else suruh(Perintah.Jenis.OBOR, terpilih.filter { it.tempur && it.padam != padam }, if (padam) 1 else 0)
-    fun serang(b: Bangunan) = if (b.pihak == p.sudut || b.runtuh) 0
+    fun serang(b: Bangunan) = if (!p.bermusuhan(b.pihak, p.sudut) || b.runtuh) 0
     else suruh(Perintah.Jenis.SERANG_GEDUNG, terpilih.filter { it.jenis.daya > 0 && (!it.jenis.laut || p.bisaDiserbu(it, b)) }, b.id)
     fun kumpulkan(x: Int, y: Int) = when {
         p.peta.ikanDi(x, y) -> suruh(Perintah.Jenis.KUMPULKAN, terpilih.filter { it.jenis == JenisUnit.PERAHU }, x, y)
@@ -120,5 +124,9 @@ class Penyuruh(private val p: Permainan, private val kirim: ((String) -> Unit)? 
     fun naikZaman() = p.alasanTidakBisaNaik() == null && suruh(Perintah.Jenis.NAIK_ZAMAN)
     fun tempa(i: Ilmu) = p.alasanTidakBisaTempa(i) == null && suruh(Perintah.Jenis.TEMPA, i.ordinal)
     fun tuah(x: Int, y: Int) = p.alasanTidakBisaTuah() == null && p.alasanTidakBisaTuah(x, y) == null && suruh(Perintah.Jenis.TUAH, x, y)
+    /** Tawarkan damai kepada kerajaan [nomor], atau setujui tawarannya. */
+    fun damai(nomor: Int) = p.alasanTidakBisaDamai(nomor) == null && suruh(Perintah.Jenis.DAMAI, nomor)
+    fun jawabDamai(nomor: Int, terima: Boolean) = p.tawaranDamai(nomor, p.sudut) > 0f && suruh(Perintah.Jenis.JAWAB_DAMAI, nomor, if (terima) 1 else 0)
+    fun musuhi(nomor: Int) = p.alasanTidakBisaMusuh(nomor) == null && suruh(Perintah.Jenis.MUSUH, nomor)
     fun kentongan() = suruh(Perintah.Jenis.KENTONGAN, if (p.berlindung) 0 else 1)
 }

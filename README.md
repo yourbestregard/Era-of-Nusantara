@@ -31,6 +31,8 @@ Seluruh antarmuka dan teks dalam gim berbahasa Indonesia, serta dirancang untuk 
 - **Kabut Perang** — Tanah yang belum didatangi gelap, yang ditinggalkan meredup, dan lawan hanya tampak di dekat orang atau bangunan sendiri. Komputer pun hanya menyerang yang pernah dilihatnya. Bisa dimatikan sebelum bermain.
 - **Malam, Harimau & Musim** — Malam hari pandangan menyusut; pasukan bisa memadamkan obornya untuk menyergap, dan harimau mengincar warga yang masih di luar. Musim hujan membuat sawah lebih cepat dipanen tetapi sungai meluap, sehingga jembatan menjadi rebutan.
 - **Berburu Rusa** — Kawanan rusa merumput di tepi hutan, lari bila diserang, dan berkembang biak selama masih tersisa sepasang.
+- **Tim, Damai & Bermusuhan** — Tiap kerajaan, pemain maupun bot, bisa netral atau masuk Tim A sampai H; yang setim berbagi pandangan dan gerbang, dan menang bersama. Dengan pilihan *Boleh berganti tim*, kerajaan bisa mengajukan damai di tengah permainan (perlu persetujuan) atau menyatakan bermusuhan (cukup sepihak). Komputer ikut menimbang, menawarkan, membela sekutunya, dan kadang ingkar.
+- **Statistik Permainan** — Satu tombol menampilkan zaman, tempat unit, pasukan, kekuatan, tim, dan hubungan semua kerajaan selama permainan berjalan.
 - **Lindungi Datu** — Pilihan sebelum bermain: penguasa tiap kerajaan, bermahkota dan berpayung kebesaran, turun ke medan dan menyemangati pasukan di dekatnya. Bila ia gugur, kerajaannya runtuh. Komputer pun menjaga datunya sendiri dan mengincar datumu.
 - **Tuah Candi** — Kekuatan pamungkas tiap kerajaan sejak Kemaharajaan, dari *Kutukan Telaga Batu* Sriwijaya, amukan gajah rimba Melayu, sampai badai Ternate. Terisi dalam 6 menit dengan hitung mundur yang terlihat semua pemain, lalu diarahkan ke tempat pilihanmu. Komputer pun memakainya dan menyingkir darinya. Bisa dimatikan sebelum bermain.
 - **Layar Akhir Bergrafik** — Sesudah permainan selesai tampil grafik kekuatan tiap kerajaan dari waktu ke waktu, hasil bumi, lawan yang dikalahkan, dan gelar menurut cara bermainmu.
@@ -275,6 +277,7 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 - **Dua jari** — Geser peta dan cubit untuk zoom.
 - **Ketuk minimap** — Melompat langsung ke lokasi tersebut. Tombol **Peta** di bawahnya membuka peta seluruh Nusantara; ketuk sebuah kerajaan untuk melihat kotanya.
 - **Ketuk nama lawan di baris atas** — Mengganti lawan yang ditampilkan, bila lebih dari satu.
+- **Tombol tiga batang** *(di sebelah lama bermain)* — Membuka statistik permainan: keadaan tiap kerajaan, timnya, dan tombol *Ajukan damai* atau *Nyatakan bermusuhan*. Tawaran damai untukmu muncul di kiri atas.
 - **Ketuk lambang tuah** *(tepi kanan)* — Membidik tuah candi yang sudah siap: ketuk atau seret ke tempatnya, lalu tekan *Lepaskan*. Lambang kerajaan lain di kiri atas menyebutkan nama tuahnya.
 - **Ketuk kampung** — Membaca hasilnya, mengirim upeti, atau memilih pedagang. Dengan pasukan terpilih: datang merebutnya. Dengan pedagang terpilih: berdagang ke sana.
 - **Ketuk bangunan** — Melihat kartu keterangan (biaya, lama bangun, hasil), melatih unit, meneliti zaman, berdagang di pasar, atau mengatur pintu kandang. Tombol *Pindah*, *Bongkar*, *Kirim warga*, dan *Alihkan warga* juga ada di sini.
@@ -287,7 +290,7 @@ Penjelasan lengkapnya ada di dalam gim, tombol **Cara bermain**.
 
 ```text
 Era-of-Nusantara/
-├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 439 uji unit
+├── inti/                    # Logika permainan Kotlin murni (tanpa Android) + 454 uji unit
 ├── app/                     # Aplikasi Android (tampilan isometrik, sentuhan, suara, pembaruan)
 │   └── src/main/assets/     # Sprite WebP (2×), suara OGG, logo, dan catatan_rilis.txt
 ├── situs/                   # Website statis resmi (diterbitkan otomatis ke GitHub Pages)

@@ -1,7 +1,7 @@
 package id.aon.inti
 
 /**
- * Yang diketahui tiap kerajaan tentang sekitarnya. Satu bit per kerajaan di tiap petak: [terang] =
+ * Yang diketahui tiap kerajaan tentang sekitarnya. Yang berdamai berbagi pandangan. Satu bit per kerajaan di tiap petak: [terang] =
  * sedang terlihat, [didatangi] = pernah terlihat. Dihitung ulang tiap [SELANG] detik permainan untuk
  * semua kerajaan, sebab komputer dan pasukan yang mengendap-endap memakainya juga.
  *
@@ -30,7 +30,7 @@ class Kabut internal constructor(private val p: Permainan) {
 
     /** Sejak awal tiap kerajaan mengenal tanah di sekitar kotanya. */
     internal fun mulai() {
-        for (s in p.pihak) if (s.gedung.isNotEmpty()) sorot(didatangi, s.candi.x, s.candi.y, JARI_KENAL, 1 shl s.nomor)
+        for (s in p.pihak) if (s.gedung.isNotEmpty()) sorot(didatangi, s.candi.x, s.candi.y, JARI_KENAL, p.hubungan.kawan[s.nomor])
         hitung()
         catatDidatangi()
     }
@@ -55,7 +55,8 @@ class Kabut internal constructor(private val p: Permainan) {
         jauh = if (!gelap) terang else if (jauh === terang) IntArray(terang.size) else jauh.also { it.fill(0) }
         for (s in p.pihak) {
             if (s.kalah) continue
-            val bit = 1 shl s.nomor
+            // Yang berdamai melihat apa pun yang ia lihat.
+            val bit = p.hubungan.kawan[s.nomor]
             fun lihat(x: Int, y: Int, jari: Int) {
                 sorot(jauh, x, y, jari, bit)
                 if (gelap) sorot(terang, x, y, (jari * MALAM + 0.5f).toInt(), bit)
@@ -63,7 +64,7 @@ class Kabut internal constructor(private val p: Permainan) {
             for (w in s.unit) if (w.nyawa > 0 && !w.tidur) lihat(w.x.toInt(), w.y.toInt(), jari(w))
             for (b in s.gedung) if (!b.runtuh) lihat(b.x, b.y, jari(b))
         }
-        for (k in p.kampung) if (k.pemegang >= 0) sorot(terang, k.x.toInt(), k.y.toInt(), JARI_KAMPUNG, 1 shl k.pemegang)
+        for (k in p.kampung) if (k.pemegang >= 0) sorot(terang, k.x.toInt(), k.y.toInt(), JARI_KAMPUNG, p.hubungan.kawan[k.pemegang])
     }
 
     private fun catatDidatangi() { for (i in terang.indices) if (terang[i] != 0) didatangi[i] = didatangi[i] or terang[i] }
@@ -94,19 +95,19 @@ class Kabut internal constructor(private val p: Permainan) {
             return
         }
         w.tampakOleh = if (w.ketahuan > 0f) SEMUA else penglihat(w)
-        w.tersorot = if (w.tampakOleh and (1 shl w.pihak).inv() == 0) 0f else w.tersorot + SELANG
+        w.tersorot = if (w.tampakOleh and p.hubungan.kawan[w.pihak].inv() == 0) 0f else w.tersorot + SELANG
         w.dikenal = w.dikenal or w.tampakOleh
     }
 
     /** Kerajaan mana saja yang memergoki [w] yang berjalan tanpa obor. */
     private fun penglihat(w: Warga): Int {
-        var hasil = 1 shl w.pihak
+        var hasil = p.hubungan.kawan[w.pihak]
         p.sekitar(w.x, w.y, JARAK_PERGOK) { o ->
-            if (o.nyawa > 0 && !o.tidur && hypot(o.x - w.x, o.y - w.y) <= JARAK_PERGOK) hasil = hasil or (1 shl o.pihak)
+            if (o.nyawa > 0 && !o.tidur && hypot(o.x - w.x, o.y - w.y) <= JARAK_PERGOK) hasil = hasil or p.hubungan.kawan[o.pihak]
         }
         for (s in p.pihak) {
-            val bit = 1 shl s.nomor
-            if (hasil and bit != 0 || s.kalah) continue
+            val bit = p.hubungan.kawan[s.nomor]
+            if (hasil and bit == bit || s.kalah) continue
             if (p.kota.oborMilik(s).any { it.nyala && hypot(it.x - w.x, it.y - w.y) <= CAHAYA_OBOR } ||
                 s.gedung.any { it.jenis == JenisBangunan.MENARA && it.selesai && !it.runtuh && hypot(it.x + 0.5f - w.x, it.y + 0.5f - w.y) <= CAHAYA_MENARA }
             ) hasil = hasil or bit

@@ -83,18 +83,33 @@ class LayarPersiapan(
         val kotak = kartuKerajaan(dilihat)
         rincian.addView(kotak)
         val lawan = p.kode in pilihan.lawan
+        if (p.kode == pilihan.saya || lawan) kotak.addView(barisTim(p.kode))
         if (p.kode == pilihan.saya) {
             kotak.addView(alat.teks("Kerajaan ini kamu mainkan. Ketuk kerajaan lain di peta untuk memilihnya.", 12.5f, Gaya.EMAS).apply {
                 setPadding(0, px(8), 0, 0)
             })
-        } else alat.deret(kotak, listOf("Mainkan kerajaan ini", if (lawan) "Keluarkan dari lawan" else "Jadikan lawan"), nyala = 0) {
+        } else alat.deret(kotak, listOf("Mainkan kerajaan ini", if (lawan) "Keluarkan" else "Ikutkan sebagai bot"), nyala = 0) {
             ubah { if (it == 0) pilihan.mainkan(p.kode) else if (lawan) pilihan.buangLawan(p.kode) else pilihan.tambahLawan(p.kode) }
         }
     }
 
+    private fun pilihTim(kode: String) = RupaTim.pilih(layar, DaftarKerajaan.nama(kode), pilihan.tim(kode)) { ubah { pilihan.aturTim(kode, it) } }
+
+    private fun barisTim(kode: String) = LinearLayout(layar).apply {
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(0, px(4), 0, 0)
+        val hubungan = when {
+            kode == pilihan.saya -> "Timmu"
+            kode in pilihan.musuh -> "Bermusuhan denganmu"
+            else -> "Setim denganmu"
+        }
+        addView(alat.teks(hubungan, 13.5f, Gaya.EMAS), LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        RupaTim.tombol(alat, this, DaftarKerajaan.nama(kode), pilihan.tim(kode), 84) { pilihTim(kode) }
+    }
+
     private fun isiCepat() {
         cepat.removeAllViews()
-        alat.bagian("Pilih lawan sekaligus", cepat)
+        alat.bagian("Pilih kerajaan sekaligus", cepat)
         alat.deret(cepat, listOf("Sepulau", "Semua kerajaan", "Tanpa lawan")) {
             ubah {
                 when (it) {
@@ -105,14 +120,25 @@ class LayarPersiapan(
             }
         }
         if (pilihan.lawan.isEmpty()) return
-        alat.bagian("Tingkat semua lawan", cepat)
+        alat.bagian("Tingkat semua bot", cepat)
         val tingkat = Kesulitan.values()
         val sama = pilihan.lawan.values.toSet().singleOrNull()
         alat.deret(cepat, tingkat.map { it.nama }, nyala = tingkat.indexOf(sama), ukuran = 12f) { ubah { pilihan.aturSemuaTingkat(tingkat[it]) } }
         cepat.addView(alat.teks(
-            if (sama == null) "Tingkat tiap lawan berbeda, lihat di daftar."
+            if (sama == null) "Tingkat tiap bot berbeda, lihat di daftar."
             else "Serangan pertama paling cepat setelah ${(sama.seranganPertama / 60).toInt()} menit.", 12f, Gaya.REDUP,
         ).apply { setPadding(0, px(5), 0, 0) })
+        alat.bagian("Tim", cepat)
+        alat.deret(cepat, listOf("Semua netral", "Dua tim", "Semua melawanku"), ukuran = 12f) {
+            ubah {
+                when (it) {
+                    0 -> pilihan.semuaNetral()
+                    1 -> pilihan.duaTim()
+                    else -> pilihan.lawanBersatu()
+                }
+            }
+        }
+        cepat.addView(alat.teks("${RupaTim.ARTI} Ketuk tim di daftar untuk mengganti satu kerajaan.", 12f, Gaya.REDUP).apply { setPadding(0, px(5), 0, 0) })
     }
 
     /** Siapa saja yang bermain. Ketuk namanya untuk melihat, ketuk tingkatnya untuk mengganti. */
@@ -126,7 +152,7 @@ class LayarPersiapan(
         }
         daftar.addView(alat.teks(
             if (pilihan.lawan.isEmpty()) Panduan.SARAN_PEMULA
-            else "Lawan dimainkan komputer (bot). Ketuk tingkatnya untuk mengganti. ${Panduan.SARAN_PEMULA}", 12f, Gaya.REDUP,
+            else "Yang lain dimainkan komputer (bot). Ketuk tim atau tingkatnya untuk mengganti. ${Panduan.SARAN_PEMULA}", 12f, Gaya.REDUP,
         ).apply { setPadding(0, px(8), 0, 0) })
     }
 
@@ -134,16 +160,15 @@ class LayarPersiapan(
         val p = DaftarKerajaan.dari(kode)!!
         val b = LinearLayout(layar).apply { gravity = Gravity.CENTER_VERTICAL }
         b.addView(titik(kode))
-        b.addView(
-            alat.teks(p.nama, 15f, if (utama) Gaya.EMAS else Gaya.TEKS).apply {
-                if (kode == dilihat) typeface = Typeface.DEFAULT_BOLD
-                gravity = Gravity.CENTER_VERTICAL
-                minHeight = px(42)
-                setOnClickListener { lihat(kode) }
-            },
-            LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f),
-        )
-        b.addView(alat.teks(p.pulau, 12f, Gaya.REDUP).apply { setPadding(0, 0, px(10), 0) })
+        val nama = wadah().apply {
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = px(44)
+            setOnClickListener { lihat(kode) }
+        }
+        nama.addView(alat.teks(p.nama, 15f, if (utama) Gaya.EMAS else Gaya.TEKS).apply { if (kode == dilihat) typeface = Typeface.DEFAULT_BOLD })
+        nama.addView(alat.teks(p.pulau, 11.5f, Gaya.REDUP))
+        b.addView(nama, LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        if (pilihan.lawan.isNotEmpty()) RupaTim.tombol(alat, b, p.nama, pilihan.tim(kode)) { pilihTim(kode) }
         fun kecil(t: TextView, lebar: Int) = LayoutParams(px(lebar), px(36)).also {
             it.marginStart = px(6)
             t.layoutParams = it
@@ -151,9 +176,13 @@ class LayarPersiapan(
             t.textSize = 12f
         }
         if (ganti != null) {
-            kecil(alat.tombol(keterangan, wadah = b) { ubah(ganti) }, 96)
+            kecil(alat.tombol(keterangan, wadah = b) { ubah(ganti) }, 88)
             kecil(alat.tombol("✕", wadah = b) { ubah { pilihan.buangLawan(kode) } }.apply { contentDescription = "Keluarkan ${p.nama}" }, 40)
-        } else b.addView(alat.teks(keterangan, 13f, Gaya.EMAS).apply { typeface = Typeface.DEFAULT_BOLD })
+        } else b.addView(
+            alat.teks(keterangan, 13f, Gaya.EMAS).apply { typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER },
+            // Selebar tombol tingkat dan silang di baris lain, supaya tombol timnya sejajar.
+            LayoutParams(px(140), ViewGroup.LayoutParams.WRAP_CONTENT),
+        )
         daftar.addView(b, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = px(2) })
     }
 
@@ -164,8 +193,14 @@ class LayarPersiapan(
             gravity = Gravity.CENTER
             setPadding(0, px(6), 0, 0)
         })
-        val n = pilihan.lawan.size
-        alat.tombol("Mulai: ${DaftarKerajaan.nama(pilihan.saya)}" + if (n > 0) " melawan $n kerajaan" else " tanpa lawan", utama = true, wadah = kaki) {
+        val n = pilihan.musuh.size
+        val sekutu = pilihan.lawan.size - n
+        val susunan = when {
+            n == 0 -> " tanpa lawan"
+            sekutu == 0 -> " melawan $n kerajaan"
+            else -> " dan $sekutu sekutu melawan $n"
+        }
+        alat.tombol("Mulai: ${DaftarKerajaan.nama(pilihan.saya)}$susunan", utama = true, wadah = kaki) {
             mulai(pilihan.susunan())
         }.apply {
             textSize = 16f

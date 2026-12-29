@@ -9,6 +9,7 @@ import id.aon.inti.KameraIso
 import id.aon.inti.Permainan
 import id.aon.inti.kampung
 import id.aon.inti.saudagar
+import id.aon.inti.tim
 
 /**
  * Peta seluruh Nusantara di atas permainan, dengan daftar kerajaan yang ikut bermain. Ketuk tempat di
@@ -128,7 +129,8 @@ class PetaBesar(
             c.drawCircle(r.left + 13 * dp, r.centerY(), 6 * dp, cat)
             cat.color = if (runtuh) Gaya.REDUP else rupa[n].warna
             c.drawCircle(r.left + 13 * dp, r.centerY(), 5 * dp, cat)
-            val ruang = l - 32 * dp
+            val tanda = hud.tandaTim(c, permainan.tim(n), r.right - 6 * dp, r.centerY())
+            val ruang = l - 32 * dp - if (tanda > 0f) tanda + 4 * dp else 0f
             val muatDua = t >= 34 * dp
             hud.tulis(
                 c, permainan.kerajaanDari(n).nama, r.left + 25 * dp, r.centerY() + (if (muatDua) -2 else 4) * dp, 12f,

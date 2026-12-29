@@ -37,7 +37,7 @@ internal class JuruTuah(private val permainan: Permainan, private val s: Pihak) 
     /** Tempat yang mengenai paling banyak pasukan lawan yang dilihatnya. */
     private fun gerombolan(tuah: Tuah): Pair<Float, Float>? {
         val lawan = ArrayList<Warga>()
-        for (o in permainan.pihak) if (o !== s && !o.kalah) for (w in o.unit) {
+        for (o in permainan.pihak) if (permainan.bermusuhan(o.nomor, s.nomor) && !o.kalah) for (w in o.unit) {
             if (w.tempur && w.nyawa > 0 && !w.tidur && !w.tersembunyi(s.nomor) && permainan.tampak(w, s.nomor) && !(tuah.jenis == JenisTuah.AMUK && w.jenis.laut)) lawan.add(w)
         }
         if (lawan.size < 2) return null
@@ -89,7 +89,7 @@ internal class JuruTuah(private val permainan: Permainan, private val s: Pihak) 
     /** Tuah lawan yang baru diaba-abakan di dekat pasukannya dijauhi, kecuali kutukan yang menimpa kotanya sendiri. */
     private fun menyingkir() {
         for (t in permainan.tuahAktif) {
-            if (t.pihak == s.nomor || !t.jenis.merugikanLawan || t.disadari and (1 shl s.nomor) != 0) continue
+            if (!permainan.bermusuhan(t.pihak, s.nomor) || !t.jenis.merugikanLawan || t.disadari and (1 shl s.nomor) != 0) continue
             t.disadari = t.disadari or (1 shl s.nomor)
             if (t.jenis == JenisTuah.KUTUKAN && s.gedung.any { !it.runtuh && t.mencakup(it.x + 0.5f, it.y + 0.5f) }) continue
             val kena = s.unit.filter { it.tempur && it.nyawa > 0 && !it.tidur && !(t.jenis == JenisTuah.AMUK && it.jenis.laut) && t.mencakup(it.x, it.y, 1f) }

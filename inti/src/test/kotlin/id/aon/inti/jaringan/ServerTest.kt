@@ -114,7 +114,9 @@ class ServerTest {
         a.sambungan.pilihKerajaan("kutai")
         a.sambungan.aturSlot(2)
         a.sambungan.aturPilihan(Pilihan.KABUT, false)
-        tunggu(a, apa = "susunan baru") { a.ruang?.kursiku?.kerajaan == "kutai" && a.ruang?.slot == 2 && a.ruang?.aturan?.kabut == false }
+        a.sambungan.aturTim(emptyMap(), mapOf("kutai" to 2, "bali" to 8))
+        a.sambungan.aturTim(mapOf("kutai" to 2, "bali" to 8), mapOf("kutai" to 1))
+        tunggu(a, apa = "susunan baru") { a.ruang?.tim == mapOf("kutai" to 1, "bali" to 8) && a.ruang?.kursiku?.kerajaan == "kutai" && a.ruang?.slot == 2 && a.ruang?.aturan?.kabut == false }
         assertEquals(listOf("melayu", "kutai", "bali"), a.ruang!!.kursi.map { it.kerajaan })
         b.sambungan.masuk(a.ruang!!.kode.lowercase(), penonton = false)
         b.sambungan.pilihKerajaan("melayu")
@@ -123,6 +125,7 @@ class ServerTest {
         a.sambungan.mulaiMain()
         tunggu(a, b, apa = "mulai") { b.main.n > 3 }
         assertEquals(false, b.main.mulai!!.aturan.kabut)
+        assertEquals(mapOf("kutai" to 1, "bali" to 8), b.main.mulai!!.tim)
         b.dunia.keadaan++
         tunggu(a, b, apa = "selisih ditemukan") { b.riwayat.any { it is Pesan.Selisih } }
         tunggu(a, b, apa = "dimuat ulang") { b.riwayat.any { it is Pesan.Potret } && b.main.n >= 60 && a.main.n >= 60 }
