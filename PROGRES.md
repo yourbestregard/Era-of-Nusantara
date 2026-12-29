@@ -30,7 +30,7 @@ Yang ditemukan:
 
 - [x] Skrip cadangan (git, rilis dan APK, PR, pengaturan) dan pemeriksanya, dicoba: 67 ref dan 24 berkas rilis cocok
 - [x] Pemilik memilih **tombol Leave fork network** (19:07), sesudah diberi tahu bahwa PR, komentar, dan bintang hilang permanen
-- [ ] Cadangan akhir, sesudah semua fitur itu di `main`
+- [x] Cadangan akhir dibuat sesudah PR #24 sampai #28 di `main` (build 316), langsung sesudah commit catatan ini. **Sejak ini jangan mendorong apa pun ke `main` sampai pemeriksaan di bawah selesai**
 - [ ] Dilepas (oleh pemilik atau GitHub Support)
 - [ ] Diperiksa: `fork: false`, cabang, tag, rilis, nomor build, Actions, situs, tombol pembaruan, alihan alamat lama; yang hilang dipasang lagi
 - [ ] `AGENTS.md` diperbarui (tidak lagi berupa fork)
