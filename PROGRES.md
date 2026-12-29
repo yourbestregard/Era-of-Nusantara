@@ -40,7 +40,7 @@ Rancangan:
 - [x] APK dirakit di PR #17 (84 MB), 454 uji lulus. Pemilik memilih menunggu unit baru (tahap 27) dan editor peta (tahap 28), lalu ketiganya terbit bersama (2026-12-28 19:00)
 - [ ] Dicoba di HP
 
-## Dikerjakan: tahap 27, telik sandi, anjing penjaga, dukun, dan tabib (permintaan pemilik 2026-12-28 18:14)
+## Selesai, menunggu dicoba di HP: tahap 27, telik sandi, anjing penjaga, dukun, dan tabib (permintaan pemilik 2026-12-28 18:14)
 **Cabang:** `claude/project-thread-livhfg`, PR #18, dari `main` sesudah PR #15 dan **sudah berisi cabang tim dan perdamaian (PR #17)**. Urutan menggabungkan: PR #17, PR #18, lalu editor peta (tahap 28), supaya ketiganya terbit bersama. Simpanan versi 15.
 
 - [x] 27a `inti/`: aturan telik sandi (menyamar, menyusup), anjing penjaga (mencium, menerkam, paling banyak 5), dukun (merapal, mengendalikan satu orang), penangkalnya, simpanan, uji
@@ -53,7 +53,7 @@ Rancangan:
   - berdiri beberapa detik di dekat orang sendiri yang dikendalikan dukun membebaskannya
   - bot melatih dan memakainya; angkanya diseimbangkan lewat simulasi supaya dukun tetap berguna
   - gambar, tampilan, panduan, README, situs, catatan rilis; dipotret lewat Robolectric, portrait dan landscape; 508 uji lulus
-- [x] APK dirakit lagi di PR #18, bersama tahap 29 dan tabib (2026-12-29). Menunggu editor peta (tahap 28), lalu semuanya terbit bersama
+- [x] Digabung ke `main` lewat PR #18 (2026-12-29 12:25), bersama tahap 28 dan 29; terbit sebagai build 288
 - [ ] Dicoba di HP
 
 ## Tahap 30: gaya Lontar (dipilih pemilik 2026-12-28 18:45)
