@@ -1,6 +1,8 @@
 YANG BARU
 
 29 Desember 2026
+- Cheat di Pengaturan diperbarui, hanya untuk main sendiri. Baru: bangun instan, latih instan, zaman dan tempaan instan, batas penduduk 200, buka seluruh peta, kebal, tuah selalu siap, dan tombol untuk memulihkan semua pasukan dan bangunan. Kata sandinya berganti, dan tombol "Tambah unit" dihapus.
+- Musik dihapus dari game, beserta pilihannya di Pengaturan. Suara lain tetap ada. Tanda kejadian yang dulu dimainkan dengan alat musik kini memakai kentongan, sorak warga, angin, dan air; musim kemarau ditandai derik tonggeret.
 - Tombol Peta kini cukup ditekan sekali. Petanya tetap terbuka sampai kamu menekan Tutup, atau mengetuk tempat atau nama kerajaan untuk melihat ke sana. Sebelumnya tombol itu harus ditahan.
 - Semua orang dan hewan kini digambar tanpa wajah: tanpa mata, hidung, dan mulut. Pakaian, tutup kepala, dan senjatanya tetap, jadi tiap pasukan masih mudah dikenali. Tanda telik sandi berganti dari topeng menjadi tudung.
 - Penting: Kedatuan kini aplikasi baru yang terpasang di samping yang lama, bukan menimpanya. Permainan tersimpan, pengaturan, dan peta buatanmu tidak ikut pindah. Peta yang sudah dikirim ke komunitas hanya bisa diperbarui dan dihapus dari aplikasi lama, jadi kirim dan bereskan petamu di sana dulu. Sesudah itu hapus aplikasi lama, lalu pasang yang baru.

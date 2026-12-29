@@ -39,7 +39,7 @@ internal class Keadaan(private val p: Permainan) {
         for (a in p.terbang) { catat(a.penyerang); catat(a.sasaran); catat(a.gedung); catat(a.menara) }
 
         for (s in p.pihak) {
-            k.bulat(s.kendali.ordinal); k.bulat(s.kesulitan.kode); k.benar(s.kalah); k.benar(s.takTerbatas); k.benar(s.bangunGratis)
+            k.bulat(s.kendali.ordinal); k.bulat(s.kesulitan.kode); k.benar(s.kalah); k.bulat(s.cheat)
             for (n in s.stok) k.bulat(n)
             for (n in s.harga) k.pecahan(n)
             k.bulat(s.zaman.ordinal); k.pecahan(s.naik)
@@ -255,7 +255,8 @@ internal class Keadaan(private val p: Permainan) {
             val kendali = Kendali.values()[k.bulat()]
             val kode = k.bulat()
             p.ubahKendali(s.nomor, kendali, Kesulitan.values().firstOrNull { it.kode == kode } ?: Kesulitan.SEDANG)
-            s.kalah = k.benar(); s.takTerbatas = k.benar(); s.bangunGratis = k.benar()
+            s.kalah = k.benar()
+            if (versi >= CHEAT) s.cheat = k.bulat() else { s.takTerbatas = k.benar(); s.bangunGratis = k.benar() }
             for (i in s.stok.indices) s.stok[i] = k.bulat()
             if (versi >= ALUN) for (i in s.harga.indices) s.harga[i] = k.pecahan()
             s.zaman = Zaman.values()[k.bulat()]; s.naik = k.pecahan()
@@ -317,7 +318,7 @@ internal class Keadaan(private val p: Permainan) {
     }
 
     companion object {
-        const val VERSI = 15
+        const val VERSI = 16
         private const val VERSI_TERTUA = 8
         /** Sejak versi ini ada kapal. */
         private const val KAPAL = 10
@@ -331,6 +332,8 @@ internal class Keadaan(private val p: Permainan) {
         const val TIM = 14
         /** Sejak versi ini ada telik sandi, anjing penjaga, dan dukun. */
         private const val SANDI = 15
+        /** Sejak versi ini cheat lebih dari dua. */
+        private const val CHEAT = 16
 
         /** Simpanan [versi] masih bisa dibuka. */
         fun terbaca(versi: Int) = versi in VERSI_TERTUA..VERSI

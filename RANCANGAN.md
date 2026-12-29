@@ -146,7 +146,7 @@ Nama kampung diambil dari bandar, negeri, dan daerah yang dikenal dalam sejarah 
 - **Cukai selat.** Sriwijaya menjadi besar karena menguasai Selat Malaka dan Selat Sunda serta memungut cukai dari kapal yang lewat. Di game, 29 selat yang dikenal namanya dilewati enam jalur dagang; 22 kapal saudagar asing (jung Cina dan dhow Teluk Persia) hilir mudik di sana. Dermaga di dalam 20 petak dari tengah selat memungut 20 emas dari tiap saudagar dan 8 emas dari kapal kerajaan lain, sekitar 20 emas tiap menit. Jalurnya, banyaknya kapal, dan besar cukainya rekaan.
 - **Padewakang** (Gowa): kapal layar Makassar dan Bugis sebelum pinisi, yang berlayar sampai ke pantai utara Australia mencari teripang. Di game ia kapal dagang yang membawa 50% lebih banyak dan cetbangnya menembak sambil berlayar. Meriam di sisinya tercatat dipakai melawan perompak; angkanya rekaan.
 - **Pagar komputer.** Sejak tingkat Sedang komputer memagari inti kotanya beberapa petak sekali, dengan gerbang di jalan dan tiap 11 petak; sejak Sulit pagarnya diganti benteng bata di Zaman Kedatuan.
-- **Ditunda atas permintaan pemilik:** musik khas tiap kerajaan.
+- ~~Musik khas tiap kerajaan~~: dibatalkan 2026-12-29, game ini tanpa musik (prinsip pemilik).
 
 ## Tahap 26: tuah candi (dipilih pemilik 2026-12-28)
 ★ **Tuah candi** meniru senjata pamungkas RA2: terbuka di Kemaharajaan, terisi dalam 6 menit, dan **hitung mundurnya terlihat semua pemain**. Pemain memilih tempatnya di peta; sesudah dilepas ada aba-aba 4 detik supaya yang di sana sempat menyingkir. Bisa dimatikan sebelum bermain (bawaannya menyala).
@@ -207,7 +207,7 @@ Diilhami mata-mata, anjing, dan Yuri di Red Alert 2, dengan nama dan aturan send
 ## Ditunda atas permintaan pemilik (2026-12-28)
 - **Pusaka** (relik AoE II): tiga pusaka di reruntuhan candi. Dibawa ke candi sendiri, menghasilkan emas; memegang ketiganya selama 5 menit berarti menang.
 - ★ **Sumpah setia** (pengganti biksu yang mengubah kubu): dari Prasasti Telaga Batu, tempat air sumpah dialirkan di atas batu lalu diminum. Prajurit lawan yang hampir gugur di dekat biksu bisa menyerah dan bersumpah setia, bukan berpindah kubu begitu saja.
-- Musik khas tiap kerajaan, dan bangunan keajaiban (Mahligai Agung).
+- Bangunan keajaiban (Mahligai Agung). Musik khas tiap kerajaan dibatalkan 2026-12-29: game ini tanpa musik.
 
 ## Sengaja tidak diambil
 - ~~Main bersama lewat internet~~: diminta pemilik 2026-12-27, dikerjakan di cabang `claude/project-thread-x0rmj8`.

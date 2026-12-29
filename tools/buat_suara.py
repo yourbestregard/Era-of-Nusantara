@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Merakit suara game dari rekaman asli berlisensi bebas (lihat ASET.md).
 
+Game ini sengaja tanpa musik (prinsip pemilik, lihat AGENTS.md): tidak ada lagu, dan tanda bunyi tidak memakai
+melodi, gong, atau alat musik. Yang boleh: ketukan kayu dan kentongan, suara orang dan hewan, alam, benda, dan senjata.
+
 Rekaman mentah tidak disimpan di repositori. Ambil dulu ke satu folder:
   git clone --depth 1 https://github.com/sgossner/VCSL vcsl
   git clone --depth 1 https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds cc0
@@ -8,7 +11,7 @@ Rekaman mentah tidak disimpan di repositori. Ambil dulu ke satu folder:
   git clone --depth 1 https://github.com/karolpiczak/ESC-50 esc   (hanya klip berlisensi CC0)
 lalu, dari akar repositori (perlu numpy dan ffmpeg):
   python3 tools/buat_suara.py FOLDER
-Bunyi panah, kentongan, laut, uang, rimba, tuah, dan sandi dibuat sendiri tanpa rekaman: python3 tools/buat_suara.py panah (atau kentongan, laut, uang, rimba, tuah, sandi)
+Bunyi panah, kentongan, laut, uang, rimba, tuah, sandi, dan tanda kejadian dibuat sendiri tanpa rekaman: python3 tools/buat_suara.py panah (atau kentongan, laut, uang, rimba, tuah, sandi, tanda)
 """
 import functools, glob, os, subprocess, sys
 import numpy as np
@@ -73,11 +76,29 @@ def impak(nama, i):
 def kayu_logam(nama):
     return baca(f'{CC0}100-CC0-wood-metal-SFX/{nama}.ogg')
 
-def pukulan_rebana(jenis):
-    return baca(f'{VCSL}Membranophones/Struck Membranophones/Frame Drum/{jenis}_Sum.wav')
+# ---------- pembentuk bunyi ----------
+def saring(s, *bentuk):
+    """Jumlah beberapa pita: (frekuensi tengah, lebar dalam oktaf, kuat)."""
+    f = np.maximum(np.fft.rfftfreq(len(s), 1 / R), 1)
+    return np.fft.irfft(np.fft.rfft(s) * sum(k * np.exp(-(np.log2(f / c) / lebar) ** 2) for c, lebar, k in bentuk), len(s))
 
-def marwas(n, keras=2):
-    return baca(f'{VCSL}Membranophones/Struck Membranophones/Darbuka/Darbuka_{n}_hit_vl{keras}_rr1.wav')
+
+def halus(titik, n):
+    """Garis patah melalui [(letak 0..1, nilai)] sepanjang n."""
+    return np.interp(np.arange(n) / n, *zip(*titik))
+
+
+def ketuk_kayu(acak, nada, keras=1.0, detik=0.3, redam=1.0):
+    """Tabung kayu bercelah dipukul. Nada rongga, lalu dinding kayunya yang cepat padam; makin besar [redam], makin pendek."""
+    t = np.arange(int(R * detik)) / R
+    s = np.zeros(len(t))
+    for kali, kuat, padam in ((1, 1, 19), (1.52, 0.5, 30), (2.74, 0.34, 46), (4.1, 0.2, 70), (6.3, 0.1, 110)):
+        f = nada * kali * acak.uniform(0.994, 1.006)
+        s += kuat * np.sin(2 * np.pi * f * t * (1 + 0.012 * np.exp(-t * 60))) * np.exp(-t * padam * redam)
+    sentuh = np.convolve(acak.normal(0, 1, len(t)), np.ones(5) / 5, 'same') * np.exp(-t * 420)
+    s = s + 0.9 * sentuh / np.abs(sentuh).max()
+    s[:24] *= np.linspace(0, 1, 24)
+    return s / np.abs(s).max() * keras
 
 
 # ---------- efek ----------
@@ -109,6 +130,9 @@ def efek():
         simpan(f'roboh_{i}', potong(campur([(0, baca(f'{CC0}75-cc0-breaking-falling-hit-sfx/bfh1_wood_breaking_0{i + 1}.ogg'), 0.9),
                                             (0.15, baca(f'{CC0}75-cc0-breaking-falling-hit-sfx/bfh1_rock_breaking_0{i + 1}.ogg'), 1.0),
                                             (0.45, baca(f'{CC0}75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_0{i + 1}.ogg'), 0.7)]), 2.2, 0.6))
+    # Kota diserang di rumpun Melayu: kentongan kayu dipukul makin rapat.
+    kentong = baca(f'{VCSL}Idiophones/Struck Idiophones/Slit Drum/LogDrumHi_MedM_v3_rr1_Sum.wav')
+    simpan('diserang_melayu_0', potong(campur([(w, potong(kentong, 0.5, 0.12), 1.0) for w in (0, 0.32, 0.6, 0.84, 1.04, 1.22, 1.38, 1.54, 1.7)]), 2.3, 0.4), 0.95)
     simpan('pilih_0', potong(baca(f'{VCSL}Idiophones/Struck Idiophones/Woodblock/wood_click_mp.wav'), 0.15), 0.4)
 
 
@@ -139,17 +163,7 @@ def kentongan():
     Titir (beruntun, makin rapat) = berlindung; tiga ketukan jarang = aman.
     """
     acak = np.random.default_rng(60)
-    def ketuk(nada, keras):
-        t = np.arange(int(R * 0.3)) / R
-        s = np.zeros(len(t))
-        # Ragam getar tabung bercelah: nada rongga, lalu dinding bambunya yang cepat padam.
-        for kali, kuat, padam in ((1, 1, 19), (1.52, 0.5, 30), (2.74, 0.34, 46), (4.1, 0.2, 70), (6.3, 0.1, 110)):
-            f = nada * kali * acak.uniform(0.994, 1.006)
-            s += kuat * np.sin(2 * np.pi * f * t * (1 + 0.012 * np.exp(-t * 60))) * np.exp(-t * padam)
-        sentuh = np.convolve(acak.normal(0, 1, len(t)), np.ones(5) / 5, 'same') * np.exp(-t * 420)
-        s = s + 0.9 * sentuh / np.abs(sentuh).max()
-        s[:24] *= np.linspace(0, 1, 24)
-        return s / np.abs(s).max() * keras
+    ketuk = functools.partial(ketuk_kayu, acak)
     titir, mulai, jeda = [], 0.0, 0.2
     for i in range(13):
         titir.append((mulai, ketuk(392 if i % 2 else 430, acak.uniform(0.8, 1.0)), 0.55 + 0.035 * i))
@@ -232,13 +246,6 @@ def uang():
 def rimba():
     """Auman harimau, guntur penanda musim hujan, dan hujan yang diputar berulang; tanpa rekaman."""
     acak = np.random.default_rng(110)
-    def saring(s, *bentuk):
-        """Jumlah beberapa pita: (frekuensi tengah, lebar dalam oktaf, kuat)."""
-        f = np.maximum(np.fft.rfftfreq(len(s), 1 / R), 1)
-        w = sum(k * np.exp(-(np.log2(f / c) / lebar) ** 2) for c, lebar, k in bentuk)
-        return np.fft.irfft(np.fft.rfft(s) * w, len(s))
-    def halus(titik, n):
-        return np.interp(np.arange(n) / n, *zip(*titik))
     for i, (detik, dasar) in enumerate(((2.1, 82), (1.7, 94))):
         n = int(R * detik)
         # Pita suara: denyut kasar yang naik lalu turun, parau karena getarnya tidak rata.
@@ -278,32 +285,30 @@ def rimba():
 
 
 def tuah():
-    """Tuah candi: gong dan gamelan saat siap dan saat dilepas, lalu satu bunyi untuk tiap jenis tuah; tanpa rekaman."""
+    """Tuah candi: angin dan gemuruh saat siap dan saat dilepas, lalu satu bunyi untuk tiap jenis tuah; tanpa rekaman."""
     acak = np.random.default_rng(260)
-    def saring(s, *bentuk):
-        """Jumlah beberapa pita: (frekuensi tengah, lebar dalam oktaf, kuat)."""
-        f = np.maximum(np.fft.rfftfreq(len(s), 1 / R), 1)
-        return np.fft.irfft(np.fft.rfft(s) * sum(k * np.exp(-(np.log2(f / c) / lebar) ** 2) for c, lebar, k in bentuk), len(s))
-    def halus(titik, n):
-        return np.interp(np.arange(n) / n, *zip(*titik))
     def derau(detik): return acak.normal(0, 1, int(R * detik))
     def getar(nada, detik, isi, mulai=0.004):
         """Logam dipukul: isi = (kelipatan nada, kuat, cepat padam)."""
         t = np.arange(int(R * detik)) / R
         s = sum(k * np.sin(2 * np.pi * nada * kali * t + acak.uniform(0, 6)) * np.exp(-t * padam) for kali, k, padam in isi)
         return s * np.clip(t / mulai, 0, 1) / sum(k for _, k, _ in isi)
-    def gong(nada, detik):
-        # Dua getar yang nyaris sama nadanya menghasilkan ombak khas gong besar.
-        return getar(nada, detik, ((1, 1, 0.9), (1.013, 0.8, 0.9), (2.02, 0.5, 1.6), (2.74, 0.35, 2.6), (3.9, 0.2, 4), (5.4, 0.12, 7)), 0.012)
-    def bilah(nada, detik=1.6):
-        return getar(nada, detik, ((1, 1, 2.6), (1.006, 0.6, 2.6), (2.76, 0.32, 6), (5.4, 0.14, 13)))
-    slendro = [262 * 2 ** (i / 5) for i in range(11)]
+    def dentam(detik, reda):
+        """Batu besar jatuh ke tanah: gemuruh tanpa nada. Pita tengahnya cukup kuat karena pengeras suara HP lemah di nada rendah."""
+        t = np.arange(int(R * detik)) / R
+        s = saring(derau(detik), (62, 0.6, 0.7), (170, 0.8, 1.0), (480, 0.9, 0.6), (1500, 0.8, 0.15)) * np.exp(-t * reda) * np.clip(t / 0.008, 0, 1)
+        return s / np.abs(s).max()
 
-    simpan('tuah_siap_0', potong(campur([(0, gong(98, 3.4), 0.9)] + [(0.18 + 0.13 * i, bilah(slendro[n]), 0.42) for i, n in enumerate((0, 2, 3, 5, 7, 8, 10))]), 3.4, 1.4), 0.75)
+    # Siap: angin berputar mendekat lalu pintu batu candi bergeser dan terkunci.
+    n = int(R * 3.2)
+    angin = sum(saring(derau(3.2), (c, 0.35, 1)) * halus([(k / 8, acak.uniform(0.4, 1)) for k in range(9)], n) for c in (330, 620, 1150)) * halus(((0, 0), (0.55, 1), (0.68, 0.35), (1, 0)), n)
+    geseran = saring(derau(3.2), (190, 0.9, 1), (900, 0.8, 0.3)) * (0.5 + 0.5 * (np.cumsum(halus(((0, 16), (1, 26)), n)) / R % 1 < 0.45)) * halus(((0, 0), (0.12, 0), (0.25, 1), (0.6, 0.9), (0.66, 0), (1, 0)), n)
+    simpan('tuah_siap_0', potong(np.tanh(1.3 * campur([(0, angin / np.abs(angin).max(), 0.6), (0, geseran / np.abs(geseran).max(), 0.5), (2.1, dentam(1.1, 5), 1.0)])), 3.2, 0.7), 0.75)
 
+    # Dilepas: dua dentam berat dan desir yang menyapu medan.
     n = int(R * 3.6)
     desir = saring(derau(3.6), (420, 1.2, 1), (2400, 0.8, 0.3)) * halus(((0, 0), (0.3, 1), (0.42, 0.25), (1, 0)), n)
-    simpan('tuah_dilepas_0', potong(np.tanh(1.4 * campur([(0, gong(65, 3.6), 1.1), (0.9, gong(58, 2.7), 0.8), (0, desir / np.abs(desir).max(), 0.35)])), 3.6, 1.5), 0.9)
+    simpan('tuah_dilepas_0', potong(np.tanh(1.8 * campur([(0, dentam(3.4, 1.9), 1.0), (0.9, dentam(2.6, 2.2), 0.9), (0, desir / np.abs(desir).max(), 0.5)])), 3.6, 1.5), 0.9)
 
     # Kutukan: dengung sumbang dan bisikan yang datang silih berganti.
     n = int(R * 3.8); t = np.arange(n) / R
@@ -322,16 +327,26 @@ def tuah():
     lengking = saring(np.tanh(3 * np.sin(2 * np.pi * fase) + 0.8 * np.sin(4 * np.pi * fase)) + 0.35 * derau(1.5), (900, 0.6, 1), (2100, 0.6, 0.9), (3600, 0.5, 0.5)) * halus(((0, 0), (0.08, 1), (0.7, 0.9), (1, 0)), n)
     simpan('tuah_amuk_0', potong(np.tanh(1.3 * campur(derap + [(0.35, lengking / np.abs(lengking).max(), 0.6)])), 3.2, 0.7), 0.9)
 
-    # Perisai: dentang logam besar yang berkilau.
-    kilau = [(0.12 + 0.07 * i, getar(1500 * 1.12 ** i, 1.2, ((1, 1, 6), (2.7, 0.3, 12))), 0.16) for i in range(7)]
-    simpan('tuah_perisai_0', potong(campur([(0, getar(196, 2.8, ((1, 1, 1.8), (1.5, 0.6, 2.2), (2.41, 0.6, 3), (3.8, 0.4, 5), (6.1, 0.25, 9))), 1.0), (0.02, getar(294, 2.6, ((1, 1, 2), (2.41, 0.5, 4), (4.3, 0.3, 8))), 0.5)] + kilau), 2.8, 1.1), 0.75)
+    # Perisai: deretan perisai besi dan kayu dirapatkan satu per satu, lalu tangkai tombak dihentakkan.
+    def perisai():
+        t = np.arange(int(R * 0.5)) / R
+        besi = getar(acak.uniform(380, 620), 0.5, ((1, 1, 16), (1.47, 0.8, 19), (2.09, 0.7, 24), (3.18, 0.5, 30), (4.63, 0.4, 38)), 0.001)
+        papan = saring(derau(0.5), (240, 0.8, 1), (1900, 1.0, 0.5)) * np.exp(-t * 34)
+        return besi / np.abs(besi).max() * 0.6 + papan / np.abs(papan).max()
+    rapat, w = [], 0.0
+    for i in range(9):
+        rapat.append((w, perisai(), acak.uniform(0.55, 0.85)))
+        w += acak.uniform(0.07, 0.16)
+    simpan('tuah_perisai_0', potong(np.tanh(1.3 * campur(rapat + [(w + 0.12, perisai(), 1.0), (w + 0.12, dentam(1.0, 7), 1.0)])), 2.6, 0.5), 0.75)
 
-    # Pemulihan: genta lembut yang naik di atas gemercik air.
+    # Pemulihan: gemercik air di atas embusan angin lembut.
     air = np.zeros(int(R * 3.4))
-    for _ in range(150):
+    for _ in range(190):
         a, k = acak.integers(0, len(air) - 3000), 3000; u = np.arange(k) / R; f = acak.uniform(700, 2100)
         air[a:a + k] += np.sin(2 * np.pi * (f * u + f * 3 * u * u)) * np.exp(-u * 70) * np.clip(u / 0.004, 0, 1) * acak.uniform(0.2, 1)
-    simpan('tuah_pemulihan_0', potong(campur([(0, air / np.abs(air).max() * halus(((0, 0), (0.15, 1), (0.6, 0.8), (1, 0)), len(air)), 0.3)] + [(0.22 * i, bilah(slendro[n] * 2, 2.0), 0.5) for i, n in enumerate((0, 2, 3, 5, 3, 7))]), 3.4, 1.3), 0.65)
+    embus = saring(derau(3.4), (520, 0.7, 1), (1500, 0.8, 0.35))
+    ayun = halus(((0, 0), (0.15, 1), (0.6, 0.8), (1, 0)), len(air))
+    simpan('tuah_pemulihan_0', potong(campur([(0, air / np.abs(air).max() * ayun, 0.7), (0, embus / np.abs(embus).max() * ayun, 0.4)]), 3.4, 1.3), 0.65)
 
     # Badai: angin menderu dan guntur dekat.
     n = int(R * 4.4); t = np.arange(n) / R
@@ -346,12 +361,6 @@ def tuah():
 def sandi():
     """Gonggongan anjing, telik sandi menyusup dan terbongkar, serta mantra dukun dan lepasnya; tanpa rekaman."""
     acak = np.random.default_rng(270)
-    def saring(s, *bentuk):
-        """Jumlah beberapa pita: (frekuensi tengah, lebar dalam oktaf, kuat)."""
-        f = np.maximum(np.fft.rfftfreq(len(s), 1 / R), 1)
-        return np.fft.irfft(np.fft.rfft(s) * sum(k * np.exp(-(np.log2(f / c) / lebar) ** 2) for c, lebar, k in bentuk), len(s))
-    def halus(titik, n):
-        return np.interp(np.arange(n) / n, *zip(*titik))
     def derau(detik): return acak.normal(0, 1, int(R * detik))
     def salak(dasar, detik):
         """Satu salakan: suara serak yang melonjak lalu jatuh, mulutnya membuka seketika."""
@@ -364,286 +373,105 @@ def sandi():
     simpan('gonggong_0', potong(campur([(0, salak(330, 0.17), 1.0), (0.27, salak(350, 0.16), 0.95), (0.62, salak(310, 0.2), 0.9)]), 0.95, 0.12), 0.8)
     simpan('gonggong_1', potong(campur([(0, salak(300, 0.2), 1.0), (0.38, salak(335, 0.17), 0.9)]), 0.75, 0.12), 0.8)
 
-    def petik(nada, detik, padam=4.0):
-        t = np.arange(int(R * detik)) / R
-        return sum(k * np.sin(2 * np.pi * nada * i * t) * np.exp(-t * padam * (0.6 + 0.4 * i)) for i, k in ((1, 1), (2, 0.5), (3, 0.3), (4.02, 0.16))) * np.clip(t / 0.003, 0, 1)
     def ketuk(nada, detik=0.12):
         t = np.arange(int(R * detik)) / R
         return (np.sin(2 * np.pi * nada * t) + 0.5 * np.sin(2 * np.pi * nada * 2.6 * t)) * np.exp(-t * 42) * np.clip(t / 0.001, 0, 1)
-    # Menyusup: langkah berjingkat, derit pintu, lalu dua petikan rendah yang sumbang.
+    # Menyusup: langkah berjingkat, derit pintu, lalu palang kayunya jatuh pelan.
     langkah = saring(derau(0.09), (260, 0.8, 1), (1400, 0.7, 0.3)) * np.exp(-np.arange(int(R * 0.09)) / R * 55)
     jingkat = [(0.16 * i, langkah / np.abs(langkah).max(), 0.3) for i in range(4)]
     n = int(R * 0.6)
     derit = saring((np.cumsum(halus(((0, 38), (0.5, 70), (1, 46)), n)) / R % 1 < 0.12) * 1.0, (900, 0.4, 1), (2100, 0.4, 0.6)) * halus(((0, 0), (0.2, 1), (1, 0)), n)
-    simpan('susup_0', potong(campur(jingkat + [(0.6, derit / np.abs(derit).max(), 0.35), (1.05, petik(110, 1.5), 0.7), (1.3, petik(116.5, 1.4), 0.6)]), 2.5, 1.0), 0.75)
+    simpan('susup_0', potong(campur(jingkat + [(0.6, derit / np.abs(derit).max(), 0.35), (1.28, ketuk_kayu(acak, 150, detik=0.4, redam=1.4), 0.7), (1.4, ketuk_kayu(acak, 135, detik=0.4, redam=1.6), 0.4)]), 1.8, 0.4), 0.75)
     # Terbongkar: kentongan kecil yang dipukul tergesa-gesa.
     simpan('telik_terbongkar_0', potong(campur([(w, ketuk(640 if i % 2 else 760), 0.9) for i, w in enumerate((0, 0.09, 0.18, 0.27, 0.36, 0.52, 0.61, 0.7, 0.79))]), 1.0, 0.15), 0.8)
-    # Mantra: bisikan berulang di atas dengung, ditutup dering yang naik.
+    def letik(detik, banyak, bentuk):
+        """Bara meletik: letupan sangat pendek tanpa nada, rapatnya mengikuti [bentuk]."""
+        s = np.zeros(int(R * detik))
+        for w in acak.choice(len(s) - 700, banyak, p=(b := halus(bentuk, len(s) - 700)) / b.sum()):
+            s[w:w + 700] += acak.normal(0, 1, 700) * np.exp(-np.arange(700) / acak.uniform(15, 110)) * acak.uniform(0.2, 1)
+        s = saring(s, (2600, 1.0, 1), (6000, 0.7, 0.6))
+        return s / np.abs(s).max()
+    # Mantra: bisikan berulang di atas dengung, ditutup bara yang meletik makin rapat.
     n = int(R * 2.0); t = np.arange(n) / R
-    dengung = sum(np.sin(2 * np.pi * f * t + 1.2 * np.sin(2 * np.pi * g * t)) for f, g in ((98, 5.0), (147, 6.1), (196.5, 4.3)))
+    dengung = sum(np.sin(2 * np.pi * f * t + 1.6 * np.sin(2 * np.pi * g * t)) for f, g in ((92, 5.0), (103, 6.1), (141, 4.3)))
     bisik = saring(derau(2.0), (1500, 0.35, 1), (3000, 0.4, 0.9), (5800, 0.5, 0.3)) * halus([(k / 14, (k % 2) * acak.uniform(0.5, 1)) for k in range(15)], n)
-    dering = [(1.0 + 0.07 * i, petik(520 * 2 ** (i / 5), 0.9, 6), 0.22) for i in range(6)]
-    simpan('sihir_0', potong(campur([(0, np.tanh(dengung / 3 + 0.8 * bisik / np.abs(bisik).max()) * halus(((0, 0), (0.25, 1), (0.7, 0.8), (1, 0)), n), 0.7)] + dering), 2.2, 0.7), 0.75)
-    # Lepas: dering yang sama turun, lalu helaan napas.
+    simpan('sihir_0', potong(campur([(0, np.tanh(dengung / 3 + 0.8 * bisik / np.abs(bisik).max()) * halus(((0, 0), (0.25, 1), (0.7, 0.8), (1, 0)), n), 0.7), (0.7, letik(1.5, 90, ((0, 0.05), (0.6, 1), (1, 0))), 0.5)]), 2.2, 0.7), 0.75)
+    # Lepas: sisa baranya meletik lalu padam, disusul helaan napas.
     n = int(R * 0.8)
     helaan = saring(derau(0.8), (700, 0.7, 1), (1800, 0.6, 0.4)) * halus(((0, 0), (0.2, 1), (1, 0)), n)
-    simpan('sihir_lepas_0', potong(campur([(0.07 * i, petik(1040 / 2 ** (i / 5), 0.9, 6), 0.35) for i in range(6)] + [(0.4, helaan / np.abs(helaan).max(), 0.3)]), 1.5, 0.5), 0.7)
+    simpan('sihir_lepas_0', potong(campur([(0, letik(0.7, 45, ((0, 1), (1, 0.05))), 0.6), (0.4, helaan / np.abs(helaan).max(), 0.6)]), 1.25, 0.4), 0.7)
 
 
-# ---------- musik ----------
-def lingkar(bagian, detik):
-    """Campur ke stereo sepanjang [detik]; gema di ujung dilipat ke awal supaya ulangannya mulus.
-
-    bagian = [(mulai, sinyal, kuat, letak -1..1)]
-    """
+# ---------- tanda kejadian ----------
+def sorak(acak, detik, orang, gelombang):
+    """Orang banyak bersorak. Tiap suara berteriak sendiri-sendiri: tingginya melonjak lalu jatuh dan tidak ada yang selaras,
+    supaya terdengar sebagai keramaian, bukan nyanyian. gelombang = [(mulai, lama, kuat)] tiap teriakan."""
     n = int(R * detik)
-    hasil = np.zeros((n, 2))
-    for mulai, s, kuat, letak in bagian:
-        a = int(R * mulai) % n
-        kiri, kanan = np.cos((letak + 1) * np.pi / 4), np.sin((letak + 1) * np.pi / 4)
-        i = (a + np.arange(len(s))) % n
-        hasil[i, 0] += s * kuat * kiri
-        hasil[i, 1] += s * kuat * kanan
-    # Batasi puncak secara halus supaya keseluruhan terdengar cukup keras.
-    hasil /= np.percentile(np.abs(hasil), 99.7)
-    return np.tanh(hasil * 0.8)
+    a, o = np.zeros(n), np.zeros(n)
+    for _ in range(orang):
+        dasar = acak.choice((acak.uniform(115, 210), acak.uniform(200, 330)), p=(0.7, 0.3))
+        for mulai, lama, kuat in gelombang:
+            m = int(R * lama * acak.uniform(0.75, 1.1)); w = int(R * max(0, mulai + acak.normal(0, 0.07)))
+            m = min(m, n - w)
+            if m < 2000: continue
+            goyah = np.interp(np.arange(m), np.arange(0, m + 900, 900), acak.normal(0, 0.03, len(range(0, m + 900, 900))))
+            nada = dasar * halus(((0, acak.uniform(0.75, 0.95)), (acak.uniform(0.15, 0.35), acak.uniform(1.25, 1.6)), (1, acak.uniform(0.6, 0.85))), m) * (1 + goyah)
+            fase = np.cumsum(nada) / R + acak.uniform()
+            pita = (1 - fase % 1) ** 2 - 0.33 + acak.normal(0, 0.16, m)
+            pita *= halus(((0, 0), (0.08, 1), (0.55, 0.8), (1, 0)), m) * kuat * acak.uniform(0.4, 1)
+            buka = halus(((0, 0), (0.25, 1), (0.7, 0.8), (1, 0.2)), m)
+            a[w:w + m] += pita * buka
+            o[w:w + m] += pita * (1 - buka)
+    s = saring(a, (780, 0.35, 1.0), (1250, 0.3, 0.8), (2700, 0.4, 0.4)) + saring(o, (480, 0.35, 1.0), (860, 0.3, 0.6), (2500, 0.4, 0.2))
+    return s / np.abs(s).max()
 
 
-def midi(nama):
-    """'C4' = 60; '#' dan 'b' dikenali."""
-    dasar = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}[nama[0]]
-    geseran = nama[1:-1].count('#') - nama[1:-1].count('b')
-    return 12 * (int(nama[-1]) + 1) + dasar + geseran
+def tanda():
+    """Tanda kejadian kedua rumpun, tanpa nada: Sriwijaya memakai batang kayu besar, Melayu bambu yang lebih ringan."""
+    for benih, (rumpun, nada, redam) in enumerate((('sriwijaya', 215, 0.75), ('melayu', 400, 1.0))):
+        acak = np.random.default_rng(300 + benih)
+        derau = lambda detik: acak.normal(0, 1, int(R * detik))
+        kayu = lambda keras=1.0: ketuk_kayu(acak, nada * acak.uniform(0.985, 1.015), keras, 0.45, redam)
+        def debap(detik=0.4, reda=16):
+            """Kaki atau benda berat menghantam tanah."""
+            t = np.arange(int(R * detik)) / R
+            s = saring(derau(detik), (95, 0.8, 0.8), (280, 0.8, 0.8), (1200, 1.0, 0.25)) * np.exp(-t * reda) * np.clip(t / 0.004, 0, 1)
+            return s / np.abs(s).max()
+        def tulis(nama, bagian, detik, ekor, puncak):
+            simpan(f'{nama}_{rumpun}_0', potong(campur(bagian), detik, ekor), puncak)
 
-def alat_bernada(pola):
-    """Kumpulan rekaman bernada dari VCSL. Label oktaf berkasnya satu di bawah bunyi aslinya."""
-    daftar = {}
-    for jalur in glob.glob(os.path.join(SUMBER, pola)):
-        label = [p for p in os.path.basename(jalur).split('_') if p[0] in 'ABCDEFG' and p[-1].isdigit()][0]
-        daftar.setdefault(midi(label) + 12, os.path.relpath(jalur, SUMBER))
-    if not daftar:
-        raise SystemExit(f'tidak ada: {pola}')
+        # Bangunan jadi: pasak terakhir dipalu tiga kali, yang penutup paling mantap.
+        tulis('bangunan_selesai', [(0, kayu(), 0.55), (0.24, kayu(), 0.65), (0.56, kayu(), 1.0), (0.56, debap(), 0.7)], 1.2, 0.35, 0.65)
+        # Orang baru siap: dua langkah tegap lalu tangkai tombak dihentakkan.
+        tulis('unit_jadi', [(0, debap(0.25, 26), 0.7), (0.2, debap(0.25, 26), 0.8), (0.42, kayu(), 0.8), (0.42, debap(0.3, 22), 0.6)], 0.9, 0.3, 0.65)
+        # Zaman baru dan perdamaian: orang bersorak dua kali.
+        tulis('zaman', [(0, sorak(acak, 3.6, 34, ((0.1, 1.1, 0.8), (1.35, 2.0, 1.0))), 1.0), (0.05, debap(), 0.5), (1.3, debap(), 0.6)], 3.6, 1.0, 0.8)
+        # Menang: kentongan dipukul beruntun dan sorak panjang bersahutan.
+        beruntun = [(0.02 + i * 0.125 + acak.uniform(-0.012, 0.012), kayu(), 0.32) for i in range(26)]
+        tulis('menang', [(0, sorak(acak, 5.4, 46, ((0.0, 1.5, 0.8), (1.2, 1.7, 0.9), (2.5, 2.7, 1.0))), 1.0)] + beruntun, 5.4, 1.6, 0.9)
+        # Kalah: kentongan duka yang jarang, bangunan runtuh di kejauhan, dan angin.
+        n = int(R * 5.8)
+        angin = sum(saring(derau(5.8), (c, 0.35, 1)) * halus([(k / 9, acak.uniform(0.3, 1)) for k in range(10)], n) for c in (300, 520, 900)) * halus(((0, 0), (0.3, 1), (0.7, 0.8), (1, 0)), n)
+        runtuh = [(0.1 + acak.uniform(0, 1.3), debap(0.7, 7), acak.uniform(0.2, 0.5)) for _ in range(9)]
+        tulis('kalah', [(0, angin / np.abs(angin).max(), 0.4)] + runtuh + [(0.9 + 1.25 * i, kayu(), 0.9 - 0.15 * i) for i in range(4)], 5.8, 1.8, 0.85)
 
-    def bunyi(nada):
-        tuju = midi(nada)
-        dekat = min(daftar, key=lambda m: abs(m - tuju))
-        jalur = daftar[dekat].replace('[', '[[]')
-        return geser(baca(jalur), 2 ** ((tuju - dekat) / 12))
-    return bunyi
+    # Diserang di rumpun Sriwijaya: batang kayu besar dipukul bertubi-tubi (yang Melayu dari rekaman, lihat efek).
+    acak = np.random.default_rng(310)
+    pukulan = [(sum((0.3, 0.26, 0.22, 0.19)[min(j, 3)] for j in range(i)), ketuk_kayu(acak, 230 * acak.uniform(0.98, 1.02), 1.0, 0.4, 0.8), 0.75 + 0.03 * i) for i in range(9)]
+    simpan('diserang_sriwijaya_0', potong(np.tanh(1.4 * campur(pukulan)), 2.2, 0.3), 0.95)
 
-
-def terukur(pola):
-    """Alat bernada yang nadanya diukur dari rekaman, bukan dari label berkas."""
-    rekaman = {}
-    for p in sorted(glob.glob(os.path.join(SUMBER, pola))):
-        d = baca(os.path.relpath(p, SUMBER))
-        y = d[int(R * 0.1):][:32768]; y = y * np.hanning(len(y))
-        m = np.abs(np.fft.rfft(y, 1 << 18)); f = np.fft.rfftfreq(1 << 18, 1 / R)
-        kuat = np.where((m > 0.25 * m.max()) & (f > 60))[0]; i = kuat[0]
-        rekaman[f[i + np.argmax(m[i:i + 120])]] = d
-    def bunyi(n):
-        t = 440 * 2 ** ((midi(n) - 69) / 12)
-        d = min(rekaman, key=lambda f: abs(np.log(f / t)))
-        return geser(rekaman[d], t / d)
-    return bunyi
-
-
-def zapin_melayu():
-    """Irama zapin: petikan (mewakili gambus), suling, rebana, dan marwas; tangga nada bercorak Arab-Melayu."""
-    gambus = alat_bernada(f'{VCSL}Chordophones/Composite Chordophones/Strumstick/Finger/*_vl2_rr*.wav')
-    suling = alat_bernada(f'{VCSL}Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/*.wav')
-    k = 0.3  # detik per seperdelapan (100 ketuk per menit)
-
-    # Tiap bar 8 seperdelapan; None = nada sebelumnya masih terdengar.
-    A = ['D4 . . Eb4 F#4 . G4 .', 'A4 . . . G4 F#4 Eb4 D4', 'G4 . . A4 Bb4 . A4 G4', 'F#4 . G4 F#4 Eb4 . D4 .',
-         'A4 . . Bb4 C5 . Bb4 A4', 'G4 . A4 G4 F#4 . Eb4 .', 'F#4 G4 A4 . G4 F#4 Eb4 F#4', 'D4 . . . D4 . A3 .']
-    B = ['D5 . . . C5 . Bb4 .', 'A4 . Bb4 C5 Bb4 A4 G4 .', 'C5 . . . Bb4 . A4 .', 'G4 . A4 Bb4 A4 . . .',
-         'D5 . C5 D5 Eb5 . D5 C5', 'Bb4 . C5 Bb4 A4 . G4 .', 'F#4 . A4 . G4 F#4 Eb4 .', 'D4 . . . . . . .']
-    bas = ['D3', 'D3', 'G3', 'D3', 'D3', 'G3', 'D3', 'D3']
-    bar = A + B + A
-    total = len(bar) * 8 * k
-    b = []
-    acak = np.random.default_rng(3)
-    for i, isi in enumerate(bar):
-        awal = i * 8 * k
-        nada = [None if n == '.' else n for n in isi.split()]
-        for j, n in enumerate(nada):
-            w = awal + j * k + acak.uniform(-0.008, 0.008)
-            if n:
-                panjang = 1 + next((x for x in range(len(nada) - j - 1) if nada[j + 1 + x]), len(nada) - j - 1)
-                b.append((w, potong(gambus(n), panjang * k + 0.5, 0.45), 0.55, -0.25))
-                if panjang >= 3:  # petikan berulang pada nada panjang, ciri gambus
-                    for x in range(1, panjang * 2 - 2):
-                        b.append((w + x * k / 2 + 0.3 * k, potong(gambus(n), k, 0.2), 0.16, -0.25))
-        # petikan rendah penjaga irama
-        for j in (0, 3, 4):
-            b.append((awal + j * k, potong(gambus(bas[i % 8]), 0.8, 0.4), 0.28, 0.1))
-        # suling mengalun di bagian B dan ulangan A
-        if i >= 8:
-            utama = [n for n in nada if n]
-            b.append((awal, potong(suling(utama[0]), 4 * k + 0.2, 0.3), 0.15, 0.45))
-            if len(utama) > 2:
-                b.append((awal + 4 * k, potong(suling(utama[len(utama) // 2]), 4 * k + 0.2, 0.3), 0.13, 0.45))
-        # rebana (dum) dan marwas bersahutan
-        for j in (0, 4):
-            b.append((awal + j * k, potong(pukulan_rebana('HDrumL_Hit_v3_rr1'), 0.9, 0.4), 0.42, -0.1))
-        for j in (2, 3.5, 6, 7):
-            b.append((awal + j * k, potong(marwas(1), 0.4, 0.2), 0.2, 0.4))
-        b.append((awal + 6 * k, potong(pukulan_rebana('HDrumS_Hit_v2_rr1'), 0.5, 0.3), 0.22, -0.45))
-        if i % 8 == 7:  # isian penutup kalimat
-            for j in (4, 4.5, 5, 6, 6.5, 7, 7.25, 7.5):
-                b.append((awal + j * k, potong(marwas(2), 0.35, 0.2), 0.24, 0.35))
-    simpan('musik_melayu', lingkar(b, total), 0.9)
-
-
-def melayu_sriwijaya():
-    """Irama inang satu keluarga dengan zapin Melayu, ditambah harpa, rebab (psalteri gesek), genta, dan simbal."""
-    gambus = alat_bernada(f'{VCSL}Chordophones/Composite Chordophones/Strumstick/Finger/*_vl2_rr*.wav')
-    suling = alat_bernada(f'{VCSL}Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/*.wav')
-    gong = baca(f'{VCSL}Idiophones/Struck Idiophones/Gong 1/gong_mf.wav')
-    harpa = terukur(f'{VCSL}Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_[A-G]*[345]_v2_RR1.wav')
-    rebab = terukur(f'{VCSL}Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/*.wav')
-    genta = baca(f'{VCSL}Idiophones/Struck Idiophones/Hand Bells, Nepalese/HB_1.wav')
-    simbal = baca(f'{VCSL}Idiophones/Struck Idiophones/Finger Cymbals/Fing_Cymb.wav')
-    k = 0.28  # detik per seperdelapan (sekitar 107 ketuk per menit, irama inang)
-
-    # Satu keluarga dengan zapin Melayu (alatnya sama), tetapi lagu, tangga nada (A minor), dan iramanya lain.
-    # Suling membawa lagu; gambus mengiringi. '.' = nada sebelumnya ditahan.
-    A = ['E5 . . D5 C5 . B4 C5', 'A4 . . . B4 C5 D5 .', 'E5 . F5 E5 D5 . C5 .', 'B4 . . . . . E4 .',
-         'A4 . C5 . E5 . D5 C5', 'D5 . . E5 F5 E5 D5 .', 'C5 . B4 A4 G#4 . B4 .', 'A4 . . . . . . .']
-    B = ['A5 . . G5 E5 . . .', 'F5 . E5 D5 E5 . . .', 'D5 . E5 F5 E5 D5 C5 D5', 'E5 . . . . . . .',
-         'G5 . . F5 E5 . D5 .', 'C5 . D5 E5 D5 . C5 B4', 'C5 . A4 . B4 C5 B4 G#4', 'A4 . . . . . . .']
-    akorA = ['Am', 'Am', 'Dm', 'E', 'Am', 'Dm', 'E', 'Am']
-    akorB = ['Am', 'Dm', 'Dm', 'E', 'C', 'Am', 'E', 'Am']
-    akor = {'Am': ('A3', 'E4', 'A4'), 'Dm': ('D3', 'A3', 'D4'), 'E': ('E3', 'B3', 'E4'), 'C': ('C3', 'G3', 'C4')}
-
-    bagian = [(A, akorA, 'gambus'), (A, akorA, 'suling'), (B, akorB, 'suling'), (A, akorA, 'bersama')]
-    total = 32 * 8 * k
-    x = []
-    acak = np.random.default_rng(9)
-
-    def tambah(w, s, kuat, letak=0.0):
-        x.append((w + acak.uniform(-0.007, 0.007), s, kuat, letak))
-
-    def melodi(isi, awal, cara):
-        nada = [None if n == '.' else n for n in isi.split()]
-        for j, n in enumerate(nada):
-            if not n: continue
-            p = 1 + next((i for i in range(len(nada) - j - 1) if nada[j + 1 + i]), len(nada) - j - 1)
-            w = awal + j * k
-            if cara in ('suling', 'bersama'):
-                tambah(w, potong(suling(n), p * k + 0.06, 0.12), 0.36, 0.25)
-            if cara in ('gambus', 'bersama'):
-                rendah = n[:-1] + str(int(n[-1]) - 1)
-                tambah(w, potong(gambus(rendah), p * k + 0.45, 0.4), 0.55 if cara == 'gambus' else 0.35, -0.25)
-                if p >= 3:
-                    for y in range(1, p * 2 - 2):
-                        tambah(w + y * k / 2 + 0.3 * k, potong(gambus(rendah), k, 0.2), 0.15, -0.25)
-
-    rebana = lambda j: potong(pukulan_rebana(j), 0.7, 0.35)
-    bar = 0
-    for isi, ak, cara in bagian:
-        for i, baris in enumerate(isi):
-            awal = bar * 8 * k
-            bas, lima, atas = akor[ak[i]]
-            melodi(baris, awal, cara)
-            # harpa: petikan berurai naik, lebih terdengar di pembuka
-            for j, n in enumerate((atas, lima, atas, bas)):
-                n = n[:-1] + str(int(n[-1]) + 1)
-                tambah(awal + (2 * j + 1) * k, potong(harpa(n), 1.4, 0.8), 0.2 if bar >= 8 else 0.34, -0.5)
-            # rebab: gesekan panjang menopang lagu pada dua bagian terakhir
-            if bar >= 16:
-                panjang = [n for n in baris.split() if n != '.']
-                for w, n in ((0, panjang[0]), (4, panjang[len(panjang) // 2])):
-                    n = n[:-1] + str(min(int(n[-1]), 4))
-                    tambah(awal + w * k, potong(rebab(n), 4 * k + 0.2, 0.25), 0.17, 0.5)
-            for j in (2, 6):
-                tambah(awal + j * k, potong(simbal, 0.5, 0.35), 0.07, 0.5)
-            if i % 4 == 0:  # genta candi menandai awal kalimat
-                tambah(awal + 0.01, potong(genta, 2.5, 1.5), 0.2, -0.3)
-            for j, n in ((0, bas), (2, lima), (3, atas), (4, bas), (6, lima), (7, atas)):
-                tambah(awal + j * k, potong(gambus(n), 0.6, 0.35), 0.24, 0.1)
-            # irama inang: dum ... tak . dum dum . tak
-            for j in (0, 4, 5):
-                tambah(awal + j * k, rebana('HDrumL_Hit_v3_rr1'), 0.42 if j < 5 else 0.28, -0.1)
-            for j in (2, 7):
-                tambah(awal + j * k, rebana('HDrumS_Hit_v2_rr1'), 0.28, -0.4)
-            for j in (1, 3, 3.5, 6):
-                tambah(awal + j * k, potong(marwas(1), 0.4, 0.2), 0.14, 0.4)
-            if i % 8 == 7:
-                for j in (4, 4.5, 5.5, 6, 6.5, 7, 7.5):
-                    tambah(awal + j * k, potong(marwas(2), 0.35, 0.2), 0.22, 0.35)
-            if i == 0:
-                tambah(awal + 0.01, potong(gong, 6, 3), 0.4)
-            bar += 1
-
-    simpan('musik_sriwijaya', lingkar(x, total), 0.9, 5)
-
-
-# ---------- tanda bunyi tiap kerajaan ----------
-def rangkai(alat, nada, jarak, panjang=1.0, kuat=0.6, mulai=0.0):
-    return [(mulai + i * jarak, potong(alat(n), panjang, panjang * 0.5), kuat) for i, n in enumerate(nada.split())]
-
-def rebana(jenis, detik=0.6):
-    return potong(pukulan_rebana('HDrumL_Hit_v3_rr1' if jenis == 'dum' else 'HDrumS_Hit_v2_rr1'), detik, detik * 0.5)
-
-def tanda(nama, kerajaan, bagian, detik, ekor, puncak):
-    simpan(f'{nama}_{kerajaan}_0', potong(campur(bagian), detik, ekor), puncak)
-
-
-def tanda_sriwijaya():
-    """Alat yang sama dengan musiknya: harpa, genta, rebab, suling, rebana, gong; tangga nada A minor."""
-    harpa = terukur(f'{VCSL}Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_[A-G]*[345]_v2_RR1.wav')
-    rebab = terukur(f'{VCSL}Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/*.wav')
-    suling = alat_bernada(f'{VCSL}Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/*.wav')
-    gong = baca(f'{VCSL}Idiophones/Struck Idiophones/Gong 1/gong_mf.wav')
-    genta = baca(f'{VCSL}Idiophones/Struck Idiophones/Hand Bells, Nepalese/HB_1.wav')
-    k = 'sriwijaya'
-
-    tanda('bangunan_selesai', k, rangkai(harpa, 'A4 C5 E5 A5', 0.13) + [(0.52, genta, 0.35)], 1.8, 0.7, 0.65)
-    tanda('unit_jadi', k, [(0, rebana('tak', 0.3), 0.6)] + rangkai(harpa, 'E5 A5', 0.12, 0.8, mulai=0.12), 1.1, 0.4, 0.65)
-    tanda('diserang', k, [(w, potong(gong, 0.5, 0.25), 0.9) for w in (0, 0.42, 0.84)] +
-          [(1.2 + i * 0.11, rebana('tak' if i % 3 else 'dum', 0.35), 0.5 + 0.06 * i) for i in range(8)], 2.4, 0.3, 0.95)
-    tanda('zaman', k, [(0, gong, 1.0), (1.0, genta, 0.3)] +
-          rangkai(harpa, 'A3 C4 E4 A4 C5 E5 A5', 0.12, 2.0, 0.5, 0.25) +
-          rangkai(rebab, 'E4 A4', 1.3, 1.6, 0.35, 1.2), 5.5, 2.0, 0.9)
-    tanda('menang', k, rangkai(suling, 'A4 C5 D5 E5 D5 E5', 0.2, 0.4, 0.45) +
-          [(1.2, potong(suling('A5'), 2.6, 1.0), 0.45), (1.2, gong, 0.9), (1.2, genta, 0.35)] +
-          rangkai(harpa, 'A3 E4 A4 C5 E5 A5', 0.09, 2.5, 0.5, 1.2) +
-          [(i * 0.2, rebana('dum' if i % 2 == 0 else 'tak'), 0.35) for i in range(7)], 6.0, 2.2, 0.9)
-    tanda('kalah', k, rangkai(rebab, 'E4 D4 C4 B3', 0.75, 0.95, 0.8) +
-          [(3.0, potong(rebab('A3'), 2.8, 1.5), 0.8), (3.0, gong, 0.8)], 6.5, 2.5, 0.85)
-
-
-def tanda_melayu():
-    """Alat yang sama dengan zapin: gambus, suling, rebana, marwas; tangga nada bercorak Arab-Melayu."""
-    gambus = alat_bernada(f'{VCSL}Chordophones/Composite Chordophones/Strumstick/Finger/*_vl2_rr*.wav')
-    suling = alat_bernada(f'{VCSL}Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/*.wav')
-    kentong = baca(f'{VCSL}Idiophones/Struck Idiophones/Slit Drum/LogDrumHi_MedM_v3_rr1_Sum.wav')
-    tar = lambda i, d=0.35: potong(marwas(i), d, d * 0.5)
-    k = 'melayu'
-
-    tanda('bangunan_selesai', k, rangkai(gambus, 'D4 F#4 A4 D5', 0.14, 0.9) +
-          [(0.56, rebana('dum'), 0.5)], 1.6, 0.6, 0.65)
-    tanda('unit_jadi', k, [(i * 0.09, tar(1, 0.25), 0.5) for i in range(3)] +
-          rangkai(gambus, 'A4 D5', 0.11, 0.7, mulai=0.3), 1.1, 0.4, 0.65)
-    tanda('diserang', k, [(w, potong(kentong, 0.5, 0.12), 1.0) for w in (0, 0.32, 0.6, 0.84, 1.04, 1.22, 1.38, 1.54, 1.7)],
-          2.3, 0.4, 0.95)
-    tanda('zaman', k, [(i * 0.13, rebana('dum' if i % 4 == 0 else 'tak'), 0.25 + 0.06 * i) for i in range(10)] +
-          rangkai(gambus, 'D3 A3 D4 F#4 A4 D5', 0.15, 1.6, 0.6, 1.35) +
-          [(2.3, potong(suling('D5'), 2.4, 1.2), 0.45), (2.3, rebana('dum', 0.9), 0.7)], 5.0, 1.5, 0.9)
-    tanda('menang', k, rangkai(gambus, 'D4 Eb4 F#4 G4 A4 Bb4 A4 D5', 0.16, 0.5, 0.6) +
-          rangkai(suling, 'A4 Bb4 C5 D5', 0.32, 0.45, 0.35) +
-          [(1.28, potong(suling('D5'), 2.6, 1.0), 0.45)] + rangkai(gambus, 'D3 A3 D4 F#4 A4 D5', 0.04, 2.2, 0.4, 1.28) +
-          [(i * 0.16, tar(1 + (i % 4 == 0)), 0.3) for i in range(16)] + [(2.56, rebana('dum', 0.9), 0.8)], 5.5, 1.8, 0.9)
-    tanda('kalah', k, rangkai(suling, 'A4 G4 F#4 Eb4', 0.7, 0.9, 0.7) +
-          [(2.8, potong(suling('D4'), 2.8, 1.5), 0.7), (2.8, rebana('dum', 1.2), 0.6)] +
-          rangkai(gambus, 'D3', 0.1, 2.5, 0.4, 2.8), 6.0, 2.0, 0.85)
+    # Kemarau tiba: tonggeret berderik, tubuhnya bergetar puluhan kali sedetik.
+    n = int(R * 3.0); t = np.arange(n) / R
+    derik = np.zeros(n)
+    for pusat, getarnya, mulai in ((4300, 92, 0.0), (4900, 104, 0.12), (3900, 85, 0.3)):
+        s = saring(acak.normal(0, 1, n), (pusat, 0.12, 1))
+        derik += s / np.abs(s).max() * np.sin(np.pi * getarnya * t) ** 4 * halus(((0, 0), (mulai + 0.2, 1), (mulai + 0.45, 0.7), (1, 0)), n)
+    simpan('kemarau_0', potong(derik, 3.0, 1.0), 0.45)
 
 
 if __name__ == '__main__':
     os.makedirs(KELUAR, exist_ok=True)
-    if SUMBER in ('panah', 'kentongan', 'laut', 'uang', 'rimba', 'tuah', 'sandi'):
+    if SUMBER in ('panah', 'kentongan', 'laut', 'uang', 'rimba', 'tuah', 'sandi', 'tanda'):
         globals()[SUMBER]()
         raise SystemExit
     panah()
@@ -653,8 +481,5 @@ if __name__ == '__main__':
     rimba()
     tuah()
     sandi()
+    tanda()
     efek()
-    tanda_sriwijaya()
-    tanda_melayu()
-    melayu_sriwijaya()
-    zapin_melayu()
