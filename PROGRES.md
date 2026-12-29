@@ -58,7 +58,7 @@ Rancangan:
 - [x] Digabung ke `main` lewat PR #18 (2026-12-29 12:25), bersama tahap 28 dan 29; terbit sebagai build 288
 - [ ] Dicoba di HP
 
-## Di `main` (PR 16, build 291), menunggu dicoba di HP: tahap 30, gaya Lontar (dipilih pemilik 2026-12-28 18:45)
+## Di `main` (PR 16, build 291), sudah dicoba pemilik di HP: tahap 30, gaya Lontar (dipilih pemilik 2026-12-28 18:45)
 **Cabang:** `claude/project-thread-szxhhv`, di PR 16 bersama nama dan ikon baru; pemilik memilih menunggu gaya ini selesai sebelum PR-nya digabung (19:03). Contohnya di kanvas usulan (tautannya di bagian berikut) dan `/mnt/project-files/usulan-gaya/gaya-lontar.jpg`. Tahap 27, 28, dan 29 dikerjakan thread lain; layar barunya ikut berganti rupa sendiri selama memakai `Gaya`, `Perabot`, dan `Panel`.
 
 **2026-12-29 05:31:** pemilik memilih PR 16 (nama, ikon, dan gaya Lontar) digabung paling akhir, sesudah PR 17, 18 (termasuk Tabib), dan 19. Isinya sudah selesai di cabangnya; sekarang cabang itu digabungkan dengan `claude/project-thread-wp5avb` (sudah berisi PR 17 dan 18) dan semua layar barunya disesuaikan di sana, jadi cabang lain tidak perlu mengubah warnanya sendiri.
@@ -73,7 +73,7 @@ Rancangan:
 - [x] Kode PR #17, #18 (sampai `e3717745`), dan #19 sudah disatukan ke cabang ini, dan semua layar barunya memakai gaya Lontar: pilihan peta dan titik muncul, tim, statistik dan damai, room, editor peta, serta tanda telik sandi, anjing penjaga, dan dukun. `Gaya.EMAS`, `Gaya.DASAR`, dan `sudut` pada `Gaya.panel` dan `Perabot.latar` sengaja tidak ada lagi, supaya layar yang belum disesuaikan gagal dirakit dan tidak terbit dengan tulisan yang tidak terbaca
 - [x] Unit Tabib (tahap 27e, PR #18 `827ea6e9`) disatukan dan disesuaikan
 - [x] Digabung ke `main` lewat PR 16 (2026-12-29 12:34) dan terbit sebagai build 291, paling akhir sesudah PR #17, #18, dan #19 sesuai pilihan pemilik (05:31)
-- [ ] Dicoba di HP
+- [x] Dicoba pemilik di HP, build 291 (2026-12-29 12:55): "lancar saat zoom out, tulisan nyaman dibaca"
 
 ## Usulan gaya tampilan dan nama baru (permintaan pemilik 2026-12-28 18:14)
 **Cabang:** `claude/project-thread-szxhhv`. Nama sudah dipilih pemilik (2026-12-28 18:43): **Kedatuan**. Gaya sudah dipilih (18:45): **Lontar**, dikerjakan sebagai tahap 30 di bawah. Ikon sudah dipilih (18:50): **jung dan matahari** di daun lontar.
@@ -90,7 +90,7 @@ Kanvas contohnya: https://claude.ai/artifact/WhE5rZxeadyypxjuSyjFB6 (pribadi, mi
 - [x] Ganti nama menjadi Kedatuan di game (`strings.xml`, layar awal), README, situs, server, judul rilis, dan panduan AI
   - Tidak diganti: `applicationId` `id.aon.game`, paket `id.aon.*`, dan berkas simpanan (supaya pembaruan memasang di atas versi lama dan permainan tersimpan tetap ada); "Zaman Kedatuan" di dalam game
   - [x] Berkas APK menjadi `Kedatuan.apk` (diizinkan pemilik 2026-12-28 18:52); rilis `uji` juga memuat salinan bernama lama supaya tombol pembaruan di build 288 ke bawah tetap jalan
-  - [ ] Alamat repositori diganti (diizinkan pemilik 2026-12-28 18:52), **sesudah tahap 27, 28, dan 29 digabung** supaya cabang yang sedang dikerjakan tidak kehilangan akses. Urutannya: pemilik mengganti nama di Settings GitHub, lalu tautan di `Pengaturan.kt`, README, `situs/`, dan `AGENTS.md` diganti. GitHub mengalihkan tautan lama ke yang baru, kecuali alamat situs (`github.io`)
+  - [ ] Alamat repositori diganti (diizinkan pemilik 2026-12-28 18:52), **sesudah tahap 27, 28, dan 29 digabung** supaya cabang yang sedang dikerjakan tidak kehilangan akses. Pemilik sudah mengganti namanya menjadi `Kedatuan` (2026-12-29 12:55); tautan di `Pengaturan.kt`, README, `situs/`, dan `AGENTS.md` sedang diganti di cabang `claude/project-thread-szxhhv`. GitHub mengalihkan tautan lama ke yang baru, kecuali alamat situs (`github.io`)
 - [x] Teks asal-usul ini dipasang di README, situs, dan bagian Tentang di Pengaturan layar awal (`Tentang.kt`; disetujui pemilik 2026-12-28 18:24):
 
 > **Asal-usul game ini**
@@ -530,7 +530,7 @@ Cabang `tahap-12-antarmuka`, sesi `session_01HjhGdTpkzErcG5YYHCnT59`.
 - [x] Penanda lama permainan
 - [x] Penanda kekuatan kedua kerajaan (hitungan di `inti/` dengan uji)
 
-## PR #23: lag saat zoom out, belum beres (ditunda)
+## PR #23: lag saat zoom out, sudah lancar di HP pemilik (build 291, 2026-12-29)
 Cabang `lag-zoom`, sesi `session_01HjhGdTpkzErcG5YYHCnT59`. Hanya bagian menggambar.
 - [x] Sprite digambar sebatas bagian yang berisi (tepi tembus pandang dilewati)
 - [x] Tanah memakai potongan lama saat tingkat zoom berganti, tanpa hiasan untuk gambar sementara
