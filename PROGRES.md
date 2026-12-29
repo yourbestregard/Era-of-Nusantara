@@ -2,6 +2,24 @@
 
 Terakhir diperbarui: 2026-12-29
 
+## Dikerjakan: warga menganggur, jumlah pengumpul, dan pilihannya di Pengaturan (permintaan pemilik 2026-12-29 22:23)
+**Cabang:** `claude/project-thread-8da2br`, dari `main`. Mode bangun, garis tepi objek terpilih, dan ide unit baru dikerjakan di thread lain.
+
+Rancangan:
+- Tiap warga mengingat pekerjaan mengumpulkan atau menggarap yang terakhir. Hanya untuk kerajaan yang dimainkan orang; bot tetap mengatur warganya sendiri.
+- Pilihannya milik tiap pemain dan tersimpan di HP-nya, tetapi dikirim ke room sebagai perintah, karena memengaruhi hitungan permainan: semua HP harus mengetahuinya. Server tidak berubah.
+- Sumber daya prioritas = yang persediaannya paling sedikit dibanding kebutuhannya, dengan menghitung yang sudah mengumpulkannya, supaya beberapa warga sekaligus tidak menyerbu satu jenis.
+
+- [ ] Kembali ke pekerjaan sebelumnya sesudah membangun, dan muatan disetor sebelum berganti jenis
+- [ ] Menganggur semenit: sumber di sekitarnya, lalu sumber daya prioritas di kota
+- [ ] Jumlah pengumpul tiap sumber daya di bar atas
+- [ ] Pilihan di Pengaturan, berlaku juga di room, ikut tersimpan
+- [ ] Uji, layar "Cara bermain", catatan rilis dua bahasa
+- [ ] Dipotret lewat Robolectric, tegak dan mendatar
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
 ## Selesai, menunggu dicoba di HP: tampilan tetap pas saat HP diputar (permintaan pemilik 2026-12-29 20:28)
 **Cabang:** `claude/project-thread-fea60l`, dari `main`. Hanya `app/`; tidak bersinggungan dengan halaman "Dukung Kedatuan" (PR #29), yang hanya mengubah situs.
 
