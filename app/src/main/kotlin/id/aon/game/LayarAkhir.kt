@@ -44,7 +44,7 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
         val ruangnya = tinggi - 8 * dp - atas
         val puncak = atas + maxOf(0f, ruangnya - penuh) / 2
         panel.set(lebar / 2 - setengah, puncak, lebar / 2 + setengah, puncak + minOf(ruangnya, penuh))
-        Gaya.panel(c, lukis.cat, panel, 14 * dp, dp, Gaya.DASAR)
+        Gaya.panel(c, lukis.cat, panel, dp)
         val kiri = panel.left + TEPI * dp
         val kanan = panel.right - TEPI * dp
         val bawah = panel.bottom - TEPI * dp
@@ -53,15 +53,15 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
         val ruang = tengah - kiri
         val x = (kiri + tengah) / 2
         var y = panel.top + (if (datar) 30 else 36) * dp
-        hud.tulis(c, isi.judul, x, y, if (datar) 24f else 28f, isi.warnaJudul, lebar = ruang)
+        hud.tulis(c, isi.judul, x, y, if (datar) 24f else 28f, isi.warnaJudul, lebar = ruang, huruf = Huruf.JUDUL)
         y += 20 * dp
-        hud.tulis(c, isi.kabar, x, y, 13f, Color.WHITE, lebar = ruang)
+        hud.tulis(c, isi.kabar, x, y, 13f, Gaya.TEKS, lebar = ruang)
         y += 16 * dp
         hud.tulis(c, isi.sebab, x, y, 11f, Gaya.REDUP, lebar = ruang)
         if (!isi.penonton) {
             val gelar = Gelar.dari(permainan, isi.tekanan)
             y += 26 * dp
-            hud.tulis(c, "Gelarmu: ${gelar.nama}", x, y, 16f, Gaya.EMAS, lebar = ruang, tebal = true)
+            hud.tulis(c, "Gelarmu: ${gelar.nama}", x, y, 17f, Gaya.AKSEN, lebar = ruang, tebal = true)
             y += 15 * dp
             hud.tulis(c, gelar.sebab, x, y, 11f, Gaya.TEKS, lebar = ruang)
         }
@@ -73,8 +73,9 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
         for ((i, t) in isi.tombol.withIndex()) {
             val (r, judul) = t
             r.set(awalTombol + i * (satu + celah), bawah - 44 * dp, awalTombol + i * (satu + celah) + satu, bawah)
-            hud.gambarTombol(c, r, Gaya.UTAMA)
-            hud.tulis(c, judul, r.centerX(), r.centerY() + 5 * dp, 14f, Color.WHITE, lebar = r.width() - 8 * dp)
+            val dasar = if (i == 0) Gaya.UTAMA else Gaya.TOMBOL
+            hud.gambarTombol(c, r, dasar)
+            hud.tulis(c, judul, r.centerX(), r.centerY() + 5 * dp, 14f, Gaya.diAtas(dasar), lebar = r.width() - 8 * dp, tebal = true)
         }
         val urutan = urutan()
         if (datar) {
@@ -155,7 +156,7 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
             val runtuh = permainan.catatan(n).runtuh
             val px = x(if (runtuh >= 0f) runtuh else lama)
             val py = y(if (runtuh >= 0f) 0 else permainan.kekuatan(n))
-            cat.color = Gaya.DASAR
+            cat.color = Gaya.PANEL
             c.drawCircle(px, py, 6 * dp, cat)
             cat.color = warna(n)
             if (runtuh < 0f) { c.drawCircle(px, py, 4 * dp, cat); continue }
@@ -164,7 +165,7 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
         }
         // Namanya juga ditulis di dekat garisnya, di tempat pertama yang belum terisi nama lain.
         val terisi = ArrayList<RectF>()
-        lukis.tulisan.setShadowLayer(3 * dp, 0f, 0f, Gaya.DASAR)
+        lukis.tulisan.setShadowLayer(3 * dp, 0f, 0f, Gaya.PANEL)
         for (n in berwarna) {
             val nama = permainan.kerajaanDari(n).nama
             val titik = catatan.getValue(n)
@@ -236,8 +237,8 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
             if (y > r.bottom || y + tinggi < atas) continue
             val catatan = permainan.catatan(n)
             if (n == isi.tekanan) {
-                lukis.cat.color = Color.argb(70, 233, 196, 106)
-                c.drawRoundRect(r.left, y + dp, r.right, y + tinggi - dp, 6 * dp, 6 * dp, lukis.cat)
+                lukis.cat.color = Color.argb(130, 252, 240, 206)
+                c.drawRoundRect(r.left, y + dp, r.right, y + tinggi - dp, 3 * dp, 3 * dp, lukis.cat)
             }
             lukis.cat.color = GARIS
             if (i > 0) c.drawRect(r.left, y, r.right, y + maxOf(1f, dp * 0.5f), lukis.cat)
@@ -267,7 +268,7 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
     }
 
     private val warnaGaris = HashMap<Int, Int>()
-    private fun warna(nomor: Int) = warnaGaris.getOrPut(nomor) { terang(RupaKerajaan.dari(permainan.kerajaanDari(nomor).kode).warna) }
+    private fun warna(nomor: Int) = warnaGaris.getOrPut(nomor) { pekat(RupaKerajaan.dari(permainan.kerajaanDari(nomor).kode).warna) }
 
     companion object {
         private const val TEPI = 14
@@ -276,8 +277,8 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
         private const val TINGGI_GRAFIK = 340
         /** Paling banyak sekian garis yang diberi warna; lebih dari itu sulit dibedakan. */
         private const val BERWARNA = 4
-        private val GARIS = Color.rgb(74, 60, 46)
-        private val LAIN = Color.rgb(112, 100, 86)
+        private val GARIS = Color.rgb(186, 152, 96)
+        private val LAIN = Color.rgb(168, 140, 98)
         private val KOLOM = listOf("Hasil", "Kalahkan", "Gugur", "Robohkan", "Kampung")
 
         /** 12.345 */
@@ -304,16 +305,10 @@ class LayarAkhir(private val lukis: Lukis, private val hud: Hud, private val per
             return 2 * r * r + 4 * g * g + 3 * biru * biru < 130 * 130
         }
 
-        /**
-         * [warna] kerajaan, dicerahkan seperlunya supaya garisnya terbaca di atas panel gelap. Yang hampir
-         * kelabu dicerahkan lebih banyak supaya tidak dikira garis kerajaan lain.
-         */
-        fun terang(warna: Int): Int {
+        /** [warna] kerajaan, digelapkan seperlunya supaya garisnya terbaca di atas daun. */
+        fun pekat(warna: Int): Int {
             var w = warna
-            val pucat = maxOf(Color.red(w), Color.green(w), Color.blue(w)) - minOf(Color.red(w), Color.green(w), Color.blue(w)) < 40
-            while ((cahaya(w) + 0.05) / (cahaya(Gaya.DASAR) + 0.05) < if (pucat) 8.0 else 3.4) w = Color.rgb(
-                Color.red(w) + (255 - Color.red(w)) / 12 + 1, Color.green(w) + (255 - Color.green(w)) / 12 + 1, Color.blue(w) + (255 - Color.blue(w)) / 12 + 1,
-            )
+            while ((cahaya(Gaya.PANEL) + 0.05) / (cahaya(w) + 0.05) < 3.2) w = Color.rgb(Color.red(w) * 11 / 12, Color.green(w) * 11 / 12, Color.blue(w) * 11 / 12)
             return w
         }
     }

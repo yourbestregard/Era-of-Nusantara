@@ -1,4 +1,4 @@
-# Age of Nusantara
+# Kedatuan
 
 **Baca `AGENTS.md`, `PERMINTAAN.md`, dan `PROGRES.md` sebelum mulai, dan perbarui `PROGRES.md` setiap ada perubahan; catat permintaan pemilik di `PERMINTAAN.md`.**
 

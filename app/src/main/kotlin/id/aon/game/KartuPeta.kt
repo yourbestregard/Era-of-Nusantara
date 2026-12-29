@@ -4,7 +4,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.util.LruCache
 import android.view.Gravity
@@ -78,7 +77,7 @@ class PetaTitik(konteks: Context, private val tinggiMaks: Int = 360, private val
     override fun onMeasure(lebar: Int, tinggi: Int) {
         val l = MeasureSpec.getSize(lebar)
         val p = peta
-        setMeasuredDimension(l, if (p == null) 0 else minOf(l * p.tinggi / p.lebar, (tinggiMaks * dp).toInt(), resources.displayMetrics.heightPixels * 47 / 100) + (8 * dp).toInt())
+        setMeasuredDimension(l, if (p == null) 0 else minOf(l * p.tinggi / p.lebar, (tinggiMaks * dp).toInt(), resources.displayMetrics.run { heightPixels * (if (widthPixels > heightPixels) 40 else 47) / 100 }) + (8 * dp).toInt())
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) = aturLetak()
@@ -157,10 +156,11 @@ class DeretKerajaan(konteks: Context, private val alat: Perabot, private val gam
         for ((kode, b) in isi) {
             val r = peran(kode)
             val ikut = r == PetaNusantara.Peran.SAYA || r == PetaNusantara.Peran.IKUT
-            b.kotak.background = alat.latar(if (kode == dilihat) Gaya.UTAMA else if (ikut) Gaya.TOMBOL else Gaya.DASAR, 9, if (r == PetaNusantara.Peran.SAYA) Gaya.EMAS else Gaya.BINGKAI)
+            val isi = if (kode == dilihat) Gaya.UTAMA else if (ikut) Gaya.TOMBOL else Gaya.MATI
+            b.kotak.background = alat.latar(isi)
             b.kotak.alpha = if (r == PetaNusantara.Peran.TIDAK_IKUT && kode != dilihat) 0.62f else 1f
-            b.nama.setTextColor(if (r == PetaNusantara.Peran.SAYA) Gaya.EMAS else Gaya.TEKS)
-            b.nama.typeface = if (ikut) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+            b.nama.setTextColor(if (r == PetaNusantara.Peran.SAYA && kode != dilihat) Gaya.AKSEN else Gaya.diAtas(isi))
+            b.nama.typeface = if (ikut) Huruf.TEBAL else Huruf.ISI
         }
         if (dilihat != terakhir) {
             terakhir = dilihat
@@ -175,8 +175,8 @@ fun ukuranPeta(lebar: Int, tinggi: Int) = "$lebar\u00a0×\u00a0$tinggi"
 /** Gambar kecil peta di dalam bingkai. */
 fun bingkaiPeta(konteks: Context, alat: Perabot, gambar: Bitmap?) = ImageView(konteks).apply {
     background = GradientDrawable().apply {
-        setColor(Color.rgb(28, 84, 118))
-        cornerRadius = alat.px(6).toFloat()
+        setColor(PetaNusantara.LAUT)
+        cornerRadius = alat.px(4).toFloat()
         setStroke(alat.px(1), Gaya.BINGKAI)
     }
     val t = alat.px(2)

@@ -74,13 +74,15 @@ class PetaNusantara(private val dp: Float, private val lukis: Lukis, private val
             cat.color = if (t.peran == Peran.TIDAK_IKUT || t.peran == Peran.RUNTUH) Color.rgb(150, 146, 136) else t.warna
             c.drawCircle(x, y, besar, cat)
             if (t.nomor > 0) {
-                lukis.tulisan.textSize = 12 * dp
+                lukis.tulisan.typeface = Huruf.TEBAL
+                lukis.tulisan.textSize = 12.5f * dp
                 // Warna kerajaan ada yang hampir putih, mis. Bali.
                 val terang = Color.red(cat.color) + Color.green(cat.color) + Color.blue(cat.color) > 560
                 lukis.tulisan.color = if (terang) Color.rgb(20, 14, 10) else Color.WHITE
                 if (!terang) lukis.tulisan.setShadowLayer(1.5f * dp, 0f, 0f, Color.BLACK)
                 c.drawText("${t.nomor}", x, y + 4.3f * dp, lukis.tulisan)
                 lukis.tulisan.clearShadowLayer()
+                lukis.tulisan.typeface = Huruf.ISI
             } else if (t.peran == Peran.TERBUKA) {
                 cat.color = Color.rgb(250, 244, 226)
                 c.drawCircle(x, y, besar * 0.5f, cat)
@@ -129,22 +131,24 @@ class PetaNusantara(private val dp: Float, private val lukis: Lukis, private val
             }
             val kiri = (tengah - setengah).coerceIn(kotak.left, maxOf(kotak.left, kotak.right - 2 * setengah))
             label.set(kiri, atas, kiri + 2 * setengah, atas + tinggi)
-            if (label.bottom > kotak.bottom + 3 * dp || terpakai.any { RectF.intersects(it, label) }) continue
+            if (label.bottom > kotak.bottom + 3 * dp || label.top < kotak.top - 3 * dp || terpakai.any { RectF.intersects(it, label) }) continue
             terpakai.add(RectF(label))
-            lukis.cat.color = Color.argb(if (dipilih) 235 else 170, 30, 22, 16)
-            c.drawRoundRect(label, 5 * dp, 5 * dp, lukis.cat)
-            tulisan.color = when {
-                t.peran == Peran.SAYA -> Color.rgb(255, 224, 96)
-                t.peran == Peran.IKUT || t.peran == Peran.TERBUKA || dipilih -> Color.WHITE
-                else -> Color.rgb(190, 182, 164)
+            lukis.cat.color = when {
+                t.peran == Peran.SAYA -> Gaya.UTAMA
+                t.peran == Peran.IKUT || t.peran == Peran.TERBUKA || dipilih -> Gaya.TOMBOL
+                else -> Gaya.MATI
             }
+            lukis.cat.alpha = if (t.peran == Peran.TIDAK_IKUT && !dipilih) 200 else 245
+            c.drawRoundRect(label, 3 * dp, 3 * dp, lukis.cat)
+            lukis.cat.alpha = 255
+            tulisan.color = if (t.peran == Peran.SAYA) Gaya.TERANG else Gaya.TEKS
             c.drawText(t.nama, label.centerX(), label.bottom - 3.5f * dp, tulisan)
             return
         }
     }
 
     companion object {
-        private val LAUT = Color.rgb(28, 84, 118)
+        val LAUT = Color.rgb(58, 126, 132)
 
         /** Lukisan medannya, satu piksel tiap petak. Butuh sekejap, jadi disiapkan di utas latar. */
         val lukisan: Bitmap get() = pembuat.value
@@ -164,13 +168,13 @@ class PetaNusantara(private val dp: Float, private val lukis: Lukis, private val
                 Medan.LAUT -> {
                     // Makin dekat daratan makin dangkal.
                     val jauh = (1..5).firstOrNull { r -> !laut(r, 0) || !laut(-r, 0) || !laut(0, r) || !laut(0, -r) } ?: 6
-                    return Color.rgb(28 + (6 - jauh) * 8, 84 + (6 - jauh) * 11, 118 + (6 - jauh) * 9)
+                    return Color.rgb(58 + (6 - jauh) * 12, 126 + (6 - jauh) * 13, 132 + (6 - jauh) * 9)
                 }
-                Medan.PANTAI -> intArrayOf(222, 206, 152)
-                Medan.DATARAN -> intArrayOf(134, 176, 88)
-                Medan.HUTAN -> intArrayOf(76, 132, 66)
-                Medan.GUNUNG -> intArrayOf(140, 122, 96)
-                Medan.SUNGAI -> intArrayOf(74, 146, 182)
+                Medan.PANTAI -> intArrayOf(240, 220, 166)
+                Medan.DATARAN -> intArrayOf(170, 178, 90)
+                Medan.HUTAN -> intArrayOf(106, 130, 58)
+                Medan.GUNUNG -> intArrayOf(156, 134, 102)
+                Medan.SUNGAI -> intArrayOf(112, 182, 176)
             }
             // Lereng barat laut terang dan tenggara gelap, seperti peta relief.
             val lereng = if (m != Medan.GUNUNG) 0 else (if (medan(x - 1, y - 1) != Medan.GUNUNG) 34 else 0) -

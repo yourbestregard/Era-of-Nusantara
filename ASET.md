@@ -6,6 +6,16 @@ Sprite di `app/src/main/assets/gambar/` dibuat sendiri oleh `tools/buat_gambar.p
 |---|---|---|---|---|
 | `tools/aset/rumput.jpg` (asal `Grass 5.png`) | tekstur dasar tanah berumput | https://github.com/zuujis-cc0/opengameart-texture-14 | LuminousDragonGames | CC0 1.0 |
 
+`app/src/main/assets/lontar/` (urat daun lontar, goresan peta dan jung) dibuat sendiri oleh `tools/gambar_lontar.py`.
+
+## Huruf
+Dibuat dari dua keluarga huruf bebas oleh `tools/buat_huruf.py`: hanya huruf Latin yang dibawa, ukurannya disesuaikan, dan namanya diganti. Teks lisensi aslinya ikut di `app/src/main/assets/huruf/`.
+
+| Berkas | Dipakai untuk | Sumber | Pembuat | Lisensi |
+|---|---|---|---|---|
+| `isi.ttf`, `tebal.ttf` (asal Mukta Medium dan ExtraBold) | semua tulisan di game | https://github.com/google/fonts/tree/main/ofl/mukta | Girish Dalvi, Ek Type | SIL OFL 1.1 |
+| `judul.ttf` (asal Yatra One) | judul dan nama game | https://github.com/google/fonts/tree/main/ofl/yatraone | The Yatra Project Authors | SIL OFL 1.1 |
+
 ## Suara
 Dirakit oleh `tools/buat_suara.py` (dipotong, dicampur, diubah tinggi nada, disusun menjadi lagu; komposisinya sendiri). Rekaman mentah tidak disimpan di repositori. Bunyi panah (`panah_N.ogg`), kentongan (`kentongan_0.ogg`, `kentongan_aman_0.ogg`), laut (`cetbang_N.ogg`, `jaring_N.ogg`, `karam_N.ogg`), uang cukai (`cukai_N.ogg`), auman harimau (`harimau_N.ogg`), guntur (`musim_0.ogg`), hujan (`hujan_0.ogg`), tuah candi (`tuah_*_0.ogg`), serta telik sandi, anjing penjaga, dan dukun (`susup_0.ogg`, `telik_terbongkar_0.ogg`, `gonggong_N.ogg`, `sihir_0.ogg`, `sihir_lepas_0.ogg`) dibuat sendiri tanpa rekaman (lisensi mengikuti proyek).
 

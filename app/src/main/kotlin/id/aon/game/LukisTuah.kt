@@ -506,9 +506,9 @@ internal class LukisTuah(private val permainan: Permainan, private val kamera: K
             val (n, sisa) = u
             val r = RectF(kiri + i * (lebar + 4 * dp), atas, kiri + i * (lebar + 4 * dp) + lebar, atas + tinggi)
             val siap = sisa <= 0f
-            Gaya.panel(c, lukis.cat, r, 13 * dp, dp, if (siap) SIAGA else Gaya.PANEL, if (siap && jam / 400 % 2 == 0L) Gaya.EMAS else Gaya.BINGKAI)
+            Gaya.panel(c, lukis.cat, r, dp, if (siap) SIAGA else Gaya.PANEL, if (siap && jam / 400 % 2 == 0L) Gaya.TERANG else Gaya.BINGKAI)
             lambang(c, permainan.kerajaanDari(n).kode, r.left + 13 * dp, r.centerY(), 11.5f * dp)
-            hud.tulis(c, if (siap) "Siap!" else lamaMain(ceil(sisa)), r.left + 45 * dp, r.centerY() + 4.5f * dp, 12f, if (siap) Color.WHITE else if (sisa < 60f) Color.rgb(255, 176, 96) else Gaya.TEKS, lebar = 34 * dp, tebal = true)
+            hud.tulis(c, if (siap) "Siap!" else lamaMain(ceil(sisa)), r.left + 45 * dp, r.centerY() + 4.5f * dp, 12f, if (siap) Gaya.TERANG else if (sisa < 60f) Gaya.AKSEN else Gaya.TEKS, lebar = 34 * dp, tebal = true)
             hitungan.add(r to n)
         }
         return if (hitungan.isEmpty()) atas else atas + tinggi + 6 * dp
@@ -579,7 +579,7 @@ internal class LukisTuah(private val permainan: Permainan, private val kamera: K
         private val HUJAN = Color.rgb(200, 222, 240)
         private val PETIR = Color.rgb(255, 250, 206)
         private val DEBU = Color.rgb(196, 164, 116)
-        private val SIAGA = Color.rgb(150, 40, 30)
+        private val SIAGA = Gaya.UTAMA
         private val BIASA = Rupa(Color.rgb(220, 180, 80), Color.rgb(255, 236, 170))
         private val TERLARANG = Rupa(Color.rgb(220, 50, 40), Color.rgb(255, 130, 110))
 

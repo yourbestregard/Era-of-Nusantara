@@ -2,7 +2,6 @@ package id.aon.game
 
 import android.app.Activity
 import android.graphics.Color
-import android.graphics.Typeface
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -50,9 +49,9 @@ class HalamanDaftar(
 
     private fun susunKartuNama() = kotak().apply {
         gravity = Gravity.CENTER_HORIZONTAL
-        addView(gambarPusat(kerajaan), LayoutParams(px(110), px(96)))
-        addView(alat.teks("Siapa namamu?", 20f, Gaya.EMAS).apply {
-            typeface = Typeface.DEFAULT_BOLD
+        addView(gambarPusat(kerajaan), LayoutParams(px(if (mendatar) 72 else 110), px(if (mendatar) 62 else 96)))
+        addView(alat.teks("Siapa namamu?", 23f).apply {
+            typeface = Huruf.JUDUL
             gravity = Gravity.CENTER
         })
         addView(alat.teks("Nama ini dilihat pemain lain di room dan di obrolan. Nanti bisa diubah lagi.", 13f, Gaya.REDUP).apply {
@@ -89,7 +88,7 @@ class HalamanDaftar(
         val baris = LinearLayout(layar).apply { gravity = Gravity.CENTER_VERTICAL }
         baris.addView(alat.lencanaHuruf(bersama.nama), LayoutParams(px(44), px(44)).apply { marginEnd = px(12) })
         val nama = wadah()
-        nama.addView(alat.teks(bersama.nama, 17f).apply { typeface = Typeface.DEFAULT_BOLD })
+        nama.addView(alat.teks(bersama.nama, 17f, tebal = true))
         nama.addView(
             if (bersama.tersambung) alat.teks("● Tersambung" + if (bersama.online > 1) " · ${bersama.online} orang online" else "", 12f, Perabot.HIJAU)
             else alat.teks(if (bersama.keadaan == Keadaan.BERHENTI) "● Tidak tersambung" else "● Menyambung…", 12f, Perabot.JINGGA),
@@ -102,11 +101,10 @@ class HalamanDaftar(
         alat.tombol("Buat room baru", utama = true, wadah = diri) { buatRoom() }.apply {
             textSize = 16f
             minHeight = px(50)
-            background = alat.latar(Gaya.UTAMA, 10, Gaya.EMAS)
         }
-        diri.addView(alat.teks("Pembuatnya menjadi pemilik room: ia menentukan kerajaan yang ikut, bot, dan kapan mulai.", 12f, Gaya.REDUP).apply {
+        diri.addView(alat.teks("Pembuatnya menjadi pemilik room: ia menentukan kerajaan yang ikut, bot, dan kapan mulai.", 12f, Gaya.TERANG).apply {
             gravity = Gravity.CENTER
-            setPadding(px(8), px(6), px(8), 0)
+            setPadding(px(22), px(6), px(22), 0)
         })
     }
 
@@ -119,7 +117,7 @@ class HalamanDaftar(
             })
             return
         }
-        alat.bagian("Room yang tersedia (${bersama.daftar.size})", daftar)
+        alat.bagian("Room yang tersedia (${bersama.daftar.size})", daftar, Gaya.TERANG)
         if (bersama.daftar.isEmpty()) kosong("Belum ada room.\nBuat yang pertama, lalu ajak teman masuk.")
         // Yang masih bisa diikuti bermain tampil lebih dulu.
         for (r in bersama.daftar.sortedWith(compareBy({ it.versi != versi }, { it.bermain }, { it.terbuka == 0 }))) kartuRoom(r)
@@ -135,7 +133,7 @@ class HalamanDaftar(
         val kotak = kotak()
         daftar.addView(kotak)
         val atas = LinearLayout(layar).apply { gravity = Gravity.CENTER_VERTICAL }
-        atas.addView(alat.teks(r.nama, 17f, Gaya.EMAS).apply { typeface = Typeface.DEFAULT_BOLD }, LayoutParams(0, WRAP_CONTENT, 1f))
+        atas.addView(alat.teks(r.nama, 17f, tebal = true), LayoutParams(0, WRAP_CONTENT, 1f))
         atas.addView(if (r.bermain) alat.cap("Bermain ${r.menit} mnt", BERMAIN) else alat.cap("Menunggu", Perabot.SIAP))
         kotak.addView(atas, LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         kotak.addView(alat.teks("Pemilik: ${r.tuan}" + if (r.peta.isNotEmpty()) "  ·  Peta: ${r.peta}" else "", 13f).apply { setPadding(0, px(2), 0, 0) })

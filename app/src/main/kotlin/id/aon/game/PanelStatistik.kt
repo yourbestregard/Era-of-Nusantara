@@ -1,9 +1,6 @@
 package id.aon.game
 
 import android.app.Activity
-import android.graphics.Color
-import android.graphics.Typeface
-import android.graphics.drawable.GradientDrawable
 import android.os.Handler
 import android.os.Looper
 import android.view.Gravity
@@ -99,11 +96,11 @@ class PanelStatistik(
         private val nama = permainan.kerajaanDari(n).nama
         val kotak = LinearLayout(layar).apply {
             orientation = LinearLayout.VERTICAL
-            background = panel.latar(if (n == saya && !permainan.penonton) MILIKKU else KARTU, 11, if (n == saya && !permainan.penonton) Gaya.EMAS else Gaya.BINGKAI)
+            background = panel.kartu(if (n == saya && !permainan.penonton) Gaya.AKSEN else Gaya.BINGKAI)
             setPadding(panel.px(12), panel.px(9), panel.px(12), panel.px(11))
         }
         private val tandaTim = panel.cap("", Gaya.TOMBOL)
-        private val hubungan = panel.teks("", 13f).apply { typeface = Typeface.DEFAULT_BOLD }
+        private val hubungan = panel.teks("", 13f, tebal = true)
         private val siapa = panel.teks("", 12f, Gaya.REDUP)
         private val angka = LinearLayout(layar)
         private val nilai = listOf("Zaman" to 1.5f, "Unit" to 1f, "Pasukan" to 1f, "Kekuatan" to 1f).map { (judul, lebar) -> sel(judul, lebar) }
@@ -115,14 +112,8 @@ class PanelStatistik(
 
         init {
             val atas = LinearLayout(layar).apply { gravity = Gravity.CENTER_VERTICAL }
-            atas.addView(View(layar).apply {
-                background = GradientDrawable().apply {
-                    shape = GradientDrawable.OVAL
-                    setColor(RupaKerajaan.dari(permainan.kerajaanDari(n).kode).warna)
-                    setStroke(panel.px(1), Color.BLACK)
-                }
-            }, LayoutParams(panel.px(16), panel.px(16)).apply { marginEnd = panel.px(9) })
-            atas.addView(panel.teks(nama, 16f).apply { typeface = Typeface.DEFAULT_BOLD }, LayoutParams(0, WRAP_CONTENT, 1f))
+            atas.addView(panel.bulatan(RupaKerajaan.dari(permainan.kerajaanDari(n).kode).warna), LayoutParams(panel.px(16), panel.px(16)).apply { marginEnd = panel.px(9) })
+            atas.addView(panel.teks(nama, 16f, tebal = true), LayoutParams(0, WRAP_CONTENT, 1f))
             atas.addView(tandaTim, LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { marginStart = panel.px(6); marginEnd = panel.px(8) })
             atas.addView(hubungan)
             kotak.addView(atas)
@@ -136,7 +127,7 @@ class PanelStatistik(
         private fun sel(judul: String, lebar: Float): TextView {
             val s = LinearLayout(layar).apply { orientation = LinearLayout.VERTICAL }
             s.addView(panel.teks(judul, 10.5f, Gaya.REDUP))
-            val t = panel.teks("", 15f, Gaya.EMAS).apply { typeface = Typeface.DEFAULT_BOLD; maxLines = 1 }
+            val t = panel.teks("", 15f, tebal = true).apply { maxLines = 1 }
             s.addView(t)
             angka.addView(s, LayoutParams(0, WRAP_CONTENT, lebar))
             return t
@@ -166,7 +157,7 @@ class PanelStatistik(
             val retak = permainan.sisaDamai(n, saya)
             val (isi, warna) = when {
                 s.kalah -> "Runtuh ${lamaMain(permainan.catatan(n).runtuh)}" to Gaya.REDUP
-                permainan.penonton || n == saya -> "" to Gaya.EMAS
+                permainan.penonton || n == saya -> "" to Gaya.TEKS
                 permainan.bermusuhan(n, saya) -> "Bermusuhan" to Gaya.LAWAN
                 retak > 0f -> "Damai berakhir ${detik(retak)}" to Perabot.JINGGA
                 s.tim != Tim.NETRAL && s.tim == permainan.tim() -> "Setim" to Perabot.HIJAU
@@ -191,7 +182,8 @@ class PanelStatistik(
                 tombolDamai = null
                 when (kini) {
                     "jawab" -> panel.deret(tombol, listOf("Terima damai", "Tolak"), nyala = 0) { if (it == 0) damai(layar, permainan, suruh, n) else suruh.jawabDamai(n, false); segera() }
-                    "damai" -> tombolDamai = panel.tombol("Ajukan damai", utama = true, wadah = tombol) { damai(layar, permainan, suruh, n); segera() }
+                        .let { panel.warnai(it.getChildAt(0) as Button, Perabot.SIAP) }
+                    "damai" -> tombolDamai = panel.tombol("Ajukan damai", wadah = tombol) { damai(layar, permainan, suruh, n); segera() }
                     "musuh" -> panel.tombol("Nyatakan bermusuhan", wadah = tombol) { musuhi() }
                 }
                 (tombol.getChildAt(0) as? LinearLayout)?.layoutParams = LayoutParams(MATCH_PARENT, WRAP_CONTENT)
@@ -202,7 +194,7 @@ class PanelStatistik(
                 it.isi(if (menawari > 0f) "Menunggu jawabannya… ${detik(menawari)}" else alasan ?: "Ajukan damai")
                 if (it.isEnabled != (alasan == null)) {
                     it.isEnabled = alasan == null
-                    it.background = panel.latar(if (alasan == null) Gaya.UTAMA else Gaya.MATI, 9)
+                    panel.warnai(it, if (alasan == null) Gaya.TOMBOL else Gaya.MATI)
                 }
             }
         }
@@ -231,8 +223,6 @@ class PanelStatistik(
     companion object {
         private const val SELANG = 400L
         private const val LEBAR_DUA_KOLOM = 640
-        private val KARTU = Color.rgb(50, 37, 26)
-        private val MILIKKU = Color.rgb(74, 54, 30)
 
         private fun detik(n: Float) = "${n.toInt() + 1} dtk"
 

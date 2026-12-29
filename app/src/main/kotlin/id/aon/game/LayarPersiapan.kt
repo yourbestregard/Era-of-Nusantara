@@ -2,8 +2,6 @@ package id.aon.game
 
 import android.app.Activity
 import android.content.Context
-import android.graphics.Color
-import android.graphics.Typeface
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -44,16 +42,17 @@ class LayarPersiapan(
     private val peta = PetaPilih(layar) { lihat(it) }
     /** Pengganti [peta] di peta buatan: titik muncul yang bebas dipilih, dan deret kerajaannya. */
     private val petaTitik = PetaTitik(layar) { ketukTitik(it) }
-    private val petunjuk = alat.teks("", 13f, Gaya.EMAS).apply {
+    private val petunjuk = alat.teks("", 13f, Gaya.AKSEN, tebal = true).apply {
         gravity = Gravity.CENTER
         setPadding(px(6), px(4), px(6), px(6))
     }
     private val deret = deretKerajaan { lihat(it) }
     private val mode = deretMode(bersama = false) { bersama() }
     private val rincian = wadah()
-    private val cepat = wadah()
-    private val daftar = wadah()
-    private val aturan = wadah()
+    private val cepat = lembar()
+    private val daftar = lembar()
+    private val aturan = lembar()
+    private val bingkai = berbingkai(tempat, peta, petaTitik, petunjuk, deret)
 
     init {
         tata()
@@ -61,12 +60,11 @@ class LayarPersiapan(
     }
 
     override fun kepala() = kepala("‹ Kembali", "Permainan baru", "") { kembali() }
-    private fun bagianPeta() = if (pilihan.peta == null) listOf<View>(tempat, peta) else listOf(tempat, petaTitik, petunjuk, deret)
-    override fun satuKolom() = listOf<View>(mode) to bagianPeta() + listOf(rincian, cepat, daftar, aturan)
+    override fun satuKolom() = listOf<View>(mode) to listOf<View>(bingkai, rincian, cepat, daftar, aturan)
     override fun duaKolom() =
-        if (pilihan.peta == null) listOf<View>(mode) + bagianPeta() + listOf(cepat, aturan) to listOf<View>(rincian, daftar)
+        if (pilihan.peta == null) listOf<View>(mode, bingkai, cepat, aturan) to listOf<View>(rincian, daftar)
         // Petanya persegi dan lebih tinggi: pilihan modenya mengalah supaya titiknya langsung tampak.
-        else bagianPeta() + listOf(cepat, aturan) to listOf<View>(mode, rincian, daftar)
+        else listOf<View>(bingkai, cepat, aturan) to listOf<View>(mode, rincian, daftar)
 
     /** Bermain di [p]; null = Nusantara. */
     fun pakaiPeta(p: PetaBuatan?) {
@@ -87,6 +85,8 @@ class LayarPersiapan(
         alat.aturan(aturan, pilihan.aturan) { p, nyala -> ubah { pilihan.aturan = pilihan.aturan.dengan(p, nyala) } }
         isiKaki()
         val buatan = pilihan.peta
+        peta.visibility = if (buatan == null) View.VISIBLE else View.GONE
+        for (v in listOf(petaTitik, petunjuk, deret)) v.visibility = if (buatan == null) View.GONE else View.VISIBLE
         if (buatan == null) peta.tampilkan(dilihat, ::peran) else {
             isiTitik(buatan)
             deret.tampilkan(dilihat, ::peran)
@@ -150,7 +150,7 @@ class LayarPersiapan(
         val dimana = if (pilihan.peta == null) "di peta" else "di deret atas"
         if (p.kode == pilihan.saya || lawan) kotak.addView(barisTim(p.kode))
         if (p.kode == pilihan.saya) {
-            kotak.addView(alat.teks("Kerajaan ini kamu mainkan. Ketuk kerajaan lain $dimana untuk memilihnya.", 12.5f, Gaya.EMAS).apply {
+            kotak.addView(alat.teks("Kerajaan ini kamu mainkan. Ketuk kerajaan lain $dimana untuk memilihnya.", 12.5f, Gaya.AKSEN).apply {
                 setPadding(0, px(8), 0, 0)
             })
         } else if (!lawan && pilihan.lawan.size >= pilihan.lawanMaks) alat.tombol("Mainkan kerajaan ini", utama = true, wadah = kotak) { ubah { pilihan.mainkan(p.kode) } }
@@ -169,7 +169,7 @@ class LayarPersiapan(
             kode in pilihan.musuh -> "Bermusuhan denganmu"
             else -> "Setim denganmu"
         }
-        addView(alat.teks(hubungan, 13.5f, Gaya.EMAS), LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        addView(alat.teks(hubungan, 13.5f, Gaya.AKSEN, tebal = true), LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         RupaTim.tombol(alat, this, DaftarKerajaan.nama(kode), pilihan.tim(kode), 84) { pilihTim(kode) }
     }
 
@@ -240,7 +240,7 @@ class LayarPersiapan(
             minimumHeight = px(44)
             setOnClickListener { lihat(kode) }
         }
-        nama.addView(alat.teks(p.nama, 15f, if (utama) Gaya.EMAS else Gaya.TEKS).apply { if (kode == dilihat) typeface = Typeface.DEFAULT_BOLD })
+        nama.addView(alat.teks(p.nama, 15f, if (utama) Gaya.AKSEN else Gaya.TEKS, tebal = kode == dilihat))
         nama.addView(alat.teks(if (pilihan.peta == null) p.pulau else keteranganTitik(kode), 11.5f, Gaya.REDUP))
         b.addView(nama, LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         if (pilihan.lawan.isNotEmpty()) RupaTim.tombol(alat, b, p.nama, pilihan.tim(kode)) { pilihTim(kode) }
@@ -254,7 +254,7 @@ class LayarPersiapan(
             kecil(alat.tombol(keterangan, wadah = b) { ubah(ganti) }, 88)
             kecil(alat.tombol("✕", wadah = b) { ubah { pilihan.buangLawan(kode) } }.apply { contentDescription = "Keluarkan ${p.nama}" }, 40)
         } else b.addView(
-            alat.teks(keterangan, 13f, Gaya.EMAS).apply { typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER },
+            alat.teks(keterangan, 13f, Gaya.AKSEN, tebal = true).apply { gravity = Gravity.CENTER },
             // Selebar tombol tingkat dan silang di baris lain, supaya tombol timnya sejajar.
             LayoutParams(px(140), ViewGroup.LayoutParams.WRAP_CONTENT),
         )
@@ -265,9 +265,9 @@ class LayarPersiapan(
         kaki.removeAllViews()
         val alasan = pilihan.alasanTidakBisaMulai()
         val catatan = listOfNotNull(alasan?.let { "$it." } ?: pilihan.peringatan(), "Permainan yang tersimpan akan diganti.".takeIf { adaLama })
-        if (catatan.isNotEmpty()) kaki.addView(alat.teks(catatan.joinToString(" "), 12f, Color.rgb(240, 190, 110)).apply {
+        if (catatan.isNotEmpty()) kaki.addView(alat.teks(catatan.joinToString(" "), 12f, Gaya.TERANG).apply {
             gravity = Gravity.CENTER
-            setPadding(0, px(6), 0, 0)
+            setPadding(px(22), px(6), px(22), 0)
         })
         val n = pilihan.musuh.size
         val sekutu = pilihan.lawan.size - n
@@ -280,9 +280,7 @@ class LayarPersiapan(
             mulai(pilihan.susunan())
         }.apply {
             textSize = 16f
-            isEnabled = alasan == null
-            background = if (alasan == null) alat.latar(Gaya.UTAMA, 10, Gaya.EMAS) else alat.latar(Gaya.MATI, 10)
-            if (alasan != null) setTextColor(Gaya.REDUP)
+            if (alasan != null) alat.matikan(this)
             minHeight = px(48)
         }
     }

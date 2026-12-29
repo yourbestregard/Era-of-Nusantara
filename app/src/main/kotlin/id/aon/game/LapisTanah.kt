@@ -62,7 +62,8 @@ class LapisTanah(
                 Medan.GUNUNG -> 5
             }
         }.toIntArray()
-        private val LAUT = Color.rgb(38, 104, 142)
+        /** Warna rata-rata petak laut, untuk yang di luar peta. */
+        val LAUT = Color.rgb(81, 156, 157)
     }
 
     private val simpanan = object : LruCache<Long, Bitmap>(128 * 1024 * 1024) {
@@ -289,7 +290,10 @@ class LapisTanah(
                 val ny = y + SISI_Y[i]
                 if (nx !in 0 until peta.lebar || ny !in 0 until peta.tinggi) continue
                 val n = peta.medan(nx, ny)
-                if (URUTAN[n.ordinal] > URUTAN[m.ordinal]) c.drawBitmap(gambar.tepi[n.ordinal][i], null, kotak, cat)
+                if (URUTAN[n.ordinal] <= URUTAN[m.ordinal]) continue
+                // Hutan dan dataran bertekstur sama, jadi tepi hutannya cukup bayangan: tidak bergaris.
+                val tepi = if (m == Medan.DATARAN && n == Medan.HUTAN) gambar.tepiTeduh else gambar.tepi[n.ordinal]
+                c.drawBitmap(tepi[i], null, kotak, cat)
             }
         }
     }

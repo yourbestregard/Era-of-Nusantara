@@ -51,19 +51,18 @@ class PetaBesar(
         if (!terbuka) return
         val lebar = c.width.toFloat()
         val tinggi = c.height.toFloat()
-        lukis.cat.color = Color.argb(225, 18, 13, 9)
-        c.drawRect(0f, 0f, lebar, tinggi, lukis.cat)
+        c.drawColor(Gaya.KAIN)
         val atas = atasAman + 10 * dp
-        hud.tulis(c, judul, 14 * dp, atas + 17 * dp, 18f, Gaya.EMAS, Paint.Align.LEFT, lebar - 110 * dp, true)
+        hud.tulis(c, judul, 14 * dp, atas + 18 * dp, 22f, Gaya.TERANG, Paint.Align.LEFT, lebar - 110 * dp, huruf = Huruf.JUDUL)
         val sahabat = permainan.kampung.count { it.pemegang == permainan.sudut }
         if (permainan.kampung.isNotEmpty()) hud.tulis(
             c, "◆ kampung: putih = merdeka" + if (permainan.penonton) "" else ", bersahabat denganmu $sahabat",
-            14 * dp, atas + 34 * dp, 11f, Gaya.TEKS, Paint.Align.LEFT, lebar - 110 * dp,
+            14 * dp, atas + 34 * dp, 11.5f, Gaya.TERANG, Paint.Align.LEFT, lebar - 110 * dp,
         )
-        if (permainan.peta.selat.isNotEmpty()) hud.tulis(c, "≈ selat bercukai · titik emas = kapal saudagar", 14 * dp, atas + 49 * dp, 11f, Gaya.TEKS, Paint.Align.LEFT, lebar - 28 * dp)
+        if (permainan.peta.selat.isNotEmpty()) hud.tulis(c, "≈ selat bercukai · titik emas = kapal saudagar", 14 * dp, atas + 49 * dp, 11.5f, Gaya.TERANG, Paint.Align.LEFT, lebar - 28 * dp)
         tutup.set(lebar - 88 * dp, atas, lebar - 10 * dp, atas + 36 * dp)
         hud.gambarTombol(c, tutup, Gaya.UTAMA)
-        hud.tulis(c, "Tutup", tutup.centerX(), tutup.centerY() + 5 * dp, 14f, Color.WHITE)
+        hud.tulis(c, "Tutup", tutup.centerX(), tutup.centerY() + 5 * dp, 14f, Gaya.TERANG, tebal = true)
 
         val mendatar = lebar > tinggi
         val isi = atas + 58 * dp
@@ -75,24 +74,27 @@ class PetaBesar(
             peta.atur(6 * dp, isi, lebar - 6 * dp, isi + t.coerceIn(lebar * 0.5f, maxOf(lebar * 0.5f, (tinggi - isi) * 0.62f)))
         }
         // Pulau dan letak kotanya diketahui semua orang, jadi kabutnya hanya tipis di sini.
-        peta.gambar(c, minimap.medan, titik(), -1) { minimap.gambarKabut(c, peta.kotak, 150) }
+        val cat = lukis.cat
         c.save()
         c.clipRect(peta.kotak)
-        val cat = lukis.cat
-        for (s in permainan.peta.selat) hud.tulis(c, "≈", peta.keLayarX(s.x + 0.5f), peta.keLayarY(s.y + 0.5f) + 4 * dp, 12f, SELAT, tebal = true)
-        for (s in permainan.saudagar) s.letak(permainan.waktu).let {
-            cat.color = Color.BLACK
-            c.drawCircle(peta.keLayarX(it.x), peta.keLayarY(it.y), 2.2f * dp, cat)
-            cat.color = Gaya.EMAS
-            c.drawCircle(peta.keLayarX(it.x), peta.keLayarY(it.y), 1.4f * dp, cat)
-        }
-        for (k in permainan.kampung) {
-            val x = peta.keLayarX(k.x)
-            val y = peta.keLayarY(k.y)
-            for ((s, w) in listOf(3.6f * dp to Color.BLACK, 2.6f * dp to if (k.pemegang < 0) Color.WHITE else rupa[k.pemegang].warna)) {
-                cat.color = w
-                lukis.segitiga(c, x - s, y, x + s, y, x, y - s)
-                lukis.segitiga(c, x - s, y, x + s, y, x, y + s)
+        // Tanda kampung, selat, dan saudagar di bawah nama kerajaan supaya namanya tetap terbaca.
+        peta.gambar(c, minimap.medan, titik(), -1) {
+            minimap.gambarKabut(c, peta.kotak, 150)
+            for (s in permainan.peta.selat) hud.tulis(c, "≈", peta.keLayarX(s.x + 0.5f), peta.keLayarY(s.y + 0.5f) + 4 * dp, 12f, SELAT, tebal = true)
+            for (s in permainan.saudagar) s.letak(permainan.waktu).let {
+                cat.color = Color.BLACK
+                c.drawCircle(peta.keLayarX(it.x), peta.keLayarY(it.y), 2.2f * dp, cat)
+                cat.color = LukisDatu.EMAS
+                c.drawCircle(peta.keLayarX(it.x), peta.keLayarY(it.y), 1.4f * dp, cat)
+            }
+            for (k in permainan.kampung) {
+                val x = peta.keLayarX(k.x)
+                val y = peta.keLayarY(k.y)
+                for ((s, w) in listOf(3.6f * dp to Color.BLACK, 2.6f * dp to if (k.pemegang < 0) Color.WHITE else rupa[k.pemegang].warna)) {
+                    cat.color = w
+                    lukis.segitiga(c, x - s, y, x + s, y, x, y - s)
+                    lukis.segitiga(c, x - s, y, x + s, y, x, y + s)
+                }
             }
         }
         cat.style = Paint.Style.STROKE
@@ -129,7 +131,7 @@ class PetaBesar(
             val y = mulai + i % perKolom * t
             r.set(x, y, x + l, y + t - 4 * dp)
             val runtuh = permainan.kalah(n)
-            hud.gambarTombol(c, r, if (n == permainan.sudut) Gaya.UTAMA else Gaya.TOMBOL)
+            hud.gambarTombol(c, r, if (runtuh) Gaya.MATI else if (n == permainan.sudut) Gaya.TOMBOL else Gaya.PANEL)
             cat.color = Color.BLACK
             c.drawCircle(r.left + 13 * dp, r.centerY(), 6 * dp, cat)
             cat.color = if (runtuh) Gaya.REDUP else rupa[n].warna

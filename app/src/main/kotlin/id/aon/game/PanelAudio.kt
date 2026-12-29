@@ -2,26 +2,22 @@ package id.aon.game
 
 import android.content.Context
 import android.content.res.ColorStateList
-import android.widget.CheckBox
 import android.widget.LinearLayout
 import android.widget.SeekBar
-import android.widget.TextView
 
 /** Bagian audio: hidup/mati dan slider volume untuk musik latar dan efek suara. */
-fun panelAudio(konteks: Context, suara: Suara) = LinearLayout(konteks).apply {
+fun panelAudio(konteks: Context, alat: Perabot, suara: Suara) = LinearLayout(konteks).apply {
     orientation = LinearLayout.VERTICAL
 
     fun atur(nama: String, hidup: Boolean, volume: Int, ubahHidup: (Boolean) -> Unit, ubahVolume: (Int) -> Unit, dilepas: () -> Unit) {
-        val label = TextView(konteks).apply {
-            text = "Volume ${nama.lowercase()}: $volume%"
-            setTextColor(Gaya.REDUP)
-        }
+        val label = alat.teks("Volume ${nama.lowercase()}: $volume%", warna = Gaya.REDUP)
         val slider = SeekBar(konteks).apply {
             max = 100
             progress = volume
             isEnabled = hidup
-            progressTintList = ColorStateList.valueOf(Gaya.EMAS)
-            thumbTintList = ColorStateList.valueOf(Gaya.EMAS)
+            progressTintList = ColorStateList.valueOf(Gaya.AKSEN)
+            progressBackgroundTintList = ColorStateList.valueOf(Gaya.BINGKAI)
+            thumbTintList = ColorStateList.valueOf(Gaya.AKSEN)
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                 override fun onProgressChanged(s: SeekBar, nilai: Int, dariPemain: Boolean) {
                     ubahVolume(nilai)
@@ -32,15 +28,9 @@ fun panelAudio(konteks: Context, suara: Suara) = LinearLayout(konteks).apply {
                 override fun onStopTrackingTouch(s: SeekBar) = dilepas()
             })
         }
-        addView(CheckBox(konteks).apply {
-            text = nama
-            setTextColor(Gaya.TEKS)
-            buttonTintList = ColorStateList.valueOf(Gaya.EMAS)
-            isChecked = hidup
-            setOnCheckedChangeListener { _, v ->
-                ubahHidup(v)
-                slider.isEnabled = v
-            }
+        addView(alat.centang(nama, hidup) {
+            ubahHidup(it)
+            slider.isEnabled = it
         })
         addView(label)
         addView(slider)

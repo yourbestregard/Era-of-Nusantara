@@ -1,4 +1,4 @@
-# Server multiplayer Age of Nusantara
+# Server multiplayer Kedatuan
 
 Mengurus daftar room dan meneruskan perintah pemain. Permainannya sendiri dihitung di setiap HP (lockstep), termasuk botnya, jadi server ini ringan: tanpa basis data, tanpa pustaka tambahan, cukup Node 18 ke atas. Yang disimpan di disk hanya peta komunitas.
 

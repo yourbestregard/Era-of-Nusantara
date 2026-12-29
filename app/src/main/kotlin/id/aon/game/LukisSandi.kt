@@ -38,7 +38,7 @@ internal class LukisSandi(
         val cat = lukis.cat
         cat.color = Color.argb(210, 0, 0, 0)
         c.drawOval(x - s * 1.3f, y - s * 0.95f, x + s * 1.3f, y + s * 0.95f, cat)
-        cat.color = if (terbongkar) Color.rgb(226, 70, 52) else if (milik) Color.rgb(206, 198, 226) else Gaya.REDUP
+        cat.color = if (terbongkar) Color.rgb(226, 70, 52) else if (milik) Color.rgb(206, 198, 226) else Color.rgb(178, 164, 140)
         c.drawOval(x - s * 1.1f, y - s * 0.75f, x + s * 1.1f, y + s * 0.75f, cat)
         cat.color = Color.rgb(30, 24, 38)
         for (k in intArrayOf(-1, 1)) c.drawOval(x + k * s * 0.5f - s * 0.3f, y - s * 0.28f, x + k * s * 0.5f + s * 0.3f, y + s * 0.2f, cat)
@@ -65,9 +65,9 @@ internal class LukisSandi(
                 "Pasukan ${orang.count { it.tempur && !it.pegawai }} · warga ${orang.count { it.jenis == JenisUnit.WARGA && !it.pegawai }}",
             )
             kotak.set(kiri, y, minOf(kanan, kiri + 270 * dp), y + 56 * dp)
-            Gaya.panel(c, lukis.cat, kotak, 9 * dp, dp, bingkai = UNGU)
+            Gaya.panel(c, lukis.cat, kotak, dp, bingkai = UNGU)
             val lebar = kotak.width() - 12 * dp
-            hud.tulis(c, "Mengintip ${permainan.kerajaanDari(n).nama} · ${sisa.toInt() + 1} dtk", kotak.centerX(), y + 17 * dp, 12f, Color.rgb(220, 196, 255), tebal = true, lebar = lebar)
+            hud.tulis(c, "Mengintip ${permainan.kerajaanDari(n).nama} · ${sisa.toInt() + 1} dtk", kotak.centerX(), y + 17 * dp, 12.5f, UNGU, tebal = true, lebar = lebar)
             for ((i, isi) in baris.withIndex()) hud.tulis(c, isi, kotak.centerX(), y + (33 + 15 * i) * dp, 10.5f, Gaya.TEKS, lebar = lebar)
             y = kotak.bottom + 6 * dp
         }
@@ -162,7 +162,7 @@ internal class LukisSandi(
     companion object {
         /** Tinggi puncak tongkat dukun saat diangkat, dalam setengah lebar petak. */
         private const val PUNCAK = 1.02f
-        val UNGU = Color.rgb(150, 110, 200)
+        val UNGU = Color.rgb(96, 52, 140)
 
         /** Yang akan terjadi bila telik sandi menyusup, untuk tulisan sesudah diperintah. */
         fun tujuan(s: Siasat) = when (s) {

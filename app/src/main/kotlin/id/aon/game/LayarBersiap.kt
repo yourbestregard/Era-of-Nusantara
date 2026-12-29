@@ -6,8 +6,7 @@ import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.Typeface
+import android.graphics.Paint
 import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
 import android.view.MotionEvent
@@ -38,7 +37,15 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
 
     init {
         orientation = VERTICAL
-        setBackgroundColor(Gaya.DASAR)
+        setBackgroundColor(Gaya.KAIN)
+        setWillNotDraw(false)
+    }
+
+    private val catTali = Paint().apply { color = Gaya.TALI }
+
+    /** Dua tali yang mengikat semua bilahnya; tampak di celah antarbilah. */
+    override fun onDraw(c: Canvas) {
+        for (x in intArrayOf(paddingLeft + px(24), width - paddingRight - px(27))) c.drawRect(x.toFloat(), 0f, x + 3f * px(1), height.toFloat(), catTali)
     }
 
     /** Isi kolom kiri dan kanan saat mendatar. */
@@ -49,21 +56,41 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
 
     protected fun wadah() = LinearLayout(layar).apply { orientation = VERTICAL }
 
+    /** Satu bagian layar di bilahnya sendiri; tidak tampak selama isinya kosong. */
+    protected fun lembar(tepi: Int = 12): LinearLayout = Lembar(layar).apply {
+        background = alat.latar(Gaya.PANEL)
+        setPadding(px(tepi), px(minOf(tepi, 4)), px(tepi), px(tepi))
+    }
+
+    private class Lembar(konteks: Context) : LinearLayout(konteks) {
+        init { orientation = VERTICAL }
+        override fun onMeasure(lebar: Int, tinggi: Int) = if (childCount == 0) setMeasuredDimension(MeasureSpec.getSize(lebar), 0) else super.onMeasure(lebar, tinggi)
+    }
+
+    /** Peta beserta keterangannya di satu bilah. */
+    protected fun berbingkai(vararg isi: View) = lembar(6).apply {
+        setPadding(px(6), px(6), px(6), px(4))
+        for (v in isi) addView(v, LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+    }
+
     /** Tombol di kiri dan judul di tengah, dengan keterangan kecil bila ada. */
     protected fun kepala(tombol: String, judul: String, bawah: String, tekan: () -> Unit) = LinearLayout(layar).apply {
         gravity = Gravity.CENTER_VERTICAL
         isBaselineAligned = false
-        setPadding(px(12), px(6), px(12), px(4))
-        alat.tombol(tombol, wadah = this) { tekan() }.layoutParams = LayoutParams(px(96), WRAP_CONTENT)
+        background = alat.latar(Gaya.PANEL, lubang = true)
+        setPadding(px(28), px(5), px(28), px(7))
+        alat.kecil(this, tombol, 0) { tekan() }.layoutParams = LayoutParams(WRAP_CONTENT, px(40))
         val tengah = wadah()
-        tengah.addView(alat.teks(judul, 18f, Gaya.EMAS).apply {
-            typeface = Typeface.DEFAULT_BOLD
+        tengah.addView(alat.teks(judul, 21f).apply {
+            typeface = Huruf.JUDUL
             gravity = Gravity.CENTER
         }, LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         if (bawah.isNotEmpty()) tengah.addView(alat.teks(bawah, 12f, Gaya.REDUP).apply { gravity = Gravity.CENTER }, LayoutParams(MATCH_PARENT, WRAP_CONTENT))
-        addView(tengah, LayoutParams(0, WRAP_CONTENT, 1f))
-        addView(View(layar), LayoutParams(px(96), 1))
+        addView(tengah, LayoutParams(0, WRAP_CONTENT, 1f).apply { marginStart = px(8) })
     }
+
+    /** Kepala dan bagian yang tidak ikut digulir berjarak sama dari tepi layar. */
+    protected fun pasangKepala(kepala: View) = addView(kepala, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { setMargins(px(12), px(8), px(12), 0) })
 
     /** Pilihan "Main sendiri" atau "Main bersama", sama di kedua layarnya. */
     protected fun deretMode(bersama: Boolean, pindah: () -> Unit) = wadah().also { w ->
@@ -78,12 +105,12 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
         for (g in gulir) (g.getChildAt(0) as ViewGroup).removeAllViews()
         (kaki.parent as? ViewGroup)?.removeView(kaki)
         fun lepas(v: View) = v.also { (it.parent as? ViewGroup)?.removeView(it) }
-        addView(lepas(kepala()), LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+        pasangKepala(lepas(kepala()))
         fun kolom(isi: List<View>) = ScrollView(layar).apply {
             isFillViewport = true
             addView(wadah().apply {
                 setPadding(px(12), 0, px(12), px(12))
-                for (v in isi) addView(lepas(v), LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+                for (v in isi) addView(lepas(v), LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { if (v is Lembar) topMargin = px(8) })
             })
         }
         if (k.orientation == Configuration.ORIENTATION_LANDSCAPE) {
@@ -124,9 +151,9 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
         val atas = LinearLayout(layar).apply { gravity = Gravity.CENTER_VERTICAL }
         atas.addView(gambarPusat(kode), LayoutParams(px(84), px(84)).apply { marginEnd = px(12) })
         val judul = wadah()
-        judul.addView(alat.teks(p.nama, 18f, Gaya.EMAS).apply { typeface = Typeface.DEFAULT_BOLD })
+        judul.addView(alat.teks(p.nama, 21f).apply { typeface = Huruf.JUDUL })
         judul.addView(alat.teks("${p.pulau} · ${p.masa}", 12f, Gaya.REDUP))
-        for (k in p.kelebihan.teks) judul.addView(alat.teks("★ $k", 13f).apply { setPadding(0, px(3), 0, 0) })
+        for (k in p.kelebihan.teks) judul.addView(alat.teks("★ $k", 13f, Gaya.AKSEN, tebal = true).apply { setPadding(0, px(3), 0, 0) })
         atas.addView(judul, LayoutParams(0, WRAP_CONTENT, 1f))
         kotak.addView(atas)
         for (j in JenisUnit.semuaKhas(kode)) kotak.addView(satuanKhas(kode, j))
@@ -152,17 +179,17 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
     /** Peta tempat bermain beserta tombol menggantinya; [ganti] null = hanya bisa dilihat. [p] null = Nusantara. */
     protected fun kartuPeta(p: PetaBuatan?, judul: String = p?.judul ?: "Nusantara", keterangan: String = keteranganPeta(p), ganti: (() -> Unit)?) = LinearLayout(layar).apply {
         gravity = Gravity.CENTER_VERTICAL
-        background = alat.latar(KOTAK, 12)
+        background = alat.kartu()
         setPadding(px(10), px(8), px(10), px(8))
         val kecil = bingkaiPeta(layar, alat, p?.let(LukisanPeta::dari))
         if (p == null && judul == "Nusantara") LapisTanah.diLatar { PetaNusantara.lukisan.let { b -> post { kecil.setImageBitmap(b) } } }
         addView(kecil, LayoutParams(px(if (p == null) 72 else 48), px(48)).apply { marginEnd = px(10) })
         val tulisan = wadah()
-        tulisan.addView(alat.teks("Peta: $judul", 15f, Gaya.EMAS).apply { typeface = Typeface.DEFAULT_BOLD })
+        tulisan.addView(alat.teks("Peta: $judul", 15f, tebal = true))
         tulisan.addView(alat.teks(keterangan, 12f, Gaya.REDUP))
         addView(tulisan, LayoutParams(0, WRAP_CONTENT, 1f))
         if (ganti != null) alat.kecil(this, "Ganti peta", 96) { ganti() }
-        layoutParams = LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = px(4); bottomMargin = px(4) }
+        layoutParams = LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = px(6) }
     }
 
     protected fun keteranganPeta(p: PetaBuatan?) =
@@ -182,14 +209,14 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
 
     private fun barisKhas(gambar: Bitmap?, judul: String, isi: String) = LinearLayout(layar).apply {
         gravity = Gravity.CENTER_VERTICAL
-        background = alat.latar(BARIS_KHAS, 10)
+        background = alat.kartu()
         setPadding(px(8), px(6), px(10), px(6))
         addView(ImageView(layar).apply {
             setImageBitmap(gambar)
             scaleType = ImageView.ScaleType.FIT_CENTER
         }, LayoutParams(px(60), px(60)).apply { marginEnd = px(10) })
         val tulisan = wadah()
-        tulisan.addView(alat.teks(judul, 13.5f, Gaya.EMAS).apply { typeface = Typeface.DEFAULT_BOLD })
+        tulisan.addView(alat.teks(judul, 13.5f, Gaya.AKSEN, tebal = true))
         tulisan.addView(alat.teks(isi, 12.5f).apply { setLineSpacing(0f, 1.08f) })
         addView(tulisan, LayoutParams(0, WRAP_CONTENT, 1f))
         layoutParams = LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = px(8) }
@@ -201,7 +228,7 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
     }
 
     protected fun kotak() = wadah().apply {
-        background = alat.latar(KOTAK, 12)
+        background = alat.latar(Gaya.PANEL)
         setPadding(px(12), px(10), px(12), px(12))
         layoutParams = LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = px(8) }
     }
@@ -211,7 +238,7 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
         background = GradientDrawable().apply {
             shape = GradientDrawable.OVAL
             setColor(RupaKerajaan.dari(kode).warna)
-            setStroke(px(1), Color.BLACK)
+            setStroke(px(1), Gaya.TEKS)
         }
         layoutParams = LayoutParams(px(16), px(16)).apply { marginEnd = px(10) }
     }
@@ -238,7 +265,7 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
 
         override fun onMeasure(lebar: Int, tinggi: Int) {
             val l = MeasureSpec.getSize(lebar)
-            setMeasuredDimension(l, l * Nusantara.TINGGI / Nusantara.LEBAR + (8 * dp).toInt())
+            setMeasuredDimension(l, l * Nusantara.TINGGI / Nusantara.LEBAR)
         }
 
         override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) = lukisan.atur(0f, 0f, w.toFloat(), h.toFloat())
@@ -258,11 +285,9 @@ abstract class LayarBersiap(protected val layar: Activity) : LinearLayout(layar)
     }
 
     private companion object {
-        val KOTAK = Color.rgb(50, 37, 26)
         /** Gambar bangunan pusat yang sudah pernah dilihat, dipakai semua layar. */
         val PUSAT = HashMap<String, Bitmap?>()
         val KHAS = HashMap<JenisUnit, Bitmap?>()
         val LAMBANG = HashMap<String, Bitmap>()
-        val BARIS_KHAS = Color.rgb(68, 50, 34)
     }
 }

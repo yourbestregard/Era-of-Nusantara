@@ -3,12 +3,10 @@ package id.aon.game
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Build
 import android.text.InputType
 import android.widget.Button
-import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -16,6 +14,7 @@ import android.widget.Toast
 import id.aon.inti.JenisUnit
 import id.aon.inti.Pembaruan
 import id.aon.inti.Permainan
+import id.aon.inti.Tentang
 import java.io.FileNotFoundException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -23,7 +22,7 @@ import kotlin.concurrent.thread
 
 /**
  * Pengaturan, sama di layar awal dan di dalam permainan: audio dan cheat. Pembaruan aplikasi
- * (memeriksa, lalu membuka APK rilis uji di browser) hanya di layar awal ([diAwal]).
+ * (memeriksa, lalu membuka APK rilis uji di browser) dan asal-usul game hanya di layar awal ([diAwal]).
  */
 class Pengaturan(
     private val layar: Activity,
@@ -37,6 +36,7 @@ class Pengaturan(
     private companion object {
         const val RILIS = "https://github.com/yourbestregard/Era-of-Nusantara/releases/download/uji"
         const val KREDIT = "Alat musik dan efek suara: rekaman CC0 (VCSL, Kenney, dan kawan-kawan)."
+        const val TANPA_BROWSER = "Tidak ada browser di HP ini."
         // Kode cheat permintaan pemilik; bukan rahasia keamanan.
         const val SANDI_CHEAT = "1234"
     }
@@ -52,7 +52,7 @@ class Pengaturan(
 
     fun tampilkan() {
         panel.bagian("Audio")
-        panel.isi.addView(panelAudio(layar, suara))
+        panel.isi.addView(panelAudio(layar, panel, suara))
         if (bolehCheat) {
             panel.bagian("Cheat")
             val cheat = LinearLayout(layar).apply { orientation = LinearLayout.VERTICAL }
@@ -65,6 +65,11 @@ class Pengaturan(
             keterangan.text = "Versi terpasang: build $terpasang"
             panel.isi.addView(keterangan)
             tombolBaru = panel.tombol("Periksa pembaruan") { periksa() }
+            panel.bagian("Tentang ${Tentang.NAMA}")
+            panel.isi.addView(panel.teks(Tentang.asalUsul.joinToString("\n\n")))
+            panel.tombol("Buka repositori bhinneka45") {
+                if (!bukaAlamat(Tentang.ASAL)) Toast.makeText(layar, TANPA_BROWSER, Toast.LENGTH_SHORT).show()
+            }
             panel.isi.addView(panel.teks(KREDIT, 11f, Gaya.REDUP))
         }
         panel.tombol(if (diAwal) "Tutup" else "Kembali", utama = true) {
@@ -84,6 +89,7 @@ class Pengaturan(
         val isian = EditText(layar).apply {
             inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
             hint = "Kata sandi"
+            typeface = Huruf.ISI
             setTextColor(Gaya.TEKS)
             setHintTextColor(Gaya.REDUP)
         }
@@ -97,15 +103,7 @@ class Pengaturan(
     private fun menuCheat(wadah: LinearLayout) {
         val p = permainan() ?: return
         wadah.removeAllViews()
-        fun saklar(teks: String, nyala: Boolean, ubah: (Boolean) -> Unit) = wadah.addView(
-            CheckBox(layar).apply {
-                text = teks
-                isChecked = nyala
-                setTextColor(Gaya.TEKS)
-                buttonTintList = ColorStateList.valueOf(Gaya.EMAS)
-                setOnCheckedChangeListener { _, v -> ubah(v) }
-            },
-        )
+        fun saklar(teks: String, nyala: Boolean, ubah: (Boolean) -> Unit) = wadah.addView(panel.centang(teks, nyala, ubah))
         fun tambah(jenis: JenisUnit, banyak: Int) = panel.tombol("Tambah $banyak ${jenis.nama}", wadah = wadah) {
             val n = p.tambahPasukan(jenis, banyak)
             val pesan = if (n > 0) "+$n ${jenis.nama} (penduduk ${p.penduduknya})" else "Sudah maksimum"
@@ -178,10 +176,14 @@ class Pengaturan(
 
     /** Browser yang mengunduh; pemasangannya dikonfirmasi pemain dari unduhan itu. */
     private fun unduh() {
-        try {
-            layar.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("$RILIS/AgeOfNusantara.apk")))
-        } catch (e: ActivityNotFoundException) {
-            tulis("Tidak ada browser di HP ini.")
-        }
+        if (!bukaAlamat("$RILIS/Kedatuan.apk")) tulis(TANPA_BROWSER)
+    }
+
+    /** false bila HP ini tidak punya browser. */
+    private fun bukaAlamat(alamat: String) = try {
+        layar.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(alamat)))
+        true
+    } catch (e: ActivityNotFoundException) {
+        false
     }
 }

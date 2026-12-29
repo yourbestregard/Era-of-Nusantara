@@ -337,7 +337,7 @@ class KanvasEditor(
 
     /** Tanah kota yang selalu lapang di sekitar titik muncul, dan nomornya. */
     private fun tandaiTitik(c: Canvas, x: Int, y: Int, nomor: Int) {
-        bidang(c, x, y, StandarPeta.JARI_KERING, Gaya.EMAS)
+        bidang(c, x, y, StandarPeta.JARI_KERING, Gaya.TALI)
         val px = kamera.keLayarX(x + 0.5f, y + 0.5f)
         val py = kamera.keLayarY(x + 0.5f, y + 0.5f)
         val r = 13 * dp
@@ -346,7 +346,7 @@ class KanvasEditor(
         lukis.cat.color = Gaya.UTAMA
         c.drawCircle(px, py, r, lukis.cat)
         lukis.tulisan.textSize = 15 * dp
-        lukis.tulisan.color = Color.WHITE
+        lukis.tulisan.color = Gaya.TERANG
         c.drawText("$nomor", px, py + 5.4f * dp, lukis.tulisan)
     }
 
@@ -367,12 +367,12 @@ class KanvasEditor(
         val setengah = lukis.tulisan.measureText(letak.nama) / 2 + 6 * dp
         lukis.cat.color = Color.argb(200, 30, 22, 16)
         c.drawRoundRect(px - setengah, atas, px + setengah, atas + 18 * dp, 9 * dp, 9 * dp, lukis.cat)
-        lukis.tulisan.color = Color.WHITE
+        lukis.tulisan.color = Gaya.TERANG
         c.drawText(letak.nama, px, atas + 13 * dp, lukis.tulisan)
     }
 
     private companion object {
-        val LUAR = Color.rgb(18, 34, 46)
+        val LUAR = Color.rgb(28, 66, 72)
         /** Mulai sedekat ini (dp tiap setengah petak) petanya digambar seperti di permainan. */
         const val AMBANG_DEKAT = 11f
         /** Jari kedua yang menyusul secepat ini (milidetik) berarti pemain hendak mencubit, bukan melukis. */

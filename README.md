@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="situs/aset/logo.png" alt="Logo Age of Nusantara" width="128" />
-  <h1>Age of Nusantara</h1>
+  <img src="situs/aset/logo.png" alt="Logo Kedatuan" width="128" />
+  <h1>Kedatuan</h1>
   <p><strong>Game strategi real-time (RTS) bertema kerajaan Nusantara untuk Android.</strong><br/>Offline, berbahasa Indonesia, mendukung orientasi portrait maupun landscape.</p>
 
   <p>
@@ -15,7 +15,7 @@
 
 ## Tentang Gim
 
-**Age of Nusantara** adalah game strategi real-time orisinal untuk perangkat Android yang terinspirasi oleh gim strategi klasik era *Age of Empires II*. Pemain memilih satu dari 21 kerajaan Nusantara, membangun pemukiman, mengelola sumber daya, bertani dan beternak, meneliti zaman baru, serta memimpin pasukan melawan satu sampai dua puluh kerajaan komputer di peta seluruh kepulauan.
+**Kedatuan** adalah game strategi real-time orisinal untuk perangkat Android yang terinspirasi oleh gim strategi klasik era *Age of Empires II*. Pemain memilih satu dari 21 kerajaan Nusantara, membangun pemukiman, mengelola sumber daya, bertani dan beternak, meneliti zaman baru, serta memimpin pasukan melawan satu sampai dua puluh kerajaan komputer di peta seluruh kepulauan.
 
 Seluruh antarmuka dan teks dalam gim berbahasa Indonesia, serta dirancang untuk berjalan **sepenuhnya offline** saat main sendiri (koneksi internet hanya dipakai untuk *Main bersama*, peta komunitas, dan tombol *Periksa pembaruan* di menu Pengaturan).
 
@@ -259,7 +259,7 @@ Modal awal dan kecepatan kerja semua tingkat sama dengan pemain. Tiap lawan bole
 **Syarat minimum:** Android 8.0 (API 26) atau lebih baru.
 
 1. Buka [Website Resmi](https://yourbestregard.github.io/Era-of-Nusantara/) atau halaman [Rilis `uji`](https://github.com/yourbestregard/Era-of-Nusantara/releases/tag/uji).
-2. Unduh berkas `AgeOfNusantara.apk`.
+2. Unduh berkas `Kedatuan.apk`.
 3. Buka berkas APK yang telah diunduh; jika diminta, izinkan pemasangan dari sumber tidak dikenal.
 4. Untuk pembaruan berikutnya, buka menu **Pengaturan → Periksa pembaruan** dari layar awal gim.
 
@@ -329,7 +329,7 @@ Era-of-Nusantara/
 │   ├── gambar_sandi.py      # Telik sandi, anjing penjaga, dukun, dan tabib
 │   ├── gambar_khas.py       # Satuan khas tiap kerajaan
 │   ├── buat_suara.py        # Perakit seluruh efek & musik CC0 (memerlukan numpy & ffmpeg)
-│   ├── buat_logo.py         # Generator logo Jung Sriwijaya & ikon adaptif Android
+│   ├── buat_logo.py         # Generator lambang & ikon adaptif Android (jung dan matahari di daun lontar)
 │   └── uji_lokal.sh         # Uji logika inti/ tanpa Android SDK
 ├── .github/workflows/       # CI/CD build APK & rilis (apk.yml) + GitHub Pages (pages.yml)
 ├── AGENTS.md                # Panduan wajib untuk AI dan pengembang
@@ -362,9 +362,13 @@ Sebelum mengubah kode atau melanjutkan pengembangan, **wajib membaca**:
 
 ---
 
-## Asal Proyek
+## Asal-usul game ini
 
-Repositori ini adalah pengembangan mandiri (fork) dari [`bhinneka45/Era-of-Nusantara`](https://github.com/bhinneka45/Era-of-Nusantara) dan menjadi tempat rilis resminya. Arah pengembangannya bisa berbeda dari repositori asal.
+**Kedatuan** berawal sebagai fork dari **Age of Nusantara** karya [bhinneka45](https://github.com/bhinneka45/Era-of-Nusantara). Dari fondasi itulah game ini tumbuh, dan kami berterima kasih atas karya awalnya.
+
+Seiring banyaknya ide baru, pengembangannya berjalan pesat dan perlahan menempuh arah yang berbeda. Agar keduanya mudah dibedakan dan bebas berkembang dengan ciri masing-masing, game ini kini memakai nama sendiri.
+
+**Kedatuan** dikembangkan secara terpisah oleh Az-Har. Untuk versi aslinya, silakan kunjungi repositori bhinneka45.
 
 ---
 

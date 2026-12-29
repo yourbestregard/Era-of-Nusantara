@@ -129,11 +129,11 @@ class KartuPemandu(
         val samping = hud.kiri - 12 * dp
         val diSamping = samping >= 150 * dp
         val lebar = if (diSamping) minOf(samping, 230 * dp) else minOf(kananMaks - 12 * dp, 270 * dp)
-        val atas = if (diSamping) atasAman + 6 * dp else hud.bawah + 80 * dp
+        val atas = if (diSamping) atasAman + 6 * dp else hud.bawahKecepatan + 60 * dp
         val tulisan = lebar - 20 * dp
         susunBaris(l, tulisan)
         kotak.set(6 * dp, atas, 6 * dp + lebar, atas + (58 + baris.size * 16) * dp)
-        Gaya.panel(c, lukis.cat, kotak, 10 * dp, dp, bingkai = Gaya.EMAS)
+        Gaya.panel(c, lukis.cat, kotak, dp)
 
         ruang.set(kotak.left + 8 * dp, kotak.top + 6 * dp, kotak.left + 46 * dp, kotak.top + 44 * dp)
         cuplikan.ambil(l.contoh)?.let { b ->
@@ -150,7 +150,7 @@ class KartuPemandu(
             c, if (bagus) "✓ Bagus! Lanjut $nomor" else "Petunjuk $nomor", kiri, kotak.top + 18 * dp, 10f,
             if (bagus) HIJAU else Gaya.REDUP, Paint.Align.LEFT, kotak.right - 34 * dp - kiri, bagus,
         )
-        hud.tulis(c, l.judul, kiri, kotak.top + 36 * dp, 14f, Gaya.EMAS, Paint.Align.LEFT, kotak.right - 10 * dp - kiri, true)
+        hud.tulis(c, l.judul, kiri, kotak.top + 36 * dp, 14f, Gaya.AKSEN, Paint.Align.LEFT, kotak.right - 10 * dp - kiri, true)
         for ((i, isi) in baris.withIndex()) {
             hud.tulis(c, isi, kotak.left + 10 * dp, kotak.top + (60 + i * 16) * dp, UKURAN, Gaya.TEKS, Paint.Align.LEFT)
         }
@@ -204,7 +204,6 @@ class KartuPemandu(
         lebarBaris = lebar
         val t = lukis.tulisan
         t.textSize = UKURAN * dp
-        t.isFakeBoldText = false
         val hasil = ArrayList<String>()
         val petunjuk = l.petunjuk(permainan.namaBangunan(JenisBangunan.CANDI))
         val isi = if (l == Langkah.SERBU) "$petunjuk Ketuk kartu ini untuk melihatnya." else petunjuk
@@ -236,6 +235,6 @@ class KartuPemandu(
         const val JEDA_PERIKSA = 3
         /** Bagian jarak yang ditempuh kamera tiap bingkai. */
         const val LAJU_GESER = 0.12f
-        val HIJAU = Color.rgb(140, 214, 120)
+        val HIJAU = Perabot.HIJAU
     }
 }

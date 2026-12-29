@@ -26,7 +26,7 @@ class LukisDatu(
     }
 
     /** Mahkota kecil berpusat di (x, y), supaya datu mudah ditemukan di tengah keramaian. */
-    fun mahkota(c: Canvas, x: Float, y: Float, setengah: Float, warna: Int = Gaya.EMAS) {
+    fun mahkota(c: Canvas, x: Float, y: Float, setengah: Float, warna: Int = EMAS) {
         val cat = lukis.cat
         for ((tebal, isi) in listOf(1.5f * dp to Color.argb(200, 0, 0, 0), 0f to warna)) {
             cat.color = isi
@@ -40,5 +40,6 @@ class LukisDatu(
     companion object {
         /** Jarak pembawa payung di belakang datunya, dalam petak. */
         const val JAUH = 0.42f
+        val EMAS = Color.rgb(233, 196, 106)
     }
 }

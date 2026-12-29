@@ -2,8 +2,6 @@ package id.aon.game
 
 import android.app.Activity
 import android.graphics.Bitmap
-import android.graphics.Color
-import android.graphics.Typeface
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -73,7 +71,6 @@ class LayarPeta(
         if (!untukRoom) alat.tombol("Buat peta baru", utama = true, wadah = kaki) { urusan.buatBaru { r -> sunting(r, r.jadi(pembuat = koleksi.pembuat)) } }.apply {
             textSize = 16f
             minHeight = px(48)
-            background = alat.latar(Gaya.UTAMA, 10, Gaya.EMAS)
         }
         if (t == Tab.KOMUNITAS || t == Tab.BUATANKU && untukRoom) minta(dariAwal = true)
         susunDaftar()
@@ -98,7 +95,7 @@ class LayarPeta(
             Tab.BAWAAN -> "Ada di dalam game, bisa dimainkan tanpa internet."
             Tab.KOMUNITAS -> "Kiriman para pemain. Yang sudah pernah dimainkan bisa dibuka lagi tanpa internet."
             Tab.BUATANKU -> if (untukRoom) "Peta buatanmu yang sudah dikirim ke komunitas." else "Tersimpan di HP ini. Kirim ke komunitas supaya bisa dimainkan orang lain."
-        }, 12f, Gaya.REDUP).apply { setPadding(px(2), px(7), px(2), px(4)) })
+        }, 12.5f, Gaya.TERANG).apply { gravity = Gravity.CENTER; setPadding(px(22), px(8), px(22), px(4)) })
     }
 
     private fun susunSaring() {
@@ -168,7 +165,7 @@ class LayarPeta(
         val milik = koleksi.gudang.milik()
         koleksi.gudang.draf?.let { d ->
             val k = kartu(null, d.judul.ifEmpty { "Peta tanpa judul" }, "Belum disimpan", "Ketuk untuk melanjutkan menyunting", LukisanPeta.dari(d)) { sunting(d.rancangan(), d, draf = true) }
-            k.background = alat.latar(Gaya.TOMBOL, 12, Gaya.EMAS)
+            k.background = alat.latar(Gaya.TOMBOL, Gaya.AKSEN)
         }
         if (milik.isEmpty() && koleksi.gudang.draf == null) return kosong("Belum ada peta buatanmu.\nKetuk \"Buat peta baru\" untuk mulai melukis.")
         for (m in milik) {
@@ -209,7 +206,7 @@ class LayarPeta(
     private fun daftarUnduhan() {
         val ada = koleksi.gudang.unduhan().filter { kataCari.isEmpty() || it.judul.contains(kataCari, true) || it.pembuat.contains(kataCari, true) }
         if (ada.isEmpty()) return
-        alat.bagian("Tersimpan di HP ini", daftar)
+        alat.bagian("Tersimpan di HP ini", daftar, Gaya.TERANG)
         for (p in ada) kartu(p.kode, p.judul, "Oleh ${p.pembuat}", "${p.titik.size} titik muncul · ${ukuranPeta(p.lebar, p.tinggi)}", LukisanPeta.dari(p)) { rincian(p, null) }
     }
 
@@ -224,7 +221,7 @@ class LayarPeta(
     private fun kartu(kode: String?, judul: String, tengah: String, bawah: String, gambar: Bitmap? = null, ketuk: () -> Unit): LinearLayout {
         val k = LinearLayout(layar).apply {
             gravity = Gravity.CENTER_VERTICAL
-            background = alat.latar(KOTAK, 12)
+            background = alat.latar(Gaya.PANEL)
             setPadding(px(10), px(8), px(12), px(8))
             setOnClickListener { ketuk() }
         }
@@ -233,7 +230,7 @@ class LayarPeta(
         else if (gambar == null) LapisTanah.diLatar { PetaNusantara.lukisan.let { b -> post { g.setImageBitmap(b) } } }
         k.addView(g, LayoutParams(px(64), px(64)).apply { marginEnd = px(12) })
         val t = wadah()
-        t.addView(UrusanPeta.satuBaris(alat.teks(judul, 16f, Gaya.EMAS).apply { typeface = Typeface.DEFAULT_BOLD }))
+        t.addView(UrusanPeta.satuBaris(alat.teks(judul, 16f, tebal = true)))
         t.addView(alat.teks(tengah, 12.5f))
         t.addView(alat.teks(bawah, 12f, Gaya.REDUP))
         k.addView(t, LayoutParams(0, WRAP_CONTENT, 1f))
@@ -315,9 +312,5 @@ class LayarPeta(
         }
         panel.tombol("Batal") { panel.tutup() }
         panel.tampil()
-    }
-
-    private companion object {
-        val KOTAK = Color.rgb(50, 37, 26)
     }
 }

@@ -930,7 +930,7 @@ def pusat_onin():
 
 # ---------- keluaran ----------
 UKURAN = {
-    'candi': dict(lebar=360, tinggi=420, ax=180, ay=320, bayang=2.5),
+    'candi': dict(lebar=360, tinggi=420, ax=180, ay=320, bayang=2.15),
     'rumah': dict(lebar=320, tinggi=290, ax=152, ay=215, bayang=1.7),
     'istana': dict(lebar=440, tinggi=420, ax=220, ay=290, bayang=2.3),
     'lumbung': dict(lebar=320, tinggi=290, ax=152, ay=210, bayang=1.7),

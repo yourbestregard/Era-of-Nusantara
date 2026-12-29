@@ -5,6 +5,7 @@ Model 3D sederhana dirender dengan proyeksi isometrik 2:1.
 Jalankan dari akar repositori: python3 tools/buat_gambar.py
 Hanya satuan tempur baru dan bengkel (sekitar satu menit): python3 tools/buat_gambar.py satuan
 Hanya menara, pagar, benteng, gerbang, dan balai tabib (setengah menit): python3 tools/buat_gambar.py pertahanan
+Hanya warna dunia, yaitu tanah, laut, jalan, pohon, dan gunung (sepuluh detik): python3 tools/buat_gambar.py tanah
 Bangunan khas kerajaan selain Sriwijaya dan Melayu ada di tools/gambar_kerajaan.py (setengah menit).
 """
 import math, multiprocessing, os, random, re, sys
@@ -137,8 +138,9 @@ def daftar_gambar(nama, gambar, ax, ay):
     tulis(gambar, nama)
     jangkar.append(f'{nama} {ax} {ay} {gambar.width} {gambar.height}')
 
-def simpan(nama, model, lebar, tinggi, ax, ay, **k):
-    daftar_gambar(nama, render(model, lebar, tinggi, ax, ay, **k), ax * R, ay * R)
+def simpan(nama, model, lebar, tinggi, ax, ay, warna=None, **k):
+    gambar = render(model, lebar, tinggi, ax, ay, **k)
+    daftar_gambar(nama, senja(gambar, warna) if warna else gambar, ax * R, ay * R)
 
 
 def simpan_jembatan():
@@ -2030,6 +2032,34 @@ def puing(acak, jari, n):
     return m
 
 
+# ---------- warna senja (gaya Lontar) ----------
+# Warna dunia dibakar ke gambarnya, jadi ponsel tidak menghitung apa pun saat bermain.
+# nama: (warna gelap, warna terang, banyaknya campuran, batas gelap-terang aslinya).
+# Batas petak tetap untuk satu medan, bukan per gambar, supaya sambungan antar petak tidak bergaris.
+SENJA = {
+    'laut': ((47, 128, 136), (134, 201, 187), .92, (81, 102)), 'sungai': ((74, 150, 146), (164, 214, 194), .9, (111, 138)),
+    'pantai': ((201, 167, 103), (246, 226, 174), .8, (160, 202)), 'dataran': ((95, 116, 48), (195, 189, 98), .9, (74, 98)),
+    # Hutan = dataran dikali TEDUH, supaya tepian hutan di dataran cukup berupa bayangan.
+    'hutan': ((76, 97, 38), (156, 159, 78), .9, (56, 75)), 'gunung': ((95, 81, 64), (216, 195, 154), .62, (100, 133)),
+    'jalan': ((163, 122, 69), (230, 199, 140), .7, (91, 170)), 'daun': ((51, 72, 31), (183, 189, 76), .62, None),
+}
+
+TEDUH = (0, 30, 0, 51)   # bayangan yang mengubah warna dataran menjadi warna hutan
+
+def senja(gambar, nama):
+    """Warnai gambar menurut gelap-terangnya. 'daun' hanya mengenai yang hijau; 'gunung' melewati urat emas."""
+    gelap, terang, campur, batas = SENJA[nama]
+    a = np.array(gambar.convert('RGBA'), np.float32)
+    m, h, b = a[..., 0], a[..., 1], a[..., 2]
+    cahaya = m * .3 + h * .55 + b * .15
+    dasar, puncak = batas or np.percentile(cahaya[a[..., 3] > 30], (2, 98))
+    k = np.clip((cahaya - dasar) / max(puncak - dasar, 1), 0, 1)[..., None]
+    baru = a[..., :3] * (1 - campur) + (np.array(gelap) * (1 - k) + np.array(terang) * k) * campur
+    kena = h > m + 3 if nama == 'daun' else ~((m > 170) & (b < 110)) if nama == 'gunung' else np.full(m.shape, True)
+    a[..., :3] = np.where(kena[..., None], baru, a[..., :3])
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA')
+
+
 # ---------- petak tanah ----------
 N = 64 * R   # sisi tekstur petak
 def derau_halus(acak, n, sel):
@@ -2096,14 +2126,16 @@ def petak():
         else:
             ragam = [lambda u, v, t=tekstur(nama, i * 10 + k): t[indeks(u, v)] for k in range(3)]
         for k, ambil in enumerate(ragam):
-            tulis(ketupat(ambil, lambda u, v: 255), f'petak_{nama}_{k}')
+            tulis(senja(ketupat(ambil, lambda u, v: 255), nama), f'petak_{nama}_{k}')
         # tepian: medan ini meluber halus ke petak tetangga dari salah satu dari 4 sisi
         acak = np.random.default_rng(500 + i)
         bergerigi = derau_halus(acak, N, 9 * R) * 16
         rampa = np.arange(64 * R)[None, :].repeat(N, 0) / R   # 0 di sisi -x
         for sisi, jarak in (('xm', rampa), ('xp', 63 - rampa), ('ym', rampa.T), ('yp', 63 - rampa.T)):
             a = np.clip((22 - jarak - bergerigi) / 16, 0, 1) * 255
-            tulis(ketupat(ragam[0], lambda u, v: a[indeks(u, v)]), f'tepi_{nama}_{sisi}')
+            tulis(senja(ketupat(ragam[0], lambda u, v: a[indeks(u, v)]), nama), f'tepi_{nama}_{sisi}')
+            if nama == 'hutan':   # di atas dataran: teksturnya sama, jadi tidak perlu ditimpa dan tidak bergaris
+                tulis(ketupat(lambda u, v: TEDUH[:3], lambda u, v: a[indeks(u, v)] * TEDUH[3] / 255), f'tepi_teduh_{sisi}')
 
 
 # ---------- tekstur jalan: tanah padat bercampur kerikil dan batu kali ----------
@@ -2136,7 +2168,7 @@ def buat_jalan():
             lonjong(x, y, rx, ry, (162 + t, 148 + t, 122 + t))
             if rx > 4:
                 lonjong(x - rx // 4, y - ry // 3, rx // 2, ry // 3, (184 + t, 170 + t, 144 + t))
-    tulis(kain, 'jalan')
+    tulis(senja(kain, 'jalan').convert('RGB'), 'jalan')
 
 
 # ---------- hiasan tanah: rumpun rumput, bunga, kerikil (sudah dalam piksel tajam) ----------
@@ -2153,10 +2185,10 @@ def hiasan():
         def lukis(d, k):
             for x, y in ((acak.uniform(17, 24), acak.uniform(23, 27)), (acak.uniform(29, 37), acak.uniform(30, 34))):
                 t = acak.uniform(11, 19)
-                d.ellipse(k(x - t * .6, y - t * .15, x + t * .7, y + t * .25), fill=(10, 40, 8, 70))
+                d.ellipse(k(x - t * .6, y - t * .15, x + t * .7, y + t * .25), fill=(52, 56, 18, 70))
                 for _ in range(acak.randint(6, 9)):
                     dx, tg = acak.uniform(-t * .45, t * .45), t * acak.uniform(.6, 1.1)
-                    warna = acak.choice([(70, 140, 38), (104, 168, 48), (146, 190, 66), (52, 112, 32)])
+                    warna = acak.choice([(112, 138, 46), (150, 162, 62), (198, 194, 96), (88, 112, 40)])
                     d.polygon([tuple(k(x + dx - 2, y)), tuple(k(x + dx + 2, y)), tuple(k(x + dx * 1.8, y - tg))], fill=warna)
         daftar_gambar(f'rumput_{i}', kanvas_hiasan(56, 40, lukis), 28, 28)
     for i, warna in enumerate([(250, 246, 230), (245, 205, 70), (226, 110, 150)]):
@@ -2164,7 +2196,7 @@ def hiasan():
         def lukis(d, k):
             for _ in range(acak.randint(3, 5)):
                 x, y = acak.uniform(6, 34), acak.uniform(5, 19)
-                d.line(k(x, y, x, y + 4), fill=(60, 120, 36), width=4)
+                d.line(k(x, y, x, y + 4), fill=(98, 118, 42), width=4)
                 d.ellipse(k(x - 3, y - 2, x + 3, y + 2), fill=warna)
         daftar_gambar(f'bunga_{i}', kanvas_hiasan(40, 26, lukis), 20, 16)
     for i in range(3):
@@ -2251,7 +2283,8 @@ def nusantara():
         d.polygon([atas, kiri, tengah], fill=(150, 130, 96))
         d.polygon([atas, tengah, kanan], fill=(96, 82, 66))
         d.polygon([atas, (x - r * 0.3, y - r * 0.6), (x, y - r * 0.72), (x + r * 0.28, y - r * 0.68)], fill=(204, 192, 166))
-    tulis(kanvas, 'nusantara')
+    # Tidak dipakai langsung di game: bahan goresan peta di gambar_lontar.py.
+    kanvas.save(f'{os.path.dirname(os.path.abspath(__file__))}/aset/nusantara.webp', quality=90, method=4)
 
 
 def _satu(t):
@@ -2634,9 +2667,27 @@ def pertahanan():
 def puing_kecil():
     return puing(random.Random(52), 0.42, 12)
 
+def alam():
+    """Pohon, kelapa, dan gunung."""
+    for i in range(5):
+        simpan(f'kelapa_{i}', kelapa(random.Random(10 + i)).skala(1.45, 2.5), 260, 380, 130, 340, bayang=0.55, benih=i, warna='daun')
+    for i, jenis in enumerate(('rimba', 'rimba', 'rimba', 'peneduh', 'peneduh', 'tinggi', 'tinggi', 'pisang')):
+        skala = (1.45, 1.9) if jenis == 'pisang' else (1.7, 2.3)
+        simpan(f'pohon_{i}', pohon(random.Random(20 + i), jenis).skala(*skala), 260, 340, 130, 300, bayang=0.75, derau=8, benih=i, warna='daun')
+    for i in range(4):
+        simpan(f'gunung_{i}', gunung(random.Random(30 + i)), 440, 420, 220, 310, derau=10, benih=i, warna='gunung')
+        simpan(f'gunung_emas_{i}', gunung(random.Random(30 + i), emas=True), 440, 420, 220, 310, derau=10, benih=i, warna='gunung')
+
+def tanah():
+    """Semua warna dunia: tanah, laut, jalan, rumput, pohon, dan gunung."""
+    petak()
+    hiasan()
+    buat_jalan()
+    alam()
+
 def main():
     os.makedirs(KELUAR, exist_ok=True)
-    kelompok = {'satuan': satuan, 'pertahanan': pertahanan}
+    kelompok = {'satuan': satuan, 'pertahanan': pertahanan, 'tanah': tanah}
     if sys.argv[1:2] and sys.argv[1] in kelompok:   # hanya kelompok ini; daftar jangkar yang lain dipertahankan
         lama = open(f'{KELUAR}/jangkar.txt').read().splitlines()
         kelompok[sys.argv[1]]()
@@ -2726,14 +2777,7 @@ def main():
             adegan(f'kerja_tebang_melayu_{fase}', arah, warga(fase, 'melayu', aksi='tebang'))
     simpan('puing', puing(random.Random(50), 1.25, 46), 360, 260, 180, 150)
     simpan('puing_rumah', puing(random.Random(51), 0.8, 24), 260, 200, 130, 115)
-    for i in range(5):
-        simpan(f'kelapa_{i}', kelapa(random.Random(10 + i)).skala(1.45, 2.5), 260, 380, 130, 340, bayang=0.55, benih=i)
-    for i, jenis in enumerate(('rimba', 'rimba', 'rimba', 'peneduh', 'peneduh', 'tinggi', 'tinggi', 'pisang')):
-        skala = (1.45, 1.9) if jenis == 'pisang' else (1.7, 2.3)
-        simpan(f'pohon_{i}', pohon(random.Random(20 + i), jenis).skala(*skala), 260, 340, 130, 300, bayang=0.75, derau=8, benih=i)
-    for i in range(4):
-        simpan(f'gunung_{i}', gunung(random.Random(30 + i)), 440, 420, 220, 310, derau=10, benih=i)
-        simpan(f'gunung_emas_{i}', gunung(random.Random(30 + i), emas=True), 440, 420, 220, 310, derau=10, benih=i)
+    alam()
     for i in range(3):
         simpan(f'semak_{i}', semak(random.Random(40 + i)).skala(1.1, 1.2), 140, 120, 70, 82, bayang=0.7, benih=4)
     simpan('semak_kosong', semak(random.Random(40), buah=False).skala(0.75, 0.75), 140, 120, 70, 82, bayang=0.5, benih=4)
@@ -2782,8 +2826,8 @@ def main():
     simpan('barak_sriwijaya', barak(), 360, 320, 170, 225, bayang=2.0)
     simpan('lumbung_melayu', lumbung('melayu'), 320, 290, 152, 210, bayang=1.7)
     simpan('barak_melayu', barak('melayu'), 360, 320, 170, 225, bayang=2.0)
-    simpan('candi_sriwijaya', candi_sriwijaya(), 360, 420, 180, 320, bayang=2.5)
-    simpan('candi_melayu', candi_melayu(), 360, 420, 180, 320, bayang=2.5)
+    simpan('candi_sriwijaya', candi_sriwijaya(), 360, 420, 180, 320, bayang=2.15)
+    simpan('candi_melayu', candi_melayu(), 360, 420, 180, 320, bayang=2.15)
     for kerajaan in ('sriwijaya', 'melayu'):
         for tahap in range(3):
             simpan(f'istana_{kerajaan}_{tahap}', istana(kerajaan, tahap), 440, 420, 220, 290, bayang=2.3)

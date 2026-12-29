@@ -1,6 +1,11 @@
 YANG BARU
 
 29 Desember 2026
+- Nama baru: Kedatuan, sebelumnya Age of Nusantara. Permainanmu yang tersimpan tetap ada. Asal-usulnya bisa dibaca di Pengaturan, bagian Tentang.
+- Tampilan baru bergaya naskah lontar di semua layar: bilah daun lontar bertali emas di atas kain merah, huruf baru, dan tombol merah untuk pilihan utama. Tanah, laut, dan pohon kini bernuansa senja.
+- Layar awal baru: nama game, peta Nusantara, dan jung yang digores di daun lontar. Keterangan tiap kerajaan ada di layar sebelum bermain.
+- Saat HP mendatar, persediaan dan kekuatan menyatu dalam satu baris, jadi medan terlihat lebih luas.
+- Ikon baru: jung dan matahari di daun lontar.
 - Baru: tabib, sejak Zaman Kedatuan, dilatih di balai tabib. Pasukan di dekatnya tidak mempan disihir dukun, dan yang terluka pulih perlahan selama ia berhenti. Orangmu telanjur disihir? Pilih tabib, lalu ketuk orang itu: dalam 5 detik ia bebas.
 
 28 Desember 2026

@@ -7,7 +7,6 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
-import android.graphics.Typeface
 import android.os.Handler
 import android.os.Looper
 import android.view.Gravity
@@ -53,11 +52,11 @@ class LayarEditor(
     private val kanvas = KanvasEditor(layar, gambar, rancangan, ::menuTitik, ::menuKampung, urusan::kabar) { berubah() }
     private val kepala = LinearLayout(layar)
     private val palet = LinearLayout(layar).apply { orientation = VERTICAL }
-    private val tulisJudul = UrusanPeta.satuBaris(alat.teks("", 15f, Gaya.EMAS).apply { typeface = Typeface.DEFAULT_BOLD })
+    private val tulisJudul = UrusanPeta.satuBaris(alat.teks("", 15.5f, tebal = true))
     private val tulisKeadaan = UrusanPeta.satuBaris(alat.teks("", 11.5f, Gaya.REDUP))
     private val petunjuk = alat.teks("", 12.5f).apply {
         gravity = Gravity.CENTER
-        background = alat.latar(Gaya.PANEL, 9)
+        background = alat.latar(Gaya.PANEL)
         setPadding(px(10), px(5), px(10), px(6))
     }
     private lateinit var tombolUrung: View
@@ -71,7 +70,7 @@ class LayarEditor(
     private var nomorPeriksa = 0
 
     init {
-        setBackgroundColor(Gaya.DASAR)
+        setBackgroundColor(Gaya.KAIN)
         bingkai.addView(kanvas, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         bingkai.addView(petunjuk, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { setMargins(px(8), 0, px(8), px(8)) })
         val semua = alat.tombol("⛶", wadah = LinearLayout(layar)) { kanvas.lihatSemua() }.apply {
@@ -96,7 +95,7 @@ class LayarEditor(
         susunPalet(k.orientation == Configuration.ORIENTATION_LANDSCAPE)
         if (k.orientation == Configuration.ORIENTATION_LANDSCAPE) {
             orientation = HORIZONTAL
-            addView(ScrollView(layar).apply { isVerticalScrollBarEnabled = false; addView(lepas(palet)) }, LayoutParams(px(168), MATCH_PARENT))
+            addView(ScrollView(layar).apply { isVerticalScrollBarEnabled = false; addView(lepas(palet)) }, LayoutParams(px(180), MATCH_PARENT))
             addView(LinearLayout(layar).apply {
                 orientation = VERTICAL
                 addView(lepas(kepala), LayoutParams(MATCH_PARENT, WRAP_CONTENT))
@@ -126,15 +125,16 @@ class LayarEditor(
 
     private fun susunKepala() {
         kepala.gravity = Gravity.CENTER_VERTICAL
-        kepala.setPadding(px(6), px(5), px(10), px(5))
-        fun ikon(tulisan: String, arti: String, aksi: () -> Unit) = alat.kecil(kepala, tulisan, 40, aksi = aksi).apply {
+        kepala.background = alat.latar(Gaya.PANEL)
+        kepala.setPadding(px(2), px(5), px(8), px(7))
+        fun ikon(tulisan: String, arti: String, aksi: () -> Unit) = alat.kecil(kepala, tulisan, 38, aksi = aksi).apply {
             contentDescription = arti
             textSize = 17f
         }
         ikon("‹", "Kembali") { keluar() }
         kepala.addView(LinearLayout(layar).apply {
             orientation = VERTICAL
-            setPadding(px(10), 0, px(2), 0)
+            setPadding(px(8), 0, 0, 0)
             addView(tulisJudul)
             addView(tulisKeadaan)
             contentDescription = "Ubah judul dan nama pembuat"
@@ -142,8 +142,8 @@ class LayarEditor(
         }, LayoutParams(0, WRAP_CONTENT, 1f))
         tombolUrung = ikon("↶", "Urungkan") { if (rancangan.urungkan()) { kanvas.segarkan(); berubah() } }
         tombolUlang = ikon("↷", "Ulangi") { if (rancangan.ulangi()) { kanvas.segarkan(); berubah() } }
-        tombolPeriksa = alat.kecil(kepala, "Periksa", 74) { tampilkanSyarat() }
-        alat.kecil(kepala, "Menu", 58, utama = true) { menu() }
+        tombolPeriksa = alat.kecil(kepala, "Periksa", 76) { tampilkanSyarat() }
+        alat.kecil(kepala, "Menu", 52, utama = true) { menu() }
     }
 
     /** Sesudah isinya berubah: tombol, draf, dan pemeriksaan standarnya menyusul. */
@@ -179,7 +179,8 @@ class LayarEditor(
 
     private fun susunPalet(tegakLurus: Boolean) {
         palet.removeAllViews()
-        palet.setPadding(px(6), px(2), px(6), px(6))
+        palet.background = alat.latar(Gaya.PANEL)
+        palet.setPadding(px(5), px(4), px(5), px(7))
         val perBaris = if (tegakLurus) 3 else 6
         for (deret in AlatEditor.values().toList().chunked(perBaris)) {
             val baris = LinearLayout(layar)
@@ -188,11 +189,11 @@ class LayarEditor(
                 val b = LinearLayout(layar).apply {
                     orientation = VERTICAL
                     gravity = Gravity.CENTER
-                    background = alat.latar(if (nyala) Gaya.UTAMA else Gaya.TOMBOL, 8, if (nyala) Gaya.EMAS else Gaya.BINGKAI)
+                    background = alat.latar(if (nyala) Gaya.UTAMA else Gaya.TOMBOL)
                     contentDescription = a.nama
                     setOnClickListener { kanvas.alat = a; kanvas.invalidate(); tata(resources.configuration); perbarui() }
-                    addView(IkonAlat(layar, a, gambar), LayoutParams(px(34), px(27)))
-                    addView(alat.teks(if (a == AlatEditor.TITIK) "Titik" else a.nama, 10.5f).apply { maxLines = 1; gravity = Gravity.CENTER })
+                    addView(IkonAlat(layar, a, gambar, nyala), LayoutParams(px(34), px(27)))
+                    addView(alat.teks(if (a == AlatEditor.TITIK) "Titik" else a.nama, 11f, if (nyala) Gaya.TERANG else Gaya.TEKS, tebal = true).apply { maxLines = 1; gravity = Gravity.CENTER })
                 }
                 baris.addView(b, LayoutParams(0, px(50), 1f).apply { setMargins(px(2), px(2), px(2), px(2)) })
             }
@@ -273,7 +274,7 @@ class LayarEditor(
         syarat = hasil
         val kurang = hasil.count { !it.terpenuhi }
         tombolPeriksa.text = if (kurang == 0) "✓ Lengkap" else "$kurang kurang"
-        tombolPeriksa.background = alat.latar(if (kurang == 0) Perabot.SIAP else BELUM, 9)
+        alat.warnai(tombolPeriksa, if (kurang == 0) Perabot.SIAP else Perabot.JINGGA)
     }
 
     private fun tampilkanSyarat() {
@@ -370,12 +371,11 @@ class LayarEditor(
         val LEBAR_KUAS = intArrayOf(1, 3, 5, 9)
         /** Milidetik sesudah perubahan terakhir sampai petanya diperiksa. */
         const val JEDA_PERIKSA = 500L
-        val BELUM = Color.rgb(128, 74, 30)
     }
 }
 
 /** Gambar kecil satu alat di palet editor. */
-private class IkonAlat(konteks: android.content.Context, private val alat: AlatEditor, private val gambar: Gambar) : View(konteks) {
+private class IkonAlat(konteks: android.content.Context, private val alat: AlatEditor, private val gambar: Gambar, private val nyala: Boolean) : View(konteks) {
     private val cat = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val tujuan = RectF()
     private val bentuk = Path()
@@ -388,11 +388,11 @@ private class IkonAlat(konteks: android.content.Context, private val alat: AlatE
             AlatEditor.TITIK -> {
                 cat.color = Color.rgb(20, 14, 10)
                 c.drawCircle(l / 2, t / 2, t * 0.46f, cat)
-                cat.color = Gaya.EMAS
+                cat.color = Gaya.TALI
                 c.drawCircle(l / 2, t / 2, t * 0.38f, cat)
                 cat.color = Color.rgb(20, 14, 10)
                 cat.textAlign = Paint.Align.CENTER
-                cat.typeface = Typeface.DEFAULT_BOLD
+                cat.typeface = Huruf.TEBAL
                 cat.textSize = t * 0.56f
                 c.drawText("1", l / 2, t * 0.7f, cat)
             }
@@ -425,7 +425,7 @@ private class IkonAlat(konteks: android.content.Context, private val alat: AlatE
 
     /** Empat panah menjauh dari tengah. */
     private fun panah(c: Canvas, x: Float, y: Float, r: Float) {
-        cat.color = Gaya.TEKS
+        cat.color = if (nyala) Gaya.TERANG else Gaya.TEKS
         for (i in 0 until 4) {
             c.save()
             c.rotate(i * 90f, x, y)
