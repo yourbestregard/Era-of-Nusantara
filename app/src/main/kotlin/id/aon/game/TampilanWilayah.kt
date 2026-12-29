@@ -747,8 +747,11 @@ class TampilanWilayah(
             return true
         }
         if (petaBesar.terbuka) {
-            if (e.actionMasked == MotionEvent.ACTION_UP) {
-                if (hud.kotakUcapan.contains(e.x, e.y)) obrolan() else petaBesar.ketuk(e.x, e.y, kamera)
+            if (e.actionMasked == MotionEvent.ACTION_DOWN) {
+                awalX = e.x
+                awalY = e.y
+            } else if (e.actionMasked == MotionEvent.ACTION_UP) {
+                if (hud.kotakUcapan.contains(e.x, e.y)) obrolan() else petaBesar.ketuk(awalX, awalY, e.x, e.y, kamera)
             }
             invalidate()
             return true
@@ -766,8 +769,8 @@ class TampilanWilayah(
                     sentuhan = Sentuhan.SAMPING
                     postDelayed(tahanRegu, 450L)
                 } else if (t < 0 && aksiDitekan == null && minimap.tombolPeta.contains(e.x, e.y)) {
-                    sentuhan = Sentuhan.TIDAK
-                    petaBesar.terbuka = true
+                    // Terbuka saat jari diangkat; bila sejak disentuh, angkatan jarinya terbaca sebagai ketukan di dalam petanya.
+                    sentuhan = Sentuhan.TOMBOL
                 } else if (t < 0 && aksiDitekan == null && minimap.kotak.contains(e.x, e.y)) {
                     sentuhan = Sentuhan.MINIMAP
                     minimap.pegang()
@@ -853,6 +856,8 @@ class TampilanWilayah(
                     obrolan()
                 } else if (hud.tombolStatistik.contains(x, y) && hud.tombolStatistik.contains(awalX, awalY)) {
                     bukaStatistik()
+                } else if (minimap.tombolPeta.contains(x, y) && minimap.tombolPeta.contains(awalX, awalY)) {
+                    petaBesar.terbuka = true
                 } else if (hud.tombolKecepatan.any { it.contains(x, y) && it.contains(awalX, awalY) }) {
                     val k = hud.tombolKecepatan.indexOfFirst { it.contains(x, y) && it.contains(awalX, awalY) }
                     kecepatan = k
