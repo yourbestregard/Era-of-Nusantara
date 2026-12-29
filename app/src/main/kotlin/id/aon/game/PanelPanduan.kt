@@ -5,6 +5,7 @@ import android.text.Spannable
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.ViewGroup
@@ -80,9 +81,13 @@ class PanelPanduan(private val layar: Activity, kerajaan: String, private val di
 
     /** Deret tombol yang tetap di bawah; yang terakhir ditonjolkan. */
     private fun kaki(vararg tombol: Pair<String, () -> Unit>) {
+        // Semua tombolnya rata atas, bukan rata tulisan, karena ukuran tulisannya bisa berbeda.
+        panel.kaki.isBaselineAligned = false
         for ((i, t) in tombol.withIndex()) panel.tombol(t.first, utama = i == tombol.lastIndex, wadah = panel.kaki, aksi = t.second).apply {
             setPadding(px(4), 0, px(4), 0)
-            textSize = 13f
+            // Di layar sempit tulisannya mengecil, bukan pecah dua baris yang membuat tombolnya tidak sejajar.
+            maxLines = 1
+            setAutoSizeTextTypeUniformWithConfiguration(9, 13, 1, TypedValue.COMPLEX_UNIT_SP)
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
                 setMargins(if (i > 0) px(7) else 0, px(10), 0, px(14))
             }
