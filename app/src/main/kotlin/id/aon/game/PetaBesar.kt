@@ -13,7 +13,7 @@ import id.aon.inti.tim
 
 /**
  * Peta seluruh Nusantara (atau peta buatan yang dimainkan) di atas permainan, dengan daftar kerajaan yang ikut bermain. Ketuk tempat di
- * peta atau nama kerajaan untuk melihat ke sana. Permainan tetap berjalan selama petanya terbuka.
+ * peta atau nama kerajaan untuk melihat ke sana, atau "Tutup" untuk kembali. Permainan tetap berjalan selama petanya terbuka.
  */
 class PetaBesar(
     private val permainan: Permainan, private val rupa: List<RupaKerajaan>,
@@ -37,14 +37,19 @@ class PetaBesar(
         )
     }
 
-    /** Ketuk di peta memindahkan kamera; ketuk di luar peta menutupnya. */
-    fun ketuk(x: Float, y: Float, kamera: KameraIso) {
-        terbuka = false
-        if (tutup.contains(x, y)) return
-        var n = baris.indexOfFirst { it.contains(x, y) }
-        if (n < 0 && peta.kotak.contains(x, y)) n = peta.kena(titik(), x, y)
+    /**
+     * Jari turun di ([awalX], [awalY]) dan diangkat di ([x], [y]). Ketuk tempat di peta atau nama kerajaan membawa
+     * kamera ke sana; "Tutup" kembali ke tempat semula. Ketukan di tempat kosong tidak berakibat apa-apa.
+     */
+    fun ketuk(awalX: Float, awalY: Float, x: Float, y: Float, kamera: KameraIso) {
+        fun RectF.diketuk() = contains(awalX, awalY) && contains(x, y)
+        val diPeta = peta.kotak.diketuk()
+        var n = baris.indexOfFirst { it.diketuk() }
+        if (n < 0 && diPeta) n = peta.kena(titik(), x, y)
         if (n >= 0) permainan.kerajaanDari(n).let { kamera.atur(it.x, it.y + 1f, kamera.skala) }
-        else if (peta.kotak.contains(x, y)) kamera.atur(peta.kePetaX(x), peta.kePetaY(y), kamera.skala)
+        else if (diPeta) kamera.atur(peta.kePetaX(x), peta.kePetaY(y), kamera.skala)
+        else if (!tutup.diketuk()) return
+        terbuka = false
     }
 
     fun gambar(c: Canvas, kamera: KameraIso, minimap: Minimap, atasAman: Float) {
