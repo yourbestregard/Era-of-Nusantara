@@ -27,7 +27,8 @@ Rancangan: `FUNDING.yml` hanya menerima akun layanan donasi atau tautan, jadi is
 - [x] Uji: kedua halaman sama isinya, rekeningnya sama, dan tautan `FUNDING.yml` menuju berkas yang ada
 - [x] Diperiksa di ukuran HP dan komputer
 - [x] Digabung ke `main` atas permintaan pemilik (20:31); kedua halaman di situs sama persis dengan di `main`
-- [ ] Tombol Sponsor tampak di GitHub (mungkin perlu dinyalakan pemilik di Settings, Features, Sponsorships)
+- [x] Tombol Sponsor tampak di GitHub (dilihat pemilik, 20:38)
+- [x] Keterangan Mastercard (permintaan pemilik 20:38): pemilik memilih "Cara kirim dengan Mastercard" (20:39), yaitu lewat layanan kiriman uang yang menerima kartu dan mengirim ke rekening bank di Indonesia. Mastercard di rekeningnya sendiri adalah kartu debit untuk belanja, jadi halamannya menyebut bahwa kartu tidak diterima langsung
 
 ## Di `main` (PR #27, build 316), menunggu dicoba di HP: tombol layar "Cara bermain" terpotong saat tegak (permintaan pemilik 2026-12-29 19:22)
 **Cabang:** `claude/project-thread-fea60l`, sudah memuat bahasa Inggris (PR #28). Hanya `Panel.kt` dan deret tombol di `PanelPanduan.kt`; tidak ada teks layar baru.
