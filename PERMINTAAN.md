@@ -188,3 +188,178 @@ Catat di sini **setiap** permintaan, keputusan, atau rencana dari pemilik (terba
 | 2026-12-29 | Mulai mencari ide unit tambahan dari berbagai kategori, kelas, dan jenis serangan, supaya strategi permainan lebih beragam (22:23) | Sepuluh usulan dalam tiga paket ada di `RANCANGAN.md`, bagian "Usulan unit baru"; pemilik memilih **semuanya, berurutan** (22:44): Paket 1, 2, lalu 3, tiap paket dicoba dulu di HP. Paket 1 dikerjakan di cabang `claude/project-thread-orsz11` |
 | 2026-12-29 | Lumbung bisa dibangun lagi di luar zona bangun, tetapi tidak terlalu dekat dengan kota kerajaan lain; dekat kampung merdeka tidak masalah (22:37). Pemilik menyetujui aturan usulan Claude (22:38): lumbung tidak memperluas zona bangun, berjarak sekitar 8 petak dari batas zona kerajaan lain, dan hanya di tanah yang sudah pernah dilihat bila kabut perang menyala; bot juga memakainya | Dikerjakan di cabang `claude/project-thread-q1u79b` |
 | 2026-12-29 | Ladang dan peternakan digabung menjadi **satu bangunan**, karena fungsinya sama-sama menambah makanan; yang butuh makanan lebih banyak membangun lebih banyak (22:37). Aturannya usulan Claude, disetujui pemilik 22:38: namanya **Ladang**, petak tanaman dengan kandang kecil sehingga hewannya tetap ada; hasilnya naik otomatis tiap zaman; kelebihan kerajaan dan bonus musim hujan yang dulu khusus sawah atau kandang dialihkan ke Ladang dan diseimbangkan lagi | Dikerjakan di cabang `claude/project-thread-b22wgq` |
+# Catatan tambahan permintaan pengembangan (dari usulan adaptasi AoE II dan RA2/Yuri's Revenge)
+
+Tanggal: 2027-01-01
+Sumber: usulan Claude/Kimi yang telah disetujui pemilik, dengan pengecualian:
+- #7 (King of the Hill / Bandar Pusat): ditunda, tidak memprioritaskan mode gameplay baru
+- #8 (Batas Waktu dengan Skor): ditunda, tetapi **Tombol Menyerah** dimasukkan
+- #9 (5 Preset Peta Klasik): ditunda, tidak memprioritaskan map baru
+- #10 (Metadata Mode Peta Komunitas): ditunda
+- #12 (Tawaran Damai dengan Imbalan): ditunda
+- #13 (Gencatan Senjata Berjangka dan Tim Terkunci): ditunda
+- #16 (Rute Dagang antar Pasar Kerajaan): ditunda
+- #18 (Jembatan Strategis yang Bisa Dirusak dan Diperbaiki): ditunda
+- #19 (Penyeberangan Dangkal Musiman dan Penunjuk Cuaca): ditunda
+- #21 (Suar Selat Netral): ditunda
+- #26 (Mode Bertahan Gelombang Perompak): ditunda
+
+Item berikut dimasukkan ke rencana dan akan dikerjakan satu per tahap setelah Paket 1 unit baru selesai:
+
+| No | Permintaan / rencana | Referensi | Biaya | Status |
+|---|---|---|---|---|
+| A1 | Sikap Pasukan: Agresif, Bertahan, Jaga Posisi | AoE II stance, RA2 guard mode | Sedang | Direncanakan |
+| A2 | Tombol Hentikan dan Serang Petak (Force Fire) | RA2 Stop/Force Fire, AoE II Attack Ground | Kecil–Sedang | Direncanakan |
+| A3 | Antrean Perintah Berurutan ("Mode Rute") | AoE II shift-queue | Sedang | Direncanakan |
+| A4 | Patroli Rute | AoE II Patrol | Sedang | Direncanakan |
+| A5 | Baris Depan dan Baris Belakang Otomatis (Formasi Rapat/Renggang) | AoE II formation | Sedang–Besar | Direncanakan |
+| A6 | Modal Perang (Deathmatch) dan Pertempuran Kilat (Turbo) | AoE II Deathmatch/Turbo, RA2 game speed | Kecil–Sedang | Direncanakan |
+| A8 | Tombol Menyerah di menu jeda | AoE II surrender | Kecil | Direncanakan |
+| C11 | Upeti antar Pemain (Tribute) | AoE II Tribute | Kecil–Sedang | Direncanakan |
+| C14 | Ping Taktis di Peta dan Minimap | AoE II Flare, RA2 Beacon | Sedang | Direncanakan |
+| C15 | Pilihan Tampilan Warna: Kerajaan, Tim, atau Sekutu–Musuh | AoE II color mode | Kecil–Sedang | Direncanakan |
+| D17 | Urai Emas dan Batu Intan di Titik Rebutan (Gem Fields) | RA2 gem fields, AoE II gem fields | Kecil–Sedang | Direncanakan |
+| E20 | Preset "Perang Tuah" dan "Tanpa Tuah" | RA2 superweapon cooldown | Kecil | Direncanakan |
+| E22 | Sabotase Gerbang oleh Telik Sandi | RA2 gate sabotage | Kecil–Sedang | Direncanakan (catat: dukun/tabib belum dicoba HP, uji existing dulu) |
+| E23 | Opsional: Elang Pengintai | RA2 air scout | Besar | Opsional, kerjakan setelah ide lain matang |
+| F24 | Kepribadian Bot (Gaya Strategi, Bukan Curang) | AoE II/RA2 AI personality | Sedang | Direncanakan |
+| F25 | Koordinasi Serangan Sekutu dan Pertolongan Bot | AoE II co-op, RA2 ally assist | Sedang | Direncanakan |
+| G27 | Rekaman dan Putar Ulang Pertandingan (Replay) | Deterministic lockstep `inti/` | Sedang | Direncanakan |
+| G28 | Penanda Peristiwa pada Grafik Layar Akhir | — | Kecil–Sedang | Direncanakan |
+| G29 | Lapisan Informasi pada Peta Besar | — | Kecil–Sedang | Direncanakan |
+| G30 | Penanda Kamera Lokal (Bookmark Lokasi) | — | Kecil | Direncanakan |
+| G31 | Riwayat Pertandingan Lokal dan Pencapaian Kosmetik | — | Kecil–Sedang | Direncanakan |
+
+## Feedback pemilik (2027-01-01) — dicatat, dikerjakan menyusul setelah rencana di atas
+
+| No | Feedback | Status |
+|---|---|---|
+| 1 | Indikator aktivitas pada sprite warga (kapak, keranjang, karung emas/batu dibedakan); jumlah warga per aktivitas di bar sumber daya; statistik unit terpilih beserta muatannya; perintah manual menyetor sumber daya (ketuk lumbung/candi atau tombol khusus); penyetoran dari sisi mana pun; percepat waktu pemicu perilaku otomatis warga | Direncanakan, menyusul |
+| 2 | Pembatalan antrean pelatihan/riset dengan refund 100%; tampilan antrean pelatihan (isi dan urutan); riset beberapa Bengkel bersamaan atau dipercepat; pelatihan bersamaan dari beberapa Barak — perlu dikonfirmasi perilaku sekarang | Direncanakan, menyusul; pertanyaan beberapa Barak dikonfirmasi di kode dulu |
+| 3 | Tombol seleksi per jenis unit setelah box selection; unit bisa dikeluarkan dari regu | Direncanakan, menyusul |
+| 4 | Perlonggar jarak antar bangunan (hemat ruang) dengan jaminan tidak menghalangi spawn point; ganti nama "Bengkel" menjadi "Pandai Besi" | Direncanakan, menyusul |
+| 5 | Pemeriksaan versi terbaru otomatis saat game dibuka, dengan saran pembaruan bila ada | Direncanakan, menyusul |
+| 6 | Bug: kapal yang menyerang kapal bergerak maju-mundur di tempat (kapal pengintai sudah tercatat di `PROGRES.md` sebagai temuan tinjauan, dirinci lagi di sini) | Bug, dicatat untuk perbaikan |
+
+Catatan discipline:
+- Tidak ada musik, tidak ada makhluk berwajah (prinsip pemilik).
+- Bot tetap memakai modal dan kecepatan kerja yang sama dengan pemain; kecerdasan dan gaya strategi yang boleh berbeda.
+- Angka di bawah adalah angka awal usulan, semua perlu diuji lewat simulasi `inti/`.
+- Satu tahap dalam satu waktu; selesai lalu berhenti dan minta konfirmasi.
+
+---
+
+## 5. Analisis Unit dari AoE II dan Red Alert 2 / Yuri's Revenge yang Perlu dipertimbangkan
+
+Unit-unit yang SUDAH ADA di Kedatuan:
+- Prajurit (tombak + perisai), Pendekar (pedang), Pemanah, Gajah Perang
+- Lancaran, Dermaga, Jung Perang, Kapal Angkut
+- Telik Sandi, Anjing Penjaga, Dukun, Tabib
+- 21 Satuan Khas Tiap Kerajaan (Puhawang, Pengawal Batanghari, Bhayangkara, dll.)
+- Ladang (gabungan kebun+sawah+peternakan)
+
+Unit-unit dari AoE II yang BELUM ADA tapi perlu dipertimbangkan:
+| Paket | Unit | Kelas & Serangan | Fitunya |
+|---|---|---|---|
+| Paket 1 | Penunggang Kuda | Berkuda, jarak dekat | Menyerbu ladang, pemanah, cetbang |
+| | Pembawa Tameng | Infanteri berat, pelindung | 40% lebih sedikit luka dari panah/menara |
+| | Juru Api | Perusak, api | Bangunan terbakar; lebih ganas di musim kemarau |
+| | Cetbang Darat | Mesin kepung, ledakan jarak jauh | Menembak 9 petak; perlu 3 detik dulu |
+| Paket 2 | Juru Bedil | Jarak jauh, menembus | Keras, tidak tertahan perisai/tameng |
+| | Juru Ranjau | Pendukung, jebakan | Ranjau bambu tak tampak |
+| | Pedati Perbekalan | Logistik | Lumbung berjalan, pulih pasukan jauh dari kota |
+| | Pembawa Panji | Pendukung, penyemangat | 15% lebih cepat, tidak dilemahkan |
+| Paket 3 | Rakit Api | Kapal sekali pakai, ledakan api | Ditabrak ke kapal/dermaga, membakar |
+| | Perahu Penyergap | Kapal ringan, menaiki kapal | Merekat kapal dagang, jung kosong, perang luka parah |
+
+Padanan konsep RA2/Yuri untuk Kedatuan:
+- Superweapon → Tuah Candi (sudah ada)
+- Radar / Airfield → Suar Selat Netral (ditunda #21)
+- Spy / Satellite → Telik Sandi (sudah ada)
+- Gem Fields → Urai Emas/Batu di Titik Rebutan (#17)
+- Tekanan udara → Elang Pengintai (Opsional #23)
+- Yuri's Minion → Dukun / Tabib (sudah ada)
+
+---
+
+## 6. Analisis Keseimbangan Unit vs Unit, Unit vs Bangunan Pertahanan, dan Unit vs Bangunan
+
+Semua angka di bawah adalah **angka awal usulan** yang perlu diuji lewat simulasi `inti/` sebelum diterapkan di game.
+
+### 6.1 Prinsip Dasar Keseimbangan
+- **Siklus batu-kertas-gunting**: Prajurit mengalahkan Pemanah, Pemanah mengalahkan Pendekar, Pendekar mengalahkan Prajurit (tahap 17 sudah berlaku).
+- **Gajah Perang** kuat melawan kerumutan dan bangunan, lemah terhadap Prajurit berjajar (tombak).
+- **Bot tetap memakai modal dan kecepatan kerja sama pemain**; kecerdasan dan gaya strategi yang boleh berbeda.
+- Semua unit baru dibangun tanpa wajah dan sesuai gaya Lontar.
+
+### 6.2 Tabel Keseimbangan Unit vs Unit (angka awal)
+
+| Unit A | Unit B | Keuntungan A | Alasan |
+|---|---|---|---|
+| Prajurit | Pemanah | Prajurit menang | Prajurit lebih tahan panah, jarak dekat cepat |
+| Pemanah | Pendekar | Pemanah menang | Jarak jauh, Pendekar tidak tahan panah berderet |
+| Pendekar | Prajurit | Pendekar menang | Pedang lebih cepat, perisai Prajurit tidak cukup |
+| Prajurit | Gajah Perang | Prajurit menang (jika berjajar) | Tombak melukai gajah dengan baik |
+| Gajah Perang | Pemanah | Gajah menang | Pemanah lemah terhadap kerumutan gajah |
+| Gajah Perang | Prajurit tunggal | Gajah menang | Gajah lebih kuat satu lawan satu |
+| Pendekar | Pemanah | Pemanah menang | Jarak jauh melanda Pendekar |
+| Pemanah | Pemeran tameng | Pemeran tameng menang | Tameng menahan panah |
+| Penunggang Kuda | Pemanah | Kuda menang | Kecepatan mengejar, Pemanah lemah jarak dekat |
+| Penunggang Kuda | Prajurit | Prajurit menang | Prajurit bertahan lebih baik terhadap kuda |
+| Cetbang Darat | Bangunan | Cetbang menang | Ledakan jarak jauh merobohkan bangunan |
+| Cetbang Darat | Pemanah | Pemanah menang | Pemanah lebih cepat, Cetbang lambat |
+
+### 6.3 Keseimbangan Unit vs Bangunan Pertahanan
+
+| Unit | Bangunan Pertahanan | Efektivitas | Catatan |
+|---|---|---|---|
+| Pemanah | Menara Jaga | Sedang | Jarak jauh, tapi menara lebih jauh |
+| Pemanah | Pagar Kayu | Tinggi | Pagar hancur cepat |
+| Pemanah | Benteng Bata | Rendah | Bata tahan panah |
+| Gajah Perang | Menara Jaga | Tinggi | Gajah kuat menembus menara |
+| Gajah Perang | Benteng Bata | Sedang | Bata tahan gajah |
+| Cetbang Darat | Menara Jaga | Tinggi | Ledakan jarak jauh |
+| Cetbang Darat | Benteng Bata | Tinggi | Ledakan merobohkan bata |
+| Juru Api | Menara / Benteng | Tinggi (api) | Bangunan terbakar beberapa saat |
+| Pembawa Tameng | Menara | Tinggi | Tameng menahan panah menara |
+| Penunggang Kuda | Menara | Rendah | Kuda rentan terhadap panah menara |
+
+### 6.4 Keseimbangan Unit vs Bangunan (non-pertahanan)
+
+| Unit | Bangunan | Efektivitas | Catatan |
+|---|---|---|---|
+| Gajah Perang | Lumbung / Barak | Tinggi | Gajah merobohkan bangunan cepat |
+| Cetbang Darat | Semua Bangunan | Tinggi | Ledakan jarak jauh |
+| Juru Api | Semua Bangunan | Tinggi (api) | Bangunan terbakar |
+| Prajurit | Lumbung / Barak | Sedang | Prajurit harus mendekat |
+| Pemanah | Semua Bangunan | Rendah | Pemanah tidak efektif terhadap bangunan |
+| Telik Sandi | Gerbang | Tinggi | Sabotase, gerbang terbuka paksa 25 detik |
+| Telik Sandi | Barak / Dermaga / Bengkel | Tinggi | Menghentikan produksi 45 detik |
+
+### 6.5 Catatan Keseimbangan Khusus (dari RANCANGAN.md)
+
+- **Dukun** menguntungkan melawan gajah dan pemanah, seimbang di kelompok kecil, rugi melawan prajurit yang banyak.
+- **Anjing** tidak hanya mendeteksi keberadaan tilik sandi, tetapi juga **mampu membunuhnya** (menerkam, telik sandi yang diterkam mati). Namun anjing **kurang optimal untuk membunuh prajurit** (kekuatan fisiknya kalah vs senjata); anjing paling efektif terhadap telik sandi, dan tetap cepat dikalahkan pasukan biasa.
+- **Tabib** menghapus keuntungan dukun dengan biaya yang kira-kira sama.
+- 2 dukun + 3 prajurit menang 14/14 melawan 3 gajah, tetapi 0/14 bila gajah didampingi tabib.
+- Dukun yang didampingi cukup pasukan tetap menang.
+- Dukun kontra dengan: Pemanah dan Menara (jarak jauh lebih jauh), didatangi beberapa orang sekaligus, anjing, tabib, dan balai tabib.
+
+### 6.6 Masalah Keseimbangan yang Sudah Teridentifikasi (dari PROGRES.md)
+
+| Masalah | Lokasi | Tindakan |
+|---|---|---|
+| Gajah perang terlalu kuat: 2 kali serang hancurkan kebanyakan bangunan | PR #8, build 243 | Optimalkan damage & armor gajah |
+| Prajurit hanya satu jenis | RANCANGAN.md | Tambah Pemanah, Pendekar, Gajah (sudah rencana) |
+| Kapal maju-mundur saat menyerang target bergerak | Feedback pengguna 6 | Perbaikan pathfinding kapal |
+| Lag saat zoom out | PROGRES.md | Optimasi grafik dan pathfinding |
+
+### 6.7 Keputusan Desain Sebelum Implementasi
+Sebelum menambahkan unit baru:
+1. Selesaikan Paket 1 unit baru dan uji di HP.
+2. Uji keseimbangan setiap pasangan unit melalui simulasi `inti/`.
+3. Pastikan tidak ada unit yang dominan dalam semua situasi.
+4. Verifikasi bahwa unit vs bangunan pertahanan tidak membuat permainan terlalu cepat atau terlalu lambat.
+5. Pastikan `Komputer` mampu memakai setiap fitur unit baru di tahap yang sama.
+
+Catatan: Jangan menambah efek pikiran baru untuk Dukun sebelum tahap 27 (dukun/tabib/anjing) diuji di HP.

@@ -1224,3 +1224,395 @@ Ditulis sebelum eksekusi, 2026-12-23, Claude Sonnet 5.6. **Cabang:** `tahap-4e-c
 - **2026-12-22** (Claude Sonnet 5.6): menambah `PERMINTAAN.md`; mencatat keputusan peta per wilayah. Belum ada perubahan kode.
 - **2026-12-22** (Claude Sonnet 5.6): menambah `AGENTS.md` dan `PROGRES.md`.
 - **2026-12-22** (Claude Sonnet 5.6): Tahap 1. Uji `inti` lulus secara lokal, build APK di GitHub berhasil.
+# Rencana pengembangan tambahan (dari usulan adaptasi AoE II dan RA2/Yuri's Revenge)
+
+Dicatat: 2027-01-01
+Pengecualian: #7, #8 (batas waktu+skor), #9, #10, #12, #13, #16, #18, #19, #21, #26 ditunda.
+Item #8 hanya mengambil "Tombol Menyerah", bukan batas waktu dengan skor.
+
+## Gelombang 1: Cepat terasa, risiko kecil
+
+### A1 + A2: Sikap Pasukan + Tombol Hentikan dan Serang Petak (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX` (diganti oleh pelaksana), dari `main`.
+
+Rancangan:
+- Tiga sikap: Agresif (perilaku sekarang), Bertahan (mengejar dalam radius kecil lalu kembali), Jaga Posisi (tidak bergerak mengejar, jarak jauh hanya menyerang dari tempat).
+- Tiga tombol kecil di kartu pasukan terpilih, bukan panel baru.
+- Sikap adalah bagian keadaan simulasi, dijalankan lewat `Penyuruh` dan `Perintah`, ikut simpanan `Keadaan`, dicek `cap()`.
+- Kelas baru jangan memakai `Postur` (sudah dipakai untuk ukuran badan sprite), misal `SikapPasukan.kt`.
+- `Komputer` ikut memakai: pemanah di belakang prajurit memakai Bertahan/Jaga Posisi, penjaga pangkalan tidak mengejar terlalu jauh.
+- Tombol Hentikan membatalkan perintah aktif. Digabung dengan Sikap Jaga Posisi gives kontrol presisi.
+- Serang Petak: pemanah, lancaran, jung perang, dan cetbang darat bisa diperintah menembak titik tanah tertentu. Hanya untuk unit yang menyerang dari jarak jauh.
+
+- [ ] Sikap Pasukan di `inti/`: Agresif, Bertahan, Jaga Posisi
+- [ ] Tombol Hentikan di kartu pasukan terpilih
+- [ ] Tombol Serang Petak untuk unit jarak jauh
+- [ ] `Komputer` memakai sikap
+- [ ] Uji simulasi `inti/` dan `cap()`
+- [ ] Simpanan dan room tidak berubah
+- [ ] Gambar tanpa wajah, bunyi tanpa musik
+- [ ] Panduan, "Cara bermain", README, dan situs dua bahasa; catatan rilis
+- [ ] Dipotret lewat Robolectric, tegak dan mendatar
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+### A8 (dari #8): Tombol Menyerah di menu jeda (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Cek ketersediaan Menyerah di menu jeda. Bila belum ada, tambahkan dengan dialog konfirmasi.
+- Kerajaannya runtuh menjadi kalah, pemain boleh terus menonton atau keluar.
+- Dalam multiplayer ini perintah lockstep.
+- Tidak mengubah aturan bawaan "tanpa batas waktu dan tanpa seri"; ini hanya opsi tambahan.
+
+- [ ] Cek tombol Menyerah di menu jeda
+- [ ] Tambahkan tombol dengan dialog konfirmasi bila belum ada
+- [ ] Keruntuhan kerajaan = kalah, otonomi menonton atau keluar
+- [ ] Multiplayer: perintah lockstep
+- [ ] Uji, catatan rilis dua bahasa
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+### A3 + A4: Antrean Perintah Berurutan + Patroli Rute (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Tombol Rute: ketuk, lalu titik A, B, C. Pasukan jalan ke A, menyerang di B, berjaga di C.
+- Batasi 5 titik per unit. Titik rute ikut keadaan simulasi dan perintah lockstep.
+- Tampilan garis putus-putus tipis dengan nomor urut kecil, warna `Gaya` (`TALI` atau `AKSEN`), tanpa lapisan layar penuh.
+- Patroli: titik A dan B, bolak-balik, melawan musuh di sepanjang rute, kembali ke jalurnya.
+- Dibangun di atas mekanisme antrean perintah.
+
+- [ ] Antrean perintah berurutan (Mode Rute) di `inti/`
+- [ ] Tampilan garis putus-putus dengan nomor urut
+- [ ] Batasi 5 titik per unit
+- [ ] Patroli Rute (A–B–A)
+- [ ] Uji simulasi dan lockstep
+- [ ] Panduan, "Cara bermain", catatan rilis dua bahasa
+- [ ] Dipotret lewat Robolectric, tegak dan mendatar
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+### A5: Baris Depan dan Baris Belakang Otomatis (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Rombongan campuran menyerang sambil berjalan ke satu titik: garis depan di sisi terdekat musuh, jarak jauh di belakang dalam jangkauan serang.
+- Opsional: Formasi Rapat (mudah digerakkan bersama, rawan area damage) dan Renggang (aman dari area, perpindahan lebih lambat).
+- Harus diuji dengan ratusan unit dan dipakai `Komputer` sebelum rilis. Risiko unit saling menghalangi di pintu gerbang/tikungan sempit.
+
+- [ ] Logika formasi baris depan/belakang di `inti/`
+- [ ] Opsi Formasi Rapat / Renggang
+- [ ] Uji dengan ratusan unit + `Komputer`
+- [ ] Panduan dan catatan rilis dua bahasa
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+### A6: Modal Perang (Deathmatch) dan Pertempuran Kilat (Turbo) (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Modal Perang: mulai di zaman Kedatuan dengan persediaan besar (mis. 1.000 makanan, 1.000 kayu, 500 emas, 500 batu). Fokus langsung ke tentara, armada, dan pengepungan.
+- Pertempuran Kilat/Turbo: pengumpulan, konstruksi, latihan, riset lebih cepat (mis. 1,75× atau 2×). Kerusakan serangan tidak digandakan.
+- Dibuat sebagai preset di `Aturan`/`Persiapan`, dipilih di layar sebelum bermain maupun room.
+- `Komputer` perlu urutan pembangunan khusus saat modal melimpah.
+
+- [ ] Preset Modal Perang di `Aturan`/`Persiapan`
+- [ ] Preset Pertempuran Kilat/Turbo (pengali kecepatan, tidak digandakan kerusakan)
+- [ ] Urutan pembangunan `Komputer` untuk modal melimpah
+- [ ] Uji simulasi
+- [ ] Catatan rilis dua bahasa
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+## Gelombang 2: Kedalaman strategi dan peta
+
+### C11: Upeti antar Pemain (Tribute) (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Mengirim makanan, kayu, emas, atau batu kepada kerajaan lain yang sedang damai atau setim.
+- Tombol di kartu Pasar atau panel statistik kerajaan.
+- Pajak pengiriman 10% dan batas jumlah per pengiriman.
+- Masuk ke simulasi sebagai perintah `Penyuruh` agar lockstep tetap sama.
+- Bot ikut memakai secara wajar (setim dengan emas berlebih membantu sekutu yang kekurangan).
+
+- [ ] Perintah Upeti antar Pemain di `inti/`
+- [ ] Tombol di kartu Pasar / panel statistik
+- [ ] Pajak 10% dan batas pengiriman
+- [ ] Bot logika tribute
+- [ ] Uji simulasi dan lockstep
+- [ ] Catatan rilis dua bahasa
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+### C14: Ping Taktis di Peta dan Minimap (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Tombol tanda cepat: Serang/Kumpul di sini, Pertahankan di sini, Musuh terlihat di sini, Butuh bantuan.
+- Lingkaran berdenyut tampil beberapa detik di medan dan minimap hanya untuk pengirim dan sekutunya.
+- Pesan jaringan hanya kode jenis tanda dan koordinat, bukan teks `dwi`. Label diterjemahkan di masing-masing HP.
+- Bot sekutu boleh menanggapi secara deterministik di `inti/`, dibatasi akal sehat (perhitungan kekuatan).
+
+- [ ] Sistem ping taktis di `inti/`
+- [ ] Tampilan lingkaran berdenyut di medan dan minimap
+- [ ] Pesan jaringan: kode jenis + koordinat
+- [ ] Respons bot sekutu deterministik
+- [ ] Uji simulasi dan lockstep
+- [ ] Catatan rilis dua bahasa
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+### C15: Pilihan Tampilan Warna (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Pengaturan tampilan di HP masing-masing, tidak dikirim ke simulasi.
+- Warna Kerajaan (sekarang), Warna Tim, atau Sekutu–Musuh (diri sendiri hijau, sekutu biru, musuh merah, netral kelabu).
+- Berbeda dengan garis tepi (`GarisTepi`/`Siluet`) yang muncul pada objek yang dipilih/disentuh.
+- Uji lewat tangkapan Robolectric supaya pewarnaan ulang kain tidak membuat pakaian dan detail senjata menyatu.
+
+- [ ] Opsi tampilan warna di Pengaturan (HP lokal)
+- [ ] Tiga mode: Kerajaan, Tim, Sekutu–Musuh
+- [ ] Uji Robolectric: warna tidak menyelimuti detail senjata/pakaian
+- [ ] Catatan rilis dua bahasa
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+### D17: Urai Emas dan Batu Intan di Titik Rebutan (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Variasi petak gunung: uraian emas dengan warna lebih pekat/berkilau lewat skrip `tools/`.
+- Kandungan lebih besar (mis. 5.000 per petak dibanding 2.500) atau laju ambil lebih cepat.
+- Generator menaruhnya di tempat tidak aman: dekat lembah tengah, mulut selat, atau tanah antara dua kerajaan.
+- Pemain mengambil keputusan: tambang jauh yang aman atau ladang emas pusat dengan pengawalan pasukan.
+
+- [ ] Variasi petak gunung uraian emas/batu di generator peta
+- [ ] Kandungan lebih besar / laju ambil lebih cepat
+- [ ] Penempatan di tempat strategis (tidak di samping Candi awal)
+- [ ] Uji generator peta dan `StandarPeta`
+- [ ] Catatan rilis dua bahasa
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+### E20: Preset "Perang Tuah" dan "Tanpa Tuah" (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Pengali lama pengisian tuah di `Aturan`.
+- Standar: 6 menit (sekarang). Perang Tuah: 2,5–3 menit. Perang Murni: tuah mati.
+- Aba-aba 4 detik tetap ada supaya penghindaran tetap mungkin dan adil.
+- `Komputer` sudah bisa memakai dan menghindari tuah, pastikan tidak mengirit tuah terlalu lama saat mode aktif.
+
+- [ ] Pengali lama pengisian tuah di `Aturan`
+- [ ] Preset Perang Tuah (2,5–3 menit) dan Perang Murni (mati)
+- [ ] Aba-aba 4 detik tetap berlaku
+- [ ] `Komputer` penyesuaian waktu iring tuah
+- [ ] Uji simulasi
+- [ ] Catatan rilis dua bahasa
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+### E22: Sabotase Gerbang oleh Telik Sandi (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Telik sandi menyusup ke gerbang (kayu maupun bata) → gerbang terbuka paksa dan tidak dapat ditutup selama 25 detik.
+- Pemilik gerbang menerima peringatan jelas dan suara non-musik (kentongan/besi), serta penanda visual pada gerbang.
+- Kontra yang sudah tersedia: anjing penjaga (6 petak), pasukan memeriksa (4 petak), menara (5 petak), penjaga dekat gerbang.
+- **Catatan penting:** Dukun/Tabib/Anjing belum dicoba pemilik di HP (build 288). Uji existing tahap 27 dulu sebelum menambah beban keseimbangan baru. Jangan tambah efek pikiran baru untuk Dukun.
+
+- [ ] Target gerbang baru untuk Telik Sandi
+- [ ] Gerbang terbuka paksa 25 detik, tidak bisa ditutup
+- [ ] Peringatan pemilik gerbang + suara non-musik + penanda visual
+- [ ] Uji keseimbangan dengan kontra yang ada
+- [ ] Pastikan tahap 27 (dukun/tabib/anjing) sudah diuji HP dulu
+- [ ] Catatan rilis dua bahasa
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+### E23 (Opsional): Elang Pengintai (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Bukan pesawat. Kemampuan lepas satu kali dari Menara/Candi dengan pengisian waktu.
+- Terbang lurus ke titik tujuan melintasi gunung dan laut, membuka kabut kecil di sekitarnya selama penerbangan singkat, lalu kembali/lenyap.
+- Biayanya besar: jalur terbang berbeda dari `Jalur` darat/laut, perlu gambar bayangan dan penumpukan kedalaman isometrik di `app`, interaksi dengan kabut, aturan apakah bisa diserang pemanah.
+- Kerjakan hanya jika ide lain sudah matang.
+
+- [ ] Rancangan detail elang pengintai (hanya jika ide lain matang)
+- [ ] Jalur terbang dan gambar bayangan di `app`
+- [ ] Interaksi kabut dan aturan serang pemanah
+- [ ] Uji performa dan isometrik depth
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+## Gelombang 3: Fondasi besar dan jangka panjang
+
+### F24: Kepribadian Bot (Gaya Strategi, Bukan Curang) (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Pilihan Gaya Bot per slot lawan: Seimbang (bawaan), Penyerbu Darat, Penguasa Laut, Kubu dan Bandar.
+- Modal dan kecepatan kerja sama dengan pemain; kecerdasan dan gaya strategi yang berbeda.
+- Disimpan dalam `Aturan`/`Susunan` (ikut permainan tersimpan dan room). Dibaca `Komputer`, `Armada`, `Perantau`, `JuruPagar`.
+- Melankan nilai ulang 21 kerajaan × 9 peta × kombinasi lawan tanpa menambah unit baru.
+
+- [ ] Opsi Gaya Bot di `Aturan`/`Susunan`
+- [ ] Logika gaya di `Komputer`, `Armada`, `Perantau`, `JuruPagar`
+- [ ] Simpanan dan room ikut menyimpan gaya bot
+- [ ] Uji simulasi
+- [ ] Catatan rilis dua bahasa
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+### F25: Koordinasi Serangan Sekutu dan Pertolongan Bot (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Bot yang satu tim berperang bersama: sepakat menyerang satu target yang sama, mengumpulkan pasukan dulu sebelum bergerak serentak.
+- Bila Candi/kota sekutu diserang besar, bot mengirim sebagian pasukan untuk membantu bila dirinya sendiri tidak sedang terancam runtuh.
+- Komunikasi koordinasi murni lewat keadaan deterministik di `inti/`, bukan `Random`.
+- Padukan dengan Ping Taktis (#C14): pemain manusia bisa ikut menentukan target.
+
+- [ ] Koordinasi target serang lintas kerajaan sekutu di `inti/`
+- [ ] Pertolongan bot saat sekutu diserang besar
+- [ ] Deterministik, tanpa `Random`
+- [ ] Integrasi dengan Ping Taktis
+- [ ] Uji simulasi dan lockstep
+- [ ] Catatan rilis dua bahasa
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+### G27: Rekaman dan Putar Ulang Pertandingan (Replay) (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Multiplayer memakai lockstep dan simulasi deterministik `inti/`. Semua HP menjalankan hitungan yang sama dari keadaan awal dan perintah yang sama.
+- Berkas replay lokal menyimpan: nomor build/versi logika, peta/seed, titik muncul, kerajaan, tingkat/gaya bot, `Aturan` awal, dan daftar `Perintah` pemain dengan nomor giliran/tick.
+- Pemutar: jalan 1×, 2×, 3×, jeda, lihat sudut pandang kerajaan mana pun, lompat ke menit tertentu (checkpoint `Keadaan` otomatis tiap 1–2 menit), verifikasi integritas dengan `cap()`.
+- Batasi kompatibilitas replay pada build yang sama.
+
+- [ ] Format berkas replay lokal
+- [ ] Rekam daftar Perintah pemain dengan tick
+- [ ] Pemutar replay: 1×/2×/3×, jeda, lihat sudut pandang kingdom
+- [ ] Checkpoint `Keadaan` otomatis tiap 1–2 menit
+- [ ] Verifikasi integritas `cap()`
+- [ ] Batasi kompatibilitas pada build yang sama
+- [ ] Uji determinisme dan reproduksi bug
+- [ ] Catatan rilis dua bahasa
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+### G28: Penanda Peristiwa pada Grafik Layar Akhir (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Tambahkan titik penanda di atas garis waktu grafik kekuatan dari `Riwayat`: naik zaman, serangan besar pertama, tuah candi dilepas, kampung berpindah pihak, bangunan pusat roboh.
+- Ketuk penanda untuk melihat satu baris keterangan dua bahasa.
+
+- [ ] Titik penanda di grafik layar akhir
+- [ ] Daftar peristiwa: naik zaman, serang besar, tuah, kampung, bangunan pusat roboh
+- [ ] Ketuk penanda → keterangan dua bahasa
+- [ ] Data dari `Riwayat` yang sudah ada
+- [ ] Uji, catatan rilis dua bahasa
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+### G29: Lapisan Informasi pada Peta Besar (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Tombol Peta membuka peta Nusantara dengan pilihan lapisan: Pemilik Kampung, Selat dan Cukai, Sumber Daya yang Pernah Dilihat, Kotak Pandangan Kamera Saat Ini.
+- Patuhi kabut secara ketat: tidak menampilkan unit musuh yang tidak terlihat, tidak menampilkan sumber daya baru di tempat yang belum pernah dilihat.
+
+- [ ] Opsi lapisan di Tombol Peta
+- [ ] Lapisan Pemilik Kampung, Selat dan Cukai, Sumber Daya Pernah Dilihat, Kotak Kamera
+- [ ] Patuhi kabut perang secara ketat
+- [ ] Uji, catatan rilis dua bahasa
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+### G30: Penanda Kamera Lokal (Bookmark Lokasi) (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Tiga tombol atau tahan minimap untuk menyimpan dan melompat ke lokasi: Basis 1 (Candi), Basis 2 (kota perluasan), Garis Depan.
+- Disimpan hanya sebagai keadaan tampilan di HP untuk permainan yang sedang berjalan. Tidak masuk `Keadaan`, tidak dikirim ke room.
+
+- [ ] Tiga slot bookmark kamera di minimap
+- [ ] Simpan dan lompat ke lokasi (Basis 1, Basis 2, Garis Depan)
+- [ ] Hanya keadaan tampilan di HP, tidak masuk `Keadaan`/room
+- [ ] Uji, catatan rilis dua bahasa
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+### G31: Riwayat Pertandingan Lokal dan Pencapaian Kosmetik (permintaan pemilik 2027-01-01)
+**Cabang usulan:** `claude/project-thread-XXXXXX`, dari `main`.
+
+Rancangan:
+- Disimpan sepenuhnya di HP, tanpa akun dan tanpa internet.
+- Riwayat pertandingan: puluhan permainan terakhir (tanggal, kerajaan, peta, lawan, lama, hasil, gelar).
+- Pencapaian lokal: menang dengan 21 kerajaan, menang tanpa tuah, menang dengan mayoritas kampung, menang perang laut besar, menang peta buatan tertentu.
+- Hadiah hanya hiasan lontar, pigura nama, atau gelar profil di layar lokal. Tidak ada bonus serangan/kecepatan/sumber daya permanen.
+
+- [ ] Riwayat pertandingan lokal di HP
+- [ ] Pencapaian kosmetik (hiasan lontar, pigura nama, gelar profil)
+- [ ] Tidak ada bonus permanen yang mengganggu keadilan
+- [ ] Tidak perlu akun/internet
+- [ ] Uji, catatan rilis dua bahasa
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
+
+## Feedback pemilik (2027-01-01): catatan yang dikerjakan menyusul
+
+Feedback pemilik dicatat dulu di sini, dikerjakan menyusul setelah rencana di atas selesai tiap tahap (satu tahap satu waktu).
+
+### 1. Warga dan sumber daya
+- Indikator aktivitas pada sprite warga: kapak saat menebang, keranjang kosong saat mengumpulkan buah (bukan hanya saat membawa), karung saat menambang, karung emas dan batu dibedakan.
+- Bar sumber daya menampilkan jumlah warga per aktivitas (menebang, makanan, batu, emas, dan lainnya).
+- Statistik unit yang dipilih, termasuk jumlah sumber daya yang dibawa warga.
+- Perintah manual menyetor: pilih warga lalu ketuk Lumbung/Candi, atau tombol khusus menyetor muatan.
+- Penyetoran bisa dari sisi mana pun, seperti mekanik menyerang.
+- Perpendek waktu tunggu perilaku otomatis: warga menganggur segera bekerja; yang membawa sumber daya segera menyetor.
+
+### 2. Pelatihan, riset, dan antrean
+- Pembatalan antrean pelatihan dan riset dengan pengembalian 100% sumber daya.
+- Tampilan antrean pelatihan: isi dan urutan.
+- Beberapa Bengkel: riset lebih dari satu item bersamaan, atau waktu riset dipercepat.
+- Beberapa Barak: perlu dikonfirmasi di kode apakah melatih unit berbeda bersamaan sudah memungkinkan.
+
+### 3. Seleksi dan regu
+- Setelah box selection, satu tombol per jenis unit terpilih untuk memilih ulang jenis itu.
+- Unit bisa dikeluarkan dari regu.
+
+### 4. Bangunan
+- Perlonggar jarak antar bangunan (hemat ruang) dengan jaminan tidak menghalangi spawn point.
+- Ganti nama "Bengkel" menjadi "Pandai Besi".
+
+### 5. Pembaruan versi
+- Saat game dibuka, periksa versi terbaru otomatis; bila ada, tampilkan saran pembaruan.
+
+### 6. Bug
+- Kapal yang diperintahkan menyerang kapal bergerak maju-mundur di tempat (temuan tinjauan yang tercatat di `PROGRES.md`, dirinci di sini).
