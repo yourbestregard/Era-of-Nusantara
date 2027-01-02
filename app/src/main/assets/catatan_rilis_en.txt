@@ -1,5 +1,8 @@
 WHAT'S NEW
 
+2 January 2027
+- New "Turbo" option: villagers gather, build, harvest, and train faster, smithies forge faster, and aging up is faster, about twice as fast. Attack damage stays the same. Choose it on the screen before playing, like the other options.
+
 29 December 2026
 - Placing a building is now clearer: all of your city land is marked green (free) and red (not free), not just the area around the plan. This also applies when you draw walls and move buildings.
 - The Place and Cancel buttons at the bottom of the screen are replaced by a tick and a cross beside the building: the tick on the right builds, the cross on the left cancels.

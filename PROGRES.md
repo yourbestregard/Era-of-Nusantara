@@ -1,6 +1,25 @@
 # Progres pengembangan
 
-Terakhir diperbarui: 2026-12-29
+Terakhir diperbarui: 2027-01-02
+
+## Sedang dikerjakan: Pertempuran Kilat (Turbo) dari preset A6 (permintaan pemilik 2027-01-01)
+**Cabang:** `claude/preset-turbo`, dari `main`.
+
+Rancangan:
+- Pilihan baru "Pertempuran kilat" (`Pilihan.TURBO`, kode `"turbo"`) di layar Persiapan dan room, sama seperti pilihan lain; diingat untuk permainan berikutnya dan dikirim ke server.
+- Bila menyala, mengumpulkan, membersihkan, membangun, memanen, melatih, menempa, dan meneliti zaman berjalan ~2× lebih cepat. Kerusakan serangan, nyawa, dan laju jalan **tidak** berubah.
+- Pengali `kecepatanTurbo` di-set sekali dari `Aturan` (2 atau 1) ke tiap `Pihak` saat permainan dibuat, jadi hasilnya sama di semua HP (lockstep).
+- Bar kemajuan latihan/tempa/zaman ikut disesuaikan supaya tetap akurat.
+- Belum termasuk Modal Perang (Deathmatch) dari A6; menyusul terpisah.
+
+- [x] `Pilihan.TURBO` + `Aturan.turbo`/`kecepatanTurbo` di `inti/`
+- [x] Pengali di `lajuKerja` (kumpul/bersih/bangun/panen), `majukanLatihan`, `majukanZaman`, `majukanTempa`
+- [x] Bar kemajuan sesuaikan (latihan, `kemajuanZaman`, `kemajuanTempa`)
+- [x] `TurboTest` (pilihan, zaman 2×, kerja 2×, kerusakan tetap)
+- [ ] Dipotret lewat Robolectric, tegak dan mendatar
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
 
 ## Sedang dikerjakan: lumbung di luar zona bangun (permintaan pemilik 2026-12-29 22:37)
 **Cabang:** `claude/project-thread-q1u79b`, dari `main`. Penggabungan ladang dan peternakan dari pesan yang sama dikerjakan di thread lain. Penanda hijau dan merah untuk seluruh area bangun ada di cabang `claude/project-thread-u2j1or`; yang untuk lumbung diselaraskan dengannya.

@@ -213,7 +213,7 @@ Item berikut dimasukkan ke rencana dan akan dikerjakan satu per tahap setelah Pa
 | A3 | Antrean Perintah Berurutan ("Mode Rute") | AoE II shift-queue | Sedang | Direncanakan |
 | A4 | Patroli Rute | AoE II Patrol | Sedang | Direncanakan |
 | A5 | Baris Depan dan Baris Belakang Otomatis (Formasi Rapat/Renggang) | AoE II formation | Sedang–Besar | Direncanakan |
-| A6 | Modal Perang (Deathmatch) dan Pertempuran Kilat (Turbo) | AoE II Deathmatch/Turbo, RA2 game speed | Kecil–Sedang | Direncanakan |
+| A6 | Modal Perang (Deathmatch) dan Pertempuran Kilat (Turbo) | AoE II Deathmatch/Turbo, RA2 game speed | Kecil–Sedang | **Turbo** dikerjakan di cabang `claude/preset-turbo`; Modal Perang menyusul |
 | A8 | Tombol Menyerah di menu jeda | AoE II surrender | Kecil | Direncanakan |
 | C11 | Upeti antar Pemain (Tribute) | AoE II Tribute | Kecil–Sedang | Direncanakan |
 | C14 | Ping Taktis di Peta dan Minimap | AoE II Flare, RA2 Beacon | Sedang | Direncanakan |

@@ -1,5 +1,8 @@
 YANG BARU
 
+2 Januari 2027
+- Pilihan baru "Pertempuran kilat": warga mengumpulkan, membangun, memanen, dan melatih lebih cepat, bengkel menempa lebih cepat, dan naik zaman lebih cepat, sekitar dua kali lipat. Kerusakan serangan tetap sama. Pilihannya ada di layar sebelum bermain, seperti pilihan lainnya.
+
 29 Desember 2026
 - Mendirikan bangunan kini lebih jelas: seluruh tanah kotamu ditandai hijau (bisa ditempati) dan merah (tidak bisa), bukan hanya di sekitar rancangannya. Berlaku juga saat memagari dan memindahkan bangunan.
 - Tombol Letakkan dan Urung di bawah layar diganti ceklis dan silang di samping bangunannya: ceklis di kanan untuk membangun, silang di kiri untuk membatalkan.
