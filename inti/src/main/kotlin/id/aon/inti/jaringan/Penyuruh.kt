@@ -145,4 +145,7 @@ class Penyuruh(private val p: Permainan, private val kirim: ((String) -> Unit)? 
     /** Pilihan di Pengaturan, hanya untuk warga pemain ini. */
     fun cariKerja(nyala: Boolean) = suruh(Perintah.Jenis.CARI_KERJA, if (nyala) 1 else 0)
     fun kentongan() = suruh(Perintah.Jenis.KENTONGAN, if (p.berlindung) 0 else 1)
+
+    /** Kerajaan pemain menyerah: runtuh dan kalah. */
+    fun menyerah() = suruh(Perintah.Jenis.MENYERAH)
 }

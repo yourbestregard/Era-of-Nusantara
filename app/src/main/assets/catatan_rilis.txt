@@ -1,5 +1,8 @@
 YANG BARU
 
+2 Januari 2027
+- Di menu jeda kini ada tombol "Menyerah": kerajaanmu runtuh dan kamu kalah, tidak bisa dibatalkan. Saat bermain bersama, menyerahnya dijalankan serentak di semua HP.
+
 29 Desember 2026
 - Mendirikan bangunan kini lebih jelas: seluruh tanah kotamu ditandai hijau (bisa ditempati) dan merah (tidak bisa), bukan hanya di sekitar rancangannya. Berlaku juga saat memagari dan memindahkan bangunan.
 - Tombol Letakkan dan Urung di bawah layar diganti ceklis dan silang di samping bangunannya: ceklis di kanan untuk membangun, silang di kiri untuk membatalkan.

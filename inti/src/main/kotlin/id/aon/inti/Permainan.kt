@@ -3928,6 +3928,13 @@ class Permainan(
         if (!akhiri(x, y)) catat(if (s === saya) Bunyi.KALAH else Bunyi.KERAJAAN_RUNTUH, x, y, s.nomor)
     }
 
+    /** Kerajaan [nomor] menyerah: runtuh dan kalah, sama seperti pusatnya roboh. */
+    internal fun menyerah(nomor: Int) {
+        val s = pihak.getOrNull(nomor) ?: return
+        if (hasil != null || s.kalah) return
+        kalahkan(s)
+    }
+
     /** Selesai bila yang masih berdiri tidak ada lagi yang bermusuhan: mereka menang bersama. */
     private fun akhiri(x: Float, y: Float): Boolean {
         if (hasil != null || !hubungan.usai()) return false

@@ -1,6 +1,26 @@
 # Progres pengembangan
 
-Terakhir diperbarui: 2026-12-29
+Terakhir diperbarui: 2027-01-02
+
+## Sedang dikerjakan: Tombol Menyerah di menu jeda (peringkat A8, permintaan pemilik 2027-01-01)
+**Cabang:** `claude/tombol-menyerah`, dari `main`.
+
+Rancangan:
+- Di menu jeda (permainan sendiri) dan menu bersama ada tombol "Menyerah"; mengetuknya membuka konfirmasi "Ya, menyerah / Batal".
+- Menyerah = kerajaan runtuh dan kalah, sama seperti bangunan pusatnya roboh: memakai `kalahkan` yang sudah ada.
+- Perintahnya lewat `Perintah.Jenis.MENYERAH` (`"my"`), jadi saat bermain bersama perintah ini dikirim ke server dan dijalankan lockstep di semua HP.
+- Tidak muncul lagi untuk kerajaan yang sudah kalah/tamat. Penonton tidak bisa menyerah.
+
+- [x] `Perintah.Jenis.MENYERAH` (`"my"`, 0 angka, tanpa unit) di `inti/`
+- [x] `Permainan.menyerah(nomor)`: runtuhkan lewat `kalahkan`, uji `MenyerahTest`
+- [x] Jalankan di `Perintah.jalankan`; `Penyuruh.menyerah()`
+- [x] `TampilanWilayah.menyerah()`: kirim lewat `suruh` (sama saat sendiri maupun bersama)
+- [x] Tombol + konfirmasi di `MainActivity` (menu jeda & menu bersama)
+- [x] Catatan rilis dua bahasa
+- [ ] Dipotret lewat Robolectric, tegak dan mendatar
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
 
 ## Sedang dikerjakan: lumbung di luar zona bangun (permintaan pemilik 2026-12-29 22:37)
 **Cabang:** `claude/project-thread-q1u79b`, dari `main`. Penggabungan ladang dan peternakan dari pesan yang sama dikerjakan di thread lain. Penanda hijau dan merah untuk seluruh area bangun ada di cabang `claude/project-thread-u2j1or`; yang untuk lumbung diselaraskan dengannya.

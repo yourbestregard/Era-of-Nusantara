@@ -153,12 +153,26 @@ class MainActivity : Activity() {
         }
         pilihan(dwi("Cara bermain", "How to play")) { bukaPanduan { bukaMenu() } }
         pilihan(dwi("Pengaturan", "Settings")) { pengaturanPermainan(layar) }
+        pilihan(dwi("Menyerah", "Surrender")) { if (!layar.tamat) tanyaMenyerah(layar) { layar.dijeda = false; layar.menyerah() } }
         pilihan(dwi("Permainan baru", "New game")) { siapkan() }
         pilihan(dwi("Simpan dan keluar", "Save and quit")) {
             simpanGame()
             bukaAwal()
         }
         panel.dialog.setOnCancelListener { layar.dijeda = false }
+        panel.tampil()
+    }
+
+    /** Tanya dulu sebelum kerajaan benar-benar menyerah; [terus] dipanggil sesudah konfirmasi. */
+    private fun tanyaMenyerah(layar: TampilanWilayah, terus: () -> Unit) {
+        if (layar.tamat || layar.permainan.kalah(layar.permainan.sudut)) return
+        val panel = Panel(this, dwi("Menyerah?", "Surrender?"))
+        panel.isi.addView(panel.teks(dwi("Kerajaanmu akan runtuh dan kamu kalah. Ini tidak bisa dibatalkan.", "Your kingdom will fall and you will lose. This cannot be undone.")))
+        panel.tombol(dwi("Ya, menyerah", "Yes, surrender"), utama = true) {
+            panel.tutup()
+            terus()
+        }
+        panel.tombol(dwi("Batal", "Cancel")) { panel.tutup() }
         panel.tampil()
     }
 
@@ -338,6 +352,7 @@ class MainActivity : Activity() {
         pilihan(dwi("Obrolan", "Chat")) { bukaObrolan() }
         pilihan(dwi("Cara bermain", "How to play")) { bukaPanduan { menuBersama() } }
         pilihan(dwi("Pengaturan", "Settings")) { pengaturanBersama() }
+        wilayahBersama?.let { w -> if (!w.tamat) pilihan(dwi("Menyerah", "Surrender")) { tanyaMenyerah(w) { w.menyerah() } } }
         pilihan(dwi("Keluar dari permainan", "Leave the game")) { tanyaKeluarBersama() }
         panel.tampil()
     }
