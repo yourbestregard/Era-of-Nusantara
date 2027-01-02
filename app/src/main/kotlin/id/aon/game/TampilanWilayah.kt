@@ -435,6 +435,12 @@ class TampilanWilayah(
         invalidate()
     }
 
+    /** Kerajaan pemain menyerah: dikirim lewat [suruh], jadi sama saat sendiri maupun bersama. */
+    fun menyerah() {
+        if (hanyaLihat || tamat) return
+        if (suruh.menyerah()) beriTahu(dwi("Kerajaanmu menyerah", "Your kingdom has surrendered"))
+    }
+
     /** Bunyi kerja dan tempur hanya yang tampak di layar; kabar penting selalu terdengar. */
     private fun dengar(k: Kejadian) {
         val milikku = k.pihak == saya

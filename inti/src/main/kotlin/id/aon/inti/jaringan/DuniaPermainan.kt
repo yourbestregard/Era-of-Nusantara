@@ -163,5 +163,6 @@ internal fun Perintah.jalankan(p: Permainan, nomor: Int): Int {
         Perintah.Jenis.JAWAB_DAMAI -> if (angka[0] !in 0 until p.banyakPihak) 0 else p.hubungan.jawab(nomor, angka[0], angka[1] != 0).angka()
         Perintah.Jenis.MUSUH -> p.hubungan.musuhi(nomor, angka[0]).angka()
         Perintah.Jenis.CARI_KERJA -> { s.cariKerja = angka[0] != 0; 1 }
+        Perintah.Jenis.MENYERAH -> { p.menyerah(nomor); 1 }
     }
 }
