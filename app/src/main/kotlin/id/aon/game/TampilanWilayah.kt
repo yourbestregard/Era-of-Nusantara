@@ -2916,7 +2916,7 @@ class TampilanWilayah(
             if (b.sedangDiisi) bilah(c, px, py, b.kemajuanIsi / b.jenis.lamaIsiUlang)
             else if (b.selesai && b.kosong) teks(c, dwi("Kosong", "Empty"), px, py, Color.rgb(255, 230, 120))
             b.dilatih?.let { l ->
-                bilah(c, px, py, b.lamaLatih / l.lama)
+                bilah(c, px, py, b.lamaLatih / (l.lama / permainan.kecepatanTurbo))
                 teks(c, l.nama + if (b.antrean > 1) " +${b.antrean - 1}" else "", px, py - 4 * dp, Color.WHITE)
             }
         }

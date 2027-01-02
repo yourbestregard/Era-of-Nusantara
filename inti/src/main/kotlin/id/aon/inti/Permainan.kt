@@ -559,6 +559,8 @@ internal class Pihak(val nomor: Int, val kerajaan: Kerajaan, var kendali: Kendal
     val manusia get() = kendali == Kendali.MANUSIA
     /** Yang memutuskan bila [kendali] = KOMPUTER. */
     var komputer: Komputer? = null
+    /** Pilihan Pertempuran kilat (Turbo) untuk semua kerajaan; tetap sama selama bermain. */
+    var kecepatanTurbo = 1f
     /** Bangunan pusatnya sudah roboh, atau datunya gugur. */
     var kalah = false
     /** [Cheat] yang menyala, satu bit tiap jenis. */
@@ -593,7 +595,7 @@ internal class Pihak(val nomor: Int, val kerajaan: Kerajaan, var kendali: Kendal
     val berIstana get() = gedung.any { it.jenis == JenisBangunan.ISTANA && it.selesai && !it.runtuh }
     /** Pengali kecepatan kerja: zaman, ditambah wibawa istana dan perkakas dari bengkel. */
     val lajuKerja get() = zaman.lajuKerja * (if (berIstana) 1f + zaman.bonusIstana else 1f) *
-        (1f + Ilmu.PERKAKAS_PER_TINGKAT * ilmu[Ilmu.PERKAKAS.ordinal])
+        (1f + Ilmu.PERKAKAS_PER_TINGKAT * ilmu[Ilmu.PERKAKAS.ordinal]) * kecepatanTurbo
     /** Ibu kota menampung [Permainan.KAPASITAS_AWAL], tiap rumah menambah. Tambahan istana berlaku juga di atas batas rumah. */
     val kapasitas get() = if (nyala(Cheat.PENDUDUK)) Permainan.KAPASITAS_CHEAT else (if (berIstana) zaman.pendudukIstana else 0) + kelebihan.kapasitas + minOf(
         Permainan.KAPASITAS_MAKS,
@@ -652,6 +654,10 @@ class Permainan(
 
     /** Tidak dimainkan dari HP ini, hanya ditonton. */
     val penonton = susunan.saya !in susunan.peserta.indices
+    /** Pilihan Pertempuran kilat (Turbo) menyala: kecepatan kerja dua kali lipat. */
+    val turbo get() = susunan.aturan.turbo
+    /** Pengali kecepatan kerja = 2 bila Turbo, 1 bila tidak. */
+    val kecepatanTurbo get() = susunan.aturan.kecepatanTurbo
     /** Pihak yang ditampilkan di layar ini; penonton boleh menggantinya. */
     var sudut = if (penonton) 0 else susunan.saya
 
@@ -699,7 +705,8 @@ class Permainan(
         for (a in peta.alun) if (a.kode !in ikut) peta.singkirkanAlun(a.kode)
         pihak = susunan.peserta.mapIndexed { i, o ->
             val k = peta.kerajaan.firstOrNull { it.kode == o.kerajaan }
-            Pihak(i, requireNotNull(k) { "Kerajaan ${o.kerajaan} tidak ada di peta" }, o.kendali, o.kesulitan).also { it.cariKerja = susunan.bantuOtomatis }
+            Pihak(i, requireNotNull(k) { "Kerajaan ${o.kerajaan} tidak ada di peta" }, o.kendali, o.kesulitan)
+                .also { it.cariKerja = susunan.bantuOtomatis; it.kecepatanTurbo = susunan.aturan.kecepatanTurbo }
         }
         hubungan = Hubungan(this)
         peta.sahabat = hubungan.kawan
@@ -882,7 +889,7 @@ class Permainan(
     val zamanLawan get() = pihak.filter { it !== saya }.maxOfOrNull { it.zaman } ?: Zaman.WANUA
     val sedangNaikZaman get() = saya.naik >= 0f
     /** 0..1 selama penelitian zaman berlangsung. */
-    val kemajuanZaman get() = zamanBerikut(saya)?.let { saya.naik.coerceAtLeast(0f) / it.lama } ?: 0f
+    val kemajuanZaman get() = zamanBerikut(saya)?.let { saya.naik.coerceAtLeast(0f) / (it.lama / saya.kecepatanTurbo) } ?: 0f
     val zamanBerikutnya get() = zamanBerikut(saya)
 
     private fun zamanBerikut(s: Pihak) = Zaman.values().getOrNull(s.zaman.ordinal + 1)
@@ -916,7 +923,7 @@ class Permainan(
             val z = zamanBerikut(s) ?: continue
             if (s.naik < 0f) continue
             s.naik += detik
-            if (s.naik < z.lama && !s.nyala(Cheat.RISET)) continue
+            if (s.naik < z.lama / s.kecepatanTurbo && !s.nyala(Cheat.RISET)) continue
             s.naik = -1f
             s.zaman = z
             catat(Bunyi.ZAMAN, s.candi.x.toFloat(), s.candi.y.toFloat(), s.nomor)
@@ -1887,7 +1894,7 @@ class Permainan(
             val l = b.dilatih ?: continue
             // Yang sedang dipindahkan menunggu bangunannya berdiri lagi.
             if (b.runtuh || !b.selesai || b.kacau > 0f) continue
-            val lama = if (s.nyala(Cheat.LATIH)) 0f else lamaLatih(b, l)
+            val lama = if (s.nyala(Cheat.LATIH)) 0f else lamaLatih(b, l) / s.kecepatanTurbo
             b.lamaLatih = minOf(lama, b.lamaLatih + detik)
             if (b.lamaLatih < lama) continue
             val t = petakKeluar(b, l.unit) ?: continue // terkepung: tunggu
@@ -3823,7 +3830,7 @@ class Permainan(
 
     val tempa: Ilmu? get() = saya.tempa
     /** 0..1 selama bengkel menempa. */
-    val kemajuanTempa get() = saya.tempa?.let { saya.lamaTempa / lamaTempa(it) } ?: 0f
+    val kemajuanTempa get() = saya.tempa?.let { saya.lamaTempa / (lamaTempa(it) / saya.kecepatanTurbo) } ?: 0f
     fun tingkatIlmu(i: Ilmu) = saya.ilmu[i.ordinal]
 
     /** null bila tingkat [i] berikutnya bisa ditempa sekarang; selain itu alasannya. */
@@ -3865,7 +3872,7 @@ class Permainan(
             val i = s.tempa ?: continue
             if (!s.bengkelBekerja) continue
             s.lamaTempa += detik
-            if (s.lamaTempa < lamaTempa(i, s.nomor) && !s.nyala(Cheat.RISET)) continue
+            if (s.lamaTempa < lamaTempa(i, s.nomor) / s.kecepatanTurbo && !s.nyala(Cheat.RISET)) continue
             s.ilmu[i.ordinal]++
             s.tempa = null
             val b = s.gedung.first { it.jenis == JenisBangunan.BENGKEL && it.selesai && !it.runtuh }
