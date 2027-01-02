@@ -2,18 +2,25 @@ package id.aon.game
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import android.net.Uri
+import android.os.Build
+import android.util.Log
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowInsets
 import id.aon.inti.Dwi
+import id.aon.inti.Pembaruan
 import id.aon.inti.Tentang
 import id.aon.inti.dwi
 import id.aon.inti.en
+import java.net.HttpURLConnection
+import java.net.URL
 
 /**
  * Layar awal: naskah lontar berisi nama game, peta Nusantara, dan jung yang digores, lalu tombolnya.
@@ -49,6 +56,13 @@ class LayarAwal(
     private class Kecil(val judul: Dwi, val bawah: Dwi? = null, val aksi: () -> Unit) { val kotak = RectF() }
     private var atasAman = 0f
 
+    /** Nomor build terpasang, sama dengan yang dipakai Pengaturan. */
+    private val terpasang: Long = context.packageManager.getPackageInfo(context.packageName, 0).let {
+        @Suppress("DEPRECATION")
+        if (Build.VERSION.SDK_INT >= 28) it.longVersionCode else it.versionCode.toLong()
+    }
+    private var sudahCekPembaruan = false
+
     /** Keterangan permainan yang bisa dilanjutkan; null bila tidak ada. */
     var lanjutan: String? = null
         set(nilai) {
@@ -71,6 +85,15 @@ class LayarAwal(
         else if (tombolBaru.contains(e.x, e.y)) baru()
         else tombolKecil.firstOrNull { it.kotak.contains(e.x, e.y) }?.aksi?.invoke()
         return true
+    }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        // Cek sekali sesudah layar awal dipasang, lalu sembunyikan supaya tidak berulang.
+        if (!sudahCekPembaruan) {
+            sudahCekPembaruan = true
+            cekPembaruan()
+        }
     }
 
     override fun onDraw(c: Canvas) {
@@ -97,6 +120,54 @@ class LayarAwal(
             val kiri = (width - lebar) / 2
             val puncak = tombol(c, kiri, kiri + lebar, bawah, 64 * dp, keterangan = false)
             naskah(c, kiri, atas, kiri + lebar, puncak - 14 * dp, keteranganSendiri = true)
+        }
+    }
+
+    /** Periksa rilis uji; bila ada build yang lebih baru, tawarkan membukanya di browser. */
+    private fun cekPembaruan() {
+        Thread {
+            try {
+                // Sama dengan tombol pembaruan di Pengaturan: baca versi.txt dari rilis uji.
+                val alamat = "$RILIS/versi.txt"
+                val sambungan = (URL(alamat).openConnection() as HttpURLConnection).apply {
+                    connectTimeout = 15_000
+                    readTimeout = 30_000
+                    useCaches = false
+                }
+                val rilis = sambungan.inputStream.bufferedReader().use { Pembaruan.nomor(it.readText()) }
+                if (rilis != null) {
+                    // Tampilkan bila rilisnya benar-benar lebih baru dari yang terpasang.
+                    if (Pembaruan.adaBaru(terpasang, rilis)) {
+                        post { tawarkanPembaruan(rilis) }
+                    }
+                }
+            } catch (e: Exception) {
+                // Tanpa koneksi atau rilis belum tersedia: diam saja (tombol Periksa di Pengaturan tetap ada).
+                if (e is InterruptedException) Thread.currentThread().interrupt()
+            }
+        }.start()
+    }
+
+    private fun tawarkanPembaruan(build: Int) {
+        val panelUpdate = Panel(context as android.app.Activity, dwi("Pembaruan tersedia", "Update available"))
+        panelUpdate.isi.addView(
+            panelUpdate.teks(
+                dwi("Tersedia build $build. Setelah terunduh di browser, buka berkasnya untuk memasang.", "Build $build is available. Once your browser has downloaded it, open the file to install it."),
+                14f,
+            ),
+        )
+        panelUpdate.tombol(dwi("Unduh di browser", "Download in browser"), utama = true) { panelUpdate.tutup(); bukaUnduhan() }
+        panelUpdate.tombol(dwi("Nanti", "Later")) { panelUpdate.tutup() }
+        panelUpdate.tampil()
+    }
+
+    private fun bukaUnduhan() {
+        val alamat = "$RILIS/Kedatuan.apk"
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(alamat))
+        try {
+            context.startActivity(intent)
+        } catch (e: Exception) {
+            Log.e("LayarAwal", "Tidak bisa membuka browser", e)
         }
     }
 
@@ -197,5 +268,7 @@ class LayarAwal(
         val SEMBOYAN get() = dwi("Dua puluh satu kerajaan, satu Nusantara", "Twenty-one kingdoms, one Nusantara")
         /** Celah antarbilah dan antartombol, dalam dp. */
         const val CELAH = 7
+        /** Rilis uji yang sama dengan tombol pembaruan di Pengaturan. */
+        const val RILIS = "https://github.com/yourbestregard/Kedatuan/releases/download/uji"
     }
 }

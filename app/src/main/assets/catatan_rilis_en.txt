@@ -1,6 +1,7 @@
 WHAT'S NEW
 
-29 December 2026
+2 January 2027
+- The main menu now checks for updates on its own: if a newer build is out, a download prompt appears right away, no need to open Settings first.
 - Placing a building is now clearer: all of your city land is marked green (free) and red (not free), not just the area around the plan. This also applies when you draw walls and move buildings.
 - The Place and Cancel buttons at the bottom of the screen are replaced by a tick and a cross beside the building: the tick on the right builds, the cross on the left cancels.
 - Outlines: the villagers, troops, buildings, trees, mines, animals, or villages you select or tap now get a line around their shape. Gold for your own and for things in nature, red for enemies, blue for allies.

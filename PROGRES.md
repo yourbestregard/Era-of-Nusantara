@@ -1,6 +1,25 @@
 # Progres pengembangan
 
-Terakhir diperbarui: 2026-12-29
+Terakhir diperbarui: 2027-01-02
+
+## Sedang dikerjakan: cek pembaruan otomatis di layar awal (feedback pemilik 2027-01-01)
+**Cabang:** `claude/cek-versi-otomatis`, dari `main`.
+
+Rancangan:
+- Layar awal kini memeriksa pembaruan sendiri saat dibuka, tanpa perlu menekan "Periksa pembaruan" di Pengaturan dulu.
+- Memakai infrastruktur yang sama dengan tombol pembaruan di Pengaturan: membaca `versi.txt` dari rilis `uji` (`https://github.com/yourbestregard/Kedatuan/releases/download/uji/versi.txt`) dan membandingkannya dengan `versionCode` terpasang lewat `Pembaruan.adaBaru` (logika `inti/`).
+- Bila ada build yang lebih baru, muncul panel bergaya game menawarkan "Unduh di browser" (membuka `Kedatuan.apk` dari rilis `uji`) atau "Nanti".
+- Hanya tampil sekali per aplikasi terbuka (`sudahCekPembaruan`); tidak berulang di tiap bingkai. Tanpa koneksi atau tanpa rilis: diam saja.
+- Teksnya dua bahasa (`dwi`). Tidak ada gambar baru.
+
+- [x] `LayarAwal.kt`: `terpasang` dari `packageManager`, `cekPembaruan()` di `onAttachedToWindow` (sekali), panel tawaran unduh
+- [x] Memakai `Pembaruan.nomor`/`adaBaru` dari `inti/` (bukan menduplikasi)
+- [x] Membaca `versi.txt` & membuka `Kedatuan.apk` dari rilis `uji`, sama seperti Pengaturan
+- [x] Catatan rilis dua bahasa (`catatan_rilis.txt`, `catatan_rilis_en.txt`)
+- [ ] Dipotret lewat Robolectric, tegak dan mendatar (bila alat tersedia)
+- [ ] APK dirakit di PR
+- [ ] Digabung ke `main` atas persetujuan pemilik
+- [ ] Dicoba di HP
 
 ## Sedang dikerjakan: lumbung di luar zona bangun (permintaan pemilik 2026-12-29 22:37)
 **Cabang:** `claude/project-thread-q1u79b`, dari `main`. Penggabungan ladang dan peternakan dari pesan yang sama dikerjakan di thread lain. Penanda hijau dan merah untuk seluruh area bangun ada di cabang `claude/project-thread-u2j1or`; yang untuk lumbung diselaraskan dengannya.
